@@ -2,9 +2,9 @@
 Contributors: miamifrank
 Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.14.1
+Stable tag: 1.14.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,10 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.14.2 =
+* Deleting the plugin now also removes the cached WordPress checksums it stored, so nothing is left behind.
+* Tested with WordPress 7.2.
+
 = 1.14.1 =
 * The plugin-site and author links on the Plugins screen open in a new tab.
 
@@ -145,6 +149,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.14.2 =
+Cleans up completely when the plugin is deleted. Tested with WordPress 7.2.
 
 = 1.14.0 =
 Security changes now need your approval in WordPress; updates and core repairs are left to WordPress itself.
