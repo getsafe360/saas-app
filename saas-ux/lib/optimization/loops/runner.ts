@@ -257,6 +257,25 @@ export async function runCategoryLoop(input: RunLoopInput): Promise<{ stopReason
     // Apply fix
     const applyResult = await applyFix({ siteUrl, siteToken, fixPlan });
 
+    if (!applyResult.success && applyResult.awaitingApproval) {
+      // Not a failure: the change waits in WordPress for an administrator, so there is nothing to verify or undo yet.
+      await recordIteration({
+        loopId,
+        iterationNumber: iteration,
+        issueId: issue.id,
+        issueTitle: issue.title,
+        issueSeverity: issue.severity,
+        fixType: fixPlan.fixType,
+        fixPayload: fixPlan,
+        scoreBefore: currentScore,
+        scoreAfter: null,
+        status: 'skipped',
+        verificationResult: { awaitingApproval: true },
+        errorMessage: applyResult.error,
+      });
+      continue;
+    }
+
     if (!applyResult.success) {
       await recordIteration({
         loopId,

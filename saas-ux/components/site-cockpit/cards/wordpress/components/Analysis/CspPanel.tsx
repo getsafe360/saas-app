@@ -35,7 +35,7 @@ interface Preview {
   connectorReady: boolean;
 }
 
-const ERRORS = new Set(["RATE_LIMITED", "SITE_UNREACHABLE", "CONNECTOR_UPDATE", "CONNECTOR_UNREACHABLE", "CONNECTOR_FAILED", "WORDPRESS_NOT_CONNECTED", "TEST_RUNNING"]);
+const ERRORS = new Set(["RATE_LIMITED", "SITE_UNREACHABLE", "CONNECTOR_UPDATE", "CONNECTOR_UNREACHABLE", "CONNECTOR_FAILED", "AWAITING_APPROVAL", "WORDPRESS_NOT_CONNECTED", "TEST_RUNNING"]);
 
 function errorKey(code: unknown): string {
   return typeof code === "string" && ERRORS.has(code) ? code : "GENERIC";

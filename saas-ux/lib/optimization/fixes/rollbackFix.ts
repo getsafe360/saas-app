@@ -36,6 +36,9 @@ export async function rollbackFix(input: RollbackFixInput): Promise<RollbackFixR
     try {
       const client = createWordPressClient({ siteUrl, tokenHash: siteToken });
       const response = await client.applyActions([rollback.request]);
+      if (response.results?.[0]?.pendingApproval === true) {
+        return { success: false, method: 'connector', message: 'Waiting for approval in WordPress → An administrator undoes it under GetSafe 360 AI.' };
+      }
       const ok = response.results?.[0]?.status === 'applied';
       return { success: ok, method: 'connector', message: ok ? 'The change was undone.' : (response.results?.[0]?.message ?? 'The connector did not undo the change.') };
     } catch (err: any) {

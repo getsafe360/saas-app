@@ -15,6 +15,8 @@ export interface ApplyFixResult {
   success: boolean;
   connectorResponse?: unknown;
   error?: string;
+  /** Plugin 1.14 queued the change; a WordPress administrator has to approve it. Not a failure. */
+  awaitingApproval?: boolean;
 }
 
 export async function applyFix(input: ApplyFixInput): Promise<ApplyFixResult> {
@@ -33,6 +35,14 @@ export async function applyFix(input: ApplyFixInput): Promise<ApplyFixResult> {
       const request = { id: fixPlan.connectorFix.id, ...fixPlan.connectorAction } as unknown as WordPressConnectorActionRequest;
       const response = await client.applyActions([request]);
       const result = response.results?.[0];
+      if (result?.pendingApproval === true) {
+        return {
+          success: false,
+          awaitingApproval: true,
+          connectorResponse: response,
+          error: 'Waiting for approval in WordPress → An administrator applies it under GetSafe 360 AI.',
+        };
+      }
       if (!result || result.status !== 'applied') {
         return { success: false, connectorResponse: response, error: result?.message ?? 'The connector did not apply the change.' };
       }

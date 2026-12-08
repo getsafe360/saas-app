@@ -73,6 +73,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
   } catch {
     connectorResult = null;
   }
+  const awaitingApproval = connectorResult?.pendingApproval === true;
   const applied = connectorResult?.status === 'applied';
   const visible = applied ? await headerVisible(site.siteUrl) : false;
 
@@ -84,7 +85,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
       actionId: CSP_TEST_ACTION_ID,
       actionType: 'set_security_headers',
       title: 'Test a Content-Security-Policy (report-only)',
-      status: applied ? (visible ? 'applied' : 'failed') : 'failed',
+      status: awaitingApproval ? 'skipped' : applied ? (visible ? 'applied' : 'failed') : 'failed',
       risk: 'low',
       autoApplied: false,
       requiresApproval: false,
@@ -96,6 +97,11 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
       completedAt: new Date(),
     })
     .returning({ id: wordpressActionRuns.id });
+
+  if (awaitingApproval) {
+    // Plugin 1.14 queued the policy for a WordPress administrator: nothing is live yet, so no test state.
+    return NextResponse.json({ success: false, error: 'AWAITING_APPROVAL', runId: run?.id ?? null }, { status: 202 });
+  }
 
   if (!applied) {
     return NextResponse.json(

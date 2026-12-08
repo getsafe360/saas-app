@@ -95,6 +95,15 @@ export async function executeFixProposal({
       const response = await client.applyActions(requests);
       for (const op of settings) {
         const result = response.results?.find((r) => r.id === op.issueId);
+        if (result?.pendingApproval === true) {
+          results.push({
+            issueId: op.issueId,
+            title: op.title,
+            status: 'skipped',
+            message: 'Waiting for approval in WordPress → An administrator applies it under GetSafe 360 AI.',
+          });
+          continue;
+        }
         const ok = response.success && result?.status === 'applied';
         results.push({
           issueId: op.issueId,
