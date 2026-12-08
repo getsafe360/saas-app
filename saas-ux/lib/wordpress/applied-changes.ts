@@ -5,6 +5,7 @@
 // offered exactly where the rollback route would accept it.
 
 import { PERMANENT_FIXER_IDS } from '@/lib/engine/fixers/catalog';
+import { approvedInWordPress } from './approval-reconcile';
 import { parseRollbackRequest, planRollback, type RollbackCandidate } from './rollback';
 
 export type AppliedChangeState =
@@ -29,6 +30,8 @@ export interface AppliedChange {
   undoable: boolean;
   /** The change cannot be undone at all (e.g. deleted revisions). */
   permanent: boolean;
+  /** A WordPress administrator approved it; undoing it happens in WordPress, not here. */
+  approvedInWordPress: boolean;
 }
 
 export interface ActionRunRow extends RollbackCandidate {
@@ -66,6 +69,8 @@ function connectorApplied(run: ActionRunRow): boolean {
  */
 function changedSite(run: ActionRunRow): boolean {
   if (run.status === 'rolled_back') return true;
+  // Approved in wp-admin: the inverse lives in the plugin, so there is none here.
+  if (run.status === 'applied' && approvedInWordPress(run)) return true;
   // A one-way change that failed its live check (e.g. revisions left for a second run) still happened.
   if (PERMANENT_FIXER_IDS.has(run.actionId)) {
     return run.status === 'applied' || (run.status === 'failed' && connectorApplied(run));
@@ -82,9 +87,10 @@ export function toAppliedChanges(runs: ReadonlyArray<ActionRunRow>, limit = 20):
   return relevant.map((run) => {
     const state: AppliedChangeState =
       run.status === 'rolled_back' ? 'undone' : run.status === 'applied' && run.verificationOk !== false ? 'active' : 'unverified';
-    const permanent = state !== 'undone' && !hasInverse(run);
+    const approved = approvedInWordPress(run);
+    const permanent = state !== 'undone' && !hasInverse(run) && !approved;
     // Same check the rollback route runs: blocked while a newer change to the same setting is applied.
-    const plan = state === 'undone' || permanent ? null : planRollback([run], runs);
+    const plan = state === 'undone' || permanent || (approved && !hasInverse(run)) ? null : planRollback([run], runs);
     return {
       runId: run.id,
       actionId: run.actionId,
@@ -95,6 +101,7 @@ export function toAppliedChanges(runs: ReadonlyArray<ActionRunRow>, limit = 20):
       undoneAt: state === 'undone' && run.completedAt ? iso(run.completedAt) : null,
       undoable: plan !== null && plan.planned.length === 1 && plan.blocked.length === 0,
       permanent,
+      approvedInWordPress: approved,
     };
   });
 }

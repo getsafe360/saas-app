@@ -44,6 +44,8 @@ export async function loadChangeRuns(
           // One-way changes (database cleanup, default role) have no inverse but did change the site,
           // including when the live check afterwards failed (toAppliedChanges confirms the connector applied it).
           inArray(wordpressActionRuns.actionId, [...PERMANENT_FIXER_IDS]),
+          // Approved by a WordPress administrator (see approval-reconcile.ts).
+          sql`${wordpressActionRuns.resultPayload}->>'approvedInWordPress' = 'true'`,
         ),
       ),
     )

@@ -548,6 +548,7 @@
         "undo": "Deshacer",
         "newerFirst": "Deshaz primero el cambio más reciente de este ajuste.",
         "permanent": "Permanente: este cambio no se puede deshacer.",
+        "approvedInWordPress": "Aprobado en WordPress. Para deshacerlo, abre GetSafe 360 AI en WordPress.",
         "errors": {
           "undo": "No se pudo deshacer → Inténtalo de nuevo o vuelve a conectar el sitio.",
           "undoNewerFirst": "Hay un cambio más reciente en el mismo ajuste → Deshaz ese primero."

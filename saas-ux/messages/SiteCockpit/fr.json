@@ -548,6 +548,7 @@
         "undo": "Annuler",
         "newerFirst": "Annulez d’abord la modification plus récente de ce réglage.",
         "permanent": "Définitif : cette modification ne peut pas être annulée.",
+        "approvedInWordPress": "Approuvé dans WordPress. Pour l’annuler, ouvrez GetSafe 360 AI dans WordPress.",
         "errors": {
           "undo": "L’annulation a échoué → Réessayez ou reconnectez le site.",
           "undoNewerFirst": "Une modification plus récente du même réglage est encore active → Annulez-la d’abord."

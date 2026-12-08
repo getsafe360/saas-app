@@ -548,6 +548,7 @@
         "undo": "Desfazer",
         "newerFirst": "Desfaça primeiro a alteração mais recente desta configuração.",
         "permanent": "Permanente: esta alteração não pode ser desfeita.",
+        "approvedInWordPress": "Aprovado no WordPress. Para desfazer, abra o GetSafe 360 AI no WordPress.",
         "errors": {
           "undo": "Falha ao desfazer → Tente novamente ou reconecte o site.",
           "undoNewerFirst": "Uma alteração mais recente na mesma configuração ainda está ativa → Desfaça essa primeiro."
