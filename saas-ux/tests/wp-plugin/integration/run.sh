@@ -9,7 +9,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_DIR="$HERE/../../../public/wp-plugin"
-WP_VERSION="${WP_VERSION:-7.1.4}"
+WP_VERSION="${WP_VERSION:-7.2}"
 WORK="${WORK_DIR:-$(mktemp -d)}"
 
 cd "$WORK"
