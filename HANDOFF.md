@@ -1,283 +1,113 @@
-# GetSafe360 — Claude Code Handoff
-> Generated from a prior Claude chat session. This document gives you full context
-> so you can dive straight into the repo without the developer repeating anything.
+# GetSafe360 — Handoff
+
+**Last refreshed:** 2026-12-08
+**State of `main`:** commit `980c8d9` (#356, 2026-11-17)
+**Product:** GetSafe360 (`getsafe360.ai`), AI-powered website optimisation for SMEs, with a WordPress-first connector plugin.
+
+Replaces the April 2026 handoff, which described the homepage Sparky card task. That work is done and no longer relevant. The June plugin handoff (v0.3 auto-updates and i18n) was also removed: it is fully superseded (the plugin now updates from WordPress.org).
 
 ---
 
-## Project Overview
+## 1. Read this first: plugin 1.14.1 is not in the repo
 
-**Product:** GetSafe360 (`getsafe360.ai`) — enterprise-level website optimisation SaaS for SMEs.  
-**Stack:** Next.js (frontend, deployed on Vercel) + Flask (backend, `crew_backend/app.py`) + CrewAI.  
-**Active task:** Replace the homepage `InstantTestCard` with the more advanced `DirectAgentStreamCard`
-that streams a categorised site-snapshot result in real time, acting as a teaser/funnel for new users
-with a CTA to create an account.
+The plugin submitted to WordPress.org is **GetSafe 360 AI, Stable tag 1.14.1**. This repository only contains **1.13.1** (`saas-ux/public/wp-plugin/getsafe-360-ai.php` and `readme.txt`). Nothing mentions 1.14.x on `main` or on any remote branch.
 
----
+So the 1.14.0 and 1.14.1 work, and probably the changes made for the WordPress.org review, exist only on the developer's previous machine (old drive F:, now E:). Until it is committed:
 
-## Repository Layout (inferred — verify on first read)
+- The repo, the CI plugin tests and the johnlaw.com sync are all behind what WordPress.org is reviewing.
+- The dashboard code may already depend on 1.14.x behaviour that is not here.
 
-```
-/
-├── app/                          # Next.js app router
-│   └── page.tsx                  # Homepage — mounts InstantTestCard / DirectAgentStreamCard
-├── components/
-│   └── homepage/
-│       ├── InstantTestCard.tsx   # Current card (to be replaced)
-│       └── DirectAgentStreamCard.tsx  # Target card (currently returns no signal)
-├── lib/
-│   ├── cockpit/
-│   │   └── sse-events.ts         # CockpitEvent types + mapBackendEvent()
-│   └── homepage/
-│       ├── homepage-test-core.ts # State reducer, terminal event logic, phase constants
-│       ├── useHomepageTest.ts    # Main SSE hook
-│       └── test-service-config.ts
-├── api/
-│   └── test/
-│       ├── start/route.ts        # POST — starts a job, returns test_id
-│       ├── events/[testId]/route.ts  # GET — Next.js SSE bridge to Flask
-│       └── results/[testId]/route.ts # GET — fetches final result from Flask
-└── crew_backend/
-    ├── app.py                    # Flask app (full file reviewed in chat)
-    ├── crew.py                   # CrewService — run_sparky_pipeline(), sparky_summary(), etc.
-    └── Sparky-Quick-Snapshot/    # Gemini test routine with data-driven category loop (NOT YET READ)
-```
+**Next action:** copy the 1.14.1 plugin source (`getsafe-360-ai.php`, `readme.txt`, `uninstall.php`, `languages/`) and any dashboard changes from the old machine into a branch, then open a PR. If those files can't be recovered, diff the submitted zip against `saas-ux/public/wp-plugin/` and rebuild. Anything else that was uncommitted on the old machine should be checked the same way.
 
 ---
 
-## Confirmed Bugs Fixed in Prior Chat Session
+## 2. Current status
 
-These were fully diagnosed and the fixes agreed. **Verify they are applied in the repo.**
+### WordPress.org submission
+- Submitted: plugin 1.14.1, awaiting review (as reported by the developer; no review feedback received yet).
+- Name and slug: **GetSafe 360 AI**, `getsafe-360-ai`. Renamed from "GetSafe360 Connector" in #343.
+- Listing assets are in `wordpress-org/assets/` (icons 128/256, banners 772x250 and 1544x500, screenshots 1–6). Sources are in `wordpress-org/source/`.
+- On approval, WordPress.org issues an SVN repo. The plan is to upload the plugin to `trunk/`, a tag per release, and the assets to `/assets/`.
+- Release builds come from `saas-ux/public/wp-plugin/build.sh`, which builds a zip with a single top-level `getsafe-360-ai/` directory. The old Windows-built zip had backslash paths and no top-level directory; do not build it by hand.
+- Installs from 1.11.0 get updates from WordPress.org. `/api/wp-plugin/info` tells old "GetSafe360 Connector" installs that there is no update, and `WP_PLUGIN_DOWNLOAD_URL` is no longer used.
 
-### Bug 1 — `summary` event closes EventSource too early
-**File:** `lib/homepage/homepage-test-core.ts`  
-**Function:** `isTerminalEvent()`
-
-```ts
-// BEFORE (wrong — closes stream before status:completed arrives):
-function isTerminalEvent(event: CockpitEvent): boolean {
-  return (
-    event.type === 'summary'
-    || (event.type === 'status' && Boolean(event.state && TERMINAL_STATES.has(event.state)))
-  );
-}
-
-// AFTER (correct — only close on status:completed):
-function isTerminalEvent(event: CockpitEvent): boolean {
-  return (
-    event.type === 'status' && Boolean(event.state && TERMINAL_STATES.has(event.state))
-  );
-}
-```
-
-**Why:** Flask emits `summary` then `status:completed` sequentially. Treating `summary` as terminal
-closes the EventSource before `status:completed` arrives, causing a race on the results fetch.
-
----
-
-### Bug 2 — `debug/stream ended` triggers premature results fallback
-**File:** `lib/homepage/useHomepageTest.ts`
-
-```ts
-// REMOVE this block entirely:
-if (!sawTerminalEvent && parsed.type === 'debug' && parsed.message?.toLowerCase().includes('stream ended')) {
-  void runResultsFallback(testId);
-}
-```
-
-**Why:** The Next.js SSE bridge emits `{ type: 'debug', message: 'Backend stream ended' }` the
-moment the upstream Flask stream closes. On a slow filesystem (confirmed: localhost on network drive),
-this arrives before `summary` is processed, fires `runResultsFallback` while `job.status` is still
-`in_progress`, gets a 404, sets `FALLBACK_PENDING_SUMMARY`, and stalls there.
-
----
-
-### Bug 3 — No direct results fetch after confirmed SSE completion
-**File:** `lib/homepage/useHomepageTest.ts`  
-**Function:** `maybeFinishAndClose()`
-
-```ts
-// BEFORE:
-const maybeFinishAndClose = (event: CockpitEvent) => {
-  if (!isHomepageTerminalEvent(event)) return;
-  sawTerminalEvent = true;
-  closeWithCleanup();
-};
-
-// AFTER — add the results fetch on the happy path:
-const maybeFinishAndClose = (event: CockpitEvent) => {
-  if (!isHomepageTerminalEvent(event)) return;
-  sawTerminalEvent = true;
-  closeWithCleanup();
-  void runResultsFallback(testId); // job is guaranteed done at this point → 200 on first attempt
-};
-```
-
-**Why:** Previously there was no "SSE succeeded → fetch results" path. Everything went through the
-fallback machinery. Now that `status:completed` is the only terminal trigger (Bug 1 fix), the fetch
-fires at exactly the right moment.
-
----
-
-### Supporting fix — `mapBackendEvent` `result` branch missing `state: 'completed'`
-**File:** `lib/cockpit/sse-events.ts`
-
-```ts
-// Add state: 'completed' so result events also carry the terminal signal:
-if (normalizedType === 'result') {
-  return {
-    type: 'summary',
-    state: 'completed',   // ← add this
-    message: String(payload.summary ?? payload.short_summary ?? 'Analysis complete'),
-    greeting: typeof payload.greeting === 'string' ? payload.greeting : undefined,
-  };
-}
-```
-
----
-
-## Active Task — DirectAgentStreamCard
-
-### Goal
-Replace `InstantTestCard` on the homepage with `DirectAgentStreamCard`. The card must:
-- Accept a URL input and stream results in real time
-- Render **category cards** progressively as they arrive (accessibility, SEO, security, etc.)
-- Render a **conditional WordPress card** when `platform === 'wordpress'`
-- End with a **CTA** to create an account (funnel for new users)
-- Feel impressively fast — categories should animate in one by one
-
-### Current Problem
-`DirectAgentStreamCard` connects to the backend but returns **no signal** — no categories appear.
-
-### Root Cause (diagnosed, not yet fixed)
-The Flask `/agent/stream` route calls `stream_sparky_analysis()` which emits only:
-```python
-yield to_sse("message", {"text": "Fetching HTML..."})
-yield to_sse("message", {"text": "Analyzing accessibility..."})
-# ... more message events
-yield to_sse("summary", {"summary": summary_text, "greeting": greeting})
-```
-
-**It emits no `category` events and no `platform` detection.** The frontend event system
-(`sse-events.ts`, `homepage-test-core.ts`) is fully wired to handle `category` and `platform`
-events — there is just nothing emitting them from the agent stream.
-
-### What Needs to Be Built
-
-#### 1. Flask — enrich `stream_sparky_analysis()` in `crew_backend/app.py`
-Add `category` and `platform` SSE events to the stream:
-
-```python
-def stream_sparky_analysis(url: str) -> Iterator[str]:
-    yield to_sse("message", {"text": "Fetching HTML..."})
-    snapshot_raw = CREW.site_snapshot_task(url)
-
-    # Detect platform early so the frontend can render the WordPress card
-    snapshot_json = CREW._extract_best_json(snapshot_raw)
-    platform = snapshot_json.get("platform", "generic")  # "wordpress" | "generic"
-    yield to_sse("platform", {"platform": platform})
-
-    # Stream categories one by one so cards animate in progressively
-    categories = snapshot_json.get("categories", [])
-    for category in categories:
-        yield to_sse("category", {
-            "category": category.get("id"),
-            "issues": category.get("issues", []),
-            "severity": category.get("severity", "medium"),
-        })
-
-    summary_raw = CREW.sparky_summary(snapshot_raw)
-    summary_json = CREW._extract_best_json(summary_raw)
-    # ... rest of existing summary logic
-    yield to_sse("summary", {"summary": summary_text, "greeting": greeting})
-```
-
-> **Important:** Read `Sparky-Quick-Snapshot/` first — the Gemini test routine there uses a
-> data-driven loop to emit categories. Use that pattern as the reference implementation.
-> It likely defines the category schema that `run_sparky_pipeline()` already returns.
-
-#### 2. Next.js — add a `/api/agent/stream` bridge route (if it doesn't exist)
-`DirectAgentStreamCard` likely connects to `/agent/stream` directly on Flask, which won't work
-on Vercel (CORS, serverless). There should be a Next.js proxy route mirroring the pattern in
-`api/test/events/[testId]/route.ts` but for the direct agent stream (no job ID).
-
-Check whether this route exists. If not, create `api/agent/stream/route.ts`:
-
-```ts
-// Proxies GET /api/agent/stream?url=... → Flask /agent/stream?url=...
-// Pattern is identical to api/test/events/[testId]/route.ts SSE bridge
-// but simpler: no job ID, no subscriber queue, pure stream passthrough
-```
-
-#### 3. `sse-events.ts` — add `platform` event handling
-```ts
-// Add 'platform' to CockpitEventType if not already present
-export type CockpitEventType =
-  | 'status' | 'progress' | 'category' | 'repair' | 'savings'
-  | 'summary' | 'greeting' | 'error' | 'debug'
-  | 'platform';   // ← add if missing
-
-// Add handler in mapBackendEvent():
-if (normalizedType === 'platform') {
-  return {
-    type: 'platform' as CockpitEventType,
-    platform: payload.platform === 'wordpress' ? 'wordpress' : 'generic',
-  };
-}
-```
-
-#### 4. `DirectAgentStreamCard` — verify category rendering logic
-Once the backend emits categories, check:
-- Is the card listening on the correct event names (`category`, `platform`)?
-- Is the WordPress card conditioned on `state.platform === 'wordpress'`?
-- Are category cards keyed and animated in (CSS transition on mount)?
-
----
-
-## Files Still Unread — Read These First
-
-| File | Why it matters |
+### Plugin version history (as in the repo)
+| Version | Highlights |
 |---|---|
-| `Sparky-Quick-Snapshot/` (whole folder) | Contains the Gemini data-driven category loop — the reference pattern for streaming categories |
-| `DirectAgentStreamCard.tsx` | The component with no signal — need to see its SSE listener and category render logic |
-| `InstantTestCard.tsx` | Understand props/interface to preserve during the swap |
-| `page.tsx` (homepage) | How cards are mounted; where the swap needs to happen |
-| `crew.py` | Does `run_sparky_pipeline()` already return `categories` array? What is the schema? |
+| 1.6.0 | Read-only site audit endpoint |
+| 1.7.0 | Automatic updates and more one-click fixes |
+| 1.8.0 | Plugin updates with restore points |
+| 1.9.0 | Core file integrity with restore and quarantine |
+| 1.10.0 | CSP builder with report-only testing |
+| 1.11.0 | First WordPress.org-ready release |
+| 1.12.0 | GEO fixes with undo: `llms.txt`, per-crawler AI rules in virtual `robots.txt`, Organization and WebSite schema, titles and descriptions (Yoast and Rank Math aware) |
+| 1.13.0 | Social tags per page and one H1 per page, both undoable |
+| 1.13.1 | Settings page shows "Not recognised" when its pairing is no longer valid |
+| 1.14.0, 1.14.1 | **Not in repo, see section 1** |
+
+### Platform features recently shipped (Nov 2026)
+- Measured SEO/GEO checks: robots.txt AI crawlers, `llms.txt`, sitemap, 10-page crawl (#345).
+- SEO/GEO audit grounded on measured facts, run on Claude for every tier (#346, #347).
+- One-click GEO fixes with undo, in plugin and dashboard (#348, #349).
+- SEO fixes never publish page tags site-wide; plain grades; reports include GEO (#352).
+- AI visibility tracking with Claude web search (#350), and an "AI search & visibility" section in client reports (#351).
+- Client reports page, report branding for agencies, WordPress sidebar page with a guided connect flow (#337–#339).
+- WordPress health checks, applied-changes list with Undo, plugin updates with restore points, CSP builder and review, core integrity and AI review of changed core files (#324–#341).
+- **Flaw lab** (`saas-ux/tests/flaw-lab/gs360-flaw-lab.php`): a WordPress plugin that plants known flaws so we can rehearse scan, fix, verify and undo (#355). It and the connector are synced to the `getsafe360/johnlaw` repo (johnlaw.com test site) by `.github/workflows/sync-johnlaw.yml`. **`saas-app` is the source of truth. Never edit the copies in johnlaw directly.**
 
 ---
 
-## Flask Backend — Key Facts Already Known
+## 3. Architecture
 
-- **`/api/test/start`** → spawns `_run_sparky_worker()` thread, returns `test_id`
-- **`/api/test/events/<test_id>`** → SSE stream with replay, heartbeat, subscriber queue
-- **`/api/test/results/<test_id>`** → returns result only when `job.status == 'completed'`
-- **`/agent/stream`** → direct SSE, no job ID, calls `stream_sparky_analysis()` — **this is what DirectAgentStreamCard uses**
-- **`/agent/start`** → returns `{ stream: "/agent/stream?url=..." }` — may be unused
-- `CREW_MODEL` env var defaults to `"openai/gpt-5-mini"`
-- Slow filesystem confirmed (localhost on network drive) — keep this in mind for timing assumptions
+```
+saas-app/
+├── saas-ux/            Next.js 15 (App Router, Vercel), the main product
+│   ├── app/            routes: (marketing), [locale], api/*
+│   ├── lib/            engine, seo, ai-visibility, reports, wordpress, fix, scan, db, ...
+│   ├── public/wp-plugin/  the WordPress plugin source, readme, build.sh, zip
+│   ├── tests/          wp-plugin (connector harness and integration), flaw-lab
+│   └── messages/ locales/  i18n (en, de, es, fr, it, pt)
+├── crewai_backend/     CrewAI agents + Flask gateway (SEO, performance, security, a11y)
+├── wordpress-org/      WordPress.org listing assets and sources
+└── .github/workflows/  backend-tests, frontend-tests, connector-plugin, sync-johnlaw
+```
 
----
+Stack: Next.js 15 canary, React 19, TypeScript, Tailwind 4, Drizzle on Neon Postgres, Clerk, Stripe, Upstash Redis, Vercel Blob, next-intl, AI SDK (Claude, OpenAI, Gemini). pnpm workspace.
 
-## Suggested Order of Work
+Guides: `CLAUDE.md` (hub), `CLAUDE-design.md`, `CLAUDE-tech.md`, `CLAUDE-tasks.md`.
 
-1. **Read** `Sparky-Quick-Snapshot/`, `crew.py`, `DirectAgentStreamCard.tsx`, `page.tsx`
-2. **Confirm** whether `run_sparky_pipeline()` already returns a `categories` array and what the schema looks like
-3. **Enrich** `stream_sparky_analysis()` in `app.py` to emit `platform` + `category` events using the Gemini loop pattern
-4. **Create or verify** the Next.js `/api/agent/stream` proxy route
-5. **Fix** `DirectAgentStreamCard` SSE listener if needed
-6. **Swap** `InstantTestCard` → `DirectAgentStreamCard` in `page.tsx`
-7. **Apply** the three confirmed SSE bug fixes if not already in the repo
-8. **Test** end-to-end: submit URL → categories stream in → WordPress card appears conditionally → CTA renders
+Gotchas that bit us before (from `saas-ux/.env.example`):
+- Both `DATABASE_URL` and `POSTGRES_URL` must be set to the same value, because two Drizzle clients read different variables.
+- WordPress pairing needs Upstash Redis; without it pairing returns 503.
+- The Flask base URL variable is `CREW_SERVICE_BASE_URL`.
+- `BASE_URL` wrong in production sends customers to localhost after Stripe checkout.
 
----
-
-## Notes & Constraints
-
-- Vercel hobby/pro serverless timeout is 10s — keep individual fetch retries well under that
-- The slow network drive filesystem means SSE event ordering can be non-deterministic at low latency; always gate on event content, not stream close
-- `fallbackFetched` guard in `useHomepageTest.ts` is intentional — do not remove it
-- Do not train on user data — already correctly handled by Flask (`no model training` flag)
-- The `FALLBACK_PENDING_SUMMARY` string is the known stuck state that the Bug 1-3 fixes resolve
+Commands (from `saas-ux/`): `pnpm dev`, `pnpm test`, `pnpm type-check`, `pnpm db:generate|migrate|push`.
 
 ---
 
-*Handoff generated April 2026. Ask the developer if any repo paths above don't match reality.*
+## 4. Environment after the move (laptop, now E:)
+
+- No path in the repo depends on a drive letter, so the F: to E: change only affects local scripts, IDE settings and shortcuts.
+- Secrets are not in git. Copy `saas-ux/.env.local` from the old machine (see `.env.example` for the full list). Without it nothing needing the database, Clerk, Stripe, Redis or AI runs.
+- Reinstall dependencies with `pnpm install` at the repo root.
+- Cloud sessions can't see the local drive. Local-only files (such as the 1.14.1 source) have to be pushed or pasted in.
+
+---
+
+## 5. What's next
+
+1. **Recover and commit plugin 1.14.x** (section 1).
+2. **Answer WordPress.org review feedback** as it arrives. Keep the readme, assets and zip in step with what was submitted.
+3. **On approval:** SVN release (trunk, tag, assets), then update the install links and `/api/wp-plugin/info`.
+4. **End-to-end test on a clean WordPress site and on johnlaw.com** (flaw lab): pair, scan, one-click fix, verify, undo.
+5. **Launch readiness:** all required env vars set in Vercel, Stripe checkout walkthrough, pricing and tier gating, translation check of the new GEO and AI visibility screens in all 6 languages.
+6. **Docs cleanup:** `STRATEGY-premium-ai.md` is from April and may be outdated; the `CLAUDE-*.md` guides should be rechecked against the current model setup (Claude for SEO audits).
+
+---
+
+## 6. Conventions
+- Branches: `feature/`, `fix/`, `refactor/`, `docs/`, `claude/<session>`.
+- Commits: `<type>: <description>` with types feat, fix, refactor, docs, style, test, chore.
+- Error copy: `<Issue> → <Action>`.
+- Brand voice: confident, action-oriented, no jargon, no fluff.
