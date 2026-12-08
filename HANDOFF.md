@@ -4,7 +4,7 @@
 **State of `main`:** commit `980c8d9` (#356, 2026-11-17)
 **Product:** GetSafe360 (`getsafe360.ai`), AI-powered website optimisation for SMEs, with a WordPress-first connector plugin.
 
-Replaces the April 2026 handoff, which described the homepage Sparky card task. That work is done and no longer relevant.
+Replaces the April 2026 handoff, which described the homepage Sparky card task. That work is done and no longer relevant. The June plugin handoff (v0.3 auto-updates and i18n) was also removed: it is fully superseded (the plugin now updates from WordPress.org).
 
 ---
 
