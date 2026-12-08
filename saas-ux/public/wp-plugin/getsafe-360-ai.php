@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.13.1
+ * Version: 1.14.1
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -11,13 +11,14 @@
  * Requires at least: 5.6
  * Requires PHP: 7.2
  * Text Domain: getsafe-360-ai
- * Domain Path: /languages
  */
 
 if (!defined('ABSPATH')) exit;
 
+define('GETSAFE360_PLUGIN_FILE', __FILE__);
+
 class GetSafe360_AI {
-  const VERSION = '1.13.1';
+  const VERSION = '1.14.1';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -44,22 +45,28 @@ class GetSafe360_AI {
     'disableXmlRpc'             => 'XML-RPC protection',
     'blockUserEnumeration'      => 'user enumeration protection',
     'disableFileEditor'         => 'theme and plugin file editor lock',
-    'enableCoreSecurityUpdates' => 'automatic WordPress security updates',
   ];
 
   /** Capabilities a default role must never carry: they would let anyone who registers take over the site. */
   const PRIVILEGED_CAPS = [
     'manage_options', 'edit_users', 'create_users', 'promote_users', 'delete_users',
     'install_plugins', 'activate_plugins', 'edit_plugins', 'edit_themes', 'unfiltered_upload',
+    // Site management: updates, themes, settings and the user list.
+    'update_core', 'update_plugins', 'update_themes', 'install_themes', 'delete_plugins', 'delete_themes',
+    'switch_themes', 'edit_theme_options', 'customize', 'edit_files', 'list_users', 'remove_users',
+    'import', 'export', 'edit_dashboard',
+    // Network level on multisite.
+    'manage_network', 'manage_sites', 'manage_network_users', 'manage_network_plugins',
+    'manage_network_themes', 'manage_network_options', 'upgrade_network', 'setup_network',
     // Editor level: publishing raw HTML or rewriting other people's content.
-    'unfiltered_html', 'edit_others_posts',
+    'unfiltered_html', 'edit_others_posts', 'delete_others_posts', 'edit_others_pages',
   ];
 
   private $state_cache = null;
 
   public function __construct() {
-    add_action('init', [$this, 'load_textdomain']);
     add_action('admin_menu', [$this, 'menu']);
+    add_action('admin_notices', [$this, 'pending_actions_notice']);
     add_action('rest_api_init', [$this, 'routes']);
     add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
     add_action('wp_head', [$this, 'output_seo_injections'], 5);
@@ -76,17 +83,8 @@ class GetSafe360_AI {
     add_action('template_redirect', [$this, 'block_author_enumeration']);
     add_action('send_headers', [$this, 'send_security_headers']);
     add_filter('map_meta_cap', [$this, 'filter_file_editor_caps'], 10, 2);
-    add_filter('allow_minor_auto_core_updates', [$this, 'filter_minor_core_updates'], 20);
-    add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'action_links']);
-  }
-
-  /**
-   * Bundled translations, for sites without a language pack from
-   * translate.wordpress.org; a language pack, when installed, takes precedence.
-   */
-  public function load_textdomain() {
-    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled translations until the language packs are complete.
-    load_plugin_textdomain('getsafe-360-ai', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    add_filter('plugin_action_links_' . plugin_basename(GETSAFE360_PLUGIN_FILE), [$this, 'action_links']);
+    add_filter('plugin_row_meta', [$this, 'row_meta_new_tab'], 10, 2);
   }
 
   const STATUS_TRANSIENT = 'getsafe360_platform_status';
@@ -217,6 +215,24 @@ class GetSafe360_AI {
   }
 
   /** Add "Settings" to the plugins list action links. */
+  /**
+   * Plugins screen: the author and plugin-site links lead off the admin, so
+   * they open in a new tab (with screen-reader text saying so).
+   */
+  public function row_meta_new_tab($meta, $file) {
+    if ($file !== plugin_basename(GETSAFE360_PLUGIN_FILE)) {
+      return $meta;
+    }
+    $note = '<span class="screen-reader-text"> ' . esc_html__('(opens in a new tab)', 'getsafe-360-ai') . '</span>';
+    foreach ($meta as $i => $link) {
+      if (is_string($link) && preg_match('#<a href="https://www\.getsafe360\.ai[^"]*"#', $link) && strpos($link, 'target=') === false) {
+        $link = preg_replace('#<a href=#', '<a target="_blank" rel="noopener noreferrer" href=', $link, 1);
+        $meta[$i] = preg_replace('#</a>#', $note . '</a>', $link, 1);
+      }
+    }
+    return $meta;
+  }
+
   public function action_links($links) {
     $settings_link = '<a href="' . esc_url(admin_url('admin.php?page=getsafe360')) . '">' . esc_html__('Settings', 'getsafe-360-ai') . '</a>';
     array_unshift($links, $settings_link);
@@ -252,7 +268,19 @@ class GetSafe360_AI {
     if (isset($_POST['disconnect']) && check_admin_referer('getsafe360_disconnect')) {
       delete_option(self::OPTION);
       delete_transient(self::STATUS_TRANSIENT);
+      delete_option(self::PENDING_OPTION);
+      $this->remove_csp_reporting();
       $this->render_notice('success', __('Disconnected', 'getsafe-360-ai'), __('Your site is no longer linked to GetSafe 360. You can reconnect anytime.', 'getsafe-360-ai'));
+    }
+
+    // Approve, dismiss or undo a security change (the menu page already requires manage_options).
+    if (isset($_POST['gs360_decision'], $_POST['gs360_id']) && current_user_can('manage_options') && check_admin_referer('getsafe360_decision')) {
+      $decision = sanitize_key(wp_unslash($_POST['gs360_decision']));
+      $decision_id = sanitize_text_field(wp_unslash($_POST['gs360_id']));
+      if (in_array($decision, ['apply', 'dismiss', 'undo'], true)) {
+        list($notice_type, $notice_message) = $this->handle_owner_decision($decision, $decision_id);
+        $this->render_notice($notice_type, $notice_message);
+      }
     }
 
     // Handle connect
@@ -472,13 +500,13 @@ class GetSafe360_AI {
               <tbody>
                 <tr>
                   <th scope="row"><?php esc_html_e('Site ID', 'getsafe-360-ai'); ?></th>
-                  <td><code><?php echo esc_html($opt['site_id']); ?></code></td>
+                  <td><code><?php echo esc_html(isset($opt['site_id']) ? $opt['site_id'] : ''); ?></code></td>
                 </tr>
                 <tr>
                   <th scope="row"><?php esc_html_e('Connected Since', 'getsafe-360-ai'); ?></th>
                   <td><?php
                     /* translators: PHP date format for "connected since" display. See https://www.php.net/date */
-                    echo esc_html(wp_date(__('F j, Y \a\t g:i a', 'getsafe-360-ai'), $opt['connected_at']));
+                    echo esc_html(wp_date(__('F j, Y \a\t g:i a', 'getsafe-360-ai'), isset($opt['connected_at']) ? (int) $opt['connected_at'] : time()));
                   ?></td>
                 </tr>
                 <tr>
@@ -554,6 +582,8 @@ class GetSafe360_AI {
           </div>
         <?php endif; ?>
 
+        <?php $this->render_owner_changes(); ?>
+
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
           <p>
             <strong><?php esc_html_e('Need Help?', 'getsafe-360-ai'); ?></strong>
@@ -569,6 +599,64 @@ class GetSafe360_AI {
         </div>
       </div>
     <?php
+  }
+
+  /** One approve/dismiss/undo button, posted back to this page with a nonce. */
+  private function decision_button($decision, $id, $label, $class) {
+    ?>
+    <form method="post" style="display: inline-block; margin: 0 6px 0 0;">
+      <?php wp_nonce_field('getsafe360_decision'); ?>
+      <input type="hidden" name="gs360_decision" value="<?php echo esc_attr($decision); ?>" />
+      <input type="hidden" name="gs360_id" value="<?php echo esc_attr($id); ?>" />
+      <button type="submit" class="<?php echo esc_attr($class); ?>"><?php echo esc_html($label); ?></button>
+    </form>
+    <?php
+  }
+
+  /** Security changes proposed by GetSafe 360 AI that wait for approval, and recent changes that can be undone. */
+  private function render_owner_changes() {
+    $pending = $this->get_pending_actions();
+    $changes = array_filter($this->get_local_changes(), function ($change) { return !empty($change['rollback']); });
+
+    if (!empty($pending)) {
+      ?>
+      <div class="getsafe360-card">
+        <h2><?php esc_html_e('Waiting for your approval', 'getsafe-360-ai'); ?></h2>
+        <p><?php esc_html_e('GetSafe 360 AI proposes these security changes. Nothing changes on your site until you apply them here.', 'getsafe-360-ai'); ?></p>
+        <?php foreach (array_reverse($pending, true) as $id => $item):
+          $description = $this->describe_proposal($item['type'], $item['payload']); ?>
+          <div style="border-top: 1px solid #eee; padding: 12px 0;">
+            <p style="margin: 0 0 6px;"><strong><?php echo esc_html($description['title']); ?></strong>
+              <span style="color: #666; font-size: 12px;">&middot; <?php echo esc_html(wp_date(get_option('date_format') . ' ' . get_option('time_format'), (int) $item['receivedAt'])); ?></span></p>
+            <?php foreach ($description['details'] as $line): ?>
+              <p style="margin: 0 0 4px;"><code style="word-break: break-all;"><?php echo esc_html($line); ?></code></p>
+            <?php endforeach; ?>
+            <p style="margin: 8px 0 0;">
+              <?php
+                $this->decision_button('apply', $id, __('Apply', 'getsafe-360-ai'), 'button button-primary');
+                $this->decision_button('dismiss', $id, __('Dismiss', 'getsafe-360-ai'), 'button');
+              ?>
+            </p>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <?php
+    }
+
+    if (!empty($changes)) {
+      ?>
+      <div class="getsafe360-card">
+        <h2><?php esc_html_e('Recent security changes', 'getsafe-360-ai'); ?></h2>
+        <?php foreach (array_reverse($changes, true) as $id => $change): ?>
+          <div style="border-top: 1px solid #eee; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <span><strong><?php echo esc_html($change['title']); ?></strong>
+              <span style="color: #666; font-size: 12px;">&middot; <?php echo esc_html(wp_date(get_option('date_format') . ' ' . get_option('time_format'), (int) $change['appliedAt'])); ?></span></span>
+            <?php $this->decision_button('undo', $id, __('Undo', 'getsafe-360-ai'), 'button'); ?>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <?php
+    }
   }
 
   // ---------- REST routes ----------
@@ -639,11 +727,6 @@ class GetSafe360_AI {
     }
     $caps[] = 'do_not_allow';
     return $caps;
-  }
-
-  public function filter_minor_core_updates($allow) {
-    $state = $this->get_action_state();
-    return empty($state['enableCoreSecurityUpdates']) ? $allow : true;
   }
 
   // ---------- security headers ----------
@@ -744,6 +827,33 @@ class GetSafe360_AI {
     }
   }
 
+  private function is_connected() {
+    $opt = get_option(self::OPTION, []);
+    return is_array($opt) && !empty($opt['site_token']);
+  }
+
+  /** A policy without its report-uri directive. */
+  private function strip_csp_reporting($value) {
+    $parts = array_filter(array_map('trim', explode(';', $value)), function ($part) {
+      return $part !== '' && stripos($part, 'report-uri') !== 0;
+    });
+    return implode('; ', $parts);
+  }
+
+  /**
+   * On disconnect: removes everything that would make visitors' browsers keep
+   * reporting to GetSafe 360 AI (the report-only test, and the report-uri of an
+   * active policy, which itself stays in force).
+   */
+  private function remove_csp_reporting() {
+    $headers = $this->get_security_headers();
+    unset($headers['Content-Security-Policy-Report-Only']);
+    if (isset($headers['Content-Security-Policy'])) {
+      $headers['Content-Security-Policy'] = $this->strip_csp_reporting((string) $headers['Content-Security-Policy']);
+    }
+    update_option(self::SECURITY_HEADERS_OPTION, $headers, false);
+  }
+
   private function get_security_headers() {
     $headers = get_option(self::SECURITY_HEADERS_OPTION, []);
     return is_array($headers) ? $headers : [];
@@ -753,10 +863,19 @@ class GetSafe360_AI {
     if (headers_sent()) {
       return;
     }
+    $connected = $this->is_connected();
     foreach ($this->get_security_headers() as $name => $value) {
       // HSTS over plain HTTP is ignored by browsers and misleading in reports.
       if ($name === 'Strict-Transport-Security' && !is_ssl()) {
         continue;
+      }
+      // Without a connection, browsers must not send reports to GetSafe 360 AI:
+      // the report-only test is dropped and an active policy loses its report-uri.
+      if (!$connected && $name === 'Content-Security-Policy-Report-Only') {
+        continue;
+      }
+      if (!$connected && $name === 'Content-Security-Policy') {
+        $value = $this->strip_csp_reporting((string) $value);
       }
       $clean = $this->sanitize_security_header($name, $value);
       if ($clean !== null) {
@@ -992,41 +1111,6 @@ class GetSafe360_AI {
     return array_values(array_unique($clean));
   }
 
-  /**
-   * set_plugin_auto_updates: `enable: "all"` turns on WordPress's own
-   * per-plugin auto-update for every installed plugin (the same switch as the
-   * Plugins screen); `plugins` with `replace` restores an exact previous list.
-   */
-  private function apply_plugin_auto_updates_action($action_id, $payload) {
-    $type = 'set_plugin_auto_updates';
-    $this->load_update_helpers();
-    $installed = array_keys(get_plugins());
-    $previous = $this->plugin_file_list(get_site_option('auto_update_plugins', []));
-
-    if (!empty($payload['replace'])) {
-      if (!isset($payload['plugins']) || !is_array($payload['plugins'])) {
-        return $this->action_result($action_id, $type, 'failed', 'Missing plugin list. Nothing was changed.');
-      }
-      $next = $this->plugin_file_list($payload['plugins']);
-    } elseif (isset($payload['enable']) && $payload['enable'] === 'all') {
-      if ($this->plugin_auto_updates_allowed() === false) {
-        return $this->action_result($action_id, $type, 'failed', 'Plugin auto-updates are switched off on this site (wp-config.php, the host or another plugin). Nothing was changed.');
-      }
-      $next = array_values(array_unique(array_merge($previous, $installed)));
-    } else {
-      return $this->action_result($action_id, $type, 'failed', 'Unsupported auto-update request. Nothing was changed.');
-    }
-
-    update_site_option('auto_update_plugins', $next);
-    $enabled = count(array_intersect($next, $installed));
-    return $this->action_result(
-      $action_id, $type, 'applied',
-      sprintf('Automatic updates are on for %d of %d plugins.', $enabled, count($installed)),
-      ['pluginsAutoUpdateEnabled' => $enabled, 'pluginsTotal' => count($installed)],
-      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['plugins' => $previous, 'replace' => true]]
-    );
-  }
-
   // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- counts and cleanup on core tables need live results; there is no WordPress API for them.
   private function count_expired_transients() {
     global $wpdb;
@@ -1145,425 +1229,12 @@ class GetSafe360_AI {
     return $this->action_result($action_id, $type, 'failed', 'Unsupported cleanup task. Nothing was changed.');
   }
 
-  // ---------- 1.8 plugin updates with restore points ----------
-
-  const RESTORE_POINTS_OPTION = 'getsafe360_restore_points';
-  const RESTORE_POINT_DAYS = 14;
-  const RESTORE_POINTS_PER_PLUGIN = 3;
-  const MAX_UPDATES_PER_RUN = 5;
-  /** No new update starts after this many seconds, so a run ends well inside the SaaS timeout. */
-  const UPDATE_START_BUDGET_SECONDS = 20.0;
-
-  private function backup_dir() {
-    return WP_CONTENT_DIR . '/getsafe360-backups';
-  }
-
-  /** Creates the restore-point folder and blocks web access to it (Apache, IIS; zip names are random for the rest). */
-  private function ensure_backup_dir() {
-    $dir = $this->backup_dir();
-    if (!is_dir($dir) && !wp_mkdir_p($dir)) {
-      return false;
-    }
-    $guards = [
-      'index.php'  => "<?php\n// Silence is golden.\n",
-      '.htaccess'  => "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
-      'web.config' => "<?xml version=\"1.0\"?>\n<configuration><system.webServer><authorization><deny users=\"*\" /></authorization></system.webServer></configuration>\n",
-    ];
-    foreach ($guards as $name => $content) {
-      if (!file_exists("$dir/$name")) {
-        @file_put_contents("$dir/$name", $content);
-      }
-    }
-    return wp_is_writable($dir) ? $dir : false;
-  }
-
-  private function get_restore_points() {
-    $points = get_option(self::RESTORE_POINTS_OPTION, []);
-    return is_array($points) ? $points : [];
-  }
-
-  private function save_restore_points($points) {
-    update_option(self::RESTORE_POINTS_OPTION, $points, false);
-  }
-
-  /** Drops restore points older than RESTORE_POINT_DAYS and beyond the newest few per plugin. */
-  private function prune_restore_points() {
-    $points = $this->get_restore_points();
-    uasort($points, function ($a, $b) { return $b['createdAt'] <=> $a['createdAt']; });
-    $cutoff = time() - self::RESTORE_POINT_DAYS * DAY_IN_SECONDS;
-    $per_plugin = [];
-    foreach ($points as $id => $point) {
-      $plugin = isset($point['plugin']) ? $point['plugin'] : '';
-      $per_plugin[$plugin] = isset($per_plugin[$plugin]) ? $per_plugin[$plugin] + 1 : 1;
-      if ($point['createdAt'] < $cutoff || $per_plugin[$plugin] > self::RESTORE_POINTS_PER_PLUGIN) {
-        wp_delete_file($this->backup_dir() . '/' . $id . '.zip');
-        unset($points[$id]);
-      }
-    }
-    $this->save_restore_points($points);
-  }
-
-  /** Absolute path of a plugin's code: its folder, or the file for single-file plugins. */
-  private function plugin_path($plugin_file) {
-    $dir = dirname($plugin_file);
-    return $dir === '.' ? WP_PLUGIN_DIR . '/' . $plugin_file : WP_PLUGIN_DIR . '/' . $dir;
-  }
-
-  /** Zips the plugin's current files. Returns the restore point id, or a WP_Error. */
-  private function create_restore_point($plugin_file, $version, $was_active, $update_offer) {
-    $dir = $this->ensure_backup_dir();
-    if (!$dir) {
-      return new \WP_Error('backup_dir', 'The restore-point folder could not be created.');
-    }
-    $source = $this->plugin_path($plugin_file);
-    $id = bin2hex(random_bytes(16));
-    $zip_path = "$dir/$id.zip";
-    $base = WP_PLUGIN_DIR . '/';
-
-    $files = [];
-    if (is_dir($source)) {
-      $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($source, \FilesystemIterator::SKIP_DOTS));
-      foreach ($it as $file) {
-        if ($file->isFile()) {
-          $files[] = $file->getPathname();
-        }
-      }
-    } elseif (is_file($source)) {
-      $files[] = $source;
-    }
-    if (empty($files)) {
-      return new \WP_Error('backup_empty', 'The plugin files could not be read.');
-    }
-
-    if (class_exists('ZipArchive')) {
-      $zip = new \ZipArchive();
-      if ($zip->open($zip_path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-        return new \WP_Error('backup_zip', 'The restore point could not be written.');
-      }
-      foreach ($files as $path) {
-        $zip->addFile($path, substr($path, strlen($base)));
-      }
-      $ok = $zip->close();
-    } else {
-      require_once ABSPATH . 'wp-admin/includes/class-pclzip.php';
-      $zip = new \PclZip($zip_path);
-      $ok = $zip->create($files, PCLZIP_OPT_REMOVE_PATH, rtrim($base, '/')) !== 0;
-    }
-    if (!$ok || !file_exists($zip_path)) {
-      wp_delete_file($zip_path);
-      return new \WP_Error('backup_zip', 'The restore point could not be written.');
-    }
-
-    $points = $this->get_restore_points();
-    $points[$id] = [
-      'plugin'    => $plugin_file,
-      'version'   => (string) $version,
-      'wasActive' => (bool) $was_active,
-      'createdAt' => time(),
-      // Put back into the update list on restore, so the site still reports the update.
-      'update'    => $update_offer ? wp_json_encode($update_offer) : null,
-    ];
-    $this->save_restore_points($points);
-    return $id;
-  }
-
-  /** Marks plugins active again without loading their code in this request (like a silent deactivation, reversed). */
-  private function set_plugins_active($plugin_files) {
-    if (empty($plugin_files)) {
-      return;
-    }
-    $active = (array) get_option('active_plugins', []);
-    foreach ($plugin_files as $file) {
-      if (!in_array($file, $active, true)) {
-        $active[] = $file;
-      }
-    }
-    sort($active);
-    update_option('active_plugins', array_values($active));
-  }
-
-  private function init_filesystem() {
-    require_once ABSPATH . 'wp-admin/includes/file.php';
-    if (get_filesystem_method() !== 'direct') {
-      return false;
-    }
-    return WP_Filesystem();
-  }
-
-  /** Plugin updates need direct file access and must not be disabled by DISALLOW_FILE_MODS. */
-  private function plugin_updates_possible() {
-    require_once ABSPATH . 'wp-admin/includes/file.php';
-    return wp_is_file_mod_allowed('capability_update_plugin') && get_filesystem_method() === 'direct';
-  }
-
-  /**
-   * Loads the homepage the way a visitor would. Returns true (healthy), false
-   * (server error or PHP fatal) or null (the site cannot reach itself, so the
-   * check is inconclusive).
-   */
-  private function site_responds() {
-    $url = add_query_arg('gs360_health', (string) microtime(true), home_url('/'));
-    $response = wp_remote_get($url, [
-      'timeout'     => 10,
-      'redirection' => 3,
-      // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the core filter for loopback requests.
-      'sslverify'   => apply_filters('https_local_ssl_verify', false),
-      'headers'     => ['Cache-Control' => 'no-cache'],
-    ]);
-    if (is_wp_error($response)) {
-      return null;
-    }
-    $code = (int) wp_remote_retrieve_response_code($response);
-    $body = (string) wp_remote_retrieve_body($response);
-    if ($code >= 500 || stripos($body, '<b>Fatal error</b>') !== false || stripos($body, 'Fatal error: ') !== false) {
-      return false;
-    }
-    return $code > 0 && $code < 500;
-  }
-
-  /** Replaces the plugin's files with a restore point. Returns true or a WP_Error. */
-  private function restore_from_point($id) {
-    global $wp_filesystem;
-    $points = $this->get_restore_points();
-    if (!preg_match('/^[a-f0-9]{32}$/', $id) || !isset($points[$id])) {
-      return new \WP_Error('restore_missing', 'The restore point no longer exists.');
-    }
-    $point = $points[$id];
-    if (isset($point['kind']) && $point['kind'] === 'core') {
-      return new \WP_Error('restore_missing', 'That restore point holds core files, not a plugin.');
-    }
-    $zip = $this->backup_dir() . "/$id.zip";
-    if (!file_exists($zip)) {
-      return new \WP_Error('restore_missing', 'The restore point file is missing.');
-    }
-    if (!$this->init_filesystem()) {
-      return new \WP_Error('filesystem', 'WordPress cannot write plugin files directly on this server.');
-    }
-
-    // Unpack into a staging folder first: a damaged archive must never cost the installed version.
-    $target = $this->plugin_path($point['plugin']);
-    $name = dirname($point['plugin']) === '.' ? $point['plugin'] : dirname($point['plugin']);
-    $staging = $this->backup_dir() . '/restore-' . bin2hex(random_bytes(8));
-    $unzipped = unzip_file($zip, $staging);
-    if (is_wp_error($unzipped) || !file_exists("$staging/$name") || !file_exists("$staging/{$point['plugin']}")) {
-      $wp_filesystem->delete($staging, true);
-      return new \WP_Error('restore_corrupt', 'The restore point could not be unpacked; the installed version was left in place.');
-    }
-    $previous = file_exists($target) ? "$staging/previous" : null;
-    if ($previous && !$wp_filesystem->move($target, $previous)) {
-      $wp_filesystem->delete($staging, true);
-      return new \WP_Error('restore_move', 'The installed version could not be moved aside; nothing was changed.');
-    }
-    if (!$wp_filesystem->move("$staging/$name", $target)) {
-      if ($previous) {
-        $wp_filesystem->move($previous, $target);
-      }
-      $wp_filesystem->delete($staging, true);
-      return new \WP_Error('restore_move', 'The restore point could not be put in place; the installed version was kept.');
-    }
-    $wp_filesystem->delete($staging, true);
-    if (is_dir($target) && function_exists('wp_opcache_invalidate_directory')) {
-      wp_opcache_invalidate_directory($target);
-    } else {
-      $this->invalidate_php_cache($target);
-    }
-    if (!empty($point['wasActive'])) {
-      $this->set_plugins_active([$point['plugin']]);
-    }
-    if (!empty($point['update'])) {
-      $offer = json_decode($point['update']);
-      $transient = get_site_transient('update_plugins');
-      if (is_object($transient) && is_object($offer)) {
-        $transient->response[$point['plugin']] = $offer;
-        unset($transient->no_update[$point['plugin']]);
-        set_site_transient('update_plugins', $transient);
-      }
-    }
-    if (function_exists('wp_clean_plugins_cache')) {
-      wp_clean_plugins_cache(false);
-    }
-    return true;
-  }
-
-  /**
-   * update_plugins: updates outdated plugins one at a time. Each update is
-   * preceded by a restore point; if the site then fails to load, the old
-   * version is put back at once. The rollback restores every plugin this run
-   * updated. Payload: `plugins: "outdated"` or a list of plugin files.
-   */
-  private function apply_update_plugins_action($action_id, $payload) {
-    $type = 'update_plugins';
-    $started = microtime(true);
-    $this->load_update_helpers();
-    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-    require_once ABSPATH . 'wp-admin/includes/misc.php';
-
-    if (is_multisite()) {
-      return $this->action_result($action_id, $type, 'failed', 'On multisite networks, update plugins from the network admin. Nothing was changed.');
-    }
-    if (!$this->plugin_updates_possible() || !$this->init_filesystem()) {
-      return $this->action_result($action_id, $type, 'failed', 'WordPress cannot update plugins on this server without FTP credentials, or file changes are disabled (DISALLOW_FILE_MODS). Update plugins in the WordPress dashboard instead.');
-    }
-    if (function_exists('set_time_limit')) {
-      @set_time_limit(120); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- plugin updates can take longer than the default limit.
-    }
-
-    $transient = get_site_transient('update_plugins');
-    $offers = (is_object($transient) && isset($transient->response) && is_array($transient->response)) ? $transient->response : [];
-    $installed = get_plugins();
-    $self = plugin_basename(__FILE__);
-
-    $requested = isset($payload['plugins']) ? $payload['plugins'] : 'outdated';
-    $candidates = $requested === 'outdated' ? array_keys($offers) : $this->plugin_file_list($requested);
-
-    $plan = [];
-    $skipped = [];
-    foreach ($candidates as $file) {
-      if ($file === $self || !isset($installed[$file]) || !isset($offers[$file])) {
-        continue;
-      }
-      if (empty($offers[$file]->package)) {
-        $skipped[] = ['plugin' => $file, 'reason' => 'no_package'];
-        continue;
-      }
-      $plan[] = $file;
-    }
-    if (empty($plan)) {
-      return $this->action_result($action_id, $type, 'skipped', empty($skipped)
-        ? 'No plugin updates are available.'
-        : 'The available updates need a licence or download link that WordPress does not have; update those plugins in the dashboard.', ['skipped' => $skipped]);
-    }
-
-    $this->prune_restore_points();
-    $baseline = $this->site_responds();
-    $results = [];
-    $restore_ids = [];
-
-    foreach ($plan as $index => $file) {
-      if ($index >= self::MAX_UPDATES_PER_RUN || microtime(true) - $started > self::UPDATE_START_BUDGET_SECONDS) {
-        $results[] = ['plugin' => $file, 'status' => 'pending'];
-        continue;
-      }
-      $from = isset($installed[$file]['Version']) ? (string) $installed[$file]['Version'] : '';
-      $to = isset($offers[$file]->new_version) ? (string) $offers[$file]->new_version : '';
-      $was_active = is_plugin_active($file);
-
-      $point = $this->create_restore_point($file, $from, $was_active, $offers[$file]);
-      if (is_wp_error($point)) {
-        $results[] = ['plugin' => $file, 'status' => 'failed', 'from' => $from, 'to' => $to, 'reason' => $point->get_error_message()];
-        continue;
-      }
-
-      $upgrader = new \Plugin_Upgrader(new \Automatic_Upgrader_Skin());
-      $outcome = $upgrader->upgrade($file, ['clear_update_cache' => false]);
-      // Outside cron WordPress deactivates the plugin and leaves reactivation to a later page load.
-      if ($was_active) {
-        $this->set_plugins_active([$file]);
-      }
-      if ($outcome !== true) {
-        $message = is_wp_error($outcome) ? $outcome->get_error_message() : 'WordPress could not install the update.';
-        $restored = $this->restore_from_point($point);
-        $results[] = ['plugin' => $file, 'status' => 'failed', 'from' => $from, 'to' => $to, 'reason' => $message, 'restored' => $restored === true];
-        continue;
-      }
-
-      $health = $baseline === true ? $this->site_responds() : null;
-      if ($health === false) {
-        $restored = $this->restore_from_point($point);
-        $results[] = ['plugin' => $file, 'status' => 'restored', 'from' => $from, 'to' => $to, 'reason' => 'site_error', 'restored' => $restored === true];
-        continue;
-      }
-
-      $restore_ids[] = $point;
-      $results[] = ['plugin' => $file, 'status' => 'updated', 'from' => $from, 'to' => $to, 'healthChecked' => $health === true];
-    }
-
-    // The upgrader dropped the cached update list; keep it, minus what is now up to date.
-    if (is_object($transient)) {
-      $fresh = get_site_transient('update_plugins');
-      $list = is_object($fresh) ? $fresh : $transient;
-      foreach ($results as $entry) {
-        if ($entry['status'] === 'updated') {
-          unset($list->response[$entry['plugin']]);
-        } elseif (isset($offers[$entry['plugin']])) {
-          $list->response[$entry['plugin']] = $offers[$entry['plugin']];
-        }
-      }
-      set_site_transient('update_plugins', $list);
-    }
-    wp_clean_plugins_cache(false);
-
-    $count = function ($status) use ($results) {
-      return count(array_filter($results, function ($entry) use ($status) { return $entry['status'] === $status; }));
-    };
-    $updated = $count('updated');
-    $parts = [sprintf('%d plugin(s) updated', $updated)];
-    if ($count('restored') > 0) {
-      $parts[] = sprintf('%d put back to the previous version because the site stopped loading', $count('restored'));
-    }
-    if ($count('failed') > 0) {
-      $parts[] = sprintf('%d failed', $count('failed'));
-    }
-    if ($count('pending') > 0) {
-      $parts[] = sprintf('%d left for the next run', $count('pending'));
-    }
-    if (!empty($skipped)) {
-      $parts[] = sprintf('%d need a licence or manual update', count($skipped));
-    }
-    if ($updated > 0 && $baseline !== true) {
-      $parts[] = 'the site could not load itself to check the result, so verify it from outside';
-    }
-
-    return $this->action_result(
-      $action_id, $type, $updated > 0 ? 'applied' : 'failed',
-      ucfirst(implode('; ', $parts)) . '.',
-      ['plugins' => $results, 'skipped' => $skipped],
-      empty($restore_ids) ? null : [
-        'id' => $action_id . '-rollback',
-        'type' => 'restore_plugins',
-        'payload' => ['restorePoints' => $restore_ids],
-      ]
-    );
-  }
-
-  /** restore_plugins: puts plugins back to the versions saved in the given restore points. */
-  private function apply_restore_plugins_action($action_id, $payload) {
-    $type = 'restore_plugins';
-    $this->load_update_helpers();
-    $ids = isset($payload['restorePoints']) && is_array($payload['restorePoints']) ? $payload['restorePoints'] : [];
-    $ids = array_values(array_filter($ids, function ($id) { return is_string($id) && preg_match('/^[a-f0-9]{32}$/', $id); }));
-    if (empty($ids)) {
-      return $this->action_result($action_id, $type, 'failed', 'No valid restore points were given. Nothing was changed.');
-    }
-    $points = $this->get_restore_points();
-    $restored = [];
-    $errors = [];
-    foreach ($ids as $id) {
-      $result = $this->restore_from_point($id);
-      $plugin = isset($points[$id]['plugin']) ? $points[$id]['plugin'] : $id;
-      if ($result === true) {
-        $restored[] = ['plugin' => $plugin, 'version' => $points[$id]['version']];
-      } else {
-        $errors[] = ['plugin' => $plugin, 'reason' => $result->get_error_message()];
-      }
-    }
-    // Any failure keeps the run undoable: restoring the others again is harmless.
-    $status = empty($errors) ? 'applied' : 'failed';
-    $message = sprintf('%d plugin(s) restored to their previous version.', count($restored));
-    if (!empty($errors)) {
-      $message .= sprintf(' %d could not be restored: %s', count($errors), implode('; ', array_map(function ($e) { return $e['plugin'] . ' (' . $e['reason'] . ')'; }, $errors)));
-    }
-    return $this->action_result($action_id, $type, $status, $message, ['restored' => $restored, 'errors' => $errors]);
-  }
-
   // ---------- 1.9 core file integrity ----------
 
   /** Diffs sent to the SaaS are capped; they are reviewed, never stored long-term. */
   const CORE_DIFF_MAX_BYTES = 20000;
   const CORE_FILE_MAX_BYTES = 1048576;
   const CORE_SCAN_BUDGET_SECONDS = 8.0;
-  const CORE_FILES_PER_ACTION = 50;
-  const CORE_DOWNLOAD_BUDGET_SECONDS = 25.0;
 
   /**
    * Official checksums for this WordPress version, cached for a day. With a
@@ -1681,15 +1352,6 @@ class GetSafe360_AI {
       return new \WP_Error('checksum', sprintf('The downloaded copy of %s does not match the official checksum.', $path));
     }
     return $body;
-  }
-
-  /** Makes PHP run the file as it is now on disk, also where OPcache never re-checks timestamps. */
-  private function invalidate_php_cache($absolute_path) {
-    if (function_exists('wp_opcache_invalidate')) {
-      wp_opcache_invalidate($absolute_path, true);
-    } elseif (function_exists('opcache_invalidate')) {
-      @opcache_invalidate($absolute_path, true);
-    }
   }
 
   private function split_lines($text) {
@@ -1815,213 +1477,6 @@ class GetSafe360_AI {
     }
     list($diff, $truncated) = $this->unified_diff('', (string) $current, self::CORE_DIFF_MAX_BYTES);
     return ['success' => true, 'path' => $path, 'kind' => 'unexpected', 'diff' => $diff, 'truncated' => $truncated || $current === null, 'size' => $size];
-  }
-
-  /** Zips the given core files (relative paths) into a restore point of kind "core". */
-  private function create_core_restore_point($paths) {
-    $dir = $this->ensure_backup_dir();
-    if (!$dir) {
-      return new \WP_Error('backup_dir', 'The restore-point folder could not be created.');
-    }
-    $id = bin2hex(random_bytes(16));
-    $zip_path = "$dir/$id.zip";
-    if (!class_exists('ZipArchive')) {
-      return new \WP_Error('backup_zip', 'PHP ZipArchive is required to save core files before changing them.');
-    }
-    $zip = new \ZipArchive();
-    if ($zip->open($zip_path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-      return new \WP_Error('backup_zip', 'The restore point could not be written.');
-    }
-    foreach ($paths as $path) {
-      $zip->addFile(ABSPATH . $path, $path);
-    }
-    if (!$zip->close() || !file_exists($zip_path)) {
-      wp_delete_file($zip_path);
-      return new \WP_Error('backup_zip', 'The restore point could not be written.');
-    }
-    $points = $this->get_restore_points();
-    $points[$id] = ['kind' => 'core', 'plugin' => '__core__', 'files' => array_values($paths), 'createdAt' => time()];
-    $this->save_restore_points($points);
-    return $id;
-  }
-
-  /** Puts core files back from a "core" restore point: checked in staging first, then copied into place. */
-  private function restore_core_point($id) {
-    global $wp_filesystem;
-    $points = $this->get_restore_points();
-    if (!preg_match('/^[a-f0-9]{32}$/', $id) || !isset($points[$id]) || (isset($points[$id]['kind']) ? $points[$id]['kind'] : '') !== 'core') {
-      return new \WP_Error('restore_missing', 'The restore point no longer exists.');
-    }
-    $zip = $this->backup_dir() . "/$id.zip";
-    if (!file_exists($zip) || !$this->init_filesystem()) {
-      return new \WP_Error('restore_missing', 'The restore point file is missing or files cannot be written.');
-    }
-    $files = array_values(array_filter((array) $points[$id]['files'], function ($path) {
-      return $this->is_safe_core_path($path);
-    }));
-    $staging = $this->backup_dir() . '/restore-' . bin2hex(random_bytes(8));
-    $unzipped = unzip_file($zip, $staging);
-    foreach ($files as $path) {
-      if (is_wp_error($unzipped) || !is_file("$staging/$path")) {
-        $wp_filesystem->delete($staging, true);
-        return new \WP_Error('restore_corrupt', 'The restore point could not be unpacked; nothing was changed.');
-      }
-    }
-    foreach ($files as $path) {
-      wp_mkdir_p(dirname(ABSPATH . $path));
-      // phpcs:ignore PluginCheck.CodeAnalysis.WriteFile.ABSPATHDetected -- puts back core files from this plugin's own restore point.
-      if (!@copy("$staging/$path", ABSPATH . $path)) {
-        $wp_filesystem->delete($staging, true);
-        return new \WP_Error('restore_write', sprintf('%s could not be written.', $path));
-      }
-      $this->invalidate_php_cache(ABSPATH . $path);
-    }
-    $wp_filesystem->delete($staging, true);
-    return true;
-  }
-
-  /**
-   * restore_core_files: replaces modified core files with the official copies
-   * (each checked against the official checksum before anything is written).
-   * `paths: "modified"` or a list. The previous contents go into a restore
-   * point; if the site stops loading, they are put back at once.
-   */
-  private function apply_restore_core_files_action($action_id, $payload) {
-    $type = 'restore_core_files';
-    if (!$this->init_filesystem()) {
-      return $this->action_result($action_id, $type, 'failed', 'WordPress cannot write files directly on this server. Reinstall WordPress from Dashboard → Updates instead.');
-    }
-    $checksums = $this->fetch_core_checksums(microtime(true) + 5.0);
-    if (!is_array($checksums)) {
-      return $this->action_result($action_id, $type, 'failed', 'Official WordPress checksums could not be loaded. Nothing was changed.');
-    }
-
-    $requested = isset($payload['paths']) ? $payload['paths'] : 'modified';
-    if ($requested === 'modified') {
-      $scan = $this->scan_core_files(microtime(true) + self::CORE_SCAN_BUDGET_SECONDS);
-      $paths = $scan ? $scan['modified'] : [];
-    } else {
-      $paths = array_values(array_filter((array) $requested, function ($p) use ($checksums) {
-        return $this->is_safe_core_path($p) && isset($checksums[$p]) && is_file(ABSPATH . $p) && md5_file(ABSPATH . $p) !== $checksums[$p];
-      }));
-    }
-    $paths = array_slice(array_values(array_unique($paths)), 0, self::CORE_FILES_PER_ACTION);
-    if (empty($paths)) {
-      return $this->action_result($action_id, $type, 'skipped', 'All core files already match the official release.');
-    }
-
-    // Download and check the official copies first. Downloads share a budget that leaves
-    // room for the backup, the writes and two health checks inside the SaaS's 60 s wait;
-    // whatever does not fit is left for the next run.
-    $download_deadline = microtime(true) + self::CORE_DOWNLOAD_BUDGET_SECONDS;
-    $official = [];
-    foreach ($paths as $path) {
-      $remaining = $download_deadline - microtime(true);
-      if ($remaining < 2.0) {
-        break;
-      }
-      $content = $this->official_core_file($path, $checksums, min(15.0, $remaining));
-      if (is_wp_error($content)) {
-        return $this->action_result($action_id, $type, 'failed', $content->get_error_message() . ' Nothing was changed.');
-      }
-      $official[$path] = $content;
-    }
-    if (empty($official)) {
-      return $this->action_result($action_id, $type, 'failed', 'The official files could not be downloaded in time. Nothing was changed.');
-    }
-    $left_over = count($paths) - count($official);
-    $paths = array_keys($official);
-
-    $baseline = $this->site_responds();
-    $point = $this->create_core_restore_point($paths);
-    if (is_wp_error($point)) {
-      return $this->action_result($action_id, $type, 'failed', $point->get_error_message() . ' Nothing was changed.');
-    }
-    foreach ($official as $path => $content) {
-      // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, PluginCheck.CodeAnalysis.WriteFile.ABSPATHDetected -- restores an official WordPress core file, verified against the official checksum.
-      if (@file_put_contents(ABSPATH . $path, $content) === false) {
-        $this->restore_core_point($point);
-        return $this->action_result($action_id, $type, 'failed', sprintf('%s could not be written; every file was put back.', $path));
-      }
-      $this->invalidate_php_cache(ABSPATH . $path);
-    }
-    if ($baseline === true && $this->site_responds() === false) {
-      $this->restore_core_point($point);
-      return $this->action_result($action_id, $type, 'failed', 'The site stopped loading after the official files were restored, so the previous files were put back. The site may depend on these changes; review them with a developer.');
-    }
-
-    delete_transient('getsafe360_audit_scans');
-    return $this->action_result(
-      $action_id, $type, 'applied',
-      sprintf('%d core file(s) restored to the official WordPress %s version.', count($paths), get_bloginfo('version'))
-        . ($left_over > 0 ? sprintf(' %d more remain; run the restore again.', $left_over) : ''),
-      ['files' => $paths],
-      ['id' => $action_id . '-rollback', 'type' => 'restore_core_backup', 'payload' => ['restorePoint' => $point]]
-    );
-  }
-
-  /**
-   * quarantine_core_files: removes PHP files from wp-admin/wp-includes that are
-   * not part of WordPress (a common hiding place for backdoors). They are kept
-   * in a restore point and come back on undo, or at once if the site breaks.
-   */
-  private function apply_quarantine_core_files_action($action_id, $payload) {
-    $type = 'quarantine_core_files';
-    if (!$this->init_filesystem()) {
-      return $this->action_result($action_id, $type, 'failed', 'WordPress cannot write files directly on this server. Ask your host to remove these files.');
-    }
-    $checksums = $this->fetch_core_checksums(microtime(true) + 5.0);
-    if (!is_array($checksums)) {
-      return $this->action_result($action_id, $type, 'failed', 'Official WordPress checksums could not be loaded. Nothing was changed.');
-    }
-    $requested = isset($payload['paths']) ? $payload['paths'] : 'unexpected';
-    if ($requested === 'unexpected') {
-      $scan = $this->scan_core_files(microtime(true) + self::CORE_SCAN_BUDGET_SECONDS);
-      $paths = $scan ? $scan['unexpected'] : [];
-    } else {
-      $paths = array_values(array_filter((array) $requested, function ($p) use ($checksums) {
-        return $this->is_unexpected_candidate($p) && !isset($checksums[$p]) && is_file(ABSPATH . $p);
-      }));
-    }
-    $paths = array_slice(array_values(array_unique($paths)), 0, self::CORE_FILES_PER_ACTION);
-    if (empty($paths)) {
-      return $this->action_result($action_id, $type, 'skipped', 'No unexpected files were found in wp-admin or wp-includes.');
-    }
-
-    $baseline = $this->site_responds();
-    $point = $this->create_core_restore_point($paths);
-    if (is_wp_error($point)) {
-      return $this->action_result($action_id, $type, 'failed', $point->get_error_message() . ' Nothing was changed.');
-    }
-    foreach ($paths as $path) {
-      wp_delete_file(ABSPATH . $path);
-      $this->invalidate_php_cache(ABSPATH . $path);
-    }
-    if ($baseline === true && $this->site_responds() === false) {
-      $this->restore_core_point($point);
-      return $this->action_result($action_id, $type, 'failed', 'The site stopped loading without these files, so they were put back. Review them with a developer.');
-    }
-
-    delete_transient('getsafe360_audit_scans');
-    return $this->action_result(
-      $action_id, $type, 'applied',
-      sprintf('%d unexpected file(s) moved to quarantine.', count($paths)),
-      ['files' => $paths],
-      ['id' => $action_id . '-rollback', 'type' => 'restore_core_backup', 'payload' => ['restorePoint' => $point]]
-    );
-  }
-
-  /** restore_core_backup: the undo of restore_core_files and quarantine_core_files. */
-  private function apply_restore_core_backup_action($action_id, $payload) {
-    $type = 'restore_core_backup';
-    $id = isset($payload['restorePoint']) ? (string) $payload['restorePoint'] : '';
-    $result = $this->restore_core_point($id);
-    if ($result !== true) {
-      return $this->action_result($action_id, $type, 'failed', $result->get_error_message());
-    }
-    delete_transient('getsafe360_audit_scans');
-    $points = $this->get_restore_points();
-    return $this->action_result($action_id, $type, 'applied', sprintf('%d file(s) put back as they were.', count($points[$id]['files'])), ['files' => $points[$id]['files']]);
   }
 
   /** Cached file-scan count for the audit: PHP files in wp-admin/wp-includes that are not part of WordPress. */
@@ -2182,8 +1637,8 @@ class GetSafe360_AI {
       'inactive'         => count($items) - $active_count,
       'updatesAvailable' => $pending === null ? null : count(array_intersect_key($pending, $all)),
       'mustUse'          => count(get_mu_plugins()),
-      // 1.8: whether the connector can install updates, and how many updates need a licence first.
-      'updatesPossible'  => !is_multisite() && $this->plugin_updates_possible(),
+      // 1.14: the connector never installs updates; they are made in WordPress (Dashboard > Updates).
+      'updatesPossible'  => false,
       'updatesWithoutPackage' => $pending === null ? null : $without_package,
       'items'            => $items,
     ];
@@ -3290,119 +2745,282 @@ class GetSafe360_AI {
       'protections' => $this->get_action_state(),
       'securityHeaders' => $this->get_security_headers(),
       'seo' => $this->seo_environment(),
+      // Security changes proposed but not yet approved in wp-admin.
+      'pendingApproval' => array_map(function ($id, $item) {
+        return ['id' => $id, 'type' => $item['type'], 'receivedAt' => gmdate('c', (int) $item['receivedAt'])];
+      }, array_keys($this->get_pending_actions()), array_values($this->get_pending_actions())),
     ];
   }
 
+  // ---------- actions: remote content fixes, owner-approved protections ----------
+
+  /** Actions GetSafe 360 AI may apply remotely: content, SEO output and data cleanup only. */
+  const REMOTE_HANDLERS = [
+    'cleanup_database'     => 'apply_cleanup_action',
+    'set_llms_txt'         => 'apply_llms_txt_action',
+    'set_ai_crawler_rules' => 'apply_ai_crawler_rules_action',
+    'set_schema'           => 'apply_schema_action',
+    'set_seo_meta'         => 'apply_seo_meta_action',
+    'set_social_tags'      => 'apply_social_tags_action',
+    'set_heading_fix'      => 'apply_heading_fix_action',
+  ];
+
+  /**
+   * Security settings. GetSafe 360 AI can only propose these; they are applied
+   * when an administrator approves them on the plugin page in wp-admin.
+   */
+  const APPROVAL_HANDLERS = [
+    'set_security_headers'     => 'apply_security_headers_action',
+    'set_config_permissions'   => 'apply_config_permissions_action',
+    'set_default_role'         => 'apply_default_role_action',
+    'update_connector_setting' => 'apply_connector_setting_action',
+  ];
+
+  const PENDING_OPTION = 'getsafe360_pending_actions';
+  const CHANGES_OPTION = 'getsafe360_local_changes';
+  const PENDING_MAX = 30;
+  const CHANGES_MAX = 20;
+
   /**
    * POST /wp-json/getsafe360/v1/actions
-   * Applies allowlisted connector-native actions with rollback metadata.
+   * Content and SEO actions are applied. Security settings are queued for the
+   * site administrator, who approves or dismisses them in wp-admin; the result
+   * is then status "skipped" with pendingApproval: true.
    */
   public function route_actions(\WP_REST_Request $req) {
     $payload = $req->get_json_params();
     $actions = isset($payload['actions']) && is_array($payload['actions']) ? $payload['actions'] : [];
-    $state = $this->get_action_state();
     $results = [];
 
     foreach ($actions as $action) {
       if (!is_array($action) || empty($action['id']) || empty($action['type'])) {
         continue;
       }
-
       $action_id = sanitize_text_field($action['id']);
       $action_type = sanitize_text_field($action['type']);
-
       $action_payload = isset($action['payload']) && is_array($action['payload']) ? $action['payload'] : [];
-      $handlers = [
-        'set_security_headers'    => 'apply_security_headers_action',
-        'set_config_permissions'  => 'apply_config_permissions_action',
-        'set_default_role'        => 'apply_default_role_action',
-        'set_plugin_auto_updates' => 'apply_plugin_auto_updates_action',
-        'cleanup_database'        => 'apply_cleanup_action',
-        'update_plugins'          => 'apply_update_plugins_action',
-        'restore_plugins'         => 'apply_restore_plugins_action',
-        'restore_core_files'      => 'apply_restore_core_files_action',
-        'quarantine_core_files'   => 'apply_quarantine_core_files_action',
-        'restore_core_backup'     => 'apply_restore_core_backup_action',
-        'set_llms_txt'            => 'apply_llms_txt_action',
-        'set_ai_crawler_rules'    => 'apply_ai_crawler_rules_action',
-        'set_schema'              => 'apply_schema_action',
-        'set_seo_meta'            => 'apply_seo_meta_action',
-        'set_social_tags'         => 'apply_social_tags_action',
-        'set_heading_fix'         => 'apply_heading_fix_action',
-      ];
-      if (isset($handlers[$action_type])) {
-        $results[] = $this->{$handlers[$action_type]}($action_id, $action_payload);
+
+      if (isset(self::REMOTE_HANDLERS[$action_type])) {
+        $method = self::REMOTE_HANDLERS[$action_type];
+        $results[] = $this->$method($action_id, $action_payload);
         continue;
       }
-
-      if ($action_type !== 'update_connector_setting') {
-        $results[] = [
-          'id' => $action_id,
-          'type' => $action_type,
-          'status' => 'skipped',
-          'message' => 'Unsupported action type.',
-          'state' => $state,
-          'rollback' => null,
-        ];
+      if (isset(self::APPROVAL_HANDLERS[$action_type])) {
+        $results[] = $this->queue_for_approval($action_id, $action_type, $action_payload);
         continue;
       }
-
-      $setting = isset($action['payload']) && is_array($action['payload']) ? $action['payload'] : [];
-      $key = isset($setting['key']) ? sanitize_text_field($setting['key']) : '';
-      $enabled = isset($setting['enabled']) ? (bool) $setting['enabled'] : true;
-
-      if (!isset(self::SETTING_LABELS[$key])) {
-        $results[] = [
-          'id' => $action_id,
-          'type' => $action_type,
-          'status' => 'skipped',
-          'message' => 'Unsupported connector setting.',
-          'state' => $state,
-          'rollback' => null,
-        ];
-        continue;
-      }
-
-      // The background updater must be running for the security-update switch to mean anything.
-      if ($key === 'enableCoreSecurityUpdates' && $enabled && $this->auto_updater_disabled()) {
-        $results[] = [
-          'id' => $action_id,
-          'type' => $action_type,
-          'status' => 'failed',
-          'message' => 'WordPress automatic updates are switched off on this site (AUTOMATIC_UPDATER_DISABLED, DISALLOW_FILE_MODS or the host). Nothing was changed.',
-          'state' => $state,
-          'rollback' => null,
-        ];
-        continue;
-      }
-
-      $previous = !empty($state[$key]);
-      $state[$key] = $enabled;
-      $this->update_action_state($state);
-
-      $label = self::SETTING_LABELS[$key];
-
-      $results[] = [
-        'id' => $action_id,
-        'type' => $action_type,
-        'status' => 'applied',
-        'message' => sprintf('%s %s.', $label, $enabled ? 'enabled' : 'disabled'),
-        'state' => $state,
-        'rollback' => [
-          'id' => $action_id . '-rollback',
-          'type' => 'update_connector_setting',
-          'payload' => [
-            'key' => $key,
-            'enabled' => $previous,
-          ],
-        ],
-      ];
+      $results[] = $this->action_result($action_id, $action_type, 'skipped', 'This action is not available in the connector. Make the change in WordPress itself.');
     }
 
     return [
       'success' => true,
       'results' => $results,
     ];
+  }
+
+  /** update_connector_setting: switches one of the connector's own protections on or off. */
+  private function apply_connector_setting_action($action_id, $payload) {
+    $type = 'update_connector_setting';
+    $state = $this->get_action_state();
+    $key = isset($payload['key']) ? sanitize_text_field($payload['key']) : '';
+    if (!isset(self::SETTING_LABELS[$key])) {
+      return $this->action_result($action_id, $type, 'skipped', 'Unsupported connector setting.', $state);
+    }
+    $enabled = isset($payload['enabled']) ? (bool) $payload['enabled'] : true;
+    $previous = !empty($state[$key]);
+    $state[$key] = $enabled;
+    $this->update_action_state($state);
+
+    return $this->action_result(
+      $action_id, $type, 'applied',
+      sprintf('%s %s.', self::SETTING_LABELS[$key], $enabled ? 'enabled' : 'disabled'),
+      $state,
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['key' => $key, 'enabled' => $previous]]
+    );
+  }
+
+  private function get_pending_actions() {
+    $pending = get_option(self::PENDING_OPTION, []);
+    return is_array($pending) ? $pending : [];
+  }
+
+  private function get_local_changes() {
+    $changes = get_option(self::CHANGES_OPTION, []);
+    return is_array($changes) ? $changes : [];
+  }
+
+  /**
+   * Checks a proposed security setting without applying it. Returns an error
+   * message, or null when it can be shown to the administrator for approval.
+   */
+  private function validate_proposal($type, $payload) {
+    switch ($type) {
+      case 'set_security_headers':
+        $headers = isset($payload['headers']) && is_array($payload['headers']) ? $payload['headers'] : [];
+        if (empty($headers)) {
+          return 'No headers were given.';
+        }
+        foreach ($headers as $name => $value) {
+          if ($value !== null && $this->sanitize_security_header((string) $name, $value) === null) {
+            return sprintf('Rejected header: %s.', sanitize_text_field((string) $name));
+          }
+        }
+        return null;
+      case 'set_config_permissions':
+        $mode = isset($payload['mode']) ? (string) $payload['mode'] : 'tighten';
+        return ($mode === 'tighten' || preg_match('/^0?[0-7]{3}$/', $mode)) ? null : 'Unsupported permission mode.';
+      case 'set_default_role':
+        $role = isset($payload['role']) ? sanitize_key($payload['role']) : '';
+        return ($role !== '' && !$this->is_privileged_role($role)) ? null : 'Only an existing role without administrative capabilities can be the default role.';
+      case 'update_connector_setting':
+        $key = isset($payload['key']) ? sanitize_text_field($payload['key']) : '';
+        return isset(self::SETTING_LABELS[$key]) ? null : 'Unsupported connector setting.';
+    }
+    return 'Unsupported action type.';
+  }
+
+  /** Stores a proposed security setting until an administrator approves or dismisses it. */
+  private function queue_for_approval($action_id, $type, $payload) {
+    $error = $this->validate_proposal($type, $payload);
+    if ($error !== null) {
+      return $this->action_result($action_id, $type, 'failed', $error . ' Nothing was changed.');
+    }
+    $pending = $this->get_pending_actions();
+    unset($pending[$action_id]);
+    $pending[$action_id] = ['type' => $type, 'payload' => $payload, 'receivedAt' => time()];
+    // Keep the newest proposals only.
+    $pending = array_slice($pending, -self::PENDING_MAX, null, true);
+    update_option(self::PENDING_OPTION, $pending, false);
+
+    $result = $this->action_result(
+      $action_id, $type, 'skipped',
+      'Waiting for approval: an administrator applies this in WordPress, under GetSafe 360 AI.'
+    );
+    $result['pendingApproval'] = true;
+    return $result;
+  }
+
+  /** Plain-language description of a proposal, built only from the validated payload. */
+  private function describe_proposal($type, $payload) {
+    switch ($type) {
+      case 'set_security_headers':
+        $set = [];
+        $removed = [];
+        foreach ((array) (isset($payload['headers']) ? $payload['headers'] : []) as $name => $value) {
+          if ($value === null) {
+            $removed[] = (string) $name;
+          } else {
+            $set[] = (string) $name . ': ' . trim((string) $value);
+          }
+        }
+        return [
+          'title'   => __('Change security headers', 'getsafe-360-ai'),
+          'details' => array_merge(
+            $set,
+            array_map(function ($name) {
+              /* translators: %s: HTTP header name. */
+              return sprintf(__('Remove %s', 'getsafe-360-ai'), $name);
+            }, $removed)
+          ),
+        ];
+      case 'set_config_permissions':
+        $mode = isset($payload['mode']) ? (string) $payload['mode'] : 'tighten';
+        return [
+          'title'   => __('Make wp-config.php private', 'getsafe-360-ai'),
+          'details' => [$mode === 'tighten'
+            ? __('Remove read access for other accounts on the server.', 'getsafe-360-ai')
+            /* translators: %s: octal file permissions such as 0640. */
+            : sprintf(__('Set the file permissions to %s.', 'getsafe-360-ai'), $mode)],
+        ];
+      case 'set_default_role':
+        return [
+          'title'   => __('Change the role of new accounts', 'getsafe-360-ai'),
+          /* translators: %s: a user role such as "subscriber". */
+          'details' => [sprintf(__('New accounts get the "%s" role.', 'getsafe-360-ai'), sanitize_key($payload['role']))],
+        ];
+      case 'update_connector_setting':
+        $key = sanitize_text_field($payload['key']);
+        $on = !isset($payload['enabled']) || (bool) $payload['enabled'];
+        $labels = [
+          'disableXmlRpc'        => [__('Block XML-RPC', 'getsafe-360-ai'), __('Allow XML-RPC again', 'getsafe-360-ai')],
+          'blockUserEnumeration' => [__('Hide user names from visitors', 'getsafe-360-ai'), __('Stop hiding user names from visitors', 'getsafe-360-ai')],
+          'disableFileEditor'    => [__('Lock the theme and plugin file editor', 'getsafe-360-ai'), __('Unlock the theme and plugin file editor', 'getsafe-360-ai')],
+        ];
+        return ['title' => $labels[$key][$on ? 0 : 1], 'details' => []];
+    }
+    return ['title' => $type, 'details' => []];
+  }
+
+  /**
+   * Applies or dismisses a queued proposal, or undoes a change made here.
+   * Called only from the admin page, after the nonce and capability checks.
+   * Returns [notice type, message].
+   */
+  private function handle_owner_decision($decision, $id) {
+    if ($decision === 'undo') {
+      $changes = $this->get_local_changes();
+      if (!isset($changes[$id]['rollback']['type'], self::APPROVAL_HANDLERS[$changes[$id]['rollback']['type']])) {
+        return ['error', __('This change can no longer be undone.', 'getsafe-360-ai')];
+      }
+      $rollback = $changes[$id]['rollback'];
+      $method = self::APPROVAL_HANDLERS[$rollback['type']];
+      $result = $this->$method($rollback['id'], isset($rollback['payload']) ? (array) $rollback['payload'] : []);
+      if ($result['status'] !== 'applied') {
+        return ['error', $result['message']];
+      }
+      unset($changes[$id]);
+      update_option(self::CHANGES_OPTION, $changes, false);
+      return ['success', __('The change was undone.', 'getsafe-360-ai')];
+    }
+
+    $pending = $this->get_pending_actions();
+    if (!isset($pending[$id])) {
+      return ['error', __('This proposal is no longer waiting for approval.', 'getsafe-360-ai')];
+    }
+    $item = $pending[$id];
+    unset($pending[$id]);
+    update_option(self::PENDING_OPTION, $pending, false);
+    if ($decision === 'dismiss') {
+      return ['info', __('The proposal was dismissed. Nothing was changed.', 'getsafe-360-ai')];
+    }
+
+    $method = self::APPROVAL_HANDLERS[$item['type']];
+    $result = $this->$method($id, (array) $item['payload']);
+    if ($result['status'] !== 'applied') {
+      return ['error', $result['message']];
+    }
+    $changes = $this->get_local_changes();
+    $description = $this->describe_proposal($item['type'], $item['payload']);
+    $changes[$id] = [
+      'title'     => $description['title'],
+      'appliedAt' => time(),
+      'rollback'  => isset($result['rollback']) && is_array($result['rollback']) ? json_decode(wp_json_encode($result['rollback']), true) : null,
+    ];
+    $changes = array_slice($changes, -self::CHANGES_MAX, null, true);
+    update_option(self::CHANGES_OPTION, $changes, false);
+    return ['success', __('The change was applied.', 'getsafe-360-ai')];
+  }
+
+  /** Reminder on other admin screens while proposals are waiting. */
+  public function pending_actions_notice() {
+    if (!current_user_can('manage_options')) {
+      return;
+    }
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if ($screen && $screen->id === 'toplevel_page_getsafe360') {
+      return;
+    }
+    $count = count($this->get_pending_actions());
+    if ($count === 0) {
+      return;
+    }
+    echo '<div class="notice notice-info"><p>' . wp_kses(sprintf(
+      /* translators: %1$d: number of proposals; %2$s and %3$s wrap the link to the plugin page. */
+      _n('GetSafe 360 AI has %1$d security change waiting for your approval. %2$sReview it%3$s', 'GetSafe 360 AI has %1$d security changes waiting for your approval. %2$sReview them%3$s', $count, 'getsafe-360-ai'),
+      $count,
+      '<a href="' . esc_url(admin_url('admin.php?page=getsafe360')) . '">',
+      '</a>'
+    ), self::INLINE_HTML) . '</p></div>';
   }
 
   /**
@@ -3496,11 +3114,16 @@ class GetSafe360_AI {
         'securityDisableFileEditor' => true,
         'securityDefaultRole'  => true,
         'securityConfigPermissions' => true,
-        'autoUpdatesCore'      => true,
-        'autoUpdatesPlugins'   => true,
+        // 1.14: updates and core file repairs are made in WordPress itself, never by the connector.
+        'autoUpdatesCore'      => false,
+        'autoUpdatesPlugins'   => false,
         'databaseCleanup'      => true,
-        'pluginUpdates'        => true,
-        'coreIntegrity'        => true,
+        'pluginUpdates'        => false,
+        'coreIntegrity'        => false,
+        'coreIntegrityScan'    => true,
+        // 1.14: security settings are proposed and wait for the administrator's approval in wp-admin.
+        'ownerApproval'        => true,
+        'ownerApprovalTypes'   => array_keys(self::APPROVAL_HANDLERS),
         'securityCsp'          => true,
         'llmsTxt'              => true,
         'aiCrawlerRules'       => true,
