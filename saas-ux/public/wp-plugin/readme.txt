@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.13.1
+Stable tag: 1.14.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,35 +20,37 @@ It works alongside the plugins you already use, such as your SEO, caching or fir
 
 * **Security:** security headers, HTTPS, XML-RPC, user enumeration, version disclosure, the theme and plugin file editor, admin accounts and open registration, security keys, the database prefix, wp-config.php permissions, debug mode and debug logs
 * **Updates:** WordPress core, plugins and themes, plugins with known vulnerabilities, the PHP version, automatic updates
-* **Integrity:** WordPress core files that differ from the official release, PHP files that do not belong in wp-admin, wp-includes or uploads, hidden plugins
+* **Integrity:** WordPress core files that differ from the official release (with the changed lines), PHP files that do not belong in wp-admin, wp-includes or uploads, hidden plugins
 * **SEO:** title and meta description, canonical URL, noindex, H1 headings, structured data (JSON-LD), social sharing tags, sitemap
 * **Speed:** scripts and images per page, page size, compression, browser caching, page and object cache, OPcache, autoloaded options, expired transients, post revisions, scheduled tasks, memory limit
 * **Accessibility:** image alt text, page language, heading structure
 * **Email:** SPF and DMARC records that protect your domain against spoofing
 
-= What it can fix, after you approve =
+= What it can fix =
+
+Security changes are only proposed by your GetSafe 360 AI dashboard. They wait on the plugin page in WordPress until an administrator clicks **Apply**, and each one can be undone there:
 
 * Block XML-RPC and user enumeration
 * Add security headers (HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy)
 * Build a Content-Security-Policy from what your pages really load: tested first in report-only mode, which blocks nothing, reviewed with AI, then switched on
 * Lock the file editor, give new accounts the Subscriber role, make wp-config.php private
-* Switch on automatic security releases and plugin auto-updates
-* Update outdated plugins with a restore point, put back automatically if the site stops loading
-* Restore modified WordPress core files from the official release, checked against the official checksums
+
+Content and SEO fixes you choose in the dashboard are applied directly, and can be undone from the dashboard:
+
 * Remove expired transients and old post revisions (the newest five per post are kept)
 * Add missing SEO markup to the page head: meta description, canonical URL, social sharing tags, structured data
 * Prepare your site for AI search: serve an llms.txt file, choose which AI crawlers may read your site in robots.txt, add Organization and WebSite schema, and improve page titles and descriptions (written into Yoast SEO or Rank Math when you use one)
 * Complete social sharing tags on every page, and keep one H1 per page without changing how headings look
 
-Low-risk protections can be applied automatically if you allow it. Anything that touches content or the database waits for your click.
+The plugin never installs, updates, activates or removes plugins, themes or WordPress itself, never changes update settings and never writes to WordPress core files. Outdated plugins and modified core files are reported, with a link to update or re-install them in WordPress (Dashboard > Updates).
 
 = Privacy first =
 
 The checks send flags and counts, never usernames, email addresses, passwords or file contents. The one exception is a WordPress core file that differs from the official release: for review, only its changed lines are sent, and only for files in wp-admin, wp-includes and the WordPress root (never wp-config.php, plugins, themes or uploads). "External services" below lists every request the plugin makes.
 
-= Six languages =
+= Languages =
 
-The plugin and the GetSafe 360 AI dashboard speak English, German, Spanish, French, Italian and Portuguese.
+The GetSafe 360 AI dashboard speaks English, German, Spanish, French, Italian and Portuguese. The plugin is translated on translate.wordpress.org.
 
 = How it works =
 
@@ -63,17 +65,17 @@ The plugin connects your site to a free GetSafe 360 AI account, where you see th
 
 The dashboard can also open the plugin page with the code already filled in.
 
-To disconnect, open **GetSafe 360 AI** and click **Disconnect**. Deactivating the plugin stops all access as well; deleting it removes everything it stored.
+To disconnect, open **GetSafe 360 AI** and click **Disconnect**. This also stops any Content-Security-Policy reports to GetSafe 360 AI. Deactivating the plugin stops all access as well; deleting it removes everything it stored.
 
 == Frequently Asked Questions ==
 
 = Does the plugin change anything on its own? =
 
-No. It only acts when you approve a fix in your dashboard, or for the low-risk protections you allowed to be applied automatically. Every reversible change can be undone from the dashboard.
+No. Security changes are applied only when an administrator clicks Apply on the plugin page in WordPress. Content and SEO fixes are applied when you choose them in your dashboard. Every reversible change can be undone.
 
-= What happens if a fix breaks my site? =
+= Does it update plugins or repair core files? =
 
-Plugin updates and core file restores check that the site still loads afterwards. If it does not, the plugin puts the previous files back immediately. Restore points are kept for 14 days.
+No. It reports outdated plugins and core files that differ from the official release, and shows the changed lines. Updates and re-installs are made with WordPress's own tools under Dashboard > Updates.
 
 = Will a Content-Security-Policy break my site? =
 
@@ -85,15 +87,11 @@ No. It checks the whole site and fixes what is missing, and it works next to Yoa
 
 = Does it work on multisite? =
 
-The checks do. Plugin updates are left to the network admin on multisite networks.
-
-= Does it need FTP credentials? =
-
-Most fixes do not. Plugin updates and core file restores need WordPress to be able to write files directly, as on most hosts.
+Yes. Each site is connected on its own.
 
 = How is the connection secured? =
 
-Connecting stores a site key in your database. GetSafe 360 AI sends a hash of that key with every request to the plugin's REST endpoints (under /wp-json/getsafe360/v1/); requests without it are refused. Only the /ping endpoint, which returns the plugin version and the site address, is public.
+Connecting stores a site key in your database. GetSafe 360 AI sends a hash of that key with every request to the plugin's REST endpoints (under /wp-json/getsafe360/v1/); requests without it are refused. Only the /ping endpoint, which returns the plugin version and the site address, is public. Even with the key, these endpoints cannot change security settings, users, plugins, themes, updates or core files: security changes only wait for an administrator's approval in wp-admin.
 
 == External services ==
 
@@ -101,11 +99,13 @@ This plugin connects your site to GetSafe 360 AI (https://www.getsafe360.ai), a 
 
 **When you connect:** the plugin sends the pairing code, your site URL, the WordPress version and the plugin version to https://www.getsafe360.ai/api/connect/handshake, and receives a site ID and site key in return.
 
-**While connected:** GetSafe 360 AI sends requests to your site's REST endpoints to run checks and the fixes you approve. The responses contain versions (WordPress, PHP, database, plugins and theme), the list of active plugins, the state of the protections listed above, and flags and counts from the health checks. For a core file that differs from the official release, the response contains only the changed lines (never wp-config.php, plugins, themes or uploads).
+**While connected:** GetSafe 360 AI sends requests to your site's REST endpoints to run checks, apply the content and SEO fixes you choose, and propose security changes for your approval in wp-admin. The responses contain versions (WordPress, PHP, database, plugins and theme), the list of active plugins, the state of the protections listed above, and flags and counts from the health checks. For a core file that differs from the official release, the response contains only the changed lines (never wp-config.php, plugins, themes or uploads).
 
-**Content-Security-Policy reports:** while a Content-Security-Policy test or policy from GetSafe 360 AI is active, your visitors' browsers send violation reports to https://www.getsafe360.ai. Only the directive, the blocked source, a count and one sample page path are kept, for 30 days; IP addresses are not stored.
+**Content-Security-Policy reports:** only when you have applied a Content-Security-Policy test or policy from GetSafe 360 AI, and only while the site is connected, your visitors' browsers send violation reports to https://www.getsafe360.ai. Only the directive, the blocked source, a count and one sample page path are kept, for 30 days; IP addresses are not stored. Disconnecting removes the report address from the policy and ends the test.
 
-**WordPress.org:** to restore a modified core file, the plugin downloads the official copy from https://core.svn.wordpress.org and checks it against the official checksum. Plugin updates use the standard WordPress update system.
+**Connection check:** while connected, the plugin page asks https://www.getsafe360.ai/api/connect/status at most every 10 minutes whether the connection is still valid, sending the site ID and a hash of the site key.
+
+**WordPress.org:** to find modified core files, the plugin loads the official checksums from https://api.wordpress.org. To show the changed lines of a modified core file, it downloads the official copy from https://core.svn.wordpress.org for comparison; nothing is written to your site.
 
 GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy Policy](https://www.getsafe360.ai/privacy).
 
@@ -119,6 +119,15 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.14.1 =
+* The plugin-site and author links on the Plugins screen open in a new tab.
+
+= 1.14.0 =
+* Security changes proposed by GetSafe 360 AI now wait on the plugin page until an administrator applies them, and can be undone there.
+* Removed: plugin updates, plugin and core restore points, core file restore and quarantine, and auto-update switches. Use Dashboard > Updates in WordPress for updates and re-installs.
+* Disconnecting ends Content-Security-Policy reporting to GetSafe 360 AI.
+* Translations now come from translate.wordpress.org.
 
 = 1.13.1 =
 * The settings page now checks with GetSafe 360 that the connection is still valid. A site removed from your dashboard, or connected to another account, shows "Not recognised" with a hint to reconnect, instead of "Connected".
@@ -136,6 +145,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.14.0 =
+Security changes now need your approval in WordPress; updates and core repairs are left to WordPress itself.
 
 = 1.13.1 =
 Shows when a connection is no longer valid, with a hint to reconnect.

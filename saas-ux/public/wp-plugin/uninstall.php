@@ -21,6 +21,8 @@ function getsafe360_uninstall_site() {
     'getsafe360_schema',
     'getsafe360_social_tags',
     'getsafe360_heading_fix',
+    'getsafe360_pending_actions',  // security changes waiting for approval
+    'getsafe360_local_changes',    // approved changes that can be undone
   ] as $option) {
     delete_option($option);
   }
@@ -55,7 +57,7 @@ if (is_multisite()) {
   getsafe360_uninstall_site();
 }
 
-// Restore points of plugin updates and core file repairs (the folder is only ours).
+// Restore points left by versions before 1.14 (the folder is only ours).
 $getsafe360_dir = WP_CONTENT_DIR . '/getsafe360-backups';
 if (is_dir($getsafe360_dir)) {
   require_once ABSPATH . 'wp-admin/includes/file.php';
