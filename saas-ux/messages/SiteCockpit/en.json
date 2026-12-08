@@ -636,6 +636,7 @@
           "CONNECTOR_UPDATE": "Testing a CSP needs the GetSafe 360 plugin 1.10 or newer → Update the plugin.",
           "CONNECTOR_UNREACHABLE": "The GetSafe 360 plugin did not respond → Check the connection and try again.",
           "CONNECTOR_FAILED": "The plugin did not apply the policy → Try again, or update the plugin.",
+          "AWAITING_APPROVAL": "Waiting for approval in WordPress → An administrator approves it under GetSafe 360 AI, then check again.",
           "TEST_RUNNING": "A test is already running → Undo it under Applied changes before starting a new one.",
           "WORDPRESS_NOT_CONNECTED": "The site is not connected → Reconnect the GetSafe 360 plugin.",
           "NO_TEST": "There is no running test to switch on → Start a test first.",
