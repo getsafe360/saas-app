@@ -31,6 +31,7 @@ type PersistedExecutionResult = {
   message: string;
   skippedBySafeMode: boolean;
   requiresApproval: boolean;
+  awaitingApproval?: boolean;
   verification?: WordPressDetailedVerificationResult;
   connectorResult?: unknown;
   rollback?: unknown;
@@ -220,6 +221,7 @@ export async function POST(
         message: result.message,
         skippedBySafeMode: false,
         requiresApproval: result.requiresApproval,
+        awaitingApproval: result.awaitingApproval === true,
         verification: result.verification,
         connectorResult: result.connectorResult,
         rollback: result.rollback,
@@ -399,7 +401,7 @@ export async function POST(
   publishEvent(siteId, {
     type: 'repair',
     state: 'repaired',
-    message: `${executionResults.filter((result) => result.applied).length} WordPress action(s) applied, ${executionResults.filter((result) => result.status === 'skipped').length} deferred.`,
+    message: `${executionResults.filter((result) => result.applied).length} WordPress action(s) applied, ${executionResults.filter((result) => result.status === 'skipped' && !result.awaitingApproval).length} deferred, ${executionResults.filter((result) => result.awaitingApproval).length} waiting for approval in WordPress.`,
     platform: 'wordpress',
   });
 
@@ -419,7 +421,8 @@ export async function POST(
     summary: {
       requested: findings.length,
       autoApplied: executionResults.filter((result) => result.applied).length,
-      deferred: executionResults.filter((result) => result.status === 'skipped').length,
+      deferred: executionResults.filter((result) => result.status === 'skipped' && !result.awaitingApproval).length,
+      awaitingApproval: executionResults.filter((result) => result.awaitingApproval).length,
       failed: executionResults.filter((result) => result.status === 'failed').length,
     },
     executed: executionResults,

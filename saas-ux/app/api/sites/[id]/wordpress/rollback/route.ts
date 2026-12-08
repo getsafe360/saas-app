@@ -25,7 +25,9 @@ import { CSP_ENFORCE_ACTION_ID } from '@/lib/security/csp/proposal';
 const CSP_ACTIONS = [CSP_TEST_ACTION_ID, CSP_ENFORCE_ACTION_ID];
 const undoGroup = (actionId: string) => (CSP_ACTIONS.includes(actionId) ? 'csp' : actionId);
 
-type RollbackOutcome = { runId: string; status: 'rolled_back' | 'failed'; message: string };
+// 'awaiting_approval': plugin 1.14 queues security changes, undo included, until a
+// WordPress administrator approves them. Nothing was undone yet.
+type RollbackOutcome = { runId: string; status: 'rolled_back' | 'failed' | 'awaiting_approval'; message: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -150,9 +152,10 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
       const response = await client.applyActions([rollbackRequest]);
       const result = response.results?.find((item) => item.id === rollbackRequest.id);
       const ok = response.success && result?.status === 'applied';
+      const awaiting = response.success && result?.pendingApproval === true;
       outcomes.push({
         runId,
-        status: ok ? 'rolled_back' : 'failed',
+        status: ok ? 'rolled_back' : awaiting ? 'awaiting_approval' : 'failed',
         message: result?.message ?? (ok ? 'Restored.' : 'The connector did not apply the rollback.'),
       });
     } catch (error) {
@@ -164,7 +167,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
       // Stop: later (older) rollbacks assume this one succeeded.
       break;
     }
-    if (outcomes[outcomes.length - 1].status === 'failed') break;
+    if (outcomes[outcomes.length - 1].status !== 'rolled_back') break;
   }
 
   const rolledBack = outcomes.filter((outcome) => outcome.status === 'rolled_back');
@@ -234,6 +237,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
     siteId,
     rolledBack: rolledBack.length,
     failed: outcomes.filter((outcome) => outcome.status === 'failed').length,
+    awaitingApproval: outcomes.filter((outcome) => outcome.status === 'awaiting_approval').length,
     notAttempted: planned.length - outcomes.length,
     notReversible,
     outcomes,

@@ -18,7 +18,7 @@ interface ScorePoint {
 
 const ORDER: Record<CheckStatus, number> = { fail: 0, warn: 1, unknown: 2, pass: 3, "not-applicable": 4 };
 const ERRORS = new Set(["RATE_LIMITED", "SITE_UNREACHABLE", "CRAWL_FAILED"]);
-const FIX_REASONS = new Set(["verified", "verification_failed", "connector_failed", "connector_update", "safe_mode", "not_automatic", "error"]);
+const FIX_REASONS = new Set(["verified", "verification_failed", "connector_failed", "awaiting_approval", "connector_update", "safe_mode", "not_automatic", "error"]);
 
 /** The fix run of one finding, as the row shows it. */
 interface FixState {
@@ -165,7 +165,10 @@ export function SeoGeoChecks({ siteId, canFix = false }: { siteId: string; canFi
         body: JSON.stringify({ actionRunIds: [state.runId] }),
       });
       const body = await response.json().catch(() => null);
-      mark(response.ok && body?.success ? { phase: "undone" } : { ...state, phase: "done", reason: "error", message: undefined });
+      if (response.ok && body?.success) mark({ phase: "undone" });
+      // Plugin 1.14 holds the undo of a security change until a WordPress administrator approves it.
+      else if (body?.awaitingApproval > 0) mark({ ...state, phase: "done", reason: "awaiting_approval", message: undefined, undoable: false });
+      else mark({ ...state, phase: "done", reason: "error", message: undefined });
     } catch {
       mark({ ...state, phase: "done" });
     }
@@ -196,7 +199,7 @@ export function SeoGeoChecks({ siteId, canFix = false }: { siteId: string; canFi
     if (state.phase === "undone") {
       return <p className="mt-2 text-xs" style={{ color: "var(--text-subtle)" }}>{t("fix.undone")}</p>;
     }
-    const ok = state.reason === "verified" || state.reason === "verification_failed";
+    const ok = state.reason === "verified" || state.reason === "verification_failed" || state.reason === "awaiting_approval";
     return (
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
         <span className={ok ? (state.reason === "verified" ? "text-emerald-400" : "text-amber-400") : "text-red-300"}>

@@ -212,7 +212,7 @@ export const WORDPRESS_AUDIT_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
     category: 'security',
     severity: 'high',
     source: 'connector',
-    fix: { fixerId: 'wordpress-enable-core-auto-updates', automation: 'auto', risk: 'low', reversible: true },
+    fix: { fixerId: 'wordpress-enable-core-auto-updates', automation: 'guided', risk: 'low', reversible: false },
     evaluate: ({ autoUpdates }) => {
       if (autoUpdates.updaterDisabled === true) {
         // The site (or its host) switched the updater off; only a wp-config.php change helps.
@@ -295,8 +295,8 @@ export const WORDPRESS_AUDIT_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
     category: 'stability',
     severity: 'medium',
     source: 'connector',
-    // Updates can occasionally break a site, so this is never preselected (risk medium).
-    fix: { fixerId: 'wordpress-enable-plugin-auto-updates', automation: 'auto', risk: 'medium', reversible: true },
+    // Plugin 1.14 no longer changes update settings: the site owner does it under Dashboard > Updates.
+    fix: { fixerId: 'wordpress-enable-plugin-auto-updates', automation: 'guided', risk: 'medium', reversible: false },
     evaluate: ({ autoUpdates }) => {
       const { pluginsEnabled: enabled, pluginsTotal: total } = autoUpdates;
       if (autoUpdates.pluginsAllowed === false) {

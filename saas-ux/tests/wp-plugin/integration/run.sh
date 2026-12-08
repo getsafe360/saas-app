@@ -32,17 +32,14 @@ $WP eval-file "$HERE/geo-fixes-test.php"
 $WP eval-file "$HERE/social-h1-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 
-# Plugin updates need the site to load itself for the health check: serve it locally.
+# The flaw lab needs the site to load itself over HTTP: serve it locally.
 PORT="${LOOPBACK_PORT:-8089}"
-# No opcache in the server: it runs in its own process, so the invalidation the
-# connector does after an update (in the wp-cli process) cannot reach it, and a
-# package unzipped with the same mtime would be served from the stale cache.
+# No opcache in the server: it runs in its own process, so nothing the
+# wp-cli process changes on disk can be served from a stale cache.
 PHP_CLI_SERVER_WORKERS=4 php -d opcache.enable=0 -d opcache.enable_cli=0 -d expose_php=0 -S "127.0.0.1:$PORT" -t "$WORK/wordpress" >/dev/null 2>&1 &
 SERVER_PID=$!
 trap 'kill $SERVER_PID 2>/dev/null' EXIT
 for _ in $(seq 1 20); do curl -s --noproxy '*' -o /dev/null "http://127.0.0.1:$PORT/" && break; sleep 0.5; done
-GS360_LOOPBACK="http://127.0.0.1:$PORT" $WP eval-file "$HERE/plugin-updates-test.php"
-GS360_LOOPBACK="http://127.0.0.1:$PORT" $WP eval-file "$HERE/core-integrity-test.php"
 
 # The flaw lab (tests/flaw-lab): seed every flaw, check it, reset, check it is gone.
 mkdir -p wordpress/wp-content/mu-plugins

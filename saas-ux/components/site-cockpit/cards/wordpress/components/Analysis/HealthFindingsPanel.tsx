@@ -59,7 +59,7 @@ export function findingFixMode(finding: WordPressHealthFinding): FixMode {
 function ResultIcon({ item, undone }: { item: RemediationItem; undone: boolean }) {
   if (undone) return <RotateCcw className="h-4 w-4 text-neutral-400" />;
   if (item.reason === "verified") return <CheckCircle2 className="h-4 w-4 text-emerald-400" />;
-  if (item.reason === "verification_failed") return <Clock className="h-4 w-4 text-amber-400" />;
+  if (item.reason === "verification_failed" || item.reason === "awaiting_approval") return <Clock className="h-4 w-4 text-amber-400" />;
   if (item.status === "failed") return <XCircle className="h-4 w-4 text-red-400" />;
   return <AlertTriangle className="h-4 w-4 text-amber-400" />;
 }

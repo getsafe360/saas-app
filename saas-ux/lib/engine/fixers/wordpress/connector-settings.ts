@@ -23,7 +23,6 @@ const SETTINGS: Record<SettingKey, { label: string; check: string }> = {
   disableXmlRpc: { label: 'XML-RPC protection', check: 'connector-state:disable-xmlrpc' },
   blockUserEnumeration: { label: 'user enumeration protection', check: 'connector-state:block-user-enumeration' },
   disableFileEditor: { label: 'file editor lock', check: 'connector-state:disable-file-editor' },
-  enableCoreSecurityUpdates: { label: 'automatic security updates', check: 'connector-state:core-security-updates' },
 };
 
 async function connectorStateCheck(context: FixerVerifyContext, key: SettingKey): Promise<VerificationCheck> {
@@ -183,34 +182,6 @@ export const disableFileEditorFixer = settingFixer(
         test: (audit) => audit.security.fileEditDisabled,
         ok: 'WordPress reports the file editor as disabled.',
         failed: 'WordPress still allows editing theme and plugin files.',
-      },
-    ]),
-);
-
-export const coreAutoUpdatesFixer = settingFixer(
-  'wordpress-enable-core-auto-updates',
-  'enableCoreSecurityUpdates',
-  {
-    title: 'Install WordPress security releases automatically',
-    description:
-      'Lets WordPress install minor security releases (for example 6.8.2 → 6.8.3) on its own. Major versions, plugins and themes are not affected.',
-    risk: 'low',
-    autoApplyEligible: true,
-    requiresApproval: false,
-    capability: 'autoUpdatesCore',
-    verification: {
-      kind: 'api',
-      expectation: 'WordPress reports automatic security releases as on.',
-      assertions: ['Connector state reports enableCoreSecurityUpdates = true', 'Site audit reports autoUpdates.coreMinor = true'],
-    },
-  },
-  (context) =>
-    auditChecks(context, [
-      {
-        name: 'audit:core-security-updates',
-        test: (audit) => audit.autoUpdates?.coreMinor ?? null,
-        ok: 'WordPress will install security releases automatically.',
-        failed: 'WordPress still reports automatic security releases as off.',
       },
     ]),
 );

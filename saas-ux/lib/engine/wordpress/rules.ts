@@ -198,8 +198,8 @@ export const WORDPRESS_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
     category: 'stability',
     severity: 'medium',
     source: 'connector',
-    // Updates can break a site: never ticked in advance (medium), undone from a restore point.
-    fix: { fixerId: 'wordpress-update-plugins', automation: 'auto', risk: 'medium', reversible: true },
+    // Plugin 1.14 no longer updates plugins: the site owner does it under Dashboard > Updates.
+    fix: { fixerId: 'wordpress-update-plugins', automation: 'guided', risk: 'medium', reversible: false },
     evaluate: ({ plugins }) => {
       if (plugins.outdated === null) return unknown(NOT_REPORTED);
       if (plugins.outdated === 0) return { status: 'pass', message: 'upToDate' };
@@ -277,8 +277,8 @@ export const WORDPRESS_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
     category: 'red-flags',
     severity: 'critical',
     source: 'connector',
-    // Official copies, each checked against the official checksum; undo puts the previous files back.
-    fix: { fixerId: 'wordpress-restore-core-files', automation: 'auto', risk: 'medium', reversible: true },
+    // Plugin 1.14 no longer restores core files: reinstall WordPress under Dashboard > Updates.
+    fix: { fixerId: 'wordpress-restore-core-files', automation: 'guided', risk: 'medium', reversible: false },
     evaluate: ({ redFlags }) => {
       if (redFlags.coreModifiedFiles === null) return unknown('unknown');
       return redFlags.coreModifiedFiles > 0
@@ -296,7 +296,7 @@ export const WORDPRESS_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
     category: 'red-flags',
     severity: 'critical',
     source: 'connector',
-    fix: { fixerId: 'wordpress-quarantine-core-files', automation: 'auto', risk: 'medium', reversible: true },
+    fix: { fixerId: 'wordpress-quarantine-core-files', automation: 'guided', risk: 'medium', reversible: false },
     evaluate: ({ redFlags }) => {
       if (redFlags.unexpectedCoreFiles === null) return unknown('common.needsPluginVersion', { version: '1.9' });
       return redFlags.unexpectedCoreFiles > 0

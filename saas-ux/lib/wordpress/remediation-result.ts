@@ -15,6 +15,8 @@ export type RemediationItemReason =
   | 'verification_failed'
   /** The connector refused or failed the change; nothing was modified. */
   | 'connector_failed'
+  /** The plugin queued the change; a WordPress administrator applies it under GetSafe 360 AI. */
+  | 'awaiting_approval'
   /** The installed connector is too old for this fix. */
   | 'connector_update'
   /** Sensitive change held back by Safe Mode. */
@@ -43,6 +45,7 @@ export interface ExecutionResultLike {
   autoApplied: boolean;
   message: string;
   skippedBySafeMode: boolean;
+  awaitingApproval?: boolean;
   verification?: { success: boolean } | null;
   connectorResult?: unknown;
   rollback?: unknown;
@@ -54,6 +57,7 @@ function reasonFor(result: ExecutionResultLike, missingCapabilities: number): Re
     if (result.verification && !result.verification.success) return 'verification_failed';
     return result.connectorResult ? 'connector_failed' : 'error';
   }
+  if (result.awaitingApproval) return 'awaiting_approval';
   if (result.skippedBySafeMode) return 'safe_mode';
   if (missingCapabilities > 0) return 'connector_update';
   if (result.connectorResult) return 'connector_failed';

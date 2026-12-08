@@ -13,17 +13,10 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'security-headers',
   // Connector 1.7
   'wordpress-disable-file-edit',
-  'wordpress-enable-core-auto-updates',
   'wordpress-fix-default-role',
   'wordpress-tighten-config-permissions',
-  'wordpress-enable-plugin-auto-updates',
   'wordpress-clean-transients',
   'wordpress-limit-revisions',
-  // Connector 1.8
-  'wordpress-update-plugins',
-  // Connector 1.9
-  'wordpress-restore-core-files',
-  'wordpress-quarantine-core-files',
   // Connector 1.12
   'geo-llms-txt',
   'geo-ai-search-access',

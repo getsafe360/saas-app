@@ -248,7 +248,9 @@ export default function AnalyzeClient() {
           [issue.id]:
             item?.reason === "connector_update"
               ? "This fix needs the GetSafe 360 AI plugin 1.13 or newer → Update the plugin, then try again."
-              : item?.message || "We could not apply this change → Try again.",
+              : item?.reason === "awaiting_approval"
+                ? "Waiting for approval → In WordPress, open GetSafe 360 AI and approve this change."
+                : item?.message || "We could not apply this change → Try again.",
         }));
         return;
       }

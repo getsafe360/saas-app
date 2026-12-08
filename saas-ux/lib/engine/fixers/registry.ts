@@ -7,18 +7,14 @@
 import type { ConnectorFixer } from './types';
 import {
   blockUserEnumerationFixer,
-  coreAutoUpdatesFixer,
   disableFileEditorFixer,
   disableXmlRpcFixer,
 } from './wordpress/connector-settings';
 import { securityHeadersFixer } from './wordpress/security-headers';
-import { pluginUpdatesFixer } from './wordpress/plugin-updates';
-import { quarantineCoreFilesFixer, restoreCoreFilesFixer } from './wordpress/core-integrity';
 import {
   cleanTransientsFixer,
   configPermissionsFixer,
   defaultRoleFixer,
-  pluginAutoUpdatesFixer,
   revisionsFixer,
 } from './wordpress/site-maintenance';
 import { aiSearchAccessFixer, llmsTxtFixer, siteSchemaFixer } from './wordpress/geo';
@@ -30,17 +26,10 @@ const FIXERS: ReadonlyArray<ConnectorFixer> = [
   securityHeadersFixer,
   // Connector 1.7
   disableFileEditorFixer,
-  coreAutoUpdatesFixer,
   defaultRoleFixer,
   configPermissionsFixer,
-  pluginAutoUpdatesFixer,
   cleanTransientsFixer,
   revisionsFixer,
-  // Connector 1.8
-  pluginUpdatesFixer,
-  // Connector 1.9
-  restoreCoreFilesFixer,
-  quarantineCoreFilesFixer,
   // Connector 1.12
   llmsTxtFixer,
   aiSearchAccessFixer,

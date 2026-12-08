@@ -99,34 +99,6 @@ export const configPermissionsFixer = maintenanceFixer({
   ],
 });
 
-export const pluginAutoUpdatesFixer = maintenanceFixer({
-  id: 'wordpress-enable-plugin-auto-updates',
-  template: {
-    type: 'set_plugin_auto_updates',
-    title: 'Turn on plugin auto-updates',
-    description:
-      'Switches on WordPress’s own automatic updates for every installed plugin, the same switch as on the Plugins screen. Updates can occasionally break a site; undo restores the previous list.',
-    risk: 'medium',
-    autoApplyEligible: true,
-    requiresApproval: false,
-    capability: 'autoUpdatesPlugins',
-    verification: {
-      kind: 'api',
-      expectation: 'Every installed plugin has automatic updates switched on.',
-      assertions: ['Site audit reports pluginsEnabled = pluginsTotal'],
-    },
-  },
-  request: (id) => ({ id, type: 'set_plugin_auto_updates', payload: { enable: 'all' } }),
-  expectations: [
-    {
-      name: 'audit:plugin-auto-updates',
-      test: (audit) => (audit.autoUpdates ? audit.autoUpdates.pluginsEnabled >= audit.autoUpdates.pluginsTotal : null),
-      ok: 'Every plugin now updates automatically.',
-      failed: 'Some plugins still do not update automatically.',
-    },
-  ],
-});
-
 export const cleanTransientsFixer = maintenanceFixer({
   id: 'wordpress-clean-transients',
   template: {

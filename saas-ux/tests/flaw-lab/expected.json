@@ -137,7 +137,7 @@
       "category": "core",
       "optIn": true,
       "findings": [{ "rule": "red-flag-unexpected-core-files", "scope": "connector" }],
-      "fix": { "fixerId": "wordpress-quarantine-core-files", "automation": "auto", "how": "moves the file into a restore point" },
+      "fix": { "fixerId": "wordpress-quarantine-core-files", "automation": "guided", "how": "delete the file in your file manager or over SFTP" },
       "afterFix": "wp-includes/gs360-flaw-lab-unexpected.php is gone; finding passes",
       "afterUndo": "the file is back; finding returns"
     },
@@ -146,7 +146,7 @@
       "category": "core",
       "optIn": true,
       "findings": [{ "rule": "red-flag-core-modifications", "scope": "connector" }],
-      "fix": { "fixerId": "wordpress-restore-core-files", "automation": "auto", "how": "official copy, checked against the checksum" },
+      "fix": { "fixerId": "wordpress-restore-core-files", "automation": "guided", "how": "reinstall WordPress under Dashboard > Updates" },
       "afterFix": "wp-admin/includes/continents-cities.php matches the official checksum; finding passes",
       "afterUndo": "the lab comment line is back; finding returns"
     },
@@ -155,7 +155,7 @@
       "category": "plugins",
       "optIn": true,
       "findings": [{ "rule": "wp-outdated-plugins", "scope": "connector" }],
-      "fix": { "fixerId": "wordpress-update-plugins", "automation": "auto", "how": "updates Hello Dolly with a restore point" },
+      "fix": { "fixerId": "wordpress-update-plugins", "automation": "guided", "how": "update Hello Dolly under Dashboard > Updates" },
       "afterFix": "Hello Dolly is current; finding passes",
       "afterUndo": "Hello Dolly 1.6 again; finding returns"
     }
@@ -177,7 +177,7 @@
       { "rule": "sec-frame-options", "scope": "headers", "fixerId": "security-headers", "automation": "auto" },
       { "rule": "sec-csp", "scope": "headers", "fixerId": "security-csp", "automation": "guided" },
       { "rule": "wp-file-editing", "scope": "connector", "fixerId": "wordpress-disable-file-edit", "automation": "auto" },
-      { "rule": "wp-plugin-auto-updates", "scope": "connector", "fixerId": "wordpress-enable-plugin-auto-updates", "automation": "auto" }
+      { "rule": "wp-plugin-auto-updates", "scope": "connector", "fixerId": "wordpress-enable-plugin-auto-updates", "automation": "guided" }
     ]
   },
   "notSeeded": [
