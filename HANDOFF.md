@@ -8,18 +8,21 @@ Replaces the April 2026 handoff, which described the homepage Sparky card task. 
 
 ---
 
-## 1. Read this first: plugin 1.14.1 is not in the repo
+## 1. Plugin 1.14.1 is in the repo (since #358)
 
-The plugin submitted to WordPress.org is **GetSafe 360 AI, Stable tag 1.14.1**. This repository only contains **1.13.1** (`saas-ux/public/wp-plugin/getsafe-360-ai.php` and `readme.txt`). Nothing mentions 1.14.x on `main` or on any remote branch.
+The plugin submitted to WordPress.org (**GetSafe 360 AI, Stable tag 1.14.1**) was recovered from the submitted zip and merged in #358. 1.14.0 and 1.14.1 changed the plugin as follows:
 
-So the 1.14.0 and 1.14.1 work, and probably the changes made for the WordPress.org review, exist only on the developer's previous machine (old drive F:, now E:). Until it is committed:
+- Security changes proposed by GetSafe 360 AI wait on the plugin page until a WordPress administrator applies them, and can be undone there.
+- Removed: plugin updates, plugin and core restore points, core file restore and quarantine, and auto-update switches (use Dashboard > Updates in WordPress).
+- Disconnecting ends CSP reporting.
+- Translations come from translate.wordpress.org, so `languages/` is gone.
+- 1.14.1: the plugin-site and author links open in a new tab.
 
-- The repo, the CI plugin tests and the johnlaw.com sync are all behind what WordPress.org is reviewing.
-- The dashboard code may already depend on 1.14.x behaviour that is not here.
+**Open follow-up: the dashboard and tests still assume the old behaviour.** #358 was merged with two red checks on purpose:
 
-**Next action:** copy the 1.14.1 plugin source (`getsafe-360-ai.php`, `readme.txt`, `uninstall.php`, `languages/`) and any dashboard changes from the old machine into a branch, then open a PR. If those files can't be recovered, diff the submitted zip against `saas-ux/public/wp-plugin/` and rebuild. Anything else that was uncommitted on the old machine should be checked the same way.
-
----
+- `wordpress-integration`: `actions-test.php` and related tests expect security actions (file editor lock, security updates, default role, wp-config permissions, auto-updates) to apply immediately. They now sit pending admin approval. The dashboard's apply, verify and undo flow needs a "pending approval" state.
+- Retire the tests and dashboard fixers for the removed features: `plugin-updates-test.php`, `core-integrity-test.php`, `lib/engine/fixers/wordpress/plugin-updates.ts`, `core-integrity.ts`.
+- `plugin-check`: readme says `Tested up to: 7.1`, WordPress 7.2 is current. Left as submitted; raise it in the next release (1.14.2).
 
 ## 2. Current status
 
@@ -43,7 +46,8 @@ So the 1.14.0 and 1.14.1 work, and probably the changes made for the WordPress.o
 | 1.12.0 | GEO fixes with undo: `llms.txt`, per-crawler AI rules in virtual `robots.txt`, Organization and WebSite schema, titles and descriptions (Yoast and Rank Math aware) |
 | 1.13.0 | Social tags per page and one H1 per page, both undoable |
 | 1.13.1 | Settings page shows "Not recognised" when its pairing is no longer valid |
-| 1.14.0, 1.14.1 | **Not in repo, see section 1** |
+| 1.14.0 | Admin-approval flow for security changes; removed plugin updates, restore points and core restore; translations from translate.wordpress.org |
+| 1.14.1 | Plugins-screen links open in a new tab |
 
 ### Platform features recently shipped (Nov 2026)
 - Measured SEO/GEO checks: robots.txt AI crawlers, `llms.txt`, sitemap, 10-page crawl (#345).
@@ -97,7 +101,7 @@ Commands (from `saas-ux/`): `pnpm dev`, `pnpm test`, `pnpm type-check`, `pnpm db
 
 ## 5. What's next
 
-1. **Recover and commit plugin 1.14.x** (section 1).
+1. **Handle the approval flow** in the dashboard and tests (section 1).
 2. **Answer WordPress.org review feedback** as it arrives. Keep the readme, assets and zip in step with what was submitted.
 3. **On approval:** SVN release (trunk, tag, assets), then update the install links and `/api/wp-plugin/info`.
 4. **End-to-end test on a clean WordPress site and on johnlaw.com** (flaw lab): pair, scan, one-click fix, verify, undo.
