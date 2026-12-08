@@ -23,7 +23,7 @@ const textFor = (locale: (typeof REPORT_LOCALES)[number]) =>
 const now = new Date('2026-11-11T10:00:00Z');
 const change = (overrides: Partial<AppliedChange>): AppliedChange => ({
   runId: 'r', actionId: 'wordpress-disable-xmlrpc', findingIds: ['wp-xmlrpc'], title: 'Disable XML-RPC',
-  state: 'active', appliedAt: '2026-11-01T09:00:00Z', undoneAt: null, undoable: true, permanent: false, ...overrides,
+  state: 'active', appliedAt: '2026-11-01T09:00:00Z', undoneAt: null, undoable: true, permanent: false, approvedInWordPress: false, ...overrides,
 });
 
 const content = buildReportContent({

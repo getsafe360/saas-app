@@ -117,7 +117,11 @@ export function AppliedChangesPanel({ siteId, refreshKey, onUndo, onUndone }: Ap
               </div>
             </div>
             {change.state !== "undone" && (
-              change.permanent ? (
+              change.approvedInWordPress && !change.undoable ? (
+                <span className="max-w-[14rem] text-[11px]" style={{ color: "var(--text-subtle)" }}>
+                  {t("approvedInWordPress")}
+                </span>
+              ) : change.permanent ? (
                 <span className="max-w-[14rem] text-[11px]" style={{ color: "var(--text-subtle)" }}>
                   {t("permanent")}
                 </span>

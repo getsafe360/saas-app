@@ -124,6 +124,8 @@ export interface WordPressPullResponse {
   protections?: WordPressConnectorProtectionState;
   /** Security headers configured by the connector (≥1.5). */
   securityHeaders?: Record<string, string>;
+  /** Changes queued for a WordPress administrator to approve (≥1.14). */
+  pendingApproval?: Array<{ id: string; type: string; receivedAt?: string }>;
   /** SEO plugin, root install, robots/llms files and the connector's GEO settings (≥1.12). */
   seo?: WordPressSeoEnvironment;
 }

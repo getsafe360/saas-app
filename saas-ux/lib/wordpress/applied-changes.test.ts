@@ -105,3 +105,13 @@ test('a one-way change the connector made stays listed when its live check fails
   assert.equal(partial.permanent, true);
   assert.equal(partial.undoable, false);
 });
+
+test('a run approved in WordPress is listed as applied, with no dashboard undo', () => {
+  const [change] = toAppliedChanges([
+    run({ id: 'p', actionId: 'security-headers', status: 'applied', rollbackPayload: null, resultPayload: { approvedInWordPress: true } } as never),
+  ]);
+  assert.equal(change.approvedInWordPress, true);
+  assert.equal(change.state, 'active');
+  assert.equal(change.undoable, false);
+  assert.equal(change.permanent, false);
+});
