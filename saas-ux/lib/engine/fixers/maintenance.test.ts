@@ -57,7 +57,9 @@ test('real 1.7 audit: security releases on, plugin auto-updates off', () => {
   assert.equal(plugins?.summary, 'None of the 2 plugins update automatically.');
   // Plugin updates can break a site: offered, never ticked in advance.
   assert.equal(plugins?.selectedByDefault, false);
-  assert.equal(fixModeFor(plugins?.fix?.fixerId, plugins?.fix?.automation), 'automatic');
+  // Plugin 1.14 no longer changes update settings: guided steps, no automatic fix.
+  assert.equal(fixModeFor(plugins?.fix?.fixerId, plugins?.fix?.automation), 'guided');
+  assert.equal(getFixer(plugins?.fix?.fixerId), undefined);
 });
 
 test('older connectors leave the auto-update checks unknown', () => {
@@ -68,14 +70,14 @@ test('older connectors leave the auto-update checks unknown', () => {
   }
 });
 
-test('security releases off: high, fixed automatically and ticked in advance', () => {
+test('security releases off: high, guided since plugin 1.14 no longer switches updates', () => {
   const audit = clone(audit17);
   audit.autoUpdates.coreMinor = false;
   const finding = findings(audit).get('wp-core-auto-updates');
   assert.equal(finding?.status, 'fail');
   assert.equal(finding?.severity, 'high');
-  assert.equal(finding?.selectedByDefault, true);
-  assert.equal(fixModeFor(finding?.fix?.fixerId, finding?.fix?.automation), 'automatic');
+  assert.equal(fixModeFor(finding?.fix?.fixerId, finding?.fix?.automation), 'guided');
+  assert.equal(getFixer(finding?.fix?.fixerId), undefined);
 });
 
 test('updater switched off in wp-config: manual, no fix offered', () => {
@@ -128,15 +130,13 @@ test('planner sends fixed, allowlisted requests', () => {
     capabilities: CAPS_17,
     findings: [
       { id: 'wp-file-editing', actionId: 'wordpress-disable-file-edit' },
-      { id: 'wp-core-auto-updates', actionId: 'wordpress-enable-core-auto-updates' },
       { id: 'wp-open-admin-registration', actionId: 'wordpress-fix-default-role' },
       { id: 'wp-config-permissions', actionId: 'wordpress-tighten-config-permissions' },
-      { id: 'wp-plugin-auto-updates', actionId: 'wordpress-enable-plugin-auto-updates' },
       { id: 'wp-expired-transients', actionId: 'wordpress-clean-transients' },
       { id: 'wp-revisions', actionId: 'wordpress-limit-revisions' },
     ],
   });
-  assert.equal(plan.actions.length, 7);
+  assert.equal(plan.actions.length, 5);
   assert.ok(plan.actions.every((action) => action.autoApplyEligible && !action.requiresApproval));
 
   const requests = Object.fromEntries(
@@ -147,10 +147,8 @@ test('planner sends fixed, allowlisted requests', () => {
     type: 'update_connector_setting',
     payload: { key: 'disableFileEditor', enabled: true },
   });
-  assert.deepEqual(requests['wordpress-enable-core-auto-updates']?.payload, { key: 'enableCoreSecurityUpdates', enabled: true });
   assert.deepEqual(requests['wordpress-fix-default-role']?.payload, { role: 'subscriber' });
   assert.deepEqual(requests['wordpress-tighten-config-permissions']?.payload, { mode: 'tighten' });
-  assert.deepEqual(requests['wordpress-enable-plugin-auto-updates']?.payload, { enable: 'all' });
   assert.deepEqual(requests['wordpress-clean-transients']?.payload, { task: 'expired_transients' });
   assert.deepEqual(requests['wordpress-limit-revisions']?.payload, { task: 'revisions' });
 
@@ -184,13 +182,14 @@ test('rollback accepts the new inverse shapes and nothing dangerous', () => {
   });
   assert.equal(parseRollbackRequest({ id: 'r', type: 'set_default_role', payload: { role: "admin'--" } }), null);
 
-  const plugins = { plugins: ['akismet/akismet.php', 'hello.php'], replace: true };
-  assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'set_plugin_auto_updates', payload: plugins })?.payload, plugins);
+  // Features removed in plugin 1.14 are not accepted as inverses any more.
+  for (const type of ['set_plugin_auto_updates', 'restore_plugins', 'restore_core_backup', 'update_plugins']) {
+    assert.equal(parseRollbackRequest({ id: 'r', type, payload: { plugins: ['hello.php'], replace: true } }), null, type);
+  }
   assert.equal(
-    parseRollbackRequest({ id: 'r', type: 'set_plugin_auto_updates', payload: { plugins: ['../wp-config.php'], replace: true } }),
+    parseRollbackRequest({ id: 'r', type: 'update_connector_setting', payload: { key: 'enableCoreSecurityUpdates', enabled: true } }),
     null,
   );
-  assert.equal(parseRollbackRequest({ id: 'r', type: 'set_plugin_auto_updates', payload: { enable: 'all' } }), null);
 
   assert.equal(parseRollbackRequest({ id: 'r', type: 'cleanup_database', payload: { task: 'revisions' } }), null);
   assert.deepEqual(
@@ -204,20 +203,22 @@ test('verification reads the site audit after the change', async () => {
   const original = globalThis.fetch;
   const respond = (body: unknown) =>
     (async () => new Response(JSON.stringify(body), { status: 200 })) as unknown as typeof fetch;
-  const fixer = getFixer('wordpress-enable-plugin-auto-updates')!;
+  const fixer = getFixer('wordpress-tighten-config-permissions')!;
   const action = createWordPressActionPlan({
     siteId: 's1',
     capabilities: CAPS_17,
-    findings: [{ id: 'wp-plugin-auto-updates', actionId: fixer.id }],
+    findings: [{ id: 'wp-config-permissions', actionId: fixer.id }],
   }).actions[0];
 
   try {
-    globalThis.fetch = respond(audit17);
+    const worldReadable = clone(audit17);
+    worldReadable.security.wpConfigWorldReadable = true;
+    globalThis.fetch = respond(worldReadable);
     const before = await fixer.verify({ siteUrl: 'https://example.test', tokenHash: 'x', action });
     assert.equal(before.success, false);
 
     const after = clone(audit17);
-    after.autoUpdates.pluginsEnabled = 2;
+    after.security.wpConfigWorldReadable = false;
     globalThis.fetch = respond(after);
     assert.equal((await fixer.verify({ siteUrl: 'https://example.test', tokenHash: 'x', action })).success, true);
 
@@ -230,12 +231,13 @@ test('verification reads the site audit after the change', async () => {
   }
 });
 
-test('outdated plugins: automatic with a restore point, manual when the host blocks updates', () => {
+test('outdated plugins: guided since plugin 1.14, manual when the host blocks updates', () => {
   const audit: any = clone(audit17);
   audit.plugins.updatesAvailable = 3;
   const finding = findings(audit).get('wp-outdated-plugins');
   assert.equal(finding?.status, 'fail');
-  assert.equal(fixModeFor(finding?.fix?.fixerId, finding?.fix?.automation), 'automatic');
+  assert.equal(fixModeFor(finding?.fix?.fixerId, finding?.fix?.automation), 'guided');
+  assert.equal(getFixer(finding?.fix?.fixerId), undefined, 'the plugin no longer updates plugins');
   assert.equal(finding?.selectedByDefault, false, 'updates are never ticked in advance');
 
   const blocked: any = clone(audit17);
@@ -246,68 +248,8 @@ test('outdated plugins: automatic with a restore point, manual when the host blo
   assert.equal(fixModeFor(undefined, undefined), 'manual');
 });
 
-test('plugin updates: fixed request, long timeout, restore-point undo', () => {
-  const plan = createWordPressActionPlan({
-    siteId: 's1',
-    capabilities: capabilities({ pluginUpdates: true }),
-    findings: [{ id: 'wp-outdated-plugins', actionId: 'wordpress-update-plugins' }],
-  });
-  const [action] = plan.actions;
-  assert.equal(action.autoApplyEligible, true);
-  assert.equal(action.risk, 'medium');
-  assert.match(action.description, /database tables are not undone/);
-  assert.deepEqual(getFixer(action.id)!.toConnectorRequest(action), {
-    id: 'wordpress-update-plugins',
-    type: 'update_plugins',
-    payload: { plugins: 'outdated' },
-  });
-  assert.equal(connectorTimeoutFor('update_plugins'), 90_000);
-  assert.equal(connectorTimeoutFor('restore_plugins'), 60_000);
-  assert.equal(connectorTimeoutFor('set_default_role'), 10_000);
-
-  const id = 'a'.repeat(32);
-  assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'restore_plugins', payload: { restorePoints: [id] } })?.payload, {
-    restorePoints: [id],
-  });
-  assert.equal(parseRollbackRequest({ id: 'r', type: 'restore_plugins', payload: { restorePoints: ['../x'] } }), null);
-  assert.equal(parseRollbackRequest({ id: 'r', type: 'restore_plugins', payload: { restorePoints: [] } }), null);
-  assert.equal(parseRollbackRequest({ id: 'r', type: 'update_plugins', payload: { plugins: 'outdated' } }), null);
-});
-
-test('plugin update verification: the site must load and no installable update may remain', async () => {
-  const fixer = getFixer('wordpress-update-plugins')!;
-  const action = createWordPressActionPlan({
-    siteId: 's1',
-    capabilities: capabilities({ pluginUpdates: true }),
-    findings: [{ id: 'wp-outdated-plugins', actionId: fixer.id }],
-  }).actions[0];
-  const original = globalThis.fetch;
-  const auditWith = (updatesAvailable: number, updatesWithoutPackage: number) => {
-    const audit: any = clone(audit17);
-    audit.plugins.updatesAvailable = updatesAvailable;
-    audit.plugins.updatesWithoutPackage = updatesWithoutPackage;
-    return audit;
-  };
-  const site = (status: number, body: string) => (async () => new Response(body, { status })) as unknown as typeof fetch;
-
-  try {
-    globalThis.fetch = (async () => new Response(JSON.stringify(auditWith(1, 1)), { status: 200 })) as unknown as typeof fetch;
-    const done = await fixer.verify({ siteUrl: 'https://example.test', tokenHash: 'x', action, fetchImpl: site(200, '<html>ok</html>') });
-    assert.equal(done.success, true, 'a licence-only update does not count against the run');
-
-    const broken = await fixer.verify({
-      siteUrl: 'https://example.test',
-      tokenHash: 'x',
-      action,
-      fetchImpl: site(200, '<p>There has been a critical error on this website.</p>'),
-    });
-    assert.equal(broken.success, false);
-    assert.equal(broken.checks.find((c) => c.name === 'site-loads')?.ok, false);
-
-    globalThis.fetch = (async () => new Response(JSON.stringify(auditWith(2, 0)), { status: 200 })) as unknown as typeof fetch;
-    const remaining = await fixer.verify({ siteUrl: 'https://example.test', tokenHash: 'x', action, fetchImpl: site(200, 'ok') });
-    assert.equal(remaining.success, false, 'updates left for the next run keep it unverified');
-  } finally {
-    globalThis.fetch = original;
+test('every action takes the default connector timeout', () => {
+  for (const type of ['set_default_role', 'set_security_headers', 'cleanup_database', 'update_plugins']) {
+    assert.equal(connectorTimeoutFor(type), 10_000, type);
   }
 });

@@ -1,7 +1,8 @@
 <?php
-// Runs inside WordPress via `wp eval-file`. Exercises the 1.7 connector actions
-// against a real WordPress install: each change, what the audit then reports,
-// and that the returned rollback restores the previous state.
+// Runs inside WordPress via `wp eval-file`. Exercises the connector actions
+// against a real WordPress install: security settings wait for the
+// administrator's approval, content actions apply at once, and every change
+// can be undone.
 
 // eval-file runs this file inside a function, so the counter must live in $GLOBALS.
 $GLOBALS['fails'] = 0;
@@ -43,45 +44,84 @@ wp_set_current_user(get_user_by('login', 'admin')->ID);
 $denied = run_action(null, 'cleanup_database', ['task' => 'expired_transients'])['status'];
 check(in_array($denied, ['http-401', 'http-403'], true), 'actions refuse requests without the key');
 
+// ---------- security settings wait for the administrator's approval (1.14) ----------
+// The REST route only proposes them. They are applied when an administrator
+// approves them in wp-admin, which runs handle_owner_decision() after its nonce
+// and capability checks; the test calls it directly, on the instance that
+// serves REST so the state cache is shared.
+function connector() {
+  foreach ($GLOBALS['wp_filter']['rest_api_init']->callbacks as $callbacks) {
+    foreach ($callbacks as $callback) {
+      if (is_array($callback['function']) && $callback['function'][0] instanceof GetSafe360_AI) {
+        return $callback['function'][0];
+      }
+    }
+  }
+  throw new RuntimeException('connector instance not found');
+}
+
+function decide($decision, $id) {
+  $m = new ReflectionMethod(connector(), 'handle_owner_decision');
+  $m->setAccessible(true);
+  return $m->invoke(connector(), $decision, $id);
+}
+
+function pending_ids($key) {
+  $req = new WP_REST_Request('GET', '/getsafe360/v1/pull');
+  $req->set_header('X-API-Key', $key);
+  return array_column(rest_do_request($req)->get_data()['pendingApproval'], 'id');
+}
+
+function proposed($res) {
+  return $res['status'] === 'skipped' && ($res['pendingApproval'] ?? false) === true;
+}
+
 // ---------- file editor lock ----------
 check(current_user_can('edit_plugins'), 'admin can edit plugin files before the lock');
-$res = run_action($key, 'update_connector_setting', ['key' => 'disableFileEditor', 'enabled' => true]);
-check($res['status'] === 'applied', 'file editor lock applies');
+$res = run_action($key, 'update_connector_setting', ['key' => 'disableFileEditor', 'enabled' => true], 'file-editor');
+check(proposed($res), 'file editor lock is proposed, not applied');
+check(current_user_can('edit_plugins'), 'nothing changes before approval');
+check(in_array('file-editor', pending_ids($key), true), 'the proposal is listed as pending in /pull');
+check(audit($key)['security']['fileEditDisabled'] === false, 'audit still reports the file editor as enabled');
+list($type) = decide('approve', 'file-editor');
+check($type === 'success', 'the administrator approves the file editor lock');
 check(!current_user_can('edit_plugins') && !current_user_can('edit_themes'), 'admin can no longer edit plugin or theme files');
 check(audit($key)['security']['fileEditDisabled'] === true, 'audit reports the file editor as disabled');
-replay_rollback($key, $res);
-check(current_user_can('edit_plugins'), 'rollback unlocks the file editor');
+check(!in_array('file-editor', pending_ids($key), true), 'an approved proposal is no longer pending');
+check(isset(get_option('getsafe360_local_changes', [])['file-editor']), 'the applied change is listed in the plugin page with its undo');
+list($type) = decide('undo', 'file-editor');
+check($type === 'success' && current_user_can('edit_plugins'), 'undo in WordPress unlocks the file editor');
 
-// ---------- core security updates ----------
-add_filter('allow_minor_auto_core_updates', '__return_false', 10);
-check(audit($key)['autoUpdates']['coreMinor'] === false, 'audit sees security updates switched off by a filter');
-$res = run_action($key, 'update_connector_setting', ['key' => 'enableCoreSecurityUpdates', 'enabled' => true]);
-check($res['status'] === 'applied', 'security updates switch applies');
-check(audit($key)['autoUpdates']['coreMinor'] === true, 'audit reports security updates on');
-replay_rollback($key, $res);
-check(audit($key)['autoUpdates']['coreMinor'] === false, 'rollback restores the previous behaviour');
-remove_filter('allow_minor_auto_core_updates', '__return_false', 10);
+// A dismissed proposal changes nothing.
+run_action($key, 'update_connector_setting', ['key' => 'disableXmlRpc', 'enabled' => true], 'xmlrpc');
+list($type) = decide('dismiss', 'xmlrpc');
+check($type === 'info' && !in_array('xmlrpc', pending_ids($key), true), 'a dismissed proposal leaves the queue');
+check(empty(get_option('getsafe360_action_state', [])['disableXmlRpc']), 'a dismissed proposal changes nothing');
+list($type) = decide('approve', 'xmlrpc');
+check($type === 'error', 'a dismissed proposal cannot be approved afterwards');
 
-add_filter('automatic_updater_disabled', '__return_true');
-$blocked = run_action($key, 'update_connector_setting', ['key' => 'enableCoreSecurityUpdates', 'enabled' => true]);
-check($blocked['status'] === 'failed' && $blocked['rollback'] === null, 'refuses when the background updater is disabled');
-check(audit($key)['autoUpdates']['updaterDisabled'] === true, 'audit reports the updater as disabled');
-remove_filter('automatic_updater_disabled', '__return_true');
+// Unsupported settings are refused up front, never queued.
+$res = run_action($key, 'update_connector_setting', ['key' => 'enableCoreSecurityUpdates', 'enabled' => true], 'removed-setting');
+check($res['status'] === 'failed' && !in_array('removed-setting', pending_ids($key), true), 'removed settings are refused and not queued');
 
 // ---------- default role ----------
 update_option('users_can_register', 1);
 update_option('default_role', 'administrator');
 check(audit($key)['security']['defaultRoleIsAdmin'] === true, 'audit flags administrator as default role');
-$res = run_action($key, 'set_default_role', ['role' => 'subscriber']);
-check($res['status'] === 'applied' && get_option('default_role') === 'subscriber', 'default role becomes subscriber');
-check($res['rollback'] === null, 'replacing an administrator default role cannot be undone');
-check(run_action($key, 'set_default_role', ['role' => 'administrator'])['status'] === 'failed', 'refuses to make administrator the default role');
-check(run_action($key, 'set_default_role', ['role' => 'editor'])['status'] === 'failed', 'refuses editor-level roles too');
+$res = run_action($key, 'set_default_role', ['role' => 'subscriber'], 'role-1');
+check(proposed($res) && get_option('default_role') === 'administrator', 'the new default role is proposed, not applied');
+list($type) = decide('approve', 'role-1');
+check($type === 'success' && get_option('default_role') === 'subscriber', 'default role becomes subscriber once approved');
+check(empty(get_option('getsafe360_local_changes', [])['role-1']['rollback']), 'replacing an administrator default role cannot be undone');
+check(run_action($key, 'set_default_role', ['role' => 'administrator'], 'role-2')['status'] === 'failed', 'refuses to make administrator the default role');
+check(run_action($key, 'set_default_role', ['role' => 'editor'], 'role-3')['status'] === 'failed', 'refuses editor-level roles too');
+check(array_intersect(['role-2', 'role-3'], pending_ids($key)) === [], 'refused proposals are not queued');
 check(get_option('default_role') === 'subscriber', 'refused requests change nothing');
 update_option('default_role', 'author');
-$res = run_action($key, 'set_default_role', ['role' => 'subscriber']);
-replay_rollback($key, $res);
-check(get_option('default_role') === 'author', 'rollback restores an unprivileged previous role');
+run_action($key, 'set_default_role', ['role' => 'subscriber'], 'role-4');
+decide('approve', 'role-4');
+list($type) = decide('undo', 'role-4');
+check($type === 'success' && get_option('default_role') === 'author', 'undo restores an unprivileged previous role');
 update_option('users_can_register', 0);
 update_option('default_role', 'subscriber');
 
@@ -91,26 +131,37 @@ $original_mode = fileperms($config) & 0777;
 chmod($config, 0644);
 clearstatcache();
 check(audit($key)['security']['wpConfigWorldReadable'] === true, 'audit flags a world-readable wp-config.php');
-$res = run_action($key, 'set_config_permissions', ['mode' => 'tighten']);
+$res = run_action($key, 'set_config_permissions', ['mode' => 'tighten'], 'perm-1');
 clearstatcache();
-check($res['status'] === 'applied' && (fileperms($config) & 0777) === 0640, 'tightens wp-config.php to 640');
+check(proposed($res) && (fileperms($config) & 0777) === 0644, 'tightening wp-config.php is proposed, not applied');
+decide('approve', 'perm-1');
+clearstatcache();
+check((fileperms($config) & 0777) === 0640, 'tightens wp-config.php to 640 once approved');
 check(audit($key)['security']['wpConfigWorldReadable'] === false, 'audit reports wp-config.php as private');
-check(run_action($key, 'set_config_permissions', ['mode' => '0666'])['status'] === 'failed', 'refuses a world-writable mode');
-replay_rollback($key, $res);
+// A world-writable mode may be proposed, but approving it is refused and changes nothing.
+run_action($key, 'set_config_permissions', ['mode' => '0666'], 'perm-2');
+list($type) = decide('approve', 'perm-2');
 clearstatcache();
-check((fileperms($config) & 0777) === 0644, 'rollback restores 644');
+check($type === 'error' && (fileperms($config) & 0777) === 0640, 'refuses a world-writable mode when approved');
+decide('undo', 'perm-1');
+clearstatcache();
+check((fileperms($config) & 0777) === 0644, 'undo restores 644');
 chmod($config, $original_mode);
 
-// ---------- plugin auto-updates ----------
-$before = get_site_option('auto_update_plugins', []);
-$res = run_action($key, 'set_plugin_auto_updates', ['enable' => 'all']);
-$au = audit($key)['autoUpdates'];
-check($res['status'] === 'applied' && $au['pluginsEnabled'] === $au['pluginsTotal'] && $au['pluginsTotal'] > 0, 'turns on auto-updates for every installed plugin');
-replay_rollback($key, $res);
-check(get_site_option('auto_update_plugins', []) == $before, 'rollback restores the previous auto-update list');
-check(run_action($key, 'set_plugin_auto_updates', ['plugins' => ['../../evil.php'], 'replace' => true])['status'] === 'applied'
-  && get_site_option('auto_update_plugins', []) === [], 'drops invalid plugin paths');
-update_site_option('auto_update_plugins', $before);
+// ---------- security headers ----------
+$res = run_action($key, 'set_security_headers', ['headers' => ['X-Content-Type-Options' => 'nosniff']], 'headers-1');
+check(proposed($res) && empty(get_option('getsafe360_security_headers', [])), 'security headers are proposed, not applied');
+check(run_action($key, 'set_security_headers', ['headers' => ['Set-Cookie' => 'a=b']], 'headers-2')['status'] === 'failed', 'a header outside the allowlist is refused');
+decide('approve', 'headers-1');
+check((get_option('getsafe360_security_headers', [])['X-Content-Type-Options'] ?? '') === 'nosniff', 'the approved security header is stored');
+decide('undo', 'headers-1');
+check(empty(get_option('getsafe360_security_headers', [])['X-Content-Type-Options'] ?? ''), 'undo removes the header again');
+
+// ---------- features removed in 1.14 are not offered ----------
+foreach (['set_plugin_auto_updates', 'update_plugins', 'restore_plugins', 'restore_core_files', 'quarantine_core_files', 'restore_core_backup'] as $removed) {
+  $res = run_action($key, $removed, ['plugins' => 'outdated'], 'removed-' . $removed);
+  check($res['status'] === 'skipped' && empty($res['pendingApproval']), "$removed is skipped, not queued or applied");
+}
 
 // ---------- database cleanup ----------
 $post_id = wp_insert_post(['post_title' => 'Revision test', 'post_content' => 'v0', 'post_status' => 'publish']);
@@ -159,8 +210,12 @@ check(run_action($key, 'drop_tables', [])['status'] === 'skipped', 'skips unknow
 $cap = new WP_REST_Request('GET', '/getsafe360/v1/capabilities');
 $cap->set_header('X-API-Key', $key);
 $caps = rest_do_request($cap)->get_data()['capabilities'];
-foreach (['securityDisableFileEditor', 'securityDefaultRole', 'securityConfigPermissions', 'autoUpdatesCore', 'autoUpdatesPlugins', 'databaseCleanup'] as $name) {
+foreach (['securityDisableFileEditor', 'securityDefaultRole', 'securityConfigPermissions', 'databaseCleanup', 'ownerApproval'] as $name) {
   check(!empty($caps[$name]), "advertises $name");
 }
+foreach (['autoUpdatesCore', 'autoUpdatesPlugins', 'pluginUpdates', 'coreIntegrity'] as $name) {
+  check(empty($caps[$name]), "no longer advertises $name");
+}
+check(array_diff(['set_security_headers', 'set_config_permissions', 'set_default_role', 'update_connector_setting'], $caps['ownerApprovalTypes']) === [], 'advertises the types that wait for approval');
 
 exit($GLOBALS['fails'] ? 1 : 0);

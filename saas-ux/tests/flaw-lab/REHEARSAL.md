@@ -70,7 +70,7 @@ Notes per category:
 - **geo**: `ai-search-blocked` replaces robots.txt with "block everyone except Google and Bing". After the fix, `/robots.txt` keeps that block and ends with a "GetSafe 360 AI" section naming the AI search crawlers. `thin-content` only fires when thin pages are more than half of the crawled inner pages; on a site with many long pages it may pass. Note it if so.
 - **seo**: the lab home page becomes the static front page while seeded (the old front page comes back on reset). For `multiple-h1`, compare the demoted headings visually before and after the fix: same size and weight. `sitemap-off` is seeded only by name (`wp gs360-lab seed sitemap-off`), on its own round, because it switches off the `noindex-in-sitemap` check.
 - **stability**: `expired-transients` is fixed permanently. Applied changes shows it without Undo.
-- **core** (opt-in): writes `wp-includes/gs360-flaw-lab-unexpected.php` and appends a comment to `wp-admin/includes/continents-cities.php`. Both fixers keep a restore point; reset puts the original file back byte for byte.
+- **core** (opt-in): writes `wp-includes/gs360-flaw-lab-unexpected.php` and appends a comment to `wp-admin/includes/continents-cities.php`. Since plugin 1.14 neither is fixed automatically (the findings are guided); reset puts the original file back byte for byte.
 - **plugins** (opt-in): installs and activates Hello Dolly 1.6 from wordpress.org. Reset deletes it. It refuses if Hello Dolly is already installed.
 
 ## 5. Log

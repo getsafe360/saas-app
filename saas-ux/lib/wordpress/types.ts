@@ -153,7 +153,6 @@ export const CONNECTOR_SETTING_KEYS = [
   'disableXmlRpc',
   'blockUserEnumeration',
   'disableFileEditor',
-  'enableCoreSecurityUpdates',
 ] as const;
 
 export interface WordPressConnectorSettingPayload {
@@ -202,32 +201,8 @@ export interface WordPressDefaultRolePayload {
   role: string;
 }
 
-/** `enable: 'all'` turns on every plugin; `plugins` + `replace` restores an exact list (rollback). */
-export type WordPressPluginAutoUpdatesPayload =
-  | { enable: 'all' }
-  | { plugins: string[]; replace: true };
-
 export interface WordPressCleanupPayload {
   task: 'expired_transients' | 'revisions';
-}
-
-/** `'outdated'` updates every plugin with an installable update (the connector itself excluded). */
-export interface WordPressUpdatePluginsPayload {
-  plugins: 'outdated' | string[];
-}
-
-/** Restore point ids (32 hex characters) returned by an update_plugins run. */
-export interface WordPressRestorePluginsPayload {
-  restorePoints: string[];
-}
-
-/** `'modified'` restores every modified core file; `'unexpected'` quarantines every unexpected one. */
-export interface WordPressCoreFilesPayload {
-  paths: 'modified' | 'unexpected' | string[];
-}
-
-export interface WordPressCoreBackupPayload {
-  restorePoint: string;
 }
 
 /** Connector 1.12: the llms.txt served at the site root; null removes it. */
@@ -292,13 +267,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_security_headers'; payload: WordPressSecurityHeadersPayload }
   | { id: string; type: 'set_config_permissions'; payload: WordPressConfigPermissionsPayload }
   | { id: string; type: 'set_default_role'; payload: WordPressDefaultRolePayload }
-  | { id: string; type: 'set_plugin_auto_updates'; payload: WordPressPluginAutoUpdatesPayload }
   | { id: string; type: 'cleanup_database'; payload: WordPressCleanupPayload }
-  | { id: string; type: 'update_plugins'; payload: WordPressUpdatePluginsPayload }
-  | { id: string; type: 'restore_plugins'; payload: WordPressRestorePluginsPayload }
-  | { id: string; type: 'restore_core_files'; payload: WordPressCoreFilesPayload }
-  | { id: string; type: 'quarantine_core_files'; payload: WordPressCoreFilesPayload }
-  | { id: string; type: 'restore_core_backup'; payload: WordPressCoreBackupPayload }
   | { id: string; type: 'set_llms_txt'; payload: WordPressLlmsTxtPayload }
   | { id: string; type: 'set_ai_crawler_rules'; payload: WordPressAiCrawlerRulesPayload }
   | { id: string; type: 'set_schema'; payload: WordPressSchemaPayload }
@@ -313,6 +282,8 @@ export interface WordPressConnectorActionResult {
   message: string;
   state?: WordPressConnectorProtectionState | Record<string, unknown> | null;
   rollback?: WordPressConnectorActionRequest | null;
+  /** Plugin 1.14: a security change held until a WordPress administrator approves it. */
+  pendingApproval?: boolean;
 }
 
 export interface WordPressActionExecutionResult {
@@ -324,6 +295,8 @@ export interface WordPressActionExecutionResult {
   autoApplied: boolean;
   message: string;
   requiresApproval: boolean;
+  /** The plugin queued the change; it is applied only when a WordPress administrator approves it. */
+  awaitingApproval?: boolean;
   verification?: WordPressDetailedVerificationResult;
   rollback?: WordPressConnectorActionRequest | null;
   connectorResult?: WordPressConnectorActionResult | null;

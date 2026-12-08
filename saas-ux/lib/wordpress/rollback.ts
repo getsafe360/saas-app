@@ -21,7 +21,6 @@ export interface PlannedRollback {
 }
 
 const SETTING_KEYS: ReadonlySet<string> = new Set(CONNECTOR_SETTING_KEYS);
-const PLUGIN_FILE = /^[A-Za-z0-9._/-]+\.php$/;
 const AI_AGENTS: ReadonlySet<string> = new Set(AI_CRAWLERS.map((bot) => bot.agent));
 const LLMS_TXT_MAX = 65_536;
 
@@ -68,18 +67,6 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
   if (value.type === 'set_default_role') {
     if (typeof payload.role !== 'string' || !/^[a-z0-9_-]+$/.test(payload.role)) return null;
     return { id: value.id, type: 'set_default_role', payload: { role: payload.role } };
-  }
-
-  if (value.type === 'restore_core_backup') {
-    if (typeof payload.restorePoint !== 'string' || !/^[a-f0-9]{32}$/.test(payload.restorePoint)) return null;
-    return { id: value.id, type: 'restore_core_backup', payload: { restorePoint: payload.restorePoint } };
-  }
-
-  if (value.type === 'restore_plugins') {
-    const ids = payload.restorePoints;
-    if (!Array.isArray(ids) || ids.length === 0) return null;
-    if (!ids.every((id) => typeof id === 'string' && /^[a-f0-9]{32}$/.test(id))) return null;
-    return { id: value.id, type: 'restore_plugins', payload: { restorePoints: ids as string[] } };
   }
 
   if (value.type === 'set_llms_txt') {
@@ -129,13 +116,6 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     }
     if (!('title' in meta) && !('description' in meta)) return null;
     return { id: value.id, type: 'set_seo_meta', payload: meta };
-  }
-
-  if (value.type === 'set_plugin_auto_updates') {
-    const plugins = payload.plugins;
-    if (payload.replace !== true || !Array.isArray(plugins)) return null;
-    if (!plugins.every((file) => typeof file === 'string' && PLUGIN_FILE.test(file) && !file.includes('..'))) return null;
-    return { id: value.id, type: 'set_plugin_auto_updates', payload: { plugins: plugins as string[], replace: true } };
   }
 
   return null;

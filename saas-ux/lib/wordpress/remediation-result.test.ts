@@ -24,7 +24,8 @@ test('every rule marked auto has a registered fixer', () => {
 test('fix mode: only auto + registered fixer is automatic', () => {
   assert.equal(fixModeFor('security-headers', 'auto'), 'automatic');
   assert.equal(fixModeFor('security-headers', 'guided'), 'guided');
-  assert.equal(fixModeFor('wordpress-update-plugins', 'auto'), 'automatic');
+  assert.equal(fixModeFor('wordpress-update-plugins', 'auto'), 'guided', 'removed in plugin 1.14');
+  assert.equal(fixModeFor('wordpress-disable-file-edit', 'auto'), 'automatic');
   assert.equal(fixModeFor('wordpress-update-theme', 'auto'), 'guided', 'auto without a registered fixer stays guided');
   assert.equal(fixModeFor('wordpress-upgrade-php', 'manual'), 'manual');
   assert.equal(fixModeFor(undefined, undefined), 'manual');
@@ -103,5 +104,16 @@ test('failure without a connector response is an error', () => {
     new Map(),
   );
   assert.equal(item.reason, 'error');
+  assert.equal(item.undoable, false);
+});
+
+test('a change the plugin queued for approval is waiting, not failed, and has no undo', () => {
+  const [item] = toRemediationItems(
+    [{ ...base, status: 'skipped', autoApplied: false, verification: null, rollback: null, awaitingApproval: true, connectorResult: { status: 'skipped', pendingApproval: true } }],
+    plan,
+    new Map([['security-headers', 'run-1']]),
+  );
+  assert.equal(item.status, 'skipped');
+  assert.equal(item.reason, 'awaiting_approval');
   assert.equal(item.undoable, false);
 });

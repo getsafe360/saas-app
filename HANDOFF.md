@@ -18,11 +18,13 @@ The plugin submitted to WordPress.org (**GetSafe 360 AI, Stable tag 1.14.1**) wa
 - Translations come from translate.wordpress.org, so `languages/` is gone.
 - 1.14.1: the plugin-site and author links open in a new tab.
 
-**Open follow-up: the dashboard and tests still assume the old behaviour.** #358 was merged with two red checks on purpose:
+**Dashboard follow-up (done on `claude/approval-flow`, see its PR):**
 
-- `wordpress-integration`: `actions-test.php` and related tests expect security actions (file editor lock, security updates, default role, wp-config permissions, auto-updates) to apply immediately. They now sit pending admin approval. The dashboard's apply, verify and undo flow needs a "pending approval" state.
-- Retire the tests and dashboard fixers for the removed features: `plugin-updates-test.php`, `core-integrity-test.php`, `lib/engine/fixers/wordpress/plugin-updates.ts`, `core-integrity.ts`.
-- `plugin-check`: readme says `Tested up to: 7.1`, WordPress 7.2 is current. Left as submitted; raise it in the next release (1.14.2).
+- Security changes (file editor, default role, wp-config permissions, security headers, XML-RPC and user-enumeration switches) now show as "Waiting for approval in WordPress" (`awaiting_approval`), not as a failed or generic skipped fix. The undo route does the same when the plugin queues an undo.
+- Removed fixers: plugin updates, core file restore and quarantine, plugin and core auto-updates. Their findings are guided now. Rules still carry the old `fixerId`s with `automation: 'guided'`.
+- Integration tests rewritten for the approval flow (`actions-test.php` proposes, then approves or undoes through the same code path as the wp-admin buttons).
+- **Not done:** reconciling approvals back into the dashboard (read `pendingApproval` and `protections` from `/pull` and mark items applied or dismissed); the CSP builder (`/api/sites/[id]/csp/start|enforce`) still sends `set_security_headers`, which now waits for approval; `lib/fix/execute.ts` and `lib/optimization/fixes/*` report a queued change as a plain failure.
+- **Plugin bug found for 1.14.2:** `uninstall.php` deletes `_transient_getsafe360_core_sums_*`, but the plugin stores them with `set_site_transient`, so `_site_transient_getsafe360_core_sums_*` options survive an uninstall. The uninstall integration test catches it and stays red until the plugin is fixed. Release 1.14.2 should also raise `Tested up to` to 7.2.
 
 ## 2. Current status
 

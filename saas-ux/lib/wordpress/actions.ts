@@ -63,6 +63,23 @@ export async function executeWordPressActionPlan(params: {
       const connectorResponse = await clientFor(request.type).applyActions([request]);
       const connectorResult = connectorResponse.results.find((item) => item.id === action.id) ?? null;
 
+      if (connectorResponse.success && connectorResult?.pendingApproval === true) {
+        results.push({
+          actionId: action.id,
+          type: action.type,
+          title: action.title,
+          status: 'skipped',
+          applied: false,
+          autoApplied: false,
+          message: connectorResult.message,
+          requiresApproval: true,
+          awaitingApproval: true,
+          connectorResult,
+          rollback: null,
+        });
+        continue;
+      }
+
       if (!connectorResponse.success || !connectorResult || connectorResult.status !== 'applied') {
         results.push({
           actionId: action.id,
