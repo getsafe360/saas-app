@@ -16,7 +16,7 @@ manifest cannot drift from the engine.
 
 ## 1. Before the first rehearsal
 
-- [ ] johnlaw.com runs the connector **1.13.1** and shows **Connected** (if it shows "Not recognised": Disconnect, then connect again from the dashboard).
+- [ ] johnlaw.com runs the connector **1.14.2** and shows **Connected** (if it shows "Not recognised": Disconnect, then connect again from the dashboard).
 - [ ] WP Toolkit → johnlaw.com → **Back up / Restore** → create a backup named `before-flaw-lab`. This is the way back if anything goes wrong.
 - [ ] Settings → Reading → "Discourage search engines" is **off**.
 - [ ] No `robots.txt` file in `httpdocs` (WordPress must write it; the AI crawler fix needs that).
@@ -73,7 +73,43 @@ Notes per category:
 - **core** (opt-in): writes `wp-includes/gs360-flaw-lab-unexpected.php` and appends a comment to `wp-admin/includes/continents-cities.php`. Since plugin 1.14 neither is fixed automatically (the findings are guided); reset puts the original file back byte for byte.
 - **plugins** (opt-in): installs and activates Hello Dolly 1.6 from wordpress.org. Reset deletes it. It refuses if Hello Dolly is already installed.
 
-## 5. Log
+## 5. Approval round (connector 1.14+)
+
+Since plugin 1.14 four kinds of change are **queued** instead of applied: security headers, config file permissions, the default user role and connector settings (XML-RPC, user enumeration, file editing). A WordPress administrator approves them under **GetSafe 360 AI** in wp-admin. This round needs no seeded flaw: it uses findings the site already has (see `expected.json` → `baseline`). Pick three:
+
+| Change | Finding | Fixer |
+|--------|---------|-------|
+| Security headers | `sec-hsts`, `sec-nosniff`, `sec-referrer-policy`, `sec-frame-options` | `security-headers` |
+| Connector setting | `wp-user-enumeration` or `wp-xmlrpc` | `wordpress-block-user-enumeration`, `wordpress-disable-xmlrpc` |
+| Config setting | `wp-file-editing` | `wordpress-disable-file-edit` |
+
+For each change run both paths (use the next change for the second path).
+
+**A. Approve**
+
+- [ ] Apply the fix from the dashboard. The item says **Waiting for approval in WordPress** (not "failed", not "applied"). Nothing has changed on the site yet: check the headers / setting.
+- [ ] wp-admin → GetSafe 360 AI lists it as pending, with a readable description of the change.
+- [ ] Approve it there. The site now matches the fix (view response headers / the setting).
+- [ ] Reload **Applied changes** in the dashboard: the item is listed as applied, with "Approved in WordPress. To undo it, open GetSafe 360 AI in WordPress." and **no** Undo button.
+- [ ] A fresh scan shows the finding passing.
+- [ ] Undo it in WordPress. A fresh scan shows the finding again.
+
+**B. Dismiss**
+
+- [ ] Apply the fix, then **Dismiss** it in wp-admin. The site is unchanged.
+- [ ] Reload Applied changes: the item is **not** listed as applied. A fresh scan still shows the finding.
+
+**C. Edge cases**
+
+- [ ] Apply the same fix twice before approving: wp-admin shows one pending entry (the second replaces the first), and approving it shows one applied item.
+- [ ] Undo from the dashboard of an item that is still pending approval: it also waits for approval, and nothing is undone yet.
+- [ ] Disconnect the site's network (or switch the test site to maintenance) and reload Applied changes: the existing history still shows, and pending items stay pending instead of turning into dismissed.
+- [ ] **CSP**: start a report-only test (Security → Content-Security-Policy). It shows "Waiting for approval in WordPress" and no running test. Known gap: after approving, the dashboard does not yet pick the test up; note what you see.
+- [ ] **Optimization loop / one-click fix** on a queued setting: the step is recorded as skipped with the waiting message, never as failed and never rolled back.
+
+Log each change as a row in the table below, using "Fix applied" for step A (approve), and "Notes" for B and C.
+
+## 6. Log
 
 Copy this table per round into the rehearsal notes:
 
@@ -83,7 +119,7 @@ Copy this table per round into the rehearsal notes:
 
 A round is **passed** when every column is ✅ for every flaw of the category.
 
-## 6. Finish
+## 7. Finish
 
 - [ ] `wp gs360-lab reset` (or **Reset everything** on the Tools page).
 - [ ] Remove `define('GS360_FLAW_LAB', true);` from wp-config.php and delete `wp-content/mu-plugins/gs360-flaw-lab.php`. Without the constant the file does nothing, but leaving it on a public site is untidy.
