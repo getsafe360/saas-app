@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TokenUsageBar } from "@/components/ui/TokenUsageBar";
 import { SeoGeoChecks } from "./SeoGeoChecks";
+import { SharePreview } from "./SharePreview";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
 import { AGENT_NAME } from "@/lib/ai/constants";
@@ -729,6 +730,9 @@ export function SEOAnalysisPage({
 
         {/* Measured checks: facts first, the AI analysis below builds on them. */}
         <SeoGeoChecks siteId={siteId} canFix={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+
+        {/* How a shared link to the home page looks, read from the live page. */}
+        <SharePreview siteId={siteId} />
 
         {/* AI visibility: does Claude, with web search, name and cite the site? Measured per question. */}
         <AiVisibilityPanel siteId={siteId} />

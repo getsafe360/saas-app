@@ -1009,6 +1009,39 @@
         "error": "Die Behebung konnte nicht laufen → Versuche es gleich noch einmal."
       }
     },
+    "sharePreview": {
+      "title": "Link-Vorschau",
+      "subtitle": "So sieht ein Link zu Ihrer Startseite aus, wenn er geteilt wird – gelesen von der Live-Seite, wie es der Crawler einer Plattform tut.",
+      "refresh": "Aktualisieren",
+      "platforms": "Plattform",
+      "noImage": "Kein Vorschaubild",
+      "noTitle": "Kein Titel gefunden",
+      "fallback": "Keine Sharing-Tags gefunden: Plattformen verwenden den eigenen Titel und die Beschreibung der Seite.",
+      "allGood": "Ihre Link-Vorschau ist vollständig.",
+      "platform": {
+        "facebook": "Facebook & LinkedIn",
+        "x": "X"
+      },
+      "errors": {
+        "RATE_LIMITED": "Zu viele Prüfungen → Versuchen Sie es in einigen Minuten erneut.",
+        "SITE_UNREACHABLE": "Ihre Website antwortet nicht → Prüfen Sie, ob sie online ist, und versuchen Sie es erneut.",
+        "INVALID_PATH": "Diese Seite gehört nicht zu dieser Website → Wählen Sie eine Seite Ihrer Website.",
+        "GENERIC": "Die Vorschau konnte nicht geladen werden → Versuchen Sie es erneut."
+      },
+      "issues": {
+        "no-title": "Kein Titel für Shares → Ergänzen Sie ein og:title-Tag.",
+        "no-description": "Keine Beschreibung für Shares → Ergänzen Sie ein og:description-Tag.",
+        "no-image": "Kein Vorschaubild → Ergänzen Sie ein og:image mit mindestens 1200×630 Pixeln.",
+        "image-unusable": "Das Vorschaubild lässt sich nicht laden → Verweisen Sie og:image auf eine öffentliche Bilddatei.",
+        "image-not-https": "Das Vorschaubild nutzt http → Liefern Sie es über https aus.",
+        "image-too-large": "Das Vorschaubild ist größer als 8 MB → Verwenden Sie eine kleinere Datei.",
+        "title-long": "Der Titel ist lang und wird abgeschnitten → Halten Sie ihn unter 70 Zeichen.",
+        "description-short": "Die Beschreibung ist sehr kurz → Schreiben Sie ein bis zwei vollständige Sätze.",
+        "description-long": "Die Beschreibung ist lang und wird abgeschnitten → Halten Sie sie unter 200 Zeichen.",
+        "no-twitter-card": "Kein X-Kartentyp → Ergänzen Sie ein twitter:card-Tag.",
+        "no-image-size": "Die Bildgröße ist nicht angegeben → Ergänzen Sie og:image:width und og:image:height, damit das Bild beim ersten Teilen erscheint."
+      }
+    },
     "aiVisibility": {
       "title": "KI-Sichtbarkeit",
       "subtitle": "Wir stellen Claude mit Websuche die Fragen Ihrer Kunden und messen, ob die Antwort Ihre Website nennt und als Quelle angibt.",
