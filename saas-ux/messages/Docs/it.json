@@ -370,6 +370,18 @@
           "note": "Annulla rimuove l'interruttore. Non fa nulla finché «Scoraggia i motori di ricerca» è attivo (vedi Visibilità nei motori di ricerca); se robots.txt è un file reale sul tuo server, aggiungi tu la riga: il risultato te lo dice."
         },
         {
+          "heading": "Autore e date",
+          "paragraphs": [
+            "Motori di ricerca e sistemi di IA valutano chi ha scritto una pagina e quanto è aggiornata. Molti temi WordPress non stampano né l'uno né l'altro nell'intestazione, così un buon articolo può sembrare anonimo e senza data."
+          ],
+          "list": [
+            "**Autore**: gli articoli ricevono un tag autore con il nome pubblico dell'autore. Un nome utente o un indirizzo email non viene mai pubblicato: quegli articoli restano senza tag finché non dai all'autore un nome visualizzato in Utenti → Profilo.",
+            "**Date**: articoli e pagine indicano quando sono stati pubblicati e modificati l'ultima volta, prese da WordPress.",
+            "**Nulla viene sostituito**: i tag di WordPress, del tema o di un plugin SEO restano. Con un plugin SEO attivo, la correzione è lasciata a quel plugin."
+          ],
+          "note": "Indicare la data non rende più nuovo un contenuto vecchio: se il rilievo segnala contenuti non aggiornati, aggiorna le pagine. Annulla disattiva i tag. Controllato dopo sulle pagine che non li avevano; una cache delle pagine può servire la vecchia pagina per un po'."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -448,7 +460,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine"
               ],
               [
                 "Sicurezza",

@@ -110,6 +110,7 @@ test('GEO rules: AI search access, training choice, llms.txt, schema, freshness'
 
   const stale = byId(crawl({ checkedAt: '2027-06-01T00:00:00.000Z' }));
   assert.equal(stale.get('geo-content-freshness')!.status, 'warn');
+  assert.equal(stale.get('geo-content-freshness')!.fix, undefined, 'dates already there: old content is not fixed by stating its date');
 
   const custom = toCrawlPage(parseSeoPage('<html><head><script type="application/ld+json">{"@type":"TattooParlor","name":"Ink","telephone":"+49 30 1"}</script></head><body></body></html>', 'https://example.com/'), true, true);
   assert.equal(byId(crawl({ pages: [custom] })).get('geo-organization-schema')!.status, 'pass', 'any type with business details counts');

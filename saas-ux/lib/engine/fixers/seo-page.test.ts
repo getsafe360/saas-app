@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { canonicalFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { articleSignalsFixer, canonicalFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -142,4 +142,24 @@ test('sitemap: planned for either finding, left to an SEO plugin, verified by th
   assert.equal(ok.success, true);
   assert.equal((await sitemapFixer.verify(ctx(site('', 'Sitemap: https://a.de/wp-sitemap.xml')))).success, false);
   assert.equal((await sitemapFixer.verify(ctx(site('<urlset></urlset>', 'User-agent: *')))).success, false);
+});
+
+test('article signals: planned from the crawl, left to an SEO plugin, stale content gets no fix, verified per page', async () => {
+  const page = (url: string, extra: Record<string, unknown>) => ({ url, hasAuthor: false, modifiedAt: null, schema: { articles: [] }, ...extra });
+  const crawl = { pages: [page('https://a.de/post/', { schema: { articles: [{}] } }), page('https://a.de/', { modifiedAt: '2026-01-01' })] } as never;
+  assert.equal(articleSignalsFixer.plan([{ id: 'seo-h1-missing' }], { crawl }), null);
+  assert.equal(articleSignalsFixer.plan([{ id: 'geo-author-signals' }], { crawl, seo: { seoPlugin: 'yoast' } as never }), null);
+  assert.equal(articleSignalsFixer.plan([{ id: 'geo-author-signals' }]), null);
+  const plan = articleSignalsFixer.plan([{ id: 'geo-author-signals' }, { id: 'geo-content-freshness' }], { crawl })!;
+  assert.deepEqual(plan.payload, { enabled: true, sample: [{ url: 'https://a.de/post/', kind: 'author' }, { url: 'https://a.de/post/', kind: 'dates' }] });
+  assert.deepEqual(plan.requiredCapabilities, ['articleSignals']);
+  assert.deepEqual(articleSignalsFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_article_signals', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-article-signals'));
+
+  const good = '<meta name="author" content="Ana Ruiz"><meta property="article:modified_time" content="2026-05-01T10:00:00+00:00">';
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  assert.equal((await articleSignalsFixer.verify(ctx(html(good) as never))).success, true);
+  const noAuthor = await articleSignalsFixer.verify(ctx(html('<meta property="article:modified_time" content="2026-05-01T10:00:00+00:00">') as never));
+  assert.equal(noAuthor.success, false);
+  assert.equal((await articleSignalsFixer.verify(ctx(html('<title>A</title>') as never))).success, false);
 });

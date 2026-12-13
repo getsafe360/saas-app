@@ -370,6 +370,18 @@
           "note": "Undo removes the switch. It does nothing while “Discourage search engines” is on (see Search visibility), and if robots.txt is a real file on your server you add the line there yourself: the result says so."
         },
         {
+          "heading": "Author and dates",
+          "paragraphs": [
+            "Search and AI engines weigh who wrote a page and how current it is. Many WordPress themes print neither in the page head, so a good article can look anonymous and undated."
+          ],
+          "list": [
+            "**Author**: posts get an author tag from the author's public name. A login name or an email address is never published: such posts stay without one until you give the author a display name under Users → Profile.",
+            "**Dates**: posts and pages state when they were published and when they were last changed, taken from WordPress.",
+            "**Nothing is replaced**: tags from WordPress, your theme or an SEO plugin stay. With an SEO plugin active, the fix is left to that plugin."
+          ],
+          "note": "Stating the date does not make old content newer: if the finding says the content is stale, update the pages. Undo switches the tags off. Checked afterwards on the pages that lacked them; a page cache can serve the old page for a while."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -448,7 +460,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages"
               ],
               [
                 "Security",

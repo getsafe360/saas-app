@@ -370,6 +370,18 @@
           "note": "Desfazer remove o interruptor. Não faz nada enquanto «Desencorajar os mecanismos de busca» estiver ativo (veja Visibilidade nos buscadores), e se o robots.txt for um ficheiro real no seu servidor, acrescente você a linha: o resultado avisa."
         },
         {
+          "heading": "Autor e datas",
+          "paragraphs": [
+            "Os motores de busca e os sistemas de IA avaliam quem escreveu uma página e quão atual ela é. Muitos temas do WordPress não imprimem nenhum dos dois no cabeçalho, por isso um bom artigo pode parecer anónimo e sem data."
+          ],
+          "list": [
+            "**Autor**: os artigos recebem uma etiqueta de autor com o nome público do autor. Um nome de utilizador ou um endereço de email nunca é publicado: esses artigos ficam sem etiqueta até dar ao autor um nome de exibição em Utilizadores → Perfil.",
+            "**Datas**: os artigos e páginas indicam quando foram publicados e alterados pela última vez, a partir do WordPress.",
+            "**Nada é substituído**: as etiquetas do WordPress, do seu tema ou de um plugin de SEO ficam. Com um plugin de SEO ativo, a correção fica a cargo desse plugin."
+          ],
+          "note": "Indicar a data não torna mais recente um conteúdo antigo: se o achado diz que o conteúdo está desatualizado, atualize as páginas. Desfazer desativa as etiquetas. Verificado depois nas páginas que não as tinham; um cache de páginas pode servir a página antiga durante algum tempo."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -448,7 +460,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas"
               ],
               [
                 "Segurança",

@@ -85,6 +85,8 @@
         "seo-social-tags": "Links zur Website in sozialen Netzwerken und Messengern zeigen jetzt Titel, Beschreibung und Bild der jeweiligen Seite.",
         "seo-page-schema": "Beiträge, Seiten und Produkte veröffentlichen jetzt strukturierte Daten, damit Suchmaschinen und KI-Antwortmaschinen erkennen, worum es auf jeder Seite geht.",
         "seo-og-missing": "Links zur Website in sozialen Netzwerken und Messengern zeigen jetzt Titel, Beschreibung und Bild der jeweiligen Seite.",
+        "geo-author-signals": "Beiträge nennen jetzt ihren Autor, und jeder Beitrag und jede Seite gibt an, wann sie veröffentlicht und zuletzt geändert wurde, sodass Such- und KI-Systeme einschätzen können, wer sie geschrieben hat und wie aktuell sie ist.",
+        "geo-content-freshness": "Beiträge nennen jetzt ihren Autor, und jeder Beitrag und jede Seite gibt an, wann sie veröffentlicht und zuletzt geändert wurde, sodass Such- und KI-Systeme einschätzen können, wer sie geschrieben hat und wie aktuell sie ist.",
         "seo-xml-sitemap": "Die WordPress-Sitemap bleibt aktiv und die robots.txt nennt sie, sodass Crawler jede Seite finden, ohne zu raten.",
         "seo-sitemap-in-robots": "Die WordPress-Sitemap bleibt aktiv und die robots.txt nennt sie, sodass Crawler jede Seite finden, ohne zu raten.",
         "seo-page-canonicals": "Jede Seite nennt jetzt ihre eigene Adresse als bevorzugte, sodass Suchmaschinen sie nur einmal zählen, egal wie sie aufgerufen wird.",

@@ -370,6 +370,18 @@
           "note": "Annuler retire l'interrupteur. Rien ne se passe tant que « Demander aux moteurs de recherche de ne pas indexer » est actif (voir Visibilité dans les moteurs de recherche) ; si robots.txt est un vrai fichier sur votre serveur, ajoutez la ligne vous-même : le résultat vous le dit."
         },
         {
+          "heading": "Auteur et dates",
+          "paragraphs": [
+            "Les moteurs de recherche et les IA évaluent qui a écrit une page et son actualité. Beaucoup de thèmes WordPress n'impriment ni l'un ni l'autre dans l'en-tête, si bien qu'un bon article peut paraître anonyme et sans date."
+          ],
+          "list": [
+            "**Auteur** : les articles reçoivent une balise d'auteur avec le nom public de l'auteur. Un identifiant de connexion ou une adresse e-mail n'est jamais publié : ces articles restent sans balise tant que vous n'avez pas donné à l'auteur un nom affiché sous Utilisateurs → Profil.",
+            "**Dates** : les articles et pages indiquent quand ils ont été publiés et modifiés pour la dernière fois, d'après WordPress.",
+            "**Rien n'est remplacé** : les balises de WordPress, de votre thème ou d'une extension SEO restent. Si une extension SEO est active, la correction lui est laissée."
+          ],
+          "note": "Indiquer la date ne rajeunit pas un contenu ancien : si le constat signale un contenu périmé, mettez les pages à jour. Annuler désactive les balises. Vérifié ensuite sur les pages qui n'en avaient pas ; un cache de pages peut servir l'ancienne page pendant un moment."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -448,7 +460,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages"
               ],
               [
                 "Sécurité",

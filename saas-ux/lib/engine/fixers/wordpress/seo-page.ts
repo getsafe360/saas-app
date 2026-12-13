@@ -22,6 +22,7 @@ export const SINGLE_H1_FIXER_ID = 'seo-single-h1';
 export const PAGE_SCHEMA_FIXER_ID = 'seo-page-schema';
 export const CANONICAL_FIXER_ID = 'seo-canonical';
 export const SITEMAP_FIXER_ID = 'seo-sitemap';
+export const ARTICLE_SIGNALS_FIXER_ID = 'seo-article-signals';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -30,6 +31,7 @@ export const PAGE_SCHEMA_FINDINGS = new Set(['seo-page-schema']);
 export const CANONICAL_FINDINGS = new Set(['seo-page-canonicals', 'seo-canonical-missing']);
 /** No sitemap found, or one that robots.txt does not name. */
 export const SITEMAP_FINDINGS = new Set(['seo-xml-sitemap', 'seo-sitemap-in-robots']);
+export const ARTICLE_SIGNAL_FINDINGS = new Set(['geo-author-signals', 'geo-content-freshness']);
 export const MULTIPLE_H1_FINDINGS = new Set(['seo-h1-multiple']);
 
 async function homePage(context: FixerVerifyContext): Promise<string> {
@@ -355,6 +357,85 @@ export const sitemapFixer: ConnectorFixer = {
       checks.push({ name: 'sitemap', ok, detail: ok ? `The sitemap answers at ${target}.` : `${target} answered ${response.status} without a sitemap. A cache may still serve the old answer.` });
     } catch (error) {
       checks.push(failed('sitemap', error, 'Could not reach the sitemap.'));
+    }
+    return verificationResult(checks);
+  },
+};
+
+/**
+ * Author and dates in the head of posts and pages (connector 1.23): a `author` meta tag
+ * from the author's public name (never a login name or an address), and the published and
+ * last-changed times. Search and AI engines read them to judge who wrote a page and how
+ * current it is. Tags already there stay; with an SEO plugin the finding stays guided.
+ */
+export const articleSignalsFixer: ConnectorFixer = {
+  id: ARTICLE_SIGNALS_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => ARTICLE_SIGNAL_FINDINGS.has(finding.id))) return null;
+    if (context?.seo?.seoPlugin) return null;
+    const pages = context?.crawl?.pages ?? [];
+    const authors = pages.filter((page) => page.schema.articles.length > 0 && !page.hasAuthor).map((page) => ({ url: page.url, kind: 'author' }));
+    const dates = pages.filter((page) => !page.modifiedAt).map((page) => ({ url: page.url, kind: 'dates' }));
+    const sample = [...authors.slice(0, SAMPLE_PAGES), ...dates.slice(0, SAMPLE_PAGES)];
+    if (sample.length === 0) return null;
+    return {
+      type: 'set_article_signals',
+      title: 'State the author and dates on posts and pages',
+      description:
+        "Posts get an author tag from the author's public name (a login name or email address is never published, so those posts stay without one), and posts and pages get the time they were published and last changed. Tags already there are kept. This states what is true; it does not make old content newer. Undo switches it off.",
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['articleSignals'],
+      verification: {
+        kind: 'api',
+        expectation: 'Pages that lacked an author or dates now state them.',
+        assertions: ['meta author', 'article:modified_time'],
+      },
+      payload: { enabled: true, sample },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_article_signals', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const raw = Array.isArray(context.action.payload.sample) ? (context.action.payload.sample as unknown[]) : [];
+    const sample = raw.filter((item): item is { url: string; kind: string } => Boolean(item) && typeof (item as { url?: unknown }).url === 'string');
+    if (sample.length === 0) return verificationResult([{ name: 'article:sample', ok: false, detail: 'No page was named to check.' }]);
+    const siteHost = new URL(context.siteUrl).host;
+    const checks: VerificationCheck[] = [];
+    for (const { url: address, kind } of sample) {
+      try {
+        const url = new URL(address);
+        if (url.host !== siteHost) {
+          checks.push({ name: `article:${address}`, ok: false, detail: 'That page is not part of this site.' });
+          continue;
+        }
+        url.searchParams.set('gs360_verify', String(Date.now()));
+        const response = await (context.fetchImpl ?? fetch)(url.toString(), {
+          redirect: 'follow',
+          cache: 'no-store',
+          headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+        const page = parseSeoPage(await response.text(), address);
+        const ok = kind === 'author' ? page.hasAuthor : Boolean(page.modifiedAt);
+        checks.push({
+          name: `article:${kind}:${url.pathname}`,
+          ok,
+          detail: ok
+            ? kind === 'author' ? `${url.pathname} names its author.` : `${url.pathname} states when it was changed.`
+            : kind === 'author'
+              ? `${url.pathname} still names no author. Its author may only have a login name: give them a display name under Users → Profile. A page cache may also serve the old page.`
+              : `${url.pathname} still states no date. A page cache may serve the old page.`,
+        });
+      } catch (error) {
+        checks.push(failed(`article:${address}`, error, 'Could not reach the page.'));
+      }
     }
     return verificationResult(checks);
   },

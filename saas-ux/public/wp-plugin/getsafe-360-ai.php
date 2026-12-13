@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.22.0
+ * Version: 1.23.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.22.0';
+  const VERSION = '1.23.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1895,6 +1895,8 @@ class GetSafe360_AI {
   const CANONICAL_OPTION = 'getsafe360_canonical';
   /** XML sitemap (1.22): on/off. Keeps WordPress's own sitemap switched on and named in robots.txt. */
   const SITEMAP_OPTION = 'getsafe360_sitemap';
+  /** Article signals (1.23): on/off. Posts and pages state their author and dates in the head when it does not. */
+  const ARTICLE_SIGNALS_OPTION = 'getsafe360_article_signals';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -1912,7 +1914,7 @@ class GetSafe360_AI {
   }
 
   public function start_head_buffer() {
-    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION)) || !$this->is_front_html_request()) return;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION)) || !$this->is_front_html_request()) return;
     $this->head_buffer_level = ob_get_level();
     ob_start();
   }
@@ -1924,6 +1926,8 @@ class GetSafe360_AI {
     $this->head_buffer_level = null;
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head output of WordPress and other plugins, unchanged.
     echo $head;
+    $signals = get_option(self::ARTICLE_SIGNALS_OPTION) ? $this->missing_article_signals((string) $head) : '';
+    if ($signals) echo "<!-- GetSafe 360 AI: author and dates -->\n" . $signals; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr().
     $canonical = get_option(self::CANONICAL_OPTION) ? $this->missing_canonical((string) $head) : '';
     if ($canonical) echo "<!-- GetSafe 360 AI: canonical -->\n" . $canonical; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_url().
     $missing = get_option(self::SOCIAL_TAGS_OPTION) ? $this->missing_social_tags((string) $head) : '';
@@ -2086,6 +2090,52 @@ class GetSafe360_AI {
     if (preg_match('/<link\b[^>]*rel\s*=\s*["\']canonical["\']/i', $head)) return '';
     $url = $this->canonical_address();
     return $url ? '<link rel="canonical" href="' . esc_url($url) . "\" />\n" : '';
+  }
+
+  /** The author's public name for a post, or null when only a login name or an address is available (those are never published). */
+  private function public_author_name($post) {
+    $user = get_userdata((int) $post->post_author);
+    if (!$user) return null;
+    $name = trim(wp_strip_all_tags((string) $user->display_name));
+    if ($name === '' || strcasecmp($name, (string) $user->user_login) === 0 || strcasecmp($name, (string) $user->user_nicename) === 0 || strpos($name, '@') !== false) return null;
+    return $name;
+  }
+
+  /** The author and date tags a post or page lacks. Tags WordPress, the theme or another plugin printed stay. */
+  private function missing_article_signals($head) {
+    if (!is_singular(['post', 'page'])) return '';
+    $post = get_post(get_queried_object_id());
+    if (!$post || $post->post_status !== 'publish' || $post->post_password) return '';
+    $tags = [];
+    if ($post->post_type === 'post' && $this->head_meta($head, 'author') === null) {
+      $author = $this->public_author_name($post);
+      if ($author) $tags[] = '<meta name="author" content="' . esc_attr($author) . '">';
+    }
+    if ($this->head_meta($head, 'article:published_time') === null) $tags[] = '<meta property="article:published_time" content="' . esc_attr(get_the_date('c', $post)) . '">';
+    if ($this->head_meta($head, 'article:modified_time') === null) $tags[] = '<meta property="article:modified_time" content="' . esc_attr(get_the_modified_date('c', $post)) . '">';
+    return $tags ? implode("\n", $tags) . "\n" : '';
+  }
+
+  private function apply_article_signals_action($action_id, $payload) {
+    $type = 'set_article_signals';
+    $previous = (bool) get_option(self::ARTICLE_SIGNALS_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether author and date tags should be on. Nothing was changed.', ['articleSignals' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled && $this->seo_plugin()) {
+      return $this->action_result($action_id, $type, 'failed', 'An SEO plugin writes the author and date tags on this site. Nothing was changed.', ['articleSignals' => $previous]);
+    }
+    if ($enabled) {
+      update_option(self::ARTICLE_SIGNALS_OPTION, 1, true);
+    } else {
+      delete_option(self::ARTICLE_SIGNALS_OPTION);
+    }
+    $message = $enabled
+      ? 'Posts now state their author (by public name only) and pages and posts state when they were published and last changed, wherever those tags were missing.'
+      : 'Author and date tags from the connector are off.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['articleSignals' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
   private function apply_canonical_action($action_id, $payload) {
@@ -3118,6 +3168,7 @@ class GetSafe360_AI {
       'pageSchema'     => (bool) get_option(self::PAGE_SCHEMA_OPTION),
       'canonical'      => (bool) get_option(self::CANONICAL_OPTION),
       'sitemap'        => (bool) get_option(self::SITEMAP_OPTION),
+      'articleSignals' => (bool) get_option(self::ARTICLE_SIGNALS_OPTION),
       'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
@@ -3418,6 +3469,7 @@ class GetSafe360_AI {
     'set_social_tags'      => 'apply_social_tags_action',
     'set_canonical'        => 'apply_canonical_action',
     'set_sitemap'          => 'apply_sitemap_action',
+    'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
     'set_image_alt'        => 'apply_image_alt_action',
@@ -3793,6 +3845,7 @@ class GetSafe360_AI {
         'socialTags'           => true,
         'canonical'            => true,
         'sitemap'              => true,
+        'articleSignals'       => true,
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,
