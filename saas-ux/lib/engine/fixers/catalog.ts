@@ -24,6 +24,8 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   // Connector 1.13
   'seo-social-tags',
   'seo-single-h1',
+  // Connector 1.15
+  'seo-page-schema',
 ]);
 
 /**

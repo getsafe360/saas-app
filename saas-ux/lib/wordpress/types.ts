@@ -123,6 +123,7 @@ export type WordPressActionType =
   | 'set_schema'
   | 'set_seo_meta'
   | 'set_social_tags'
+  | 'set_page_schema'
   | 'set_heading_fix'
   | 'flush_cache'
   | 'verify_render';
@@ -216,6 +217,11 @@ export interface WordPressAiCrawlerRulesPayload {
 }
 
 /** Connector 1.12: home-page schema; an empty `types` list removes it. */
+/** Connector 1.15: posts, pages and products carry the schema.org markup they lack, built per page. */
+export interface WordPressPageSchemaPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.13: every page gets the Open Graph / Twitter tags it lacks, from its own data. */
 export interface WordPressSocialTagsPayload {
   enabled: boolean;
@@ -268,6 +274,10 @@ export interface WordPressSeoEnvironment {
   shareImage?: boolean;
   /** Public site data the share card is drawn from (1.15). */
   brand?: { name: string; tagline: string; logo: string | null };
+  /** Page schema from the connector is on (1.15). */
+  pageSchema?: boolean;
+  /** WooCommerce is active, so products get Product markup (1.15). */
+  woocommerce?: boolean;
   headingFix?: boolean;
 }
 
@@ -281,6 +291,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_ai_crawler_rules'; payload: WordPressAiCrawlerRulesPayload }
   | { id: string; type: 'set_schema'; payload: WordPressSchemaPayload }
   | { id: string; type: 'set_social_tags'; payload: WordPressSocialTagsPayload }
+  | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_heading_fix'; payload: WordPressHeadingFixPayload }
   | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload };
 

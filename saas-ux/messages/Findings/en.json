@@ -588,6 +588,13 @@
       "incomplete": "{count} of {total} pages lack an Open Graph title or image, so shared links show without a proper preview.",
       "ok": "All {total} pages have an Open Graph title and image."
     },
+    "seo-page-schema": {
+      "title": "Structured data on inner pages",
+      "recommendation": "Add schema.org markup to every post, page and product so search and AI answer engines can read what each page is.",
+      "missing": "{count, plural, one {# of {total} pages publishes} other {# of {total} pages publish}} no structured data.",
+      "ok": "All {total} crawled inner pages publish structured data.",
+      "homeOnly": "Only the home page was crawled."
+    },
     "seo-hreflang": {
       "title": "Language versions (hreflang)",
       "recommendation": "Link every language version with hreflang, including an x-default for visitors in other languages.",

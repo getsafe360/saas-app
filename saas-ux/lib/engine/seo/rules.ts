@@ -308,6 +308,22 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     },
   },
   {
+    id: 'seo-page-schema',
+    category: 'seo',
+    severity: 'medium',
+    source: 'external-probe',
+    fix: { fixerId: 'seo-page-schema', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['pageSchema'] },
+    evaluate: ({ pages }) => {
+      // The home page has its own Organization / WebSite markup (geo-*-schema); this is about every other page.
+      const inner = pages.filter((page) => !page.isHome);
+      if (inner.length === 0) return pages.length === 0 ? unknown(NO_PAGES) : { status: 'not-applicable', message: 'homeOnly' };
+      const without = inner.filter((page) => page.schema.types.length === 0);
+      return without.length > 0
+        ? { status: 'warn', message: 'missing', values: { count: without.length, total: inner.length }, observed: listPaths(without) }
+        : { status: 'pass', message: 'ok', values: { total: inner.length } };
+    },
+  },
+  {
     id: 'seo-social-tags',
     category: 'seo',
     severity: 'low',

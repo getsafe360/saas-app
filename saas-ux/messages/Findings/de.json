@@ -588,6 +588,13 @@
       "incomplete": "{count} von {total} Seiten fehlt ein Open-Graph-Titel oder -Bild, daher erscheinen geteilte Links ohne passende Vorschau.",
       "ok": "Alle {total} Seiten haben einen Open-Graph-Titel und ein Bild."
     },
+    "seo-page-schema": {
+      "title": "Strukturierte Daten auf Unterseiten",
+      "recommendation": "Ergänzen Sie schema.org-Markup für jeden Beitrag, jede Seite und jedes Produkt, damit Suchmaschinen und KI-Antwortmaschinen erkennen, worum es auf der Seite geht.",
+      "missing": "{count, plural, one {# von {total} Seiten veröffentlicht} other {# von {total} Seiten veröffentlichen}} keine strukturierten Daten.",
+      "ok": "Alle {total} geprüften Unterseiten veröffentlichen strukturierte Daten.",
+      "homeOnly": "Es wurde nur die Startseite geprüft."
+    },
     "seo-hreflang": {
       "title": "Sprachversionen (hreflang)",
       "recommendation": "Verknüpfen Sie jede Sprachversion per hreflang, einschließlich x-default für Besucher in anderen Sprachen.",

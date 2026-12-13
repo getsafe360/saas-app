@@ -169,6 +169,7 @@
       { "rule": "geo-llms-txt", "scope": "crawl", "fixerId": "geo-llms-txt", "automation": "auto" },
       { "rule": "geo-organization-schema", "scope": "crawl", "fixerId": "geo-site-schema", "automation": "auto" },
       { "rule": "geo-website-schema", "scope": "crawl", "fixerId": "geo-site-schema", "automation": "auto" },
+      { "rule": "seo-page-schema", "scope": "crawl", "fixerId": "seo-page-schema", "automation": "auto" },
       { "rule": "wp-xmlrpc", "scope": "connector", "fixerId": "wordpress-disable-xmlrpc", "automation": "auto" },
       { "rule": "wp-user-enumeration", "scope": "connector", "fixerId": "wordpress-block-user-enumeration", "automation": "auto" },
       { "rule": "sec-hsts", "scope": "headers", "fixerId": "security-headers", "automation": "auto" },

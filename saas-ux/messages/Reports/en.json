@@ -83,6 +83,7 @@
         "geo-organization-schema": "Search and AI engines now know who runs the site: name, logo and profiles, which they show in results.",
         "geo-website-schema": "Search engines now recognise the site's name and its search, which helps them present it correctly.",
         "seo-social-tags": "Links to the site shared on social media and in messaging apps now show the page's own title, description and image.",
+        "seo-page-schema": "Posts, pages and products now publish structured data, so search engines and AI answer engines can read what each page is.",
         "seo-og-missing": "Links to the site shared on social media and in messaging apps now show the page's own title, description and image.",
         "seo-h1-multiple": "Each page now states its main topic in a single H1, a clearer signal for search engines; the headings look the same."
       },

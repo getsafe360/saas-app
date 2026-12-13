@@ -133,6 +133,7 @@ async function recordAppliedFix(params: {
 const FIXER_BY_ACTION: Record<string, string> = {
   set_social_tags: 'seo-social-tags',
   set_heading_fix: 'seo-single-h1',
+  set_page_schema: 'seo-page-schema',
 };
 
 async function recordConnectorRun(siteId: string, fixPlan: FixPlan, verified: boolean) {
