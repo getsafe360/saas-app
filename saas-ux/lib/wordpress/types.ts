@@ -124,6 +124,7 @@ export type WordPressActionType =
   | 'set_seo_meta'
   | 'set_social_tags'
   | 'set_canonical'
+  | 'set_sitemap'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -242,6 +243,11 @@ export interface WordPressCanonicalPayload {
   enabled: boolean;
 }
 
+/** Connector 1.22: WordPress's own sitemap is kept on and named in robots.txt. */
+export interface WordPressSitemapPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.13: later H1s on a page are shown as H2s; `css` is the theme's H1 rules rewritten for them. */
 export interface WordPressHeadingFixPayload {
   enabled: boolean;
@@ -330,6 +336,8 @@ export interface WordPressSeoEnvironment {
   pageSchema?: boolean;
   /** Canonical tags from the connector are on (1.21). */
   canonical?: boolean;
+  /** The connector keeps the XML sitemap on and named in robots.txt (1.22). */
+  sitemap?: boolean;
   /** WooCommerce is active, so products get Product markup (1.15). */
   woocommerce?: boolean;
   headingFix?: boolean;
@@ -346,6 +354,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_schema'; payload: WordPressSchemaPayload }
   | { id: string; type: 'set_social_tags'; payload: WordPressSocialTagsPayload }
   | { id: string; type: 'set_canonical'; payload: WordPressCanonicalPayload }
+  | { id: string; type: 'set_sitemap'; payload: WordPressSitemapPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }

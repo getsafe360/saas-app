@@ -358,6 +358,18 @@
           "note": "Annulla disattiva i tag. I risultati di ricerca e le pagine di errore non ne ricevono mai. Un'unica impostazione copre tutto il sito, qualunque sia il numero di pagine."
         },
         {
+          "heading": "Sitemap XML",
+          "paragraphs": [
+            "Una sitemap elenca le pagine che vuoi far trovare ai motori di ricerca, e robots.txt dice ai crawler dove si trova. WordPress ne pubblica una propria in `/wp-sitemap.xml`, ma un plugin o un tema può disattivarla, e allora i crawler devono indovinare."
+          ],
+          "list": [
+            "**Resta attiva**: il plugin riattiva la sitemap di WordPress e aggiunge la riga `Sitemap:` a robots.txt se non c'è.",
+            "**Niente con un plugin SEO**: Yoast, Rank Math, All in One SEO e SEOPress pubblicano la propria sitemap, quindi nulla cambia e il rilievo resta un compito per quel plugin.",
+            "**Controllato dopo**: sitemap e robots.txt vengono richiesti di nuovo. Una cache delle pagine può servire i vecchi file per un po'."
+          ],
+          "note": "Annulla rimuove l'interruttore. Non fa nulla finché «Scoraggia i motori di ricerca» è attivo (vedi Visibilità nei motori di ricerca); se robots.txt è un file reale sul tuo server, aggiungi tu la riga: il risultato te lo dice."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -436,7 +448,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt"
               ],
               [
                 "Sicurezza",

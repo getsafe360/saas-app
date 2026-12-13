@@ -21,12 +21,15 @@ export const SOCIAL_TAGS_FIXER_ID = 'seo-social-tags';
 export const SINGLE_H1_FIXER_ID = 'seo-single-h1';
 export const PAGE_SCHEMA_FIXER_ID = 'seo-page-schema';
 export const CANONICAL_FIXER_ID = 'seo-canonical';
+export const SITEMAP_FIXER_ID = 'seo-sitemap';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
 export const PAGE_SCHEMA_FINDINGS = new Set(['seo-page-schema']);
 /** The crawl's finding (several pages) and the page scan's (one page). */
 export const CANONICAL_FINDINGS = new Set(['seo-page-canonicals', 'seo-canonical-missing']);
+/** No sitemap found, or one that robots.txt does not name. */
+export const SITEMAP_FINDINGS = new Set(['seo-xml-sitemap', 'seo-sitemap-in-robots']);
 export const MULTIPLE_H1_FINDINGS = new Set(['seo-h1-multiple']);
 
 async function homePage(context: FixerVerifyContext): Promise<string> {
@@ -279,6 +282,79 @@ export const canonicalFixer: ConnectorFixer = {
       } catch (error) {
         checks.push(failed(`canonical:${raw}`, error, 'Could not reach the page.'));
       }
+    }
+    return verificationResult(checks);
+  },
+};
+
+/**
+ * WordPress's own XML sitemap, kept on and named in robots.txt (connector 1.22). WordPress
+ * publishes one at /wp-sitemap.xml unless a plugin or theme switches it off, and adds the
+ * robots.txt line itself while it is on. With an SEO plugin active the plugin owns the
+ * sitemap, so the finding stays guided.
+ */
+export const sitemapFixer: ConnectorFixer = {
+  id: SITEMAP_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => SITEMAP_FINDINGS.has(finding.id))) return null;
+    if (context?.seo?.seoPlugin) return null;
+    const file = context?.seo?.robotsFile === true;
+    return {
+      type: 'set_sitemap',
+      title: 'Keep the XML sitemap on and name it in robots.txt',
+      description:
+        "WordPress's own sitemap (/wp-sitemap.xml) is switched on even if a plugin or theme turned it off, and robots.txt names it so crawlers find it. Undo removes the switch." +
+        (file ? ' A robots.txt file exists on the server: add the Sitemap line to it yourself.' : ''),
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['sitemap'],
+      verification: {
+        kind: 'api',
+        expectation: 'The sitemap answers and robots.txt names it.',
+        assertions: ['wp-sitemap.xml', 'Sitemap:'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_sitemap', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const fetchImpl = context.fetchImpl ?? fetch;
+    const get = async (path: string) => {
+      const url = new URL(path, context.siteUrl);
+      url.searchParams.set('gs360_verify', String(Date.now()));
+      return fetchImpl(url.toString(), { redirect: 'follow', cache: 'no-store', headers: { Accept: '*/*', 'User-Agent': USER_AGENT } });
+    };
+    const checks: VerificationCheck[] = [];
+    // robots.txt first: the sitemap address it names is the one to check (plain permalinks use ?sitemap=index).
+    let named: string | null = null;
+    try {
+      const response = await get('/robots.txt');
+      const text = response.ok ? await response.text() : '';
+      named = text.match(/^\s*sitemap\s*:\s*(\S+)/im)?.[1] ?? null;
+      checks.push({ name: 'robots.txt', ok: Boolean(named), detail: named ? 'robots.txt names the sitemap.' : 'robots.txt does not name the sitemap yet. A cache may still serve the old file, or a robots.txt file on the server needs the line added by hand.' });
+    } catch (error) {
+      checks.push(failed('robots.txt', error, 'Could not read robots.txt.'));
+    }
+    try {
+      // Only an address on this site is fetched: robots.txt is another party's text.
+      let target = '/wp-sitemap.xml';
+      if (named) {
+        const url = new URL(named, context.siteUrl);
+        if (url.host === new URL(context.siteUrl).host) target = url.pathname + url.search;
+      }
+      const response = await get(target);
+      const body = response.ok ? await response.text() : '';
+      const ok = /<(sitemapindex|urlset)\b/i.test(body);
+      checks.push({ name: 'sitemap', ok, detail: ok ? `The sitemap answers at ${target}.` : `${target} answered ${response.status} without a sitemap. A cache may still serve the old answer.` });
+    } catch (error) {
+      checks.push(failed('sitemap', error, 'Could not reach the sitemap.'));
     }
     return verificationResult(checks);
   },

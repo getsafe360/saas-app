@@ -358,6 +358,18 @@
           "note": "Desfazer desativa as etiquetas. Os resultados de pesquisa e as páginas de erro nunca a recebem. Uma única configuração cobre todo o site, seja qual for o número de páginas."
         },
         {
+          "heading": "Mapa do site XML",
+          "paragraphs": [
+            "Um mapa do site lista as páginas que quer que os motores de busca encontrem, e o robots.txt diz aos rastreadores onde ele está. O WordPress publica o seu em `/wp-sitemap.xml`, mas um plugin ou tema pode desativá-lo, e então os rastreadores têm de adivinhar."
+          ],
+          "list": [
+            "**Mantido ativo**: o plugin volta a ativar o mapa do site do WordPress e acrescenta a linha `Sitemap:` ao robots.txt se não houver nenhuma.",
+            "**Sem mexer com um plugin de SEO**: Yoast, Rank Math, All in One SEO e SEOPress publicam o seu próprio mapa, por isso nada muda e o achado continua a ser uma tarefa para esse plugin.",
+            "**Verificado depois**: o mapa do site e o robots.txt são pedidos de novo. Um cache de páginas pode servir os ficheiros antigos durante algum tempo."
+          ],
+          "note": "Desfazer remove o interruptor. Não faz nada enquanto «Desencorajar os mecanismos de busca» estiver ativo (veja Visibilidade nos buscadores), e se o robots.txt for um ficheiro real no seu servidor, acrescente você a linha: o resultado avisa."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -436,7 +448,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt"
               ],
               [
                 "Segurança",

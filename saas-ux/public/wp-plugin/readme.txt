@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.21.0
+Stable tag: 1.22.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.22.0 =
+* XML sitemap: when a plugin or theme has switched off WordPress's own sitemap, or robots.txt does not name it, the dashboard can keep the sitemap on and add the Sitemap line to robots.txt. It does nothing while an SEO plugin manages the sitemap or while search engines are discouraged. Undo removes the switch.
+
 = 1.21.0 =
 * Canonical tags: pages without a canonical tag (home page, archives, categories, authors, later pages of a list) get one that points to themselves, so search engines count each page once. Tags from WordPress, your theme or an SEO plugin are never replaced. Undo switches it off.
 
@@ -171,6 +174,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.22.0 =
+Optional fix that keeps the XML sitemap on and named in robots.txt.
 
 = 1.21.0 =
 Optional canonical tags for pages that have none.
