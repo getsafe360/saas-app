@@ -42,6 +42,7 @@ $WP eval-file "$HERE/sitemap-test.php"
 $WP eval-file "$HERE/article-signals-test.php"
 $WP eval-file "$HERE/h1-fallback-test.php"
 $WP eval-file "$HERE/schema-repair-test.php"
+$WP eval-file "$HERE/page-language-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 
 # The flaw lab needs the site to load itself over HTTP: serve it locally.

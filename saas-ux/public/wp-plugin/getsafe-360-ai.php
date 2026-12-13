@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.26.0
+ * Version: 1.27.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.26.0';
+  const VERSION = '1.27.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -82,6 +82,7 @@ class GetSafe360_AI {
     add_action('template_redirect', [$this, 'start_heading_buffer'], 0);
     add_action('template_redirect', [$this, 'start_h1_fallback_buffer'], 0);
     add_action('template_redirect', [$this, 'start_schema_repair_buffer'], 0);
+    add_action('template_redirect', [$this, 'start_page_language_buffer'], 0);
     add_filter('xmlrpc_enabled', [$this, 'filter_xmlrpc_enabled']);
     add_filter('rest_endpoints', [$this, 'filter_rest_endpoints']);
     add_action('template_redirect', [$this, 'block_author_enumeration']);
@@ -1903,6 +1904,8 @@ class GetSafe360_AI {
   const H1_FALLBACK_OPTION = 'getsafe360_h1_fallback';
   /** Structured data repair (1.25): on/off. JSON-LD blocks that are not valid JSON are repaired as the page is sent. */
   const SCHEMA_REPAIR_OPTION = 'getsafe360_schema_repair';
+  /** Page language (1.27): on/off. A page whose <html> tag has no lang attribute gets the site's language. */
+  const PAGE_LANGUAGE_OPTION = 'getsafe360_page_language';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -2735,6 +2738,52 @@ class GetSafe360_AI {
     return $out;
   }
 
+  public function start_page_language_buffer() {
+    if (!get_option(self::PAGE_LANGUAGE_OPTION) || !$this->is_front_html_request()) return;
+    ob_start([$this, 'add_page_language']);
+  }
+
+  /** The site's language as a language tag, such as de-DE or en-US. */
+  private function page_language_tag() {
+    $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+    $tag = str_replace('_', '-', (string) $locale);
+    return preg_match('/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/', $tag) ? $tag : '';
+  }
+
+  /** Output handler: adds lang to the <html> tag of whole pages that have none (a response sent in parts is left alone). */
+  public function add_page_language($html, $phase = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL) {
+    $whole = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL;
+    if (!is_string($html) || ($phase & $whole) !== $whole) return $html;
+    $tag = $this->page_language_tag();
+    if ($tag === '' || !preg_match('/<html\b[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE)) return $html;
+    // Only the document's own tag, and only when it names no language yet (lang or xml:lang).
+    if (preg_match('/\s(?:xml:)?lang\s*=/i', $m[0][0])) return $html;
+    $with = preg_replace_callback('/<html\b/i', function ($x) use ($tag) { return $x[0] . ' lang="' . esc_attr($tag) . '"'; }, $m[0][0], 1);
+    return substr($html, 0, $m[0][1]) . $with . substr($html, $m[0][1] + strlen($m[0][0]));
+  }
+
+  private function apply_page_language_action($action_id, $payload) {
+    $type = 'set_page_language';
+    $previous = (bool) get_option(self::PAGE_LANGUAGE_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether pages without a language should get one. Nothing was changed.', ['pageLanguage' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled && $this->page_language_tag() === '') {
+      return $this->action_result($action_id, $type, 'failed', 'The site language is not set to a usable value. Choose it under Settings → General. Nothing was changed.', ['pageLanguage' => $previous]);
+    }
+    if ($enabled) {
+      update_option(self::PAGE_LANGUAGE_OPTION, 1, true);
+    } else {
+      delete_option(self::PAGE_LANGUAGE_OPTION);
+    }
+    $message = $enabled
+      ? 'Pages whose <html> tag names no language now get the site language (' . $this->page_language_tag() . '). Pages that already name one are left alone.'
+      : 'Page language is off.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['pageLanguage' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   public function start_schema_repair_buffer() {
     if (!get_option(self::SCHEMA_REPAIR_OPTION) || !$this->is_front_html_request()) return;
     ob_start([$this, 'repair_schema_blocks']);
@@ -3353,6 +3402,7 @@ class GetSafe360_AI {
       'articleSignals' => (bool) get_option(self::ARTICLE_SIGNALS_OPTION),
       'h1Fallback'     => (bool) get_option(self::H1_FALLBACK_OPTION),
       'schemaRepair'   => (bool) get_option(self::SCHEMA_REPAIR_OPTION),
+      'pageLanguage'   => (bool) get_option(self::PAGE_LANGUAGE_OPTION),
       'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
@@ -3655,6 +3705,7 @@ class GetSafe360_AI {
     'set_sitemap'          => 'apply_sitemap_action',
     'set_h1_fallback'      => 'apply_h1_fallback_action',
     'set_schema_repair'    => 'apply_schema_repair_action',
+    'set_page_language'    => 'apply_page_language_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
@@ -4035,6 +4086,7 @@ class GetSafe360_AI {
         'articleSignals'       => true,
         'h1Fallback'           => true,
         'schemaRepair'         => true,
+        'pageLanguage'         => true,
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,

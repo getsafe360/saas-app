@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, pageLanguageFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -195,4 +195,17 @@ test('schema repair: planned from pages with broken blocks, verified by counting
   const ld = (body: string) => html(`<script type="application/ld+json">${body}</script>`) as never;
   assert.equal((await schemaRepairFixer.verify(ctx(ld('{"@type":"Organization"}')))).success, true);
   assert.equal((await schemaRepairFixer.verify(ctx(ld('{"@type":"Organization",}')))).success, false);
+});
+
+test('page language: planned for the finding, verified by the home page lang attribute', async () => {
+  assert.equal(pageLanguageFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  const plan = pageLanguageFixer.plan([{ id: 'a11y-lang-missing' }])!;
+  assert.deepEqual(plan.requiredCapabilities, ['pageLanguage']);
+  assert.deepEqual(pageLanguageFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_page_language', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-page-language'));
+
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  const doc = (tag: string) => ({ ok: true, status: 200, text: async () => `<!doctype html>${tag}<head><title>x</title></head><body></body></html>` }) as never;
+  assert.equal((await pageLanguageFixer.verify(ctx((async () => doc('<html lang="de-DE">')) as never))).success, true);
+  assert.equal((await pageLanguageFixer.verify(ctx((async () => doc('<html>')) as never))).success, false);
 });

@@ -418,6 +418,18 @@
           "note": "Desfazer, em Alterações aplicadas, volta a ativar as páginas de multimédia. Depois execute uma nova análise e limpe o cache de páginas se ainda surgirem as antigas. Também pode desativá-las você mesmo em Definições → Multimédia."
         },
         {
+          "heading": "Idioma da página",
+          "paragraphs": [
+            "Cada página deve indicar em que idioma está escrita, no atributo lang da etiqueta <html>. Os leitores de ecrã usam-no para escolher a voz certa, os navegadores para oferecer a tradução e os motores de busca para mostrar a página ao público certo. Alguns temas omitem-no."
+          ],
+          "list": [
+            "**Só onde falta**: uma página que já indica um idioma, incluindo as de um plugin multilingue, não é alterada.",
+            "**O idioma que definiu**: as páginas recebem o idioma escolhido em Definições → Geral.",
+            "**Verificado depois**: a página inicial é obtida de novo e tem de indicar o idioma."
+          ],
+          "note": "Desfazer desativa-o. Um cache de páginas pode servir a página antiga durante algum tempo. Num site com vários idiomas, deixe o plugin multilingue definir o idioma de cada página."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -496,7 +508,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam"
               ],
               [
                 "Segurança",

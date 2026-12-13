@@ -25,6 +25,7 @@ export const SITEMAP_FIXER_ID = 'seo-sitemap';
 export const ARTICLE_SIGNALS_FIXER_ID = 'seo-article-signals';
 export const H1_FALLBACK_FIXER_ID = 'seo-h1-fallback';
 export const SCHEMA_REPAIR_FIXER_ID = 'seo-schema-repair';
+export const PAGE_LANGUAGE_FIXER_ID = 'seo-page-language';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -590,6 +591,63 @@ export const schemaRepairFixer: ConnectorFixer = {
       }
     }
     return verificationResult(checks);
+  },
+};
+
+/**
+ * Gives pages whose <html> tag names no language the site's language (connector 1.27), which search
+ * engines, translation tools and screen readers use to pick the page's language. Pages that already
+ * name one are untouched. The check reads the home page's lang attribute.
+ */
+export const pageLanguageFixer: ConnectorFixer = {
+  id: PAGE_LANGUAGE_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'a11y-lang-missing')) return null;
+    return {
+      type: 'set_page_language',
+      title: 'Tell browsers and search engines the page language',
+      description:
+        "Pages whose <html> tag names no language get the language set under Settings → General. Pages that already name one are left alone. Undo switches it off.",
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['pageLanguage'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now names its language in the <html> tag.',
+        assertions: ['lang='],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_page_language', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const address = new URL('/', context.siteUrl);
+    address.searchParams.set('gs360_verify', String(Date.now()));
+    try {
+      const response = await (context.fetchImpl ?? fetch)(address.toString(), {
+        redirect: 'follow',
+        cache: 'no-store',
+        headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+      });
+      if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+      const page = parseSeoPage(await response.text(), address.toString());
+      return verificationResult([
+        {
+          name: 'page-language',
+          ok: Boolean(page.lang),
+          detail: page.lang ? `The home page names its language: ${page.lang}.` : 'The home page still names no language. A page cache may serve the old page.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('page-language', error, 'Could not reach the page.')]);
+    }
   },
 };
 
