@@ -1,0 +1,395 @@
+{
+  "ui": {
+    "documentation": "Documentation",
+    "overview": "Overview",
+    "readGuide": "Read guide",
+    "soon": "soon",
+    "comingSoon": "Coming soon",
+    "onThisPage": "On this page",
+    "download": "Download"
+  },
+  "nav": {
+    "overview": "Overview",
+    "seo": "SEO & AI search",
+    "wordpress": "WordPress Connector",
+    "gettingStarted": "Getting Started",
+    "api": "REST API",
+    "security": "Security",
+    "performance": "Performance",
+    "accessibility": "Accessibility"
+  },
+  "landing": {
+    "title": "GetSafe 360 AI Documentation",
+    "description": "Guides for GetSafe 360 AI: SEO and AI search, the WordPress connector, and how fixes are applied and undone.",
+    "intro": "Everything you need to connect your site, understand each check, and apply fixes you can undo.",
+    "cards": [
+      {
+        "id": "seo",
+        "title": "SEO & AI search",
+        "description": "What each SEO and AI-search check measures, what the fix changes on your site, and how to undo it.",
+        "badge": "New"
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress Connector",
+        "description": "Install the plugin, pair your site with a 6-digit code, approve changes in WordPress and undo them.",
+        "badge": "Popular"
+      },
+      {
+        "id": "gettingStarted",
+        "title": "Getting Started",
+        "description": "Add your first site, run an analysis and read the results."
+      },
+      {
+        "id": "api",
+        "title": "REST API Reference",
+        "description": "Connect sites that do not run WordPress, and integrate GetSafe 360 AI into your own workflows."
+      },
+      {
+        "id": "security",
+        "title": "Security",
+        "description": "Security headers, hardening checks and how protective changes are approved."
+      },
+      {
+        "id": "performance",
+        "title": "Performance",
+        "description": "Core Web Vitals, images and caching explained."
+      },
+      {
+        "id": "accessibility",
+        "title": "Accessibility",
+        "description": "WCAG audits and how to work through the findings with your team."
+      }
+    ]
+  },
+  "pages": {
+    "seo": {
+      "title": "SEO & AI search",
+      "description": "What every GetSafe 360 AI SEO and AI-search check measures, what its fix changes on your site, and how to undo it.",
+      "lead": "GetSafe 360 AI reads your site the way a search engine and an AI assistant do, lists what holds it back, and fixes what it can fix safely. This guide explains each check, what the fix changes and how to undo it.",
+      "sections": [
+        {
+          "heading": "How it works",
+          "paragraphs": [
+            "A scan fetches your home page, `robots.txt`, your sitemap and a sample of up to 10 pages, then runs the checks below. Each finding says what was found, why it matters and what to do.",
+            "Findings marked **automatic** can be fixed from the dashboard when your WordPress site is connected. Every automatic fix is checked on your live site afterwards and can be undone. All other findings come with steps you can follow yourself.",
+            "On larger sites the scan samples pages, so a clean result means the sampled pages are clean, not every page."
+          ]
+        },
+        {
+          "heading": "AI search (GEO)",
+          "paragraphs": [
+            "AI assistants and answer engines decide what to quote from your site. These checks make sure they can read it and understand who you are."
+          ],
+          "entries": [
+            {
+              "title": "llms.txt",
+              "text": "A short file at `/llms.txt` that tells AI assistants what your site is and which pages matter.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Automatic. Publishes `/llms.txt` with your site name, a summary and the pages we checked."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Removes the file again."
+                },
+                {
+                  "label": "Needs",
+                  "value": "WordPress connector, site installed in the domain root, no existing `llms.txt` file."
+                }
+              ]
+            },
+            {
+              "title": "AI search crawlers",
+              "text": "Checks that your `robots.txt` lets AI answer engines read the site, so your pages can be found and cited.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Automatic. Adds rules that allow the blocked crawlers. Private paths your `robots.txt` closes for everyone stay closed."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Removes the rules."
+                }
+              ]
+            },
+            {
+              "title": "AI training crawlers",
+              "text": "Reports whether crawlers that collect training data are allowed. This is your decision, so we never change it for you.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "None. We explain the choice."
+                }
+              ]
+            },
+            {
+              "title": "Business identity and WebSite schema",
+              "text": "Tells search and AI engines who runs the site, using structured data on the home page: name, logo, tagline and, for a business, `Organization`.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Automatic. Adds the markup from the site name, logo and tagline set in WordPress."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Removes the markup."
+                }
+              ]
+            },
+            {
+              "title": "Author information, freshness, answer structure, thin pages",
+              "text": "Content signals AI assistants weigh: named authors, dates that show the page is maintained, headings and lists that answer questions, and pages with too little text.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Guidance only. These need your content."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Search basics",
+          "entries": [
+            {
+              "title": "robots.txt, XML sitemap, sitemap in robots.txt",
+              "text": "Search engines look for `robots.txt` first and use the sitemap to find your pages. We check that both exist, work and point to each other.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Steps. WordPress creates a sitemap by itself; the steps show where to switch it on."
+                }
+              ]
+            },
+            {
+              "title": "Page titles and meta descriptions",
+              "text": "The title and description shown in search results. We flag missing, duplicate, too short and too long ones across the sampled pages.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Steps. Edit them in your SEO plugin or page settings."
+                }
+              ]
+            },
+            {
+              "title": "Main headings (H1)",
+              "text": "Each page should have one H1. Themes and page builders often add several, which blurs what the page is about.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Automatic. The first H1 stays; later ones show as H2, with the theme's own H1 styling copied so the look stays the same. Your content in the database is not touched."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Turns the output change off."
+                }
+              ]
+            },
+            {
+              "title": "Canonical URLs and hidden pages in the sitemap",
+              "text": "Checks that each page names its preferred address and that pages set to `noindex` are not listed in your sitemap.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Steps."
+                }
+              ]
+            },
+            {
+              "title": "Language versions (hreflang)",
+              "text": "For multilingual sites: checks that each language version points to the others, so people land on their language.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Steps. Your translation plugin usually manages this."
+                }
+              ]
+            },
+            {
+              "title": "Broken structured data",
+              "text": "Finds JSON-LD that does not parse or lacks required properties, which search engines then ignore.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Steps that name the page and the problem."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Structured data on every page",
+          "paragraphs": [
+            "Structured data helps search and AI engines understand a page. When inner pages have none, the plugin adds it when the page is rendered:",
+            "The plugin skips a page that already carries that type, skips password-protected pages, and stands aside completely when Yoast SEO, Rank Math, All in One SEO or SEOPress is active, because those write richer markup."
+          ],
+          "list": [
+            "**Breadcrumbs** (`BreadcrumbList`) on every page and post except the front page.",
+            "**Articles** (`BlogPosting`) on posts, with headline, dates, author and image.",
+            "**Pages** (`WebPage`) on pages.",
+            "**Products** (`Product`) on WooCommerce products, with price and availability; variable products use the price range."
+          ],
+          "note": "Undo turns the markup off. Nothing is written to your posts."
+        },
+        {
+          "heading": "Social sharing",
+          "entries": [
+            {
+              "title": "Social sharing tags",
+              "text": "Open Graph and X (Twitter) tags decide how your link looks when shared on Facebook, LinkedIn, X, WhatsApp and Slack.",
+              "facts": [
+                {
+                  "label": "Fix",
+                  "value": "Automatic. Adds title, description, image and card type to pages that miss them."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Removes the tags it added."
+                }
+              ]
+            },
+            {
+              "title": "Share card",
+              "text": "A page without a picture shares as a plain link. For those, GetSafe 360 AI draws a 1200 × 630 card with your logo and site name and stores it in your Media Library.",
+              "facts": [
+                {
+                  "label": "Order",
+                  "value": "Featured image, then the card, then your logo, then the site icon."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Removes the card from the Media Library."
+                }
+              ]
+            },
+            {
+              "title": "Link preview",
+              "text": "Before you share, the SEO page shows how a link to any page of your site looks on Facebook and LinkedIn, and on X, including whether the image can be fetched."
+            }
+          ]
+        },
+        {
+          "heading": "Safety and undo",
+          "list": [
+            "Every automatic fix is checked on your live site after it is applied.",
+            "Applied changes are listed in the dashboard, each with **Undo**. Security changes are also listed in WordPress under **Recent security changes**, with Undo.",
+            "Changes to site security need your approval in WordPress. SEO changes do not.",
+            "If another SEO plugin already does the job, GetSafe 360 AI reports that instead of writing a second copy."
+          ]
+        }
+      ]
+    },
+    "wordpress": {
+      "title": "GetSafe 360 AI for WordPress",
+      "description": "Install the GetSafe 360 AI plugin, pair your site with a 6-digit code, approve changes in WordPress and undo them.",
+      "lead": "The **GetSafe 360 AI** plugin connects your WordPress site to your GetSafe 360 AI account. Once connected, the platform can look inside WordPress and apply fixes that an outside scan cannot reach.",
+      "sections": [
+        {
+          "heading": "Why connect?",
+          "paragraphs": [
+            "Without the plugin, GetSafe 360 AI analyses your public site from the outside. Connecting adds:"
+          ],
+          "list": [
+            "Automatic fixes for SEO, AI search and security, each verified and reversible.",
+            "WordPress details an outside scan cannot see: plugins, theme, PHP and database versions.",
+            "A history of every change, in the dashboard and in WordPress."
+          ]
+        },
+        {
+          "heading": "How it works",
+          "paragraphs": [
+            "A one-time **6-digit pairing code** links your site to your account. No WordPress password leaves your site and no admin login is stored with us.",
+            "After pairing, the plugin answers only to your account, through a private REST route on your site. It does nothing until you connect it."
+          ]
+        },
+        {
+          "heading": "Installation",
+          "steps": [
+            "Download the plugin ZIP below, or search for **GetSafe 360 AI** under **Plugins → Add New** once it is listed on WordPress.org.",
+            "In WordPress go to **Plugins → Add New → Upload Plugin**, choose the ZIP, then **Install Now** and **Activate**.",
+            "A **GetSafe 360 AI** item appears in the admin menu."
+          ],
+          "download": true
+        },
+        {
+          "heading": "Pairing your site",
+          "steps": [
+            "Open your GetSafe 360 AI dashboard and the cockpit of your site.",
+            "Generate a pairing code. It is valid for 10 minutes.",
+            "In WordPress open **GetSafe 360 AI**, paste the code and click **Connect to GetSafe 360 AI**.",
+            "A green **Connected** status confirms the link."
+          ],
+          "paragraphs": [
+            "Faster: **Open in WordPress Admin** in the dashboard opens `wp-admin` with the code filled in. Just click Connect."
+          ]
+        },
+        {
+          "heading": "Approvals and undo",
+          "paragraphs": [
+            "Most fixes apply right away. Security changes that affect who can do what on your site, such as security headers, file permissions and the default user role, wait for a WordPress administrator.",
+            "They appear in WordPress under **GetSafe 360 AI → Waiting for your approval**. Click **Apply** to make the change, or **Dismiss** to reject it. After the next sync the dashboard shows the change as applied or as not applied.",
+            "Applied security changes are listed under **Recent security changes**. Click **Undo** to restore the previous state. A few clean-up actions, such as deleting old transients, cannot be undone and say so before you apply them."
+          ]
+        },
+        {
+          "heading": "Updates",
+          "paragraphs": [
+            "Install updates from the WordPress **Plugins** screen like any other plugin; turn on **Enable auto-updates** there if you want them applied automatically. The dashboard tells you when a newer version is available."
+          ]
+        },
+        {
+          "heading": "What the plugin can change",
+          "table": {
+            "head": [
+              "Area",
+              "Changes"
+            ],
+            "rows": [
+              [
+                "SEO and AI search",
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, social sharing tags, share card, a single H1 per page"
+              ],
+              [
+                "Security",
+                "Security headers, user-enumeration block, file editor off, config file permissions, default user role, XML-RPC. Changes that affect access wait for your approval"
+              ],
+              [
+                "Housekeeping",
+                "Expired transients, revision limit"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Troubleshooting",
+          "entries": [
+            {
+              "title": "Pairing code expired",
+              "text": "Codes last 10 minutes. Generate a new one in the dashboard, for the exact site address shown on the connector page."
+            },
+            {
+              "title": "Connection timed out",
+              "text": "Your server must reach `getsafe360.ai` over HTTPS. Some hosts block outgoing connections; ask them to allow it."
+            },
+            {
+              "title": "SSL certificate error",
+              "text": "Turn on `WP_DEBUG` to see the error. Old CA bundles on old PHP versions are the usual cause; ask your host to update them."
+            },
+            {
+              "title": "A change shows as waiting",
+              "text": "It needs approval. Open **GetSafe 360 AI** in WordPress as an administrator and choose **Apply** or **Dismiss**."
+            }
+          ]
+        },
+        {
+          "heading": "Need help?",
+          "paragraphs": [
+            "Visit [getsafe360.ai/support](https://www.getsafe360.ai/support) or open a ticket from your dashboard."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "ui": {
+    "documentation": "Dokumentation",
+    "overview": "Übersicht",
+    "readGuide": "Anleitung lesen",
+    "soon": "bald",
+    "comingSoon": "Bald verfügbar",
+    "onThisPage": "Auf dieser Seite",
+    "download": "Herunterladen"
+  },
+  "nav": {
+    "overview": "Übersicht",
+    "seo": "SEO & KI-Suche",
+    "wordpress": "WordPress-Connector",
+    "gettingStarted": "Erste Schritte",
+    "api": "REST-API",
+    "security": "Sicherheit",
+    "performance": "Performance",
+    "accessibility": "Barrierefreiheit"
+  },
+  "landing": {
+    "title": "GetSafe 360 AI Dokumentation",
+    "description": "Anleitungen zu GetSafe 360 AI: SEO und KI-Suche, der WordPress-Connector und wie Korrekturen angewendet und rückgängig gemacht werden.",
+    "intro": "Alles, was Sie brauchen, um Ihre Website zu verbinden, jede Prüfung zu verstehen und Korrekturen anzuwenden, die Sie rückgängig machen können.",
+    "cards": [
+      {
+        "id": "seo",
+        "title": "SEO & KI-Suche",
+        "description": "Was jede SEO- und KI-Suche-Prüfung misst, was die Korrektur auf Ihrer Website ändert und wie Sie sie rückgängig machen.",
+        "badge": "Neu"
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress-Connector",
+        "description": "Plugin installieren, Ihre Website mit einem 6-stelligen Code koppeln, Änderungen in WordPress freigeben und rückgängig machen.",
+        "badge": "Beliebt"
+      },
+      {
+        "id": "gettingStarted",
+        "title": "Erste Schritte",
+        "description": "Fügen Sie Ihre erste Website hinzu, starten Sie eine Analyse und lesen Sie die Ergebnisse."
+      },
+      {
+        "id": "api",
+        "title": "REST-API-Referenz",
+        "description": "Verbinden Sie Websites ohne WordPress und binden Sie GetSafe 360 AI in Ihre eigenen Abläufe ein."
+      },
+      {
+        "id": "security",
+        "title": "Sicherheit",
+        "description": "Sicherheits-Header, Härtungsprüfungen und wie Schutzmaßnahmen freigegeben werden."
+      },
+      {
+        "id": "performance",
+        "title": "Performance",
+        "description": "Core Web Vitals, Bilder und Caching erklärt."
+      },
+      {
+        "id": "accessibility",
+        "title": "Barrierefreiheit",
+        "description": "WCAG-Audits und wie Sie die Ergebnisse mit Ihrem Team abarbeiten."
+      }
+    ]
+  },
+  "pages": {
+    "seo": {
+      "title": "SEO & KI-Suche",
+      "description": "Was jede SEO- und KI-Suche-Prüfung von GetSafe 360 AI misst, was ihre Korrektur auf Ihrer Website ändert und wie Sie sie rückgängig machen.",
+      "lead": "GetSafe 360 AI liest Ihre Website wie eine Suchmaschine und ein KI-Assistent, zeigt, was sie ausbremst, und behebt, was sich sicher beheben lässt. Diese Anleitung erklärt jede Prüfung, was die Korrektur ändert und wie Sie sie rückgängig machen.",
+      "sections": [
+        {
+          "heading": "So funktioniert es",
+          "paragraphs": [
+            "Ein Scan ruft Ihre Startseite, die `robots.txt`, Ihre Sitemap und bis zu 10 Beispielseiten ab und führt dann die folgenden Prüfungen aus. Jeder Befund sagt, was gefunden wurde, warum es wichtig ist und was zu tun ist.",
+            "Befunde mit der Kennzeichnung **automatisch** lassen sich im Dashboard beheben, sobald Ihre WordPress-Website verbunden ist. Jede automatische Korrektur wird danach auf Ihrer Live-Website geprüft und kann rückgängig gemacht werden. Bei allen anderen Befunden erhalten Sie Schritte, die Sie selbst ausführen.",
+            "Bei größeren Websites werden Seiten stichprobenartig geprüft. Ein sauberes Ergebnis bedeutet daher: Die geprüften Seiten sind sauber, nicht unbedingt jede Seite."
+          ]
+        },
+        {
+          "heading": "KI-Suche (GEO)",
+          "paragraphs": [
+            "KI-Assistenten und Antwortmaschinen entscheiden, was sie von Ihrer Website zitieren. Diese Prüfungen stellen sicher, dass sie Ihre Seite lesen können und verstehen, wer Sie sind."
+          ],
+          "entries": [
+            {
+              "title": "llms.txt",
+              "text": "Eine kurze Datei unter `/llms.txt`, die KI-Assistenten sagt, was Ihre Website ist und welche Seiten wichtig sind.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Automatisch. Veröffentlicht `/llms.txt` mit Ihrem Websitenamen, einer Zusammenfassung und den geprüften Seiten."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Entfernt die Datei wieder."
+                },
+                {
+                  "label": "Voraussetzung",
+                  "value": "WordPress-Connector, Installation im Hauptverzeichnis der Domain, keine vorhandene `llms.txt`-Datei."
+                }
+              ]
+            },
+            {
+              "title": "KI-Such-Crawler",
+              "text": "Prüft, ob Ihre `robots.txt` KI-Antwortmaschinen den Zugriff erlaubt, damit Ihre Seiten gefunden und zitiert werden können.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Automatisch. Fügt Regeln hinzu, die die gesperrten Crawler zulassen. Private Pfade, die Ihre `robots.txt` für alle schließt, bleiben geschlossen."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Entfernt die Regeln."
+                }
+              ]
+            },
+            {
+              "title": "KI-Trainings-Crawler",
+              "text": "Meldet, ob Crawler erlaubt sind, die Trainingsdaten sammeln. Das ist Ihre Entscheidung, deshalb ändern wir sie nie für Sie.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Keine. Wir erklären die Wahlmöglichkeiten."
+                }
+              ]
+            },
+            {
+              "title": "Unternehmensidentität und WebSite-Schema",
+              "text": "Sagt Suchmaschinen und KI, wer die Website betreibt, über strukturierte Daten auf der Startseite: Name, Logo, Slogan und bei Unternehmen `Organization`.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Automatisch. Fügt das Markup aus Websitenamen, Logo und Slogan aus WordPress hinzu."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Entfernt das Markup."
+                }
+              ]
+            },
+            {
+              "title": "Autorenangaben, Aktualität, Antwortstruktur, dünne Seiten",
+              "text": "Inhaltssignale, die KI-Assistenten gewichten: genannte Autoren, Datumsangaben, die zeigen, dass die Seite gepflegt wird, Überschriften und Listen, die Fragen beantworten, und Seiten mit zu wenig Text.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Nur Hinweise. Dafür brauchen wir Ihre Inhalte."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Suchgrundlagen",
+          "entries": [
+            {
+              "title": "robots.txt, XML-Sitemap, Sitemap in der robots.txt",
+              "text": "Suchmaschinen suchen zuerst die `robots.txt` und finden Ihre Seiten über die Sitemap. Wir prüfen, ob beide vorhanden sind, funktionieren und aufeinander verweisen.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Schritte. WordPress erzeugt eine Sitemap selbst; die Schritte zeigen, wo Sie sie aktivieren."
+                }
+              ]
+            },
+            {
+              "title": "Seitentitel und Meta-Beschreibungen",
+              "text": "Titel und Beschreibung in den Suchergebnissen. Wir melden fehlende, doppelte, zu kurze und zu lange bei den geprüften Seiten.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Schritte. Bearbeiten Sie sie in Ihrem SEO-Plugin oder in den Seiteneinstellungen."
+                }
+              ]
+            },
+            {
+              "title": "Haupt-Überschriften (H1)",
+              "text": "Jede Seite sollte genau eine H1 haben. Themes und Page-Builder fügen oft mehrere hinzu, was das Thema der Seite verwischt.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Automatisch. Die erste H1 bleibt, spätere werden als H2 ausgegeben, wobei die H1-Gestaltung des Themes übernommen wird, damit das Aussehen gleich bleibt. Ihre Inhalte in der Datenbank bleiben unberührt."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Schaltet die Änderung der Ausgabe wieder ab."
+                }
+              ]
+            },
+            {
+              "title": "Canonical-URLs und versteckte Seiten in der Sitemap",
+              "text": "Prüft, ob jede Seite ihre bevorzugte Adresse nennt und ob Seiten mit `noindex` nicht in Ihrer Sitemap stehen.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Schritte."
+                }
+              ]
+            },
+            {
+              "title": "Sprachversionen (hreflang)",
+              "text": "Für mehrsprachige Websites: Prüft, ob jede Sprachversion auf die anderen verweist, damit Besucher in ihrer Sprache landen.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Schritte. Meist übernimmt das Ihr Übersetzungs-Plugin."
+                }
+              ]
+            },
+            {
+              "title": "Fehlerhafte strukturierte Daten",
+              "text": "Findet JSON-LD, das sich nicht lesen lässt oder Pflichtangaben vermissen lässt und von Suchmaschinen deshalb ignoriert wird.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Schritte, die Seite und Problem benennen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Strukturierte Daten auf jeder Seite",
+          "paragraphs": [
+            "Strukturierte Daten helfen Suchmaschinen und KI, eine Seite zu verstehen. Haben Unterseiten keine, fügt das Plugin sie beim Ausliefern der Seite hinzu:",
+            "Das Plugin überspringt Seiten, die den Typ bereits enthalten, sowie passwortgeschützte Seiten, und hält sich ganz zurück, wenn Yoast SEO, Rank Math, All in One SEO oder SEOPress aktiv ist, weil diese reichhaltigeres Markup schreiben."
+          ],
+          "list": [
+            "**Brotkrumen** (`BreadcrumbList`) auf jeder Seite und jedem Beitrag außer der Startseite.",
+            "**Artikel** (`BlogPosting`) bei Beiträgen, mit Überschrift, Datum, Autor und Bild.",
+            "**Seiten** (`WebPage`) bei Seiten.",
+            "**Produkte** (`Product`) bei WooCommerce-Produkten, mit Preis und Verfügbarkeit; variable Produkte nutzen die Preisspanne."
+          ],
+          "note": "Rückgängig schaltet das Markup ab. In Ihre Beiträge wird nichts geschrieben."
+        },
+        {
+          "heading": "Social Sharing",
+          "entries": [
+            {
+              "title": "Social-Sharing-Tags",
+              "text": "Open-Graph- und X-(Twitter-)Tags bestimmen, wie Ihr Link beim Teilen auf Facebook, LinkedIn, X, WhatsApp und Slack aussieht.",
+              "facts": [
+                {
+                  "label": "Korrektur",
+                  "value": "Automatisch. Fügt Titel, Beschreibung, Bild und Kartentyp bei Seiten hinzu, denen sie fehlen."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Entfernt die hinzugefügten Tags."
+                }
+              ]
+            },
+            {
+              "title": "Share-Karte",
+              "text": "Eine Seite ohne Bild wird als nackter Link geteilt. Für diese zeichnet GetSafe 360 AI eine Karte mit 1200 × 630 Pixeln mit Ihrem Logo und Websitenamen und legt sie in Ihrer Mediathek ab.",
+              "facts": [
+                {
+                  "label": "Reihenfolge",
+                  "value": "Beitragsbild, dann die Karte, dann Ihr Logo, dann das Website-Icon."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Entfernt die Karte aus der Mediathek."
+                }
+              ]
+            },
+            {
+              "title": "Linkvorschau",
+              "text": "Vor dem Teilen zeigt die SEO-Seite, wie ein Link auf eine beliebige Seite Ihrer Website auf Facebook und LinkedIn sowie auf X aussieht, einschließlich der Frage, ob das Bild abgerufen werden kann."
+            }
+          ]
+        },
+        {
+          "heading": "Sicherheit und Rückgängig",
+          "list": [
+            "Jede automatische Korrektur wird nach dem Anwenden auf Ihrer Live-Website geprüft.",
+            "Angewendete Änderungen stehen im Dashboard, jeweils mit **Undo**. Sicherheitsänderungen stehen zusätzlich in WordPress unter **Recent security changes**, ebenfalls mit Undo.",
+            "Änderungen an der Websitesicherheit brauchen Ihre Freigabe in WordPress. SEO-Änderungen nicht.",
+            "Wenn ein anderes SEO-Plugin die Aufgabe bereits erledigt, meldet GetSafe 360 AI das, statt eine zweite Kopie zu schreiben."
+          ]
+        }
+      ]
+    },
+    "wordpress": {
+      "title": "GetSafe 360 AI für WordPress",
+      "description": "Installieren Sie das GetSafe-360-AI-Plugin, koppeln Sie Ihre Website mit einem 6-stelligen Code, geben Sie Änderungen in WordPress frei und machen Sie sie rückgängig.",
+      "lead": "Das Plugin **GetSafe 360 AI** verbindet Ihre WordPress-Website mit Ihrem GetSafe-360-AI-Konto. Nach der Verbindung kann die Plattform in WordPress hineinsehen und Korrekturen anwenden, die ein Scan von außen nicht erreicht.",
+      "sections": [
+        {
+          "heading": "Warum verbinden?",
+          "paragraphs": [
+            "Ohne das Plugin analysiert GetSafe 360 AI Ihre öffentliche Website von außen. Die Verbindung ergänzt:"
+          ],
+          "list": [
+            "Automatische Korrekturen für SEO, KI-Suche und Sicherheit, jeweils geprüft und umkehrbar.",
+            "WordPress-Details, die ein Scan von außen nicht sieht: Plugins, Theme, PHP- und Datenbankversionen.",
+            "Einen Verlauf jeder Änderung, im Dashboard und in WordPress."
+          ]
+        },
+        {
+          "heading": "So funktioniert es",
+          "paragraphs": [
+            "Ein einmaliger **6-stelliger Kopplungscode** verknüpft Ihre Website mit Ihrem Konto. Kein WordPress-Passwort verlässt Ihre Website, und bei uns wird keine Admin-Anmeldung gespeichert.",
+            "Nach der Kopplung antwortet das Plugin nur Ihrem Konto, über eine private REST-Route Ihrer Website. Es tut nichts, bevor Sie es verbinden."
+          ]
+        },
+        {
+          "heading": "Installation",
+          "steps": [
+            "Laden Sie die Plugin-ZIP-Datei unten herunter, oder suchen Sie unter **Plugins → Installieren** nach **GetSafe 360 AI**, sobald es auf WordPress.org gelistet ist.",
+            "Gehen Sie in WordPress zu **Plugins → Installieren → Plugin hochladen**, wählen Sie die ZIP-Datei und klicken Sie auf **Jetzt installieren** und **Aktivieren**.",
+            "Im Admin-Menü erscheint der Eintrag **GetSafe 360 AI**."
+          ],
+          "download": true
+        },
+        {
+          "heading": "Website koppeln",
+          "steps": [
+            "Öffnen Sie Ihr GetSafe-360-AI-Dashboard und das Cockpit Ihrer Website.",
+            "Erzeugen Sie einen Kopplungscode. Er ist 10 Minuten gültig.",
+            "Öffnen Sie in WordPress **GetSafe 360 AI**, fügen Sie den Code ein und klicken Sie auf **Connect to GetSafe 360 AI**.",
+            "Ein grüner Status **Connected** bestätigt die Verbindung."
+          ],
+          "paragraphs": [
+            "Schneller: **Open in WordPress Admin** im Dashboard öffnet `wp-admin` mit eingetragenem Code. Klicken Sie nur auf Connect."
+          ]
+        },
+        {
+          "heading": "Freigaben und Rückgängig",
+          "paragraphs": [
+            "Die meisten Korrekturen werden sofort angewendet. Sicherheitsänderungen, die beeinflussen, wer auf Ihrer Website was darf, etwa Sicherheits-Header, Dateiberechtigungen und die Standard-Benutzerrolle, warten auf einen WordPress-Administrator.",
+            "Sie erscheinen in WordPress unter **GetSafe 360 AI → Waiting for your approval**. Klicken Sie auf **Apply**, um die Änderung zu übernehmen, oder auf **Dismiss**, um sie abzulehnen. Nach der nächsten Synchronisierung zeigt das Dashboard die Änderung als angewendet oder als nicht angewendet.",
+            "Angewendete Sicherheitsänderungen stehen unter **Recent security changes**. Klicken Sie auf **Undo**, um den vorherigen Zustand wiederherzustellen. Einige Aufräumaktionen, etwa das Löschen alter Transients, lassen sich nicht rückgängig machen und weisen vor dem Anwenden darauf hin."
+          ]
+        },
+        {
+          "heading": "Updates",
+          "paragraphs": [
+            "Installieren Sie Updates wie bei jedem Plugin über **Plugins** in WordPress; aktivieren Sie dort **Automatische Updates aktivieren**, wenn sie automatisch eingespielt werden sollen. Das Dashboard zeigt, wenn eine neuere Version verfügbar ist."
+          ]
+        },
+        {
+          "heading": "Was das Plugin ändern kann",
+          "table": {
+            "head": [
+              "Bereich",
+              "Änderungen"
+            ],
+            "rows": [
+              [
+                "SEO und KI-Suche",
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite"
+              ],
+              [
+                "Sicherheit",
+                "Sicherheits-Header, Sperre der Benutzer-Auflistung, Dateieditor aus, Berechtigungen der Konfigurationsdatei, Standard-Benutzerrolle, XML-RPC. Änderungen, die den Zugriff betreffen, warten auf Ihre Freigabe"
+              ],
+              [
+                "Aufräumen",
+                "Abgelaufene Transients, Revisionslimit"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Fehlerbehebung",
+          "entries": [
+            {
+              "title": "Kopplungscode abgelaufen",
+              "text": "Codes gelten 10 Minuten. Erzeugen Sie im Dashboard einen neuen, für genau die Website-Adresse, die auf der Connector-Seite steht."
+            },
+            {
+              "title": "Zeitüberschreitung bei der Verbindung",
+              "text": "Ihr Server muss `getsafe360.ai` per HTTPS erreichen. Manche Hoster blockieren ausgehende Verbindungen; bitten Sie darum, dies zu erlauben."
+            },
+            {
+              "title": "SSL-Zertifikatsfehler",
+              "text": "Aktivieren Sie `WP_DEBUG`, um den Fehler zu sehen. Meist sind veraltete CA-Bundles bei alten PHP-Versionen die Ursache; bitten Sie Ihren Hoster, sie zu aktualisieren."
+            },
+            {
+              "title": "Eine Änderung wartet",
+              "text": "Sie braucht eine Freigabe. Öffnen Sie **GetSafe 360 AI** in WordPress als Administrator und wählen Sie **Apply** oder **Dismiss**."
+            }
+          ]
+        },
+        {
+          "heading": "Brauchen Sie Hilfe?",
+          "paragraphs": [
+            "Besuchen Sie [getsafe360.ai/support](https://www.getsafe360.ai/support) oder eröffnen Sie ein Ticket im Dashboard."
+          ]
+        }
+      ]
+    }
+  }
+}
