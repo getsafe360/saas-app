@@ -1093,6 +1093,53 @@
     "seoCard": {
       "aiSearchLink": "AI search & visibility",
       "aiSearchHint": "Measured GEO checks, whether Claude recommends the site, and the AI audit"
+    },
+    "metaDrafts": {
+      "title": "Titles and descriptions",
+      "subtitle": "Drafts for the sampled pages that lack a good title or description. Nothing changes until you apply it.",
+      "start": "Draft with AI",
+      "drafting": "Drafting…",
+      "none": "Every sampled page has a good title and description.",
+      "group": "Group {n} of {total}: {kind} pages",
+      "review": "Review and edit before you apply. Drafts use only the page's own text.",
+      "select": "Apply to {path}",
+      "titleLabel": "Title",
+      "descriptionLabel": "Description",
+      "current": "Now",
+      "noDraft": "No usable draft for this page. Try again or write your own.",
+      "done": "Applied",
+      "notDone": "Not applied",
+      "apply": "Apply {count} selected",
+      "applying": "Applying…",
+      "next": "Draft next group",
+      "notConnected": "Connect your WordPress site to apply these.",
+      "appliedCount": "{count} applied.",
+      "undoHint": "Undo any of them under Applied changes.",
+      "kinds": {
+        "home": "Home",
+        "product": "Product",
+        "post": "Post",
+        "page": "Page"
+      },
+      "reasons": {
+        "missingTitle": "No title",
+        "duplicateTitle": "Title shared with another page",
+        "shortTitle": "Title too short",
+        "longTitle": "Title too long",
+        "missingDescription": "No description",
+        "duplicateDescription": "Description shared with another page",
+        "shortDescription": "Description too short",
+        "longDescription": "Description too long"
+      },
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "AI_UNAVAILABLE": "AI drafting is not available right now → Try again later.",
+        "NO_CRAWL": "No scan yet → Run an analysis first.",
+        "DRAFT_FAILED": "Drafting failed → Try again.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not answer → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again."
+      }
     }
   }
 }

@@ -1093,6 +1093,53 @@
     "seoCard": {
       "aiSearchLink": "Búsqueda con IA y visibilidad",
       "aiSearchHint": "Comprobaciones GEO medidas, si Claude recomienda el sitio y la auditoría con IA"
+    },
+    "metaDrafts": {
+      "title": "Títulos y descripciones",
+      "subtitle": "Borradores para las páginas analizadas que no tienen un buen título o descripción. Nada cambia hasta que lo apliques.",
+      "start": "Redactar con IA",
+      "drafting": "Redactando…",
+      "none": "Todas las páginas analizadas tienen un buen título y descripción.",
+      "group": "Grupo {n} de {total}: páginas de tipo {kind}",
+      "review": "Revisa y edita antes de aplicar. Los borradores usan solo el texto de la propia página.",
+      "select": "Aplicar a {path}",
+      "titleLabel": "Título",
+      "descriptionLabel": "Descripción",
+      "current": "Ahora",
+      "noDraft": "Sin borrador utilizable para esta página. Inténtalo de nuevo o escribe el tuyo.",
+      "done": "Aplicado",
+      "notDone": "No aplicado",
+      "apply": "Aplicar {count} seleccionados",
+      "applying": "Aplicando…",
+      "next": "Redactar el siguiente grupo",
+      "notConnected": "Conecta tu sitio de WordPress para aplicarlos.",
+      "appliedCount": "{count} aplicados.",
+      "undoHint": "Puedes deshacer cualquiera en Cambios aplicados.",
+      "kinds": {
+        "home": "inicio",
+        "product": "producto",
+        "post": "entrada",
+        "page": "página"
+      },
+      "reasons": {
+        "missingTitle": "Sin título",
+        "duplicateTitle": "Título repetido en otra página",
+        "shortTitle": "Título demasiado corto",
+        "longTitle": "Título demasiado largo",
+        "missingDescription": "Sin descripción",
+        "duplicateDescription": "Descripción repetida en otra página",
+        "shortDescription": "Descripción demasiado corta",
+        "longDescription": "Descripción demasiado larga"
+      },
+      "errors": {
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo de nuevo más tarde.",
+        "AI_UNAVAILABLE": "La redacción con IA no está disponible ahora → Inténtalo más tarde.",
+        "NO_CRAWL": "Aún no hay análisis → Ejecuta primero un análisis.",
+        "DRAFT_FAILED": "No se pudo redactar → Inténtalo de nuevo.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no respondió → Revisa la conexión e inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo."
+      }
     }
   }
 }

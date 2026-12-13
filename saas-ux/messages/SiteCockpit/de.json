@@ -1093,6 +1093,53 @@
     "seoCard": {
       "aiSearchLink": "KI-Suche & Sichtbarkeit",
       "aiSearchHint": "Gemessene GEO-Prüfungen, ob Claude die Website empfiehlt, und das KI-Audit"
+    },
+    "metaDrafts": {
+      "title": "Titel und Beschreibungen",
+      "subtitle": "Entwürfe für die geprüften Seiten ohne guten Titel oder gute Beschreibung. Nichts ändert sich, bevor Sie es anwenden.",
+      "start": "Mit KI entwerfen",
+      "drafting": "Entwerfe…",
+      "none": "Jede geprüfte Seite hat einen guten Titel und eine gute Beschreibung.",
+      "group": "Gruppe {n} von {total}: {kind}-Seiten",
+      "review": "Vor dem Anwenden prüfen und bearbeiten. Die Entwürfe nutzen nur den Text der Seite selbst.",
+      "select": "Auf {path} anwenden",
+      "titleLabel": "Titel",
+      "descriptionLabel": "Beschreibung",
+      "current": "Aktuell",
+      "noDraft": "Kein brauchbarer Entwurf für diese Seite. Versuchen Sie es erneut oder schreiben Sie selbst.",
+      "done": "Angewendet",
+      "notDone": "Nicht angewendet",
+      "apply": "{count} ausgewählte anwenden",
+      "applying": "Wende an…",
+      "next": "Nächste Gruppe entwerfen",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um diese anzuwenden.",
+      "appliedCount": "{count} angewendet.",
+      "undoHint": "Jede Änderung lässt sich unter „Angewendete Änderungen“ rückgängig machen.",
+      "kinds": {
+        "home": "Start",
+        "product": "Produkt",
+        "post": "Beitrag",
+        "page": "Seiten"
+      },
+      "reasons": {
+        "missingTitle": "Kein Titel",
+        "duplicateTitle": "Titel auch auf anderer Seite",
+        "shortTitle": "Titel zu kurz",
+        "longTitle": "Titel zu lang",
+        "missingDescription": "Keine Beschreibung",
+        "duplicateDescription": "Beschreibung auch auf anderer Seite",
+        "shortDescription": "Beschreibung zu kurz",
+        "longDescription": "Beschreibung zu lang"
+      },
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "AI_UNAVAILABLE": "KI-Entwürfe sind gerade nicht verfügbar → Versuchen Sie es später erneut.",
+        "NO_CRAWL": "Noch kein Scan → Starten Sie zuerst eine Analyse.",
+        "DRAFT_FAILED": "Entwurf fehlgeschlagen → Versuchen Sie es erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website antwortet nicht → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
+      }
     }
   }
 }

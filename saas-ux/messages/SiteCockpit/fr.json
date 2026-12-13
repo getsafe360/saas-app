@@ -1093,6 +1093,53 @@
     "seoCard": {
       "aiSearchLink": "Recherche IA et visibilité",
       "aiSearchHint": "Vérifications GEO mesurées, si Claude recommande le site, et l'audit IA"
+    },
+    "metaDrafts": {
+      "title": "Titres et descriptions",
+      "subtitle": "Brouillons pour les pages analysées qui n’ont pas de bon titre ou de bonne description. Rien ne change tant que vous ne l’appliquez pas.",
+      "start": "Rédiger avec l’IA",
+      "drafting": "Rédaction…",
+      "none": "Chaque page analysée a un bon titre et une bonne description.",
+      "group": "Groupe {n} sur {total} : pages de type {kind}",
+      "review": "Relisez et modifiez avant d’appliquer. Les brouillons n’utilisent que le texte de la page elle-même.",
+      "select": "Appliquer à {path}",
+      "titleLabel": "Titre",
+      "descriptionLabel": "Description",
+      "current": "Actuellement",
+      "noDraft": "Aucun brouillon exploitable pour cette page. Réessayez ou rédigez le vôtre.",
+      "done": "Appliqué",
+      "notDone": "Non appliqué",
+      "apply": "Appliquer les {count} sélectionnés",
+      "applying": "Application…",
+      "next": "Rédiger le groupe suivant",
+      "notConnected": "Connectez votre site WordPress pour les appliquer.",
+      "appliedCount": "{count} appliqués.",
+      "undoHint": "Annulez-en n’importe lequel dans Modifications appliquées.",
+      "kinds": {
+        "home": "accueil",
+        "product": "produit",
+        "post": "article",
+        "page": "page"
+      },
+      "reasons": {
+        "missingTitle": "Pas de titre",
+        "duplicateTitle": "Titre partagé avec une autre page",
+        "shortTitle": "Titre trop court",
+        "longTitle": "Titre trop long",
+        "missingDescription": "Pas de description",
+        "duplicateDescription": "Description partagée avec une autre page",
+        "shortDescription": "Description trop courte",
+        "longDescription": "Description trop longue"
+      },
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "AI_UNAVAILABLE": "La rédaction par IA est indisponible → Réessayez plus tard.",
+        "NO_CRAWL": "Aucune analyse pour l’instant → Lancez d’abord une analyse.",
+        "DRAFT_FAILED": "La rédaction a échoué → Réessayez.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site n’a pas répondu → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez."
+      }
     }
   }
 }

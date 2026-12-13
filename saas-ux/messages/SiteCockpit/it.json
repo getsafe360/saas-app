@@ -1093,6 +1093,53 @@
     "seoCard": {
       "aiSearchLink": "Ricerca IA e visibilità",
       "aiSearchHint": "Controlli GEO misurati, se Claude consiglia il sito e l'audit IA"
+    },
+    "metaDrafts": {
+      "title": "Titoli e descrizioni",
+      "subtitle": "Bozze per le pagine analizzate che non hanno un buon titolo o una buona descrizione. Nulla cambia finché non le applichi.",
+      "start": "Scrivi con l’IA",
+      "drafting": "Scrittura…",
+      "none": "Ogni pagina analizzata ha un buon titolo e una buona descrizione.",
+      "group": "Gruppo {n} di {total}: pagine di tipo {kind}",
+      "review": "Controlla e modifica prima di applicare. Le bozze usano solo il testo della pagina stessa.",
+      "select": "Applica a {path}",
+      "titleLabel": "Titolo",
+      "descriptionLabel": "Descrizione",
+      "current": "Ora",
+      "noDraft": "Nessuna bozza utilizzabile per questa pagina. Riprova o scrivi la tua.",
+      "done": "Applicato",
+      "notDone": "Non applicato",
+      "apply": "Applica i {count} selezionati",
+      "applying": "Applicazione…",
+      "next": "Scrivi il gruppo successivo",
+      "notConnected": "Collega il tuo sito WordPress per applicarli.",
+      "appliedCount": "{count} applicati.",
+      "undoHint": "Puoi annullarli uno per uno in Modifiche applicate.",
+      "kinds": {
+        "home": "home",
+        "product": "prodotto",
+        "post": "articolo",
+        "page": "pagina"
+      },
+      "reasons": {
+        "missingTitle": "Nessun titolo",
+        "duplicateTitle": "Titolo condiviso con un’altra pagina",
+        "shortTitle": "Titolo troppo corto",
+        "longTitle": "Titolo troppo lungo",
+        "missingDescription": "Nessuna descrizione",
+        "duplicateDescription": "Descrizione condivisa con un’altra pagina",
+        "shortDescription": "Descrizione troppo corta",
+        "longDescription": "Descrizione troppo lunga"
+      },
+      "errors": {
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "AI_UNAVAILABLE": "La scrittura con IA non è disponibile ora → Riprova più tardi.",
+        "NO_CRAWL": "Nessuna scansione ancora → Avvia prima un’analisi.",
+        "DRAFT_FAILED": "Scrittura non riuscita → Riprova.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non ha risposto → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova."
+      }
     }
   }
 }
