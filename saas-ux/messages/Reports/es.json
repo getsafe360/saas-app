@@ -85,6 +85,8 @@
         "seo-social-tags": "Los enlaces al sitio compartidos en redes sociales y mensajería muestran ahora el título, la descripción y la imagen de cada página.",
         "seo-page-schema": "Las entradas, páginas y productos ahora publican datos estructurados, para que los buscadores y los motores de respuesta con IA entiendan de qué trata cada página.",
         "seo-og-missing": "Los enlaces al sitio compartidos en redes sociales y mensajería muestran ahora el título, la descripción y la imagen de cada página.",
+        "seo-page-canonicals": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",
+        "seo-canonical-missing": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",
         "seo-h1-multiple": "Cada página indica ahora su tema principal en un único H1, una señal más clara para los buscadores; los títulos se ven igual."
       },
       "aiSearch": {

@@ -85,6 +85,7 @@ export const PAGE_SEO_RULES: ReadonlyArray<Rule<PageFacts>> = [
     category: 'seo',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-canonical', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['canonical'] },
     evaluate: ({ meta }) => {
       if (!meta) return unknown('common.pageNotRead');
       return meta.hasCanonical ? { status: 'pass', message: 'present' } : { status: 'fail', message: 'missing' };

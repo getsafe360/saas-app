@@ -346,6 +346,18 @@
           ]
         },
         {
+          "heading": "Canonical addresses",
+          "paragraphs": [
+            "A canonical tag tells search engines which address is the real one for a page. Without it, the same page reached through a tracking link, a page number or another spelling can be counted several times. WordPress prints one for posts and pages, but not for the home page, categories, authors or dates."
+          ],
+          "list": [
+            "**Pages that have none get one**: each points to itself, the home page to its own address, a category to its own page, page 2 of a list to page 2.",
+            "**Nothing is replaced**: a tag from WordPress, your theme or an SEO plugin always stays. With an SEO plugin active, the fix is left to that plugin.",
+            "**Checked afterwards**: pages that had no tag are fetched again to confirm they now carry one. A page cache can serve the old page for a while."
+          ],
+          "note": "Undo switches the tags off. Search results and error pages never get one. One setting covers the whole site, however many pages it has."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -424,7 +436,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`)"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one"
               ],
               [
                 "Security",

@@ -346,6 +346,18 @@
           ]
         },
         {
+          "heading": "Indirizzi canonici",
+          "paragraphs": [
+            "Un tag canonical dice ai motori di ricerca qual è l'indirizzo vero di una pagina. Senza di esso, la stessa pagina raggiunta con un link di tracciamento, un numero di pagina o un'altra grafia può essere contata più volte. WordPress lo inserisce per articoli e pagine, ma non per la home page, le categorie, gli autori o le date."
+          ],
+          "list": [
+            "**Le pagine senza tag ne ricevono uno**: ognuna punta a sé stessa; la home al proprio indirizzo, una categoria alla propria pagina, la pagina 2 di un elenco alla pagina 2.",
+            "**Nulla viene sostituito**: un tag di WordPress, del tema o di un plugin SEO resta sempre. Con un plugin SEO attivo, la correzione è lasciata a quel plugin.",
+            "**Controllato dopo**: le pagine che non avevano il tag vengono richieste di nuovo per confermare che ora ce l'hanno. Una cache delle pagine può servire la vecchia pagina per un po'."
+          ],
+          "note": "Annulla disattiva i tag. I risultati di ricerca e le pagine di errore non ne ricevono mai. Un'unica impostazione copre tutto il sito, qualunque sia il numero di pagine."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -424,7 +436,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`)"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno"
               ],
               [
                 "Sicurezza",

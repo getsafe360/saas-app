@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.20.0
+ * Version: 1.21.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.20.0';
+  const VERSION = '1.21.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1890,6 +1890,8 @@ class GetSafe360_AI {
   /** The share card (1.15): the ID of the Media Library image the dashboard designed for this site. */
   /** Page schema (1.15): on/off. Article, WebPage, breadcrumbs and WooCommerce Product markup, built per page as it is rendered. */
   const PAGE_SCHEMA_OPTION = 'getsafe360_page_schema';
+  /** Canonical tags (1.21): on/off. Pages whose head has no rel=canonical get one. */
+  const CANONICAL_OPTION = 'getsafe360_canonical';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -1907,7 +1909,7 @@ class GetSafe360_AI {
   }
 
   public function start_head_buffer() {
-    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION)) || !$this->is_front_html_request()) return;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION)) || !$this->is_front_html_request()) return;
     $this->head_buffer_level = ob_get_level();
     ob_start();
   }
@@ -1919,6 +1921,8 @@ class GetSafe360_AI {
     $this->head_buffer_level = null;
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head output of WordPress and other plugins, unchanged.
     echo $head;
+    $canonical = get_option(self::CANONICAL_OPTION) ? $this->missing_canonical((string) $head) : '';
+    if ($canonical) echo "<!-- GetSafe 360 AI: canonical -->\n" . $canonical; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_url().
     $missing = get_option(self::SOCIAL_TAGS_OPTION) ? $this->missing_social_tags((string) $head) : '';
     if ($missing) echo "<!-- GetSafe 360 AI: social sharing tags -->\n" . $missing; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_attr/esc_url values.
     $schema = get_option(self::PAGE_SCHEMA_OPTION) ? $this->page_schema_script((string) $head) : '';
@@ -2047,6 +2051,57 @@ class GetSafe360_AI {
     }
     $add('name', 'twitter:card', $image ? 'summary_large_image' : 'summary');
     return $tags ? implode("\n", $tags) . "\n" : '';
+  }
+
+  /** The address search engines should treat as this page's own, or null for pages that should not have one. */
+  private function canonical_address() {
+    if (is_404() || is_search() || is_feed() || is_embed()) return null;
+    if (is_singular()) return wp_get_canonical_url(get_queried_object_id()) ?: null;
+    if (is_front_page() && !is_paged()) return home_url('/');
+    $link = null;
+    if (is_home()) {
+      $page = (int) get_option('page_for_posts');
+      $link = $page ? get_permalink($page) : home_url('/');
+    } elseif (is_category() || is_tag() || is_tax()) {
+      $term = get_queried_object();
+      $link = $term && !empty($term->term_id) ? get_term_link($term) : null;
+    } elseif (is_post_type_archive()) {
+      $link = get_post_type_archive_link(get_query_var('post_type') ? (is_array(get_query_var('post_type')) ? reset(get_query_var('post_type')) : get_query_var('post_type')) : 'post');
+    } elseif (is_author()) {
+      $link = get_author_posts_url((int) get_queried_object_id());
+    } elseif (is_date()) {
+      $y = (int) get_query_var('year'); $m = (int) get_query_var('monthnum'); $d = (int) get_query_var('day');
+      $link = $d ? get_day_link($y, $m, $d) : ($m ? get_month_link($y, $m) : get_year_link($y));
+    }
+    if (!$link || is_wp_error($link)) return null;
+    // Page 2 and later of a list are their own pages.
+    return is_paged() ? get_pagenum_link((int) get_query_var('paged')) : $link;
+  }
+
+  /** The canonical link tag when the head has none, else an empty string. Tags of WordPress, the theme or an SEO plugin always win. */
+  private function missing_canonical($head) {
+    if (preg_match('/<link\b[^>]*rel\s*=\s*["\']canonical["\']/i', $head)) return '';
+    $url = $this->canonical_address();
+    return $url ? '<link rel="canonical" href="' . esc_url($url) . "\" />\n" : '';
+  }
+
+  private function apply_canonical_action($action_id, $payload) {
+    $type = 'set_canonical';
+    $previous = (bool) get_option(self::CANONICAL_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether canonical tags should be on. Nothing was changed.', ['canonical' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      update_option(self::CANONICAL_OPTION, 1, true);
+    } else {
+      delete_option(self::CANONICAL_OPTION);
+    }
+    $message = $enabled
+      ? 'Every page that had no canonical tag now carries one. Tags already there are kept.'
+      : 'Canonical tags from the connector are off.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['canonical' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
   private function apply_social_tags_action($action_id, $payload) {
@@ -3003,6 +3058,7 @@ class GetSafe360_AI {
       // 1.15: whether a designed share card is installed, and what the dashboard needs to design one.
       'shareImage'     => $this->share_image_url() !== null,
       'pageSchema'     => (bool) get_option(self::PAGE_SCHEMA_OPTION),
+      'canonical'      => (bool) get_option(self::CANONICAL_OPTION),
       'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
@@ -3301,6 +3357,7 @@ class GetSafe360_AI {
     'set_schema'           => 'apply_schema_action',
     'set_seo_meta'         => 'apply_seo_meta_action',
     'set_social_tags'      => 'apply_social_tags_action',
+    'set_canonical'        => 'apply_canonical_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
     'set_image_alt'        => 'apply_image_alt_action',
@@ -3674,6 +3731,7 @@ class GetSafe360_AI {
         'schemaGaps'           => true,
         'seoMeta'              => true,
         'socialTags'           => true,
+        'canonical'            => true,
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,

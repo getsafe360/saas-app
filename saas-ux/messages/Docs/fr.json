@@ -346,6 +346,18 @@
           ]
         },
         {
+          "heading": "Adresses canoniques",
+          "paragraphs": [
+            "Une balise canonique indique aux moteurs de recherche quelle est la vraie adresse d'une page. Sans elle, une même page atteinte par un lien de suivi, un numéro de page ou une autre graphie peut être comptée plusieurs fois. WordPress en ajoute une pour les articles et les pages, mais pas pour la page d'accueil, les catégories, les auteurs ni les dates."
+          ],
+          "list": [
+            "**Les pages sans balise en reçoivent une** : chacune pointe vers elle-même ; l'accueil vers sa propre adresse, une catégorie vers sa propre page, la page 2 d'une liste vers la page 2.",
+            "**Rien n'est remplacé** : une balise de WordPress, de votre thème ou d'une extension SEO reste toujours. Si une extension SEO est active, la correction lui est laissée.",
+            "**Vérifié ensuite** : les pages qui n'avaient pas de balise sont rechargées pour confirmer qu'elles en ont une. Un cache de pages peut servir l'ancienne page pendant un moment."
+          ],
+          "note": "Annuler désactive les balises. Les résultats de recherche et les pages d'erreur n'en reçoivent jamais. Un seul réglage couvre tout le site, quel que soit le nombre de pages."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -424,7 +436,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`)"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas"
               ],
               [
                 "Sécurité",

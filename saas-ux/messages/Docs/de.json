@@ -346,6 +346,18 @@
           ]
         },
         {
+          "heading": "Kanonische Adressen",
+          "paragraphs": [
+            "Ein Canonical-Tag sagt Suchmaschinen, welche Adresse die richtige für eine Seite ist. Ohne ihn kann dieselbe Seite über einen Tracking-Link, eine Seitenzahl oder eine andere Schreibweise mehrfach gezählt werden. WordPress setzt ihn für Beiträge und Seiten, nicht aber für die Startseite, Kategorien, Autoren oder Datumsarchive."
+          ],
+          "list": [
+            "**Seiten ohne Tag bekommen einen**: Jeder verweist auf sich selbst, die Startseite auf ihre eigene Adresse, eine Kategorie auf ihre eigene Seite, Seite 2 einer Liste auf Seite 2.",
+            "**Nichts wird ersetzt**: Ein Tag von WordPress, Ihrem Theme oder einem SEO-Plugin bleibt immer erhalten. Ist ein SEO-Plugin aktiv, überlassen wir die Korrektur diesem Plugin.",
+            "**Danach geprüft**: Seiten ohne Tag werden erneut abgerufen, um zu bestätigen, dass sie jetzt einen haben. Ein Seiten-Cache kann die alte Seite eine Weile ausliefern."
+          ],
+          "note": "Rückgängig schaltet die Tags wieder ab. Suchergebnisse und Fehlerseiten bekommen nie einen. Eine Einstellung gilt für die ganze Website, egal wie viele Seiten sie hat."
+        },
+        {
           "heading": "Sicherheit und Rückgängig",
           "list": [
             "Jede automatische Korrektur wird nach dem Anwenden auf Ihrer Live-Website geprüft.",
@@ -424,7 +436,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`)"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne"
               ],
               [
                 "Sicherheit",
