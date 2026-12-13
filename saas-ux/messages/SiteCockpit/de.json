@@ -1140,6 +1140,37 @@
         "CONNECTOR_FAILED": "Ihre Website antwortet nicht → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
         "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
       }
+    },
+    "coverage": {
+      "title": "Abdeckung",
+      "summary": "{checked} von {total} Seiten aus Ihrer Sitemap geprüft, nach Seitentyp. Große Websites werden stichprobenartig geprüft; Schätzungen sind grob.",
+      "pages": "{count} Seiten",
+      "checked": "{checked} von {total} geprüft",
+      "clean": "Keine Probleme in den geprüften Seiten.",
+      "estimate": "insgesamt etwa {count} Seiten",
+      "checkMore": "10 weitere prüfen",
+      "checking": "Prüfe…",
+      "full": "Stichprobenlimit erreicht. Beheben Sie das Aufgelistete und starten Sie eine neue Analyse, um andere Seiten zu prüfen.",
+      "kinds": {
+        "home": "Startseite",
+        "topLevel": "Seiten auf oberster Ebene (/about, /contact…)",
+        "dated": "Beiträge mit Datum (/2024/05/…)",
+        "plainLinks": "Seiten mit einfachen Links (/?p=…)",
+        "other": "Andere Seitentypen"
+      },
+      "problems": {
+        "missingTitle": "Kein Titel",
+        "missingDescription": "Keine Beschreibung",
+        "notOneH1": "Nicht genau eine H1",
+        "noStructuredData": "Keine strukturierten Daten"
+      },
+      "errors": {
+        "NO_CRAWL": "Noch kein Scan → Starten Sie zuerst eine Analyse.",
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "LIMIT_REACHED": "Stichprobenlimit erreicht → Starten Sie eine neue Analyse.",
+        "CRAWL_FAILED": "Ihre Website antwortet nicht → Versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
+      }
     }
   }
 }

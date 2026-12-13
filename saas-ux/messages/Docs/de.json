@@ -77,6 +77,14 @@
           ]
         },
         {
+          "heading": "Große Websites",
+          "paragraphs": [
+            "Ein Scan prüft bis zu 10 Seiten. Bei einer großen Website werden sie so gewählt, dass jeder Seitentyp in Ihrer Sitemap, etwa Beiträge, Produkte und Seiten der obersten Ebene, einmal geprüft wird, bevor ein Typ ein zweites Mal drankommt, und sie werden über die Liste verteilt, statt von den ersten Einträgen genommen zu werden.",
+            "Die Karte **Abdeckung** zeigt jeden Seitentyp, wie viele Seiten Ihre Sitemap dazu listet und wie viele geprüft wurden. Wurden mindestens 3 Seiten eines Typs geprüft und einige hatten ein Problem, nennt sie eine grobe Schätzung für den ganzen Typ. Eine Schätzung ist keine Messung.",
+            "Klicken Sie bei einem Typ auf **10 weitere prüfen**, um weitere Seiten davon zu prüfen. Pro Website werden bis zu 60 Seiten behalten, und die Entwürfe für Titel und Beschreibungen nutzen sie alle."
+          ]
+        },
+        {
           "heading": "KI-Suche (GEO)",
           "paragraphs": [
             "KI-Assistenten und Antwortmaschinen entscheiden, was sie von Ihrer Website zitieren. Diese Prüfungen stellen sicher, dass sie Ihre Seite lesen können und verstehen, wer Sie sind."

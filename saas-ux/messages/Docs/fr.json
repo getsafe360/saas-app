@@ -77,6 +77,14 @@
           ]
         },
         {
+          "heading": "Grands sites",
+          "paragraphs": [
+            "Une analyse contrôle jusqu’à 10 pages. Sur un grand site, elles sont choisies de sorte que chaque type de page de votre sitemap, comme les articles, les produits et les pages de premier niveau, soit examiné une fois avant qu’un type le soit deux fois, et réparties sur toute la liste au lieu d’être prises parmi les premières entrées.",
+            "La carte **Couverture** montre chaque type de page, combien votre sitemap en liste et combien ont été contrôlées. Lorsqu’au moins 3 pages d’un type ont été contrôlées et que certaines avaient un problème, elle donne une estimation approximative pour tout le type. Une estimation n’est pas une mesure.",
+            "Cliquez sur **Contrôler 10 de plus** pour un type afin d’examiner davantage de ses pages. Jusqu’à 60 pages sont conservées par site, et les brouillons de titres et de descriptions les utilisent toutes."
+          ]
+        },
+        {
           "heading": "Recherche IA (GEO)",
           "paragraphs": [
             "Les assistants IA et les moteurs de réponse décident ce qu’ils citent de votre site. Ces contrôles garantissent qu’ils peuvent le lire et comprendre qui vous êtes."

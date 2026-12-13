@@ -77,6 +77,14 @@
           ]
         },
         {
+          "heading": "Large sites",
+          "paragraphs": [
+            "A scan checks up to 10 pages. On a big site they are chosen so that every kind of page in your sitemap, such as blog posts, products and top-level pages, is looked at before any kind is looked at twice, and spread across the list instead of taken from its first entries.",
+            "The **Coverage** card shows each kind of page, how many your sitemap lists and how many were checked. Where at least 3 pages of a kind were checked and some had a problem, it gives a rough estimate for the whole kind. An estimate is not a measurement.",
+            "Click **Check 10 more** on a kind to look at more of its pages. Up to 60 pages are kept per site, and the title and description drafts use all of them."
+          ]
+        },
+        {
           "heading": "AI search (GEO)",
           "paragraphs": [
             "AI assistants and answer engines decide what to quote from your site. These checks make sure they can read it and understand who you are."

@@ -77,6 +77,14 @@
           ]
         },
         {
+          "heading": "Sitios grandes",
+          "paragraphs": [
+            "Un análisis comprueba hasta 10 páginas. En un sitio grande se eligen de modo que cada tipo de página de tu sitemap, como entradas, productos y páginas de primer nivel, se mire una vez antes de mirar cualquier tipo dos veces, y se reparten por toda la lista en lugar de tomar las primeras entradas.",
+            "La tarjeta **Cobertura** muestra cada tipo de página, cuántas lista tu sitemap y cuántas se comprobaron. Cuando se comprobaron al menos 3 páginas de un tipo y algunas tenían un problema, da una estimación aproximada para todo el tipo. Una estimación no es una medición.",
+            "Pulsa **Comprobar 10 más** en un tipo para ver más de sus páginas. Se conservan hasta 60 páginas por sitio, y los borradores de títulos y descripciones las usan todas."
+          ]
+        },
+        {
           "heading": "Búsqueda con IA (GEO)",
           "paragraphs": [
             "Los asistentes de IA y los motores de respuestas deciden qué citar de tu sitio. Estas comprobaciones aseguran que pueden leerlo y entender quién eres."

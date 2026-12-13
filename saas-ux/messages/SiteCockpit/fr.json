@@ -1140,6 +1140,37 @@
         "CONNECTOR_FAILED": "Votre site n’a pas répondu → Vérifiez la connexion et réessayez.",
         "GENERIC": "Une erreur s’est produite → Réessayez."
       }
+    },
+    "coverage": {
+      "title": "Couverture",
+      "summary": "{checked} pages sur {total} de votre sitemap contrôlées, par type de page. Les grands sites sont contrôlés par échantillon ; les estimations sont approximatives.",
+      "pages": "{count} pages",
+      "checked": "{checked} sur {total} contrôlées",
+      "clean": "Aucun problème dans les pages contrôlées.",
+      "estimate": "environ {count} pages au total",
+      "checkMore": "Contrôler 10 de plus",
+      "checking": "Contrôle…",
+      "full": "Limite d’échantillon atteinte. Corrigez ce qui est listé et relancez une analyse pour regarder ailleurs.",
+      "kinds": {
+        "home": "Page d’accueil",
+        "topLevel": "Pages de premier niveau (/about, /contact…)",
+        "dated": "Articles datés (/2024/05/…)",
+        "plainLinks": "Pages à liens simples (/?p=…)",
+        "other": "Autres types de page"
+      },
+      "problems": {
+        "missingTitle": "Pas de titre",
+        "missingDescription": "Pas de description",
+        "notOneH1": "Pas exactement un H1",
+        "noStructuredData": "Pas de données structurées"
+      },
+      "errors": {
+        "NO_CRAWL": "Aucune analyse pour l’instant → Lancez d’abord une analyse.",
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "LIMIT_REACHED": "Limite d’échantillon atteinte → Lancez une nouvelle analyse.",
+        "CRAWL_FAILED": "Votre site n’a pas répondu → Réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez."
+      }
     }
   }
 }

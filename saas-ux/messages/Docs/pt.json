@@ -77,6 +77,14 @@
           ]
         },
         {
+          "heading": "Sites grandes",
+          "paragraphs": [
+            "Uma análise verifica até 10 páginas. Em um site grande elas são escolhidas de modo que cada tipo de página do seu sitemap, como posts, produtos e páginas de primeiro nível, seja olhado uma vez antes de qualquer tipo ser olhado duas vezes, e distribuídas pela lista em vez de tiradas das primeiras entradas.",
+            "O card **Cobertura** mostra cada tipo de página, quantas o seu sitemap lista e quantas foram verificadas. Quando pelo menos 3 páginas de um tipo foram verificadas e algumas tinham um problema, ele dá uma estimativa aproximada para o tipo inteiro. Uma estimativa não é uma medição.",
+            "Clique em **Verificar mais 10** em um tipo para ver mais páginas dele. Até 60 páginas são mantidas por site, e os rascunhos de títulos e descrições usam todas elas."
+          ]
+        },
+        {
           "heading": "Busca com IA (GEO)",
           "paragraphs": [
             "Assistentes de IA e mecanismos de resposta decidem o que citar do seu site. Estas verificações garantem que eles consigam lê-lo e entender quem você é."

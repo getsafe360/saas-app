@@ -1140,6 +1140,37 @@
         "CONNECTOR_FAILED": "Your site did not answer → Check the connection and try again.",
         "GENERIC": "Something went wrong → Try again."
       }
+    },
+    "coverage": {
+      "title": "Coverage",
+      "summary": "Checked {checked} of {total} pages listed in your sitemap, by kind of page. Large sites are checked as a sample; estimates are rough.",
+      "pages": "{count} pages",
+      "checked": "{checked} of {total} checked",
+      "clean": "No problems in the checked pages.",
+      "estimate": "roughly {count} pages in total",
+      "checkMore": "Check 10 more",
+      "checking": "Checking…",
+      "full": "Sample limit reached. Fix what is listed and run a new analysis to look elsewhere.",
+      "kinds": {
+        "home": "Home page",
+        "topLevel": "Pages at the top level (/about, /contact…)",
+        "dated": "Dated posts (/2024/05/…)",
+        "plainLinks": "Plain-link pages (/?p=…)",
+        "other": "Other kinds of page"
+      },
+      "problems": {
+        "missingTitle": "No title",
+        "missingDescription": "No description",
+        "notOneH1": "Not exactly one H1",
+        "noStructuredData": "No structured data"
+      },
+      "errors": {
+        "NO_CRAWL": "No scan yet → Run an analysis first.",
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "LIMIT_REACHED": "Sample limit reached → Run a new analysis.",
+        "CRAWL_FAILED": "Your site did not answer → Try again.",
+        "GENERIC": "Something went wrong → Try again."
+      }
     }
   }
 }

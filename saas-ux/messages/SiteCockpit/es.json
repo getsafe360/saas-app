@@ -1140,6 +1140,37 @@
         "CONNECTOR_FAILED": "Tu sitio no respondió → Revisa la conexión e inténtalo de nuevo.",
         "GENERIC": "Algo salió mal → Inténtalo de nuevo."
       }
+    },
+    "coverage": {
+      "title": "Cobertura",
+      "summary": "Se comprobaron {checked} de {total} páginas de tu sitemap, por tipo de página. Los sitios grandes se comprueban por muestreo; las estimaciones son aproximadas.",
+      "pages": "{count} páginas",
+      "checked": "{checked} de {total} comprobadas",
+      "clean": "Sin problemas en las páginas comprobadas.",
+      "estimate": "aproximadamente {count} páginas en total",
+      "checkMore": "Comprobar 10 más",
+      "checking": "Comprobando…",
+      "full": "Límite de muestra alcanzado. Corrige lo indicado y ejecuta un nuevo análisis para mirar otras páginas.",
+      "kinds": {
+        "home": "Página de inicio",
+        "topLevel": "Páginas de primer nivel (/about, /contact…)",
+        "dated": "Entradas con fecha (/2024/05/…)",
+        "plainLinks": "Páginas con enlaces simples (/?p=…)",
+        "other": "Otros tipos de página"
+      },
+      "problems": {
+        "missingTitle": "Sin título",
+        "missingDescription": "Sin descripción",
+        "notOneH1": "No exactamente un H1",
+        "noStructuredData": "Sin datos estructurados"
+      },
+      "errors": {
+        "NO_CRAWL": "Aún no hay análisis → Ejecuta primero un análisis.",
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "LIMIT_REACHED": "Límite de muestra alcanzado → Ejecuta un nuevo análisis.",
+        "CRAWL_FAILED": "Tu sitio no respondió → Inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo."
+      }
     }
   }
 }
