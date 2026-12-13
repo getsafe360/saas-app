@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "Sichtbarkeit in Suchmaschinen",
+          "paragraphs": [
+            "Der häufigste Grund, warum eine neue WordPress-Website keinen Suchverkehr bekommt, ist eine einzige Einstellung: „Suchmaschinen davon abhalten, diese Website zu indexieren“ (Einstellungen → Lesen). Sie ist für Websites im Aufbau gedacht. Solange sie aktiv ist, bittet WordPress Google und Bing, jede Seite zu überspringen, und die Analyse meldet die Website als für die Suche geschlossen."
+          ],
+          "list": [
+            "**Sie bestätigen zuerst**: Ist die Einstellung aktiv, erscheint oben in der SEO-Ansicht eine rote Karte. Eine Testumgebung ist absichtlich versteckt, deshalb ändert sich nichts, bis Sie bestätigen, dass die Website live ist.",
+            "**Eine Einstellung, ein Schritt**: Das Plugin schaltet diese WordPress-Einstellung aus. Sonst ändert sich nichts an der Website.",
+            "**Danach geprüft**: Die robots.txt wird erneut gelesen, um zu zeigen, ob Suchmaschinen hereingelassen werden. Ein Seiten-Cache oder CDN kann die alte Datei noch eine Weile ausliefern."
+          ],
+          "note": "Rückgängig schaltet die Einstellung wieder ein. Ist die robots.txt eine Datei auf Ihrem Server oder schließt ein anderes Plugin die Website, erscheint diese Karte nicht: Das ändern Sie dort, wo es liegt. Suchmaschinen können nach dem Öffnen Tage brauchen, bis sie zurückkehren."
+        },
+        {
           "heading": "Große Websites",
           "paragraphs": [
             "Ein Scan prüft bis zu 10 Seiten. Bei einer großen Website werden sie so gewählt, dass jeder Seitentyp in Ihrer Sitemap, etwa Beiträge, Produkte und Seiten der obersten Ebene, einmal geprüft wird, bevor ein Typ ein zweites Mal drankommt, und sie werden über die Liste verteilt, statt von den ersten Einträgen genommen zu werden.",
@@ -400,7 +412,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“)"
               ],
               [
                 "Sicherheit",

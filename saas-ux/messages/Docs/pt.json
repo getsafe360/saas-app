@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "Visibilidade nos buscadores",
+          "paragraphs": [
+            "O motivo mais comum para um site WordPress novo não receber tráfego de busca é uma única configuração: “Desencorajar os mecanismos de busca a indexar este site” (Configurações → Leitura). Ela serve para sites em construção. Enquanto está ligada, o WordPress pede ao Google e ao Bing que ignorem todas as páginas, e a análise informa que o site está fechado para a busca."
+          ],
+          "list": [
+            "**Você confirma primeiro**: quando a configuração está ligada, aparece um cartão vermelho no topo da visão de SEO. Um site de testes fica oculto de propósito, então nada muda até você marcar que o site está no ar.",
+            "**Uma configuração, um passo**: o plugin desliga essa configuração do WordPress. Nada mais muda no site.",
+            "**Verificado depois**: o robots.txt é lido de novo para dizer se os buscadores podem entrar. Um cache de páginas ou uma CDN pode servir o arquivo antigo por um tempo."
+          ],
+          "note": "Desfazer liga a configuração de novo. Se o robots.txt é um arquivo no seu servidor, ou se outro plugin fecha o site, este cartão não aparece: isso se muda onde está. Os buscadores podem levar dias para voltar depois que o site abre."
+        },
+        {
           "heading": "Sites grandes",
           "paragraphs": [
             "Uma análise verifica até 10 páginas. Em um site grande elas são escolhidas de modo que cada tipo de página do seu sitemap, como posts, produtos e páginas de primeiro nível, seja olhado uma vez antes de qualquer tipo ser olhado duas vezes, e distribuídas pela lista em vez de tiradas das primeiras entradas.",
@@ -400,7 +412,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”)"
               ],
               [
                 "Segurança",

@@ -1280,6 +1280,27 @@
         "NOT_BROKEN": "L’adresse fonctionne de nouveau → Rien à rediriger.",
         "BAD_TARGET": "La nouvelle page ne répond pas → Choisissez une autre page."
       }
+    },
+    "searchVisibility": {
+      "title": "Votre site demande aux moteurs de recherche de rester à l’écart",
+      "subtitle": "WordPress est réglé sur « Demander aux moteurs de recherche de ne pas indexer ce site » (Réglages → Lecture). Google et Bing sont priés d’ignorer chaque page, rien ne peut donc se classer ici.",
+      "confirm": "Ce site est en ligne et doit apparaître dans les résultats de recherche.",
+      "apply": "Montrer mon site aux moteurs de recherche",
+      "applying": "Activation…",
+      "done": "Les moteurs de recherche peuvent maintenant entrer.",
+      "cacheNote": "Le fichier robots.txt peut sembler encore fermé un moment → Videz le cache des pages ou le CDN, puis relancez l’analyse.",
+      "rescan": "Lancez une nouvelle analyse pour le confirmer.",
+      "undoHint": "Annulez-le dans Modifications appliquées.",
+      "needUpdate": "Mettez à jour le plugin GetSafe 360 AI pour le changer d’ici, ou désactivez-le vous-même dans Réglages → Lecture.",
+      "notConnected": "Connectez votre site WordPress pour le changer, ou désactivez-le vous-même dans Réglages → Lecture.",
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez.",
+        "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
+        "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
+      }
     }
   }
 }
