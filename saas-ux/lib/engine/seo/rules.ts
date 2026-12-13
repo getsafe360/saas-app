@@ -278,8 +278,10 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     evaluate: ({ pages }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const off = pages.filter((page) => page.h1.length !== 1);
+      // The connector can add a main heading to pages without one; several headings on a page are the single-H1 fix's.
+      const missing = off.some((page) => page.h1.length === 0);
       return off.length > 0
-        ? { status: 'warn', message: 'notOne', values: { count: off.length, total: pages.length }, observed: off.slice(0, 5).map((page) => `${pathOf(page.url)}: ${page.h1.length}`).join(', ') }
+        ? { status: 'warn', message: 'notOne', fix: missing ? { fixerId: 'seo-h1-fallback', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['h1Fallback'] } : null, values: { count: off.length, total: pages.length }, observed: off.slice(0, 5).map((page) => `${pathOf(page.url)}: ${page.h1.length}`).join(', ') }
         : { status: 'pass', message: 'ok', values: { total: pages.length } };
     },
   },

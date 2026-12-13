@@ -382,6 +382,18 @@
           "note": "Indiquer la date ne rajeunit pas un contenu ancien : si le constat signale un contenu périmé, mettez les pages à jour. Annuler désactive les balises. Vérifié ensuite sur les pages qui n'en avaient pas ; un cache de pages peut servir l'ancienne page pendant un moment."
         },
         {
+          "heading": "Titre principal (H1)",
+          "paragraphs": [
+            "Les moteurs de recherche et les lecteurs d'écran se servent du H1 d'une page pour comprendre son sujet. Certains thèmes et constructeurs de pages dessinent le titre comme un texte stylé, si bien que la page n'a aucun H1."
+          ],
+          "list": [
+            "**Ajouté là où il manque** : une page sans H1 en reçoit un avec son titre, placé en haut de la page.",
+            "**Masqué à l'écran** : il est masqué visuellement, le design ne change donc pas. Les moteurs de recherche et les lecteurs d'écran le lisent quand même.",
+            "**Intact là où il existe** : les pages qui ont déjà un H1 restent telles quelles. Plusieurs H1 sur une page relèvent de la correction du H1 unique."
+          ],
+          "note": "Annuler le désactive. Si votre thème affiche le titre dans un élément qui n'est pas un titre, les utilisateurs de lecteurs d'écran peuvent l'entendre deux fois. Vérifié ensuite sur les pages qui n'en avaient pas ; un cache de pages peut servir l'ancienne page pendant un moment."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -460,7 +472,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas"
               ],
               [
                 "Sécurité",

@@ -126,6 +126,7 @@ export type WordPressActionType =
   | 'set_canonical'
   | 'set_sitemap'
   | 'set_article_signals'
+  | 'set_h1_fallback'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -254,6 +255,11 @@ export interface WordPressArticleSignalsPayload {
   enabled: boolean;
 }
 
+/** Connector 1.24: pages with no H1 get one with their title, hidden from sight. */
+export interface WordPressH1FallbackPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.13: later H1s on a page are shown as H2s; `css` is the theme's H1 rules rewritten for them. */
 export interface WordPressHeadingFixPayload {
   enabled: boolean;
@@ -346,6 +352,8 @@ export interface WordPressSeoEnvironment {
   sitemap?: boolean;
   /** Author and date tags from the connector are on (1.23). */
   articleSignals?: boolean;
+  /** Pages without an H1 get a hidden one from the connector (1.24). */
+  h1Fallback?: boolean;
   /** WooCommerce is active, so products get Product markup (1.15). */
   woocommerce?: boolean;
   headingFix?: boolean;
@@ -364,6 +372,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_canonical'; payload: WordPressCanonicalPayload }
   | { id: string; type: 'set_sitemap'; payload: WordPressSitemapPayload }
   | { id: string; type: 'set_article_signals'; payload: WordPressArticleSignalsPayload }
+  | { id: string; type: 'set_h1_fallback'; payload: WordPressH1FallbackPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }

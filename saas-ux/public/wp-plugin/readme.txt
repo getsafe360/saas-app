@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.23.0
+Stable tag: 1.24.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.24.0 =
+* Main heading: a page with no H1 gets one with its title. It is hidden from sight, so the design does not change, and read by search engines and screen readers. Pages that already have an H1 are left alone. Undo switches it off.
+
 = 1.23.0 =
 * Author and dates: posts and pages that do not say who wrote them or when they were last changed get an author tag (the author's public name only, never a login name or email address) and published and modified times. Tags from WordPress, your theme or an SEO plugin are never replaced. Undo switches it off.
 
@@ -177,6 +180,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.24.0 =
+Optional main heading for pages that have none.
 
 = 1.23.0 =
 Optional author and date tags for posts and pages.

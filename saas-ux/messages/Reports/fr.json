@@ -85,6 +85,8 @@
         "seo-social-tags": "Les liens vers le site partagés sur les réseaux sociaux et les messageries affichent désormais le titre, la description et l'image de chaque page.",
         "seo-page-schema": "Les articles, pages et produits publient désormais des données structurées, pour que les moteurs de recherche et les moteurs de réponse IA comprennent de quoi parle chaque page.",
         "seo-og-missing": "Les liens vers le site partagés sur les réseaux sociaux et les messageries affichent désormais le titre, la description et l'image de chaque page.",
+        "seo-h1-missing": "Chaque page a désormais un titre principal reprenant son titre, que les moteurs de recherche et les lecteurs d'écran utilisent pour comprendre le sujet de la page. Il est masqué à l'écran : le design ne change pas.",
+        "seo-page-h1": "Chaque page a désormais un titre principal reprenant son titre, que les moteurs de recherche et les lecteurs d'écran utilisent pour comprendre le sujet de la page. Il est masqué à l'écran : le design ne change pas.",
         "geo-author-signals": "Les articles nomment désormais leur auteur, et chaque article et page indique quand il a été publié et modifié pour la dernière fois, afin que les moteurs de recherche et les IA puissent juger qui l'a écrit et son actualité.",
         "geo-content-freshness": "Les articles nomment désormais leur auteur, et chaque article et page indique quand il a été publié et modifié pour la dernière fois, afin que les moteurs de recherche et les IA puissent juger qui l'a écrit et son actualité.",
         "seo-xml-sitemap": "Le plan du site de WordPress reste actif et le fichier robots.txt le indique : les robots d'exploration trouvent chaque page sans deviner.",

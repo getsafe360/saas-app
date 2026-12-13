@@ -382,6 +382,18 @@
           "note": "Indicar a data não torna mais recente um conteúdo antigo: se o achado diz que o conteúdo está desatualizado, atualize as páginas. Desfazer desativa as etiquetas. Verificado depois nas páginas que não as tinham; um cache de páginas pode servir a página antiga durante algum tempo."
         },
         {
+          "heading": "Título principal (H1)",
+          "paragraphs": [
+            "Os motores de busca e os leitores de ecrã usam o H1 de uma página para perceber o assunto. Alguns temas e construtores de páginas desenham o título como texto estilizado, pelo que a página não tem nenhum H1."
+          ],
+          "list": [
+            "**Acrescentado onde falta**: uma página sem H1 recebe um com o seu título, no início da página.",
+            "**Oculto à vista**: fica oculto visualmente, por isso o design não muda. Os motores de busca e os leitores de ecrã continuam a lê-lo.",
+            "**Intacto onde existe**: as páginas que já têm um H1 ficam como estão. Vários H1 numa página são tratados pela correção do H1 único."
+          ],
+          "note": "Desfazer desativa-o. Se o seu tema mostra o título num elemento que não é um título, os utilizadores de leitores de ecrã podem ouvi-lo duas vezes. Verificado depois nas páginas que não tinham; um cache de páginas pode servir a página antiga durante algum tempo."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -460,7 +472,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm"
               ],
               [
                 "Segurança",

@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.23.0
+ * Version: 1.24.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.23.0';
+  const VERSION = '1.24.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -80,6 +80,7 @@ class GetSafe360_AI {
     add_action('wp_head', [$this, 'start_head_buffer'], PHP_INT_MIN);
     add_action('wp_head', [$this, 'end_head_buffer'], PHP_INT_MAX);
     add_action('template_redirect', [$this, 'start_heading_buffer'], 0);
+    add_action('template_redirect', [$this, 'start_h1_fallback_buffer'], 0);
     add_filter('xmlrpc_enabled', [$this, 'filter_xmlrpc_enabled']);
     add_filter('rest_endpoints', [$this, 'filter_rest_endpoints']);
     add_action('template_redirect', [$this, 'block_author_enumeration']);
@@ -1897,6 +1898,8 @@ class GetSafe360_AI {
   const SITEMAP_OPTION = 'getsafe360_sitemap';
   /** Article signals (1.23): on/off. Posts and pages state their author and dates in the head when it does not. */
   const ARTICLE_SIGNALS_OPTION = 'getsafe360_article_signals';
+  /** Main heading fallback (1.24): on/off. A page with no H1 gets one with its title, hidden from sight and read by search engines and screen readers. */
+  const H1_FALLBACK_OPTION = 'getsafe360_h1_fallback';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -2696,6 +2699,59 @@ class GetSafe360_AI {
     return $out;
   }
 
+  public function start_h1_fallback_buffer() {
+    if (!get_option(self::H1_FALLBACK_OPTION) || !$this->is_front_html_request()) return;
+    if (!is_singular() && !is_front_page() && !is_home()) return;
+    ob_start([$this, 'add_missing_h1']);
+  }
+
+  /** The title a page's main heading should carry, or '' when the page is not one that should get one. */
+  private function h1_fallback_title() {
+    if (is_singular()) {
+      $post = get_post(get_queried_object_id());
+      if (!$post || $post->post_status !== 'publish' || $post->post_password) return '';
+      return trim(wp_strip_all_tags(get_the_title($post)));
+    }
+    return trim(wp_strip_all_tags(get_bloginfo('name')));
+  }
+
+  /** Adds a visually hidden H1 after <body> when the finished page has none. Whole pages only: a response sent in parts is left alone. */
+  public function add_missing_h1($html, $phase = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL) {
+    $whole = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL;
+    if (!is_string($html) || ($phase & $whole) !== $whole || stripos($html, '<body') === false) return $html;
+    // Only real markup counts: scripts, styles, templates and comments may mention <h1 without being one.
+    $parts = preg_split('/(<script\b.*?<\/script\s*>|<style\b.*?<\/style\s*>|<textarea\b.*?<\/textarea\s*>|<template\b.*?<\/template\s*>|<!--.*?-->)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+    if (!is_array($parts)) return $html;
+    foreach ($parts as $i => $part) {
+      if ($i % 2 === 0 && preg_match('/<h1[\s>]/i', $part)) return $html;
+    }
+    $title = $this->h1_fallback_title();
+    if ($title === '') return $html;
+    $style = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
+    $tag = '<h1 class="gs360-h1-fallback" style="' . esc_attr($style) . '">' . esc_html($title) . '</h1>';
+    $out = preg_replace_callback('/<body\b[^>]*>/i', function ($m) use ($tag) { return $m[0] . $tag; }, $html, 1);
+    return is_string($out) ? $out : $html;
+  }
+
+  private function apply_h1_fallback_action($action_id, $payload) {
+    $type = 'set_h1_fallback';
+    $previous = (bool) get_option(self::H1_FALLBACK_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether pages without a main heading should get one. Nothing was changed.', ['h1Fallback' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      update_option(self::H1_FALLBACK_OPTION, 1, true);
+    } else {
+      delete_option(self::H1_FALLBACK_OPTION);
+    }
+    $message = $enabled
+      ? 'Pages without an H1 now carry one with the page title. It is hidden from sight, so the layout does not change.'
+      : 'Main headings from the connector are off.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['h1Fallback' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   private function apply_heading_fix_action($action_id, $payload) {
     $type = 'set_heading_fix';
     $previous = $this->get_heading_fix();
@@ -3169,6 +3225,7 @@ class GetSafe360_AI {
       'canonical'      => (bool) get_option(self::CANONICAL_OPTION),
       'sitemap'        => (bool) get_option(self::SITEMAP_OPTION),
       'articleSignals' => (bool) get_option(self::ARTICLE_SIGNALS_OPTION),
+      'h1Fallback'     => (bool) get_option(self::H1_FALLBACK_OPTION),
       'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
@@ -3469,6 +3526,7 @@ class GetSafe360_AI {
     'set_social_tags'      => 'apply_social_tags_action',
     'set_canonical'        => 'apply_canonical_action',
     'set_sitemap'          => 'apply_sitemap_action',
+    'set_h1_fallback'      => 'apply_h1_fallback_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
@@ -3846,6 +3904,7 @@ class GetSafe360_AI {
         'canonical'            => true,
         'sitemap'              => true,
         'articleSignals'       => true,
+        'h1Fallback'           => true,
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,

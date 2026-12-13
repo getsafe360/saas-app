@@ -23,6 +23,7 @@ export const PAGE_SCHEMA_FIXER_ID = 'seo-page-schema';
 export const CANONICAL_FIXER_ID = 'seo-canonical';
 export const SITEMAP_FIXER_ID = 'seo-sitemap';
 export const ARTICLE_SIGNALS_FIXER_ID = 'seo-article-signals';
+export const H1_FALLBACK_FIXER_ID = 'seo-h1-fallback';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -32,6 +33,7 @@ export const CANONICAL_FINDINGS = new Set(['seo-page-canonicals', 'seo-canonical
 /** No sitemap found, or one that robots.txt does not name. */
 export const SITEMAP_FINDINGS = new Set(['seo-xml-sitemap', 'seo-sitemap-in-robots']);
 export const ARTICLE_SIGNAL_FINDINGS = new Set(['geo-author-signals', 'geo-content-freshness']);
+export const MISSING_H1_FINDINGS = new Set(['seo-h1-missing', 'seo-page-h1']);
 export const MULTIPLE_H1_FINDINGS = new Set(['seo-h1-multiple']);
 
 async function homePage(context: FixerVerifyContext): Promise<string> {
@@ -435,6 +437,78 @@ export const articleSignalsFixer: ConnectorFixer = {
         });
       } catch (error) {
         checks.push(failed(`article:${address}`, error, 'Could not reach the page.'));
+      }
+    }
+    return verificationResult(checks);
+  },
+};
+
+/**
+ * A main heading for pages that have none (connector 1.24): the page title as an H1 that is
+ * hidden from sight (the layout does not change), read by search engines and screen readers.
+ * The visible title stays as the theme draws it. Pages that already have an H1 are untouched.
+ */
+export const h1FallbackFixer: ConnectorFixer = {
+  id: H1_FALLBACK_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => MISSING_H1_FINDINGS.has(finding.id))) return null;
+    const sample = (context?.crawl?.pages ?? [])
+      .filter((page) => page.h1.length === 0)
+      .slice(0, SAMPLE_PAGES)
+      .map((page) => page.url);
+    return {
+      type: 'set_h1_fallback',
+      title: 'Give every page a main heading',
+      description:
+        "Pages without an H1 get one with the page title. It is hidden from sight so the design does not change; search engines and screen readers read it. Pages that already have an H1 are left alone. Screen reader users may hear a title twice if your theme also shows it in a non-heading. Undo switches it off.",
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['h1Fallback'],
+      verification: {
+        kind: 'api',
+        expectation: 'Pages that had no H1 now have exactly one.',
+        assertions: ['<h1'],
+      },
+      payload: { enabled: true, sample },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_h1_fallback', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const named = Array.isArray(context.action.payload.sample) ? (context.action.payload.sample as unknown[]).filter((url): url is string => typeof url === 'string') : [];
+    // A page scan has no crawl: check the page that was scanned (the home page).
+    const sample = named.length > 0 ? named : [new URL('/', context.siteUrl).toString()];
+    const siteHost = new URL(context.siteUrl).host;
+    const checks: VerificationCheck[] = [];
+    for (const address of sample) {
+      try {
+        const url = new URL(address);
+        if (url.host !== siteHost) {
+          checks.push({ name: `h1:${address}`, ok: false, detail: 'That page is not part of this site.' });
+          continue;
+        }
+        url.searchParams.set('gs360_verify', String(Date.now()));
+        const response = await (context.fetchImpl ?? fetch)(url.toString(), {
+          redirect: 'follow',
+          cache: 'no-store',
+          headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+        const page = parseSeoPage(await response.text(), address);
+        const ok = page.h1.length === 1;
+        checks.push({
+          name: `h1:${url.pathname}`,
+          ok,
+          detail: ok ? `${url.pathname} has one H1.` : page.h1.length === 0 ? `${url.pathname} still has no H1. A page cache may serve the old page.` : `${url.pathname} has ${page.h1.length} H1 headings.`,
+        });
+      } catch (error) {
+        checks.push(failed(`h1:${address}`, error, 'Could not reach the page.'));
       }
     }
     return verificationResult(checks);
