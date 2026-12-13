@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.16.0 =
+* Reviewed structured data for a single page: the dashboard can draft FAQ markup from questions a page already answers, and local business details (name, address, phone, opening hours) from text the page already shows. You read and edit it first; the connector stores it for that page only and prints it in the page head. Undo removes it, and deleting the plugin removes it too.
+
 = 1.15.0 =
 * Structured data for every page: posts get article markup, pages get page markup, WooCommerce products get price, stock and rating, and every page gets breadcrumbs. Built from your content as each page loads, so it covers the whole site at once; markup a page already has, or an SEO plugin writes, is left alone. Undo switches it off.
 * Social sharing: the dashboard can design a 1200 x 630 share card (site name, tagline and logo) and add it to your Media Library. Pages without a featured image share with it. Undo removes the card, and deleting the plugin removes it too.
@@ -153,6 +156,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.16.0 =
+Optional reviewed FAQ and local business markup for single pages.
 
 = 1.15.0 =
 Optional share card and automatic structured data for every page.

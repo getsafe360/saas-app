@@ -40,6 +40,8 @@ function getsafe360_uninstall_site() {
   // Titles and descriptions the connector kept itself (those in Yoast or Rank Math fields stay theirs).
   delete_post_meta_by_key('_getsafe360_seo_title');
   delete_post_meta_by_key('_getsafe360_seo_description');
+  // Reviewed per-page structured data (FAQ, local business).
+  delete_post_meta_by_key('_getsafe360_page_jsonld');
 
   delete_transient('getsafe360_audit_scans');
 

@@ -1171,6 +1171,50 @@
         "CRAWL_FAILED": "Tu sitio no respondió → Inténtalo de nuevo.",
         "GENERIC": "Algo salió mal → Inténtalo de nuevo."
       }
+    },
+    "pageJsonld": {
+      "title": "FAQ y datos del negocio",
+      "subtitle": "Datos estructurados para páginas concretas, leídos de lo que la página ya dice. Lo revisas antes de que se escriba nada.",
+      "readFaq": "Leer FAQ",
+      "readBusiness": "Leer datos del negocio",
+      "reading": "Leyendo…",
+      "noneFaq": "No se encontraron preguntas con respuesta en esta página, así que no hay nada que marcar.",
+      "noneBusiness": "No se encontraron nombre ni dirección del negocio en esta página.",
+      "reviewFaq": "Preguntas encontradas en {path}",
+      "reviewBusiness": "Datos del negocio encontrados en {path}",
+      "reviewNote": "Todo lo de aquí sale del propio texto de la página. Desmarca o edita lo que no sea correcto; la página se vuelve a comprobar al aplicar.",
+      "needTwo": "Marca al menos dos preguntas.",
+      "dropped": "{count} omitidos porque la página no lo dice.",
+      "preview": "Mostrar el marcado",
+      "apply": "Aplicar a esta página",
+      "applying": "Aplicando…",
+      "cancel": "Cancelar",
+      "notConnected": "Conecta tu sitio de WordPress para aplicarlo.",
+      "applied": "Aplicado.",
+      "undoHint": "Deshazlo en Cambios aplicados.",
+      "fields": {
+        "name": "Nombre del negocio",
+        "streetAddress": "Calle",
+        "postalCode": "Código postal",
+        "city": "Ciudad",
+        "region": "Región",
+        "country": "País",
+        "telephone": "Teléfono",
+        "email": "Correo electrónico",
+        "openingHours": "Horario (una línea cada uno)"
+      },
+      "errors": {
+        "NO_CRAWL": "Aún no hay análisis → Ejecuta primero un análisis.",
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "AI_UNAVAILABLE": "La lectura con IA no está disponible ahora → Inténtalo más tarde.",
+        "DRAFT_FAILED": "Falló la lectura → Inténtalo de nuevo.",
+        "INVALID_PATH": "Dirección de página no válida → Elige otra página.",
+        "SITE_UNREACHABLE": "La página no respondió → Inténtalo de nuevo.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no lo aceptó → Revisa la conexión e inténtalo de nuevo.",
+        "NOT_ON_PAGE": "El texto ya no coincide con la página → Usa lo que dice la página.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo."
+      }
     }
   }
 }

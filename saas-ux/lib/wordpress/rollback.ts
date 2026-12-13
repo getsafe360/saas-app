@@ -106,6 +106,18 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_page_schema', payload: { enabled: payload.enabled } };
   }
 
+  if (value.type === 'set_page_jsonld') {
+    if (typeof payload.postId !== 'number' || !Number.isInteger(payload.postId) || payload.postId <= 0) return null;
+    if (payload.key !== 'FAQPage' && payload.key !== 'LocalBusiness') return null;
+    const old = payload.jsonld;
+    if (old !== null && (typeof old !== 'object' || Array.isArray(old))) return null;
+    return {
+      id: value.id,
+      type: 'set_page_jsonld',
+      payload: { postId: payload.postId, key: payload.key, jsonld: old as Record<string, unknown> | null, restore: true },
+    };
+  }
+
   if (value.type === 'set_heading_fix') {
     if (typeof payload.enabled !== 'boolean') return null;
     const css = cleanHeadingCss(payload.css);

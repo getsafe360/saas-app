@@ -250,6 +250,17 @@
           "note": "Deshacer desactiva el marcado. No se escribe nada en tus entradas."
         },
         {
+          "heading": "FAQ y datos del negocio",
+          "paragraphs": [
+            "Para páginas concretas el plugin puede añadir dos tipos de marcado que necesitan tu revisión, porque deben coincidir con lo que dice la página:"
+          ],
+          "list": [
+            "**FAQ** (`FAQPage`): a partir de preguntas que la página ya plantea y responde, como una sección de preguntas frecuentes. Hacen falta al menos dos.",
+            "**Datos del negocio** (`LocalBusiness` y subtipos): nombre, dirección, teléfono, correo y horario que la página ya muestra, a menudo en el pie."
+          ],
+          "note": "No se adivina nada. La IA solo copia: una pregunta debe aparecer en la página palabra por palabra, una respuesta debe usar las palabras de la propia página, y un nombre, dirección, teléfono u horario deben estar en la página. Todo lo demás se descarta, y la comprobación se repite al aplicar. Puedes editar o desmarcar todo antes. Se aplica a una página cada vez. Deshacer lo elimina. Solo se ofrecen páginas sin ese marcado, y las páginas gestionadas por un plugin de SEO deberían seguir usando ese plugin."
+        },
+        {
           "heading": "Compartir en redes",
           "entries": [
             {
@@ -365,7 +376,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página"
               ],
               [
                 "Seguridad",

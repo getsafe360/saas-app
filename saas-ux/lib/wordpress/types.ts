@@ -124,6 +124,7 @@ export type WordPressActionType =
   | 'set_seo_meta'
   | 'set_social_tags'
   | 'set_page_schema'
+  | 'set_page_jsonld'
   | 'set_heading_fix'
   | 'flush_cache'
   | 'verify_render';
@@ -255,6 +256,18 @@ export interface WordPressSeoMetaPayload {
   restore?: boolean;
 }
 
+/**
+ * A reviewed schema.org block for one page (connector 1.16). `jsonld: null` removes the block of that
+ * kind; `restore` marks an undo, which puts back what the connector returned.
+ */
+export interface WordPressPageJsonldPayload {
+  postId?: number;
+  path?: string;
+  key: 'FAQPage' | 'LocalBusiness';
+  jsonld: Record<string, unknown> | null;
+  restore?: boolean;
+}
+
 /** What /pull and /capabilities report about SEO (connector 1.12). */
 export interface WordPressSeoEnvironment {
   seoPlugin: 'yoast' | 'rank-math' | 'aioseo' | 'seopress' | null;
@@ -292,6 +305,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_schema'; payload: WordPressSchemaPayload }
   | { id: string; type: 'set_social_tags'; payload: WordPressSocialTagsPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
+  | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_heading_fix'; payload: WordPressHeadingFixPayload }
   | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload };
 
