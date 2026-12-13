@@ -7,6 +7,10 @@
 import { and, eq } from 'drizzle-orm';
 import type { getDrizzle } from '@/lib/db/postgres';
 import { wordpressActionRuns } from '@/lib/db/schema/wordpress/agent';
+import { isPublicUrlResolved } from '@/lib/net/isPublicUrlResolved';
+import { fetchFollowingSafely } from '@/lib/net/safeFetch';
+import { cspApprovalKind, cspHeaderFor, stateAfterApproval, type CspApprovalKind } from '@/lib/security/csp/approval';
+import { readTestState, saveTestState } from '@/lib/security/csp/reports';
 import { createWordPressClient } from './client';
 import { verifyWordPressAction } from './verify';
 import { isAwaitingApproval, reconcileApprovals, type QueuedRun } from './approval-reconcile';
@@ -16,6 +20,18 @@ export interface ApprovalSyncResult {
   approved: number;
   dismissed: number;
   pending: number;
+}
+
+/** Live check for CSP runs: they carry no fixer, so look for the response header itself. */
+async function cspHeaderLive(siteUrl: string, kind: CspApprovalKind): Promise<boolean> {
+  const url = new URL(siteUrl);
+  url.searchParams.set('gs360_verify', String(Date.now()));
+  const response = await fetchFollowingSafely(url.toString(), {
+    timeoutMs: 10_000,
+    validate: isPublicUrlResolved,
+    headers: { Accept: 'text/html', 'User-Agent': 'GetSafe360-WordPressVerifier/1.0' },
+  });
+  return Boolean(response.headers.get(cspHeaderFor(kind)));
 }
 
 export async function syncApprovals(params: {
@@ -47,6 +63,8 @@ export async function syncApprovals(params: {
     runs,
     pendingIds,
     verify: async (run) => {
+      const cspKind = cspApprovalKind(run.actionId);
+      if (cspKind) return cspHeaderLive(params.siteUrl, cspKind);
       const action = (run.inputPayload as { planAction?: WordPressPlannedAction | null } | null)?.planAction;
       if (!action) return false;
       return (await verifyWordPressAction({ siteUrl: params.siteUrl, tokenHash: params.tokenHash, action })).success;
@@ -63,6 +81,22 @@ export async function syncApprovals(params: {
     const base = { completedAt: new Date() };
     if (decision.outcome === 'approved') {
       result.approved++;
+      const cspKind = cspApprovalKind(run.actionId);
+      if (cspKind) {
+        // Open the test or enforced state the route could not save while the change was queued.
+        try {
+          const next = stateAfterApproval({
+            kind: cspKind,
+            runId: run.id,
+            inputPayload: run.inputPayload,
+            current: await readTestState(siteId),
+            now: new Date(),
+          });
+          if (next) await saveTestState(siteId, next);
+        } catch (error) {
+          console.warn('[wordpress/approval-sync] CSP state not saved:', (error as Error)?.message ?? error);
+        }
+      }
       await db
         .update(wordpressActionRuns)
         .set({
