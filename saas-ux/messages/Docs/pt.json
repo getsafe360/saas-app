@@ -169,7 +169,15 @@
               "facts": [
                 {
                   "label": "Correção",
-                  "value": "Passos. Edite-os no seu plugin de SEO ou nas configurações da página."
+                  "value": "Redigidos com IA em grupos de até 10 páginas do mesmo tipo. Você lê e edita cada rascunho, escolhe as páginas e aplica. Cada página é uma alteração própria."
+                },
+                {
+                  "label": "Desfazer",
+                  "value": "Por página, em Alterações aplicadas."
+                },
+                {
+                  "label": "Requisitos",
+                  "value": "Conector do WordPress. Gravados no Yoast SEO ou Rank Math, se ativos; sem plugin de SEO, o conector os imprime. All in One SEO e SEOPress ainda não são compatíveis."
                 }
               ]
             },

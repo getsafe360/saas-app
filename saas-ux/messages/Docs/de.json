@@ -169,7 +169,15 @@
               "facts": [
                 {
                   "label": "Korrektur",
-                  "value": "Schritte. Bearbeiten Sie sie in Ihrem SEO-Plugin oder in den Seiteneinstellungen."
+                  "value": "Mit KI entworfen, in Gruppen von bis zu 10 Seiten gleichen Typs. Sie lesen und bearbeiten jeden Entwurf, wählen die Seiten und wenden dann an. Jede Seite ist eine eigene Änderung."
+                },
+                {
+                  "label": "Rückgängig",
+                  "value": "Pro Seite, unter „Angewendete Änderungen“."
+                },
+                {
+                  "label": "Voraussetzung",
+                  "value": "WordPress-Connector. Wird in Yoast SEO oder Rank Math geschrieben, falls aktiv; ohne SEO-Plugin gibt der Connector sie aus. All in One SEO und SEOPress werden noch nicht unterstützt."
                 }
               ]
             },
