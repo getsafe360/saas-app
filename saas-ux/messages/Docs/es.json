@@ -1,0 +1,395 @@
+{
+  "ui": {
+    "documentation": "Documentación",
+    "overview": "Resumen",
+    "readGuide": "Leer guía",
+    "soon": "pronto",
+    "comingSoon": "Próximamente",
+    "onThisPage": "En esta página",
+    "download": "Descargar"
+  },
+  "nav": {
+    "overview": "Resumen",
+    "seo": "SEO y búsqueda con IA",
+    "wordpress": "Conector de WordPress",
+    "gettingStarted": "Primeros pasos",
+    "api": "API REST",
+    "security": "Seguridad",
+    "performance": "Rendimiento",
+    "accessibility": "Accesibilidad"
+  },
+  "landing": {
+    "title": "Documentación de GetSafe 360 AI",
+    "description": "Guías de GetSafe 360 AI: SEO y búsqueda con IA, el conector de WordPress y cómo se aplican y se deshacen las correcciones.",
+    "intro": "Todo lo que necesitas para conectar tu sitio, entender cada comprobación y aplicar correcciones que puedes deshacer.",
+    "cards": [
+      {
+        "id": "seo",
+        "title": "SEO y búsqueda con IA",
+        "description": "Qué mide cada comprobación de SEO y de búsqueda con IA, qué cambia la corrección en tu sitio y cómo deshacerla.",
+        "badge": "Nuevo"
+      },
+      {
+        "id": "wordpress",
+        "title": "Conector de WordPress",
+        "description": "Instala el plugin, vincula tu sitio con un código de 6 dígitos, aprueba los cambios en WordPress y deshazlos.",
+        "badge": "Popular"
+      },
+      {
+        "id": "gettingStarted",
+        "title": "Primeros pasos",
+        "description": "Añade tu primer sitio, ejecuta un análisis y lee los resultados."
+      },
+      {
+        "id": "api",
+        "title": "Referencia de la API REST",
+        "description": "Conecta sitios que no usan WordPress e integra GetSafe 360 AI en tus propios flujos de trabajo."
+      },
+      {
+        "id": "security",
+        "title": "Seguridad",
+        "description": "Cabeceras de seguridad, comprobaciones de refuerzo y cómo se aprueban los cambios de protección."
+      },
+      {
+        "id": "performance",
+        "title": "Rendimiento",
+        "description": "Core Web Vitals, imágenes y caché, explicados."
+      },
+      {
+        "id": "accessibility",
+        "title": "Accesibilidad",
+        "description": "Auditorías WCAG y cómo trabajar los resultados con tu equipo."
+      }
+    ]
+  },
+  "pages": {
+    "seo": {
+      "title": "SEO y búsqueda con IA",
+      "description": "Qué mide cada comprobación de SEO y de búsqueda con IA de GetSafe 360 AI, qué cambia su corrección en tu sitio y cómo deshacerla.",
+      "lead": "GetSafe 360 AI lee tu sitio como lo hacen un buscador y un asistente de IA, enumera lo que lo frena y corrige lo que se puede corregir con seguridad. Esta guía explica cada comprobación, qué cambia la corrección y cómo deshacerla.",
+      "sections": [
+        {
+          "heading": "Cómo funciona",
+          "paragraphs": [
+            "Un análisis descarga tu página de inicio, el `robots.txt`, tu sitemap y una muestra de hasta 10 páginas, y ejecuta las comprobaciones siguientes. Cada hallazgo indica qué se encontró, por qué importa y qué hacer.",
+            "Los hallazgos marcados como **automático** se pueden corregir desde el panel cuando tu sitio de WordPress está conectado. Cada corrección automática se comprueba después en tu sitio real y se puede deshacer. Los demás hallazgos incluyen pasos que puedes seguir tú mismo.",
+            "En sitios grandes el análisis toma una muestra de páginas, así que un resultado limpio significa que las páginas de la muestra están limpias, no necesariamente todas."
+          ]
+        },
+        {
+          "heading": "Búsqueda con IA (GEO)",
+          "paragraphs": [
+            "Los asistentes de IA y los motores de respuestas deciden qué citar de tu sitio. Estas comprobaciones aseguran que pueden leerlo y entender quién eres."
+          ],
+          "entries": [
+            {
+              "title": "llms.txt",
+              "text": "Un archivo corto en `/llms.txt` que indica a los asistentes de IA qué es tu sitio y qué páginas importan.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Automática. Publica `/llms.txt` con el nombre de tu sitio, un resumen y las páginas que comprobamos."
+                },
+                {
+                  "label": "Deshacer",
+                  "value": "Elimina el archivo de nuevo."
+                },
+                {
+                  "label": "Requisitos",
+                  "value": "Conector de WordPress, sitio instalado en la raíz del dominio y ningún archivo `llms.txt` existente."
+                }
+              ]
+            },
+            {
+              "title": "Rastreadores de búsqueda con IA",
+              "text": "Comprueba que tu `robots.txt` permite a los motores de respuestas de IA leer el sitio, para que tus páginas se encuentren y se citen.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Automática. Añade reglas que permiten los rastreadores bloqueados. Las rutas privadas que tu `robots.txt` cierra para todos siguen cerradas."
+                },
+                {
+                  "label": "Deshacer",
+                  "value": "Elimina las reglas."
+                }
+              ]
+            },
+            {
+              "title": "Rastreadores de entrenamiento de IA",
+              "text": "Informa de si se permiten los rastreadores que recopilan datos de entrenamiento. Es decisión tuya, por eso nunca lo cambiamos por ti.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Ninguna. Te explicamos la opción."
+                }
+              ]
+            },
+            {
+              "title": "Identidad del negocio y esquema WebSite",
+              "text": "Dice a buscadores y motores de IA quién gestiona el sitio, con datos estructurados en la página de inicio: nombre, logotipo, eslogan y, para una empresa, `Organization`.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Automática. Añade el marcado a partir del nombre, el logotipo y el eslogan configurados en WordPress."
+                },
+                {
+                  "label": "Deshacer",
+                  "value": "Elimina el marcado."
+                }
+              ]
+            },
+            {
+              "title": "Información del autor, actualidad, estructura de respuestas, páginas escasas",
+              "text": "Señales de contenido que valoran los asistentes de IA: autores identificados, fechas que muestran que la página se mantiene, encabezados y listas que responden preguntas, y páginas con muy poco texto.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Solo orientación. Requiere tu contenido."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Fundamentos de búsqueda",
+          "entries": [
+            {
+              "title": "robots.txt, sitemap XML, sitemap en robots.txt",
+              "text": "Los buscadores buscan primero `robots.txt` y usan el sitemap para encontrar tus páginas. Comprobamos que ambos existen, funcionan y se referencian.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Pasos. WordPress crea un sitemap por sí mismo; los pasos indican dónde activarlo."
+                }
+              ]
+            },
+            {
+              "title": "Títulos de página y metadescripciones",
+              "text": "El título y la descripción que se muestran en los resultados de búsqueda. Señalamos los que faltan, están duplicados o son demasiado cortos o largos en las páginas de la muestra.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Pasos. Edítalos en tu plugin de SEO o en los ajustes de la página."
+                }
+              ]
+            },
+            {
+              "title": "Encabezados principales (H1)",
+              "text": "Cada página debería tener un solo H1. Los temas y constructores de páginas suelen añadir varios, lo que desdibuja de qué trata la página.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Automática. El primer H1 se mantiene; los siguientes se muestran como H2, copiando el estilo H1 del tema para que el aspecto no cambie. Tu contenido en la base de datos no se toca."
+                },
+                {
+                  "label": "Deshacer",
+                  "value": "Desactiva el cambio en la salida."
+                }
+              ]
+            },
+            {
+              "title": "URL canónicas y páginas ocultas en el sitemap",
+              "text": "Comprueba que cada página indica su dirección preferida y que las páginas con `noindex` no aparecen en tu sitemap.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Pasos."
+                }
+              ]
+            },
+            {
+              "title": "Versiones de idioma (hreflang)",
+              "text": "Para sitios multilingües: comprueba que cada versión de idioma enlaza a las demás, para que los visitantes lleguen en su idioma.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Pasos. Normalmente lo gestiona tu plugin de traducción."
+                }
+              ]
+            },
+            {
+              "title": "Datos estructurados rotos",
+              "text": "Encuentra JSON-LD que no se puede leer o al que faltan propiedades obligatorias, y que los buscadores ignoran.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Pasos que indican la página y el problema."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Datos estructurados en cada página",
+          "paragraphs": [
+            "Los datos estructurados ayudan a buscadores y motores de IA a entender una página. Si las páginas interiores no los tienen, el plugin los añade al generar la página:",
+            "El plugin omite las páginas que ya incluyen ese tipo y las protegidas con contraseña, y se aparta por completo cuando Yoast SEO, Rank Math, All in One SEO o SEOPress están activos, porque escriben un marcado más rico."
+          ],
+          "list": [
+            "**Migas de pan** (`BreadcrumbList`) en cada página y entrada excepto la página de inicio.",
+            "**Artículos** (`BlogPosting`) en las entradas, con titular, fechas, autor e imagen.",
+            "**Páginas** (`WebPage`) en las páginas.",
+            "**Productos** (`Product`) en los productos de WooCommerce, con precio y disponibilidad; los productos variables usan el rango de precios."
+          ],
+          "note": "Deshacer desactiva el marcado. No se escribe nada en tus entradas."
+        },
+        {
+          "heading": "Compartir en redes",
+          "entries": [
+            {
+              "title": "Etiquetas para compartir en redes",
+              "text": "Las etiquetas Open Graph y de X (Twitter) deciden cómo se ve tu enlace al compartirlo en Facebook, LinkedIn, X, WhatsApp y Slack.",
+              "facts": [
+                {
+                  "label": "Corrección",
+                  "value": "Automática. Añade título, descripción, imagen y tipo de tarjeta a las páginas que no los tienen."
+                },
+                {
+                  "label": "Deshacer",
+                  "value": "Elimina las etiquetas que añadió."
+                }
+              ]
+            },
+            {
+              "title": "Tarjeta para compartir",
+              "text": "Una página sin imagen se comparte como un enlace simple. Para esas, GetSafe 360 AI dibuja una tarjeta de 1200 × 630 con tu logotipo y el nombre del sitio y la guarda en tu Biblioteca de medios.",
+              "facts": [
+                {
+                  "label": "Orden",
+                  "value": "Imagen destacada, después la tarjeta, después tu logotipo y después el icono del sitio."
+                },
+                {
+                  "label": "Deshacer",
+                  "value": "Elimina la tarjeta de la Biblioteca de medios."
+                }
+              ]
+            },
+            {
+              "title": "Vista previa del enlace",
+              "text": "Antes de compartir, la página de SEO muestra cómo se ve un enlace a cualquier página de tu sitio en Facebook y LinkedIn, y en X, incluido si se puede obtener la imagen."
+            }
+          ]
+        },
+        {
+          "heading": "Seguridad y deshacer",
+          "list": [
+            "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
+            "Los cambios aplicados aparecen en el panel, cada uno con **Undo**. Los cambios de seguridad también aparecen en WordPress en **Recent security changes**, con Undo.",
+            "Los cambios de seguridad del sitio necesitan tu aprobación en WordPress. Los de SEO no.",
+            "Si otro plugin de SEO ya hace el trabajo, GetSafe 360 AI lo indica en lugar de escribir una segunda copia."
+          ]
+        }
+      ]
+    },
+    "wordpress": {
+      "title": "GetSafe 360 AI para WordPress",
+      "description": "Instala el plugin GetSafe 360 AI, vincula tu sitio con un código de 6 dígitos, aprueba los cambios en WordPress y deshazlos.",
+      "lead": "El plugin **GetSafe 360 AI** conecta tu sitio de WordPress con tu cuenta de GetSafe 360 AI. Una vez conectado, la plataforma puede mirar dentro de WordPress y aplicar correcciones que un análisis externo no alcanza.",
+      "sections": [
+        {
+          "heading": "¿Por qué conectar?",
+          "paragraphs": [
+            "Sin el plugin, GetSafe 360 AI analiza tu sitio público desde fuera. Al conectar se añade:"
+          ],
+          "list": [
+            "Correcciones automáticas de SEO, búsqueda con IA y seguridad, cada una verificada y reversible.",
+            "Detalles de WordPress que un análisis externo no ve: plugins, tema, versiones de PHP y de la base de datos.",
+            "Un historial de cada cambio, en el panel y en WordPress."
+          ]
+        },
+        {
+          "heading": "Cómo funciona",
+          "paragraphs": [
+            "Un **código de vinculación de 6 dígitos** de un solo uso une tu sitio con tu cuenta. Ninguna contraseña de WordPress sale de tu sitio y no guardamos ningún acceso de administrador.",
+            "Tras la vinculación, el plugin solo responde a tu cuenta, a través de una ruta REST privada de tu sitio. No hace nada hasta que lo conectas."
+          ]
+        },
+        {
+          "heading": "Instalación",
+          "steps": [
+            "Descarga el ZIP del plugin más abajo, o busca **GetSafe 360 AI** en **Plugins → Añadir nuevo** cuando esté listado en WordPress.org.",
+            "En WordPress ve a **Plugins → Añadir nuevo → Subir plugin**, elige el ZIP y pulsa **Instalar ahora** y **Activar**.",
+            "Aparece un elemento **GetSafe 360 AI** en el menú de administración."
+          ],
+          "download": true
+        },
+        {
+          "heading": "Vincular tu sitio",
+          "steps": [
+            "Abre tu panel de GetSafe 360 AI y el cockpit de tu sitio.",
+            "Genera un código de vinculación. Es válido durante 10 minutos.",
+            "En WordPress abre **GetSafe 360 AI**, pega el código y pulsa **Connect to GetSafe 360 AI**.",
+            "Un estado verde **Connected** confirma el enlace."
+          ],
+          "paragraphs": [
+            "Más rápido: **Open in WordPress Admin** en el panel abre `wp-admin` con el código ya escrito. Solo pulsa Connect."
+          ]
+        },
+        {
+          "heading": "Aprobaciones y deshacer",
+          "paragraphs": [
+            "La mayoría de las correcciones se aplican de inmediato. Los cambios de seguridad que afectan a quién puede hacer qué en tu sitio, como las cabeceras de seguridad, los permisos de archivos y el rol de usuario predeterminado, esperan a un administrador de WordPress.",
+            "Aparecen en WordPress en **GetSafe 360 AI → Waiting for your approval**. Pulsa **Apply** para hacer el cambio o **Dismiss** para rechazarlo. Tras la siguiente sincronización, el panel muestra el cambio como aplicado o como no aplicado.",
+            "Los cambios de seguridad aplicados aparecen en **Recent security changes**. Pulsa **Undo** para restaurar el estado anterior. Algunas acciones de limpieza, como borrar transients antiguos, no se pueden deshacer y lo indican antes de aplicarlas."
+          ]
+        },
+        {
+          "heading": "Actualizaciones",
+          "paragraphs": [
+            "Instala las actualizaciones desde **Plugins** en WordPress, como con cualquier plugin; activa allí **Activar actualizaciones automáticas** si quieres que se apliquen solas. El panel te avisa cuando hay una versión nueva."
+          ]
+        },
+        {
+          "heading": "Qué puede cambiar el plugin",
+          "table": {
+            "head": [
+              "Área",
+              "Cambios"
+            ],
+            "rows": [
+              [
+                "SEO y búsqueda con IA",
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página"
+              ],
+              [
+                "Seguridad",
+                "Cabeceras de seguridad, bloqueo de enumeración de usuarios, editor de archivos desactivado, permisos del archivo de configuración, rol de usuario predeterminado, XML-RPC. Los cambios que afectan al acceso esperan tu aprobación"
+              ],
+              [
+                "Mantenimiento",
+                "Transients caducados, límite de revisiones"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Solución de problemas",
+          "entries": [
+            {
+              "title": "El código de vinculación ha caducado",
+              "text": "Los códigos duran 10 minutos. Genera uno nuevo en el panel, para la dirección exacta del sitio que aparece en la página del conector."
+            },
+            {
+              "title": "Tiempo de conexión agotado",
+              "text": "Tu servidor debe poder acceder a `getsafe360.ai` por HTTPS. Algunos proveedores bloquean las conexiones salientes; pídeles que lo permitan."
+            },
+            {
+              "title": "Error de certificado SSL",
+              "text": "Activa `WP_DEBUG` para ver el error. La causa habitual son paquetes de CA antiguos en versiones antiguas de PHP; pide a tu proveedor que los actualice."
+            },
+            {
+              "title": "Un cambio aparece en espera",
+              "text": "Necesita aprobación. Abre **GetSafe 360 AI** en WordPress como administrador y elige **Apply** o **Dismiss**."
+            }
+          ]
+        },
+        {
+          "heading": "¿Necesitas ayuda?",
+          "paragraphs": [
+            "Visita [getsafe360.ai/support](https://www.getsafe360.ai/support) o abre un ticket desde tu panel."
+          ]
+        }
+      ]
+    }
+  }
+}
