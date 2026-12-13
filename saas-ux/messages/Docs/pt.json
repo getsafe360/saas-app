@@ -250,6 +250,17 @@
           "note": "Desfazer desativa a marcação. Nada é gravado nos seus posts."
         },
         {
+          "heading": "FAQ e dados da empresa",
+          "paragraphs": [
+            "Para páginas individuais o plugin pode adicionar dois tipos de marcação que precisam da sua revisão, porque devem corresponder ao que a página diz:"
+          ],
+          "list": [
+            "**FAQ** (`FAQPage`): a partir de perguntas que a página já faz e responde, como uma seção de perguntas frequentes. São necessárias pelo menos duas.",
+            "**Dados da empresa** (`LocalBusiness` e subtipos): nome, endereço, telefone, e-mail e horário que a página já mostra, muitas vezes no rodapé."
+          ],
+          "note": "Nada é adivinhado. A IA apenas copia: uma pergunta deve aparecer na página palavra por palavra, uma resposta deve usar as palavras da própria página, e um nome, endereço, telefone ou horário devem estar na página. Todo o resto é descartado, e a verificação roda de novo ao aplicar. Você pode editar ou desmarcar tudo antes. Aplica-se a uma página por vez. Desfazer remove. Só são oferecidas páginas sem essa marcação, e páginas gerenciadas por um plugin de SEO devem continuar usando esse plugin."
+        },
+        {
           "heading": "Compartilhamento social",
           "entries": [
             {
@@ -365,7 +376,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, tags de compartilhamento social, card de compartilhamento, um único H1 por página"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página"
               ],
               [
                 "Segurança",

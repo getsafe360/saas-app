@@ -13,6 +13,7 @@ import { SeoGeoChecks } from "./SeoGeoChecks";
 import { SharePreview } from "./SharePreview";
 import { MetaDrafts } from "./MetaDrafts";
 import { CoverageAudit } from "./CoverageAudit";
+import { PageJsonldCard } from "./PageJsonldCard";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
 import { AGENT_NAME } from "@/lib/ai/constants";
@@ -731,6 +732,9 @@ export function SEOAnalysisPage({
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 pb-32">
 
         {/* Measured checks: facts first, the AI analysis below builds on them. */}
+        {/* FAQ and local business markup for single pages, read from what the page says and reviewed first. */}
+        <PageJsonldCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+
         {/* How much of a large site the checks looked at, by kind of page, with a way to check more. */}
         <CoverageAudit siteId={siteId} />
 

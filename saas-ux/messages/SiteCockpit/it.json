@@ -1171,6 +1171,50 @@
         "CRAWL_FAILED": "Il tuo sito non ha risposto → Riprova.",
         "GENERIC": "Qualcosa è andato storto → Riprova."
       }
+    },
+    "pageJsonld": {
+      "title": "FAQ e dati dell’attività",
+      "subtitle": "Dati strutturati per singole pagine, letti da ciò che la pagina già dice. Controlli tutto prima che venga scritto qualcosa.",
+      "readFaq": "Leggi le FAQ",
+      "readBusiness": "Leggi i dati dell’attività",
+      "reading": "Lettura…",
+      "noneFaq": "Nessuna domanda con risposta trovata in questa pagina, quindi non c’è nulla da marcare.",
+      "noneBusiness": "Nessun nome e indirizzo dell’attività trovati in questa pagina.",
+      "reviewFaq": "Domande trovate in {path}",
+      "reviewBusiness": "Dati dell’attività trovati in {path}",
+      "reviewNote": "Tutto qui proviene dal testo della pagina stessa. Deseleziona o modifica ciò che è sbagliato; la pagina viene ricontrollata quando applichi.",
+      "needTwo": "Seleziona almeno due domande.",
+      "dropped": "{count} esclusi perché la pagina non lo dice.",
+      "preview": "Mostra il markup",
+      "apply": "Applica a questa pagina",
+      "applying": "Applicazione…",
+      "cancel": "Annulla",
+      "notConnected": "Collega il tuo sito WordPress per applicarlo.",
+      "applied": "Applicato.",
+      "undoHint": "Annullalo in Modifiche applicate.",
+      "fields": {
+        "name": "Nome dell’attività",
+        "streetAddress": "Via",
+        "postalCode": "CAP",
+        "city": "Città",
+        "region": "Regione",
+        "country": "Paese",
+        "telephone": "Telefono",
+        "email": "E-mail",
+        "openingHours": "Orari (una riga ciascuno)"
+      },
+      "errors": {
+        "NO_CRAWL": "Nessuna scansione ancora → Avvia prima un’analisi.",
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "AI_UNAVAILABLE": "La lettura con IA non è disponibile ora → Riprova più tardi.",
+        "DRAFT_FAILED": "Lettura non riuscita → Riprova.",
+        "INVALID_PATH": "Indirizzo di pagina non valido → Scegli un’altra pagina.",
+        "SITE_UNREACHABLE": "La pagina non ha risposto → Riprova.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "NOT_ON_PAGE": "Il testo non corrisponde più alla pagina → Usa ciò che dice la pagina.",
+        "GENERIC": "Qualcosa è andato storto → Riprova."
+      }
     }
   }
 }

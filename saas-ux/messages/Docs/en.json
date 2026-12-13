@@ -250,6 +250,17 @@
           "note": "Undo turns the markup off. Nothing is written to your posts."
         },
         {
+          "heading": "FAQ and business details",
+          "paragraphs": [
+            "For single pages the plugin can add two kinds of markup that need your review, because they must match what the page says:"
+          ],
+          "list": [
+            "**FAQ** (`FAQPage`): from questions the page already asks and answers, such as an FAQ section. At least two are needed.",
+            "**Business details** (`LocalBusiness` and its subtypes): name, address, phone, email and opening hours the page already shows, often in the footer."
+          ],
+          "note": "Nothing is guessed. The AI only copies: a question must appear on the page word for word, an answer must use the page's own words, and a name, address, phone number or opening time must be on the page. Anything else is dropped, and the check runs again when you apply. You can edit or untick everything first. Applies to one page at a time. Undo removes it. Only pages without that markup are offered, and pages managed by an SEO plugin should keep using that plugin."
+        },
+        {
           "heading": "Social sharing",
           "entries": [
             {
@@ -365,7 +376,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, social sharing tags, share card, a single H1 per page"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page"
               ],
               [
                 "Security",

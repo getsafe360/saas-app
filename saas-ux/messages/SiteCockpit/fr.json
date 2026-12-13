@@ -1171,6 +1171,50 @@
         "CRAWL_FAILED": "Votre site n’a pas répondu → Réessayez.",
         "GENERIC": "Une erreur s’est produite → Réessayez."
       }
+    },
+    "pageJsonld": {
+      "title": "FAQ et informations d’entreprise",
+      "subtitle": "Données structurées pour des pages précises, lues à partir de ce que la page dit déjà. Vous relisez tout avant que quoi que ce soit soit écrit.",
+      "readFaq": "Lire la FAQ",
+      "readBusiness": "Lire les informations d’entreprise",
+      "reading": "Lecture…",
+      "noneFaq": "Aucune question avec réponse trouvée sur cette page, il n’y a donc rien à baliser.",
+      "noneBusiness": "Aucun nom d’entreprise ni adresse trouvé sur cette page.",
+      "reviewFaq": "Questions trouvées sur {path}",
+      "reviewBusiness": "Informations d’entreprise trouvées sur {path}",
+      "reviewNote": "Tout ce qui est ici vient du texte de la page elle-même. Décochez ou modifiez ce qui est faux ; la page est contrôlée de nouveau lors de l’application.",
+      "needTwo": "Cochez au moins deux questions.",
+      "dropped": "{count} écartés car la page ne le dit pas.",
+      "preview": "Afficher le balisage",
+      "apply": "Appliquer à cette page",
+      "applying": "Application…",
+      "cancel": "Annuler",
+      "notConnected": "Connectez votre site WordPress pour l’appliquer.",
+      "applied": "Appliqué.",
+      "undoHint": "Annulez-le dans Modifications appliquées.",
+      "fields": {
+        "name": "Nom de l’entreprise",
+        "streetAddress": "Rue",
+        "postalCode": "Code postal",
+        "city": "Ville",
+        "region": "Région",
+        "country": "Pays",
+        "telephone": "Téléphone",
+        "email": "E-mail",
+        "openingHours": "Horaires (une ligne chacun)"
+      },
+      "errors": {
+        "NO_CRAWL": "Aucune analyse pour l’instant → Lancez d’abord une analyse.",
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "AI_UNAVAILABLE": "La lecture par IA est indisponible → Réessayez plus tard.",
+        "DRAFT_FAILED": "La lecture a échoué → Réessayez.",
+        "INVALID_PATH": "Adresse de page invalide → Choisissez une autre page.",
+        "SITE_UNREACHABLE": "La page n’a pas répondu → Réessayez.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "NOT_ON_PAGE": "Le texte ne correspond plus à la page → Utilisez ce que dit la page.",
+        "GENERIC": "Une erreur s’est produite → Réessayez."
+      }
     }
   }
 }

@@ -250,6 +250,17 @@
           "note": "Annuler désactive le balisage. Rien n’est écrit dans vos articles."
         },
         {
+          "heading": "FAQ et informations d’entreprise",
+          "paragraphs": [
+            "Pour des pages précises, le plugin peut ajouter deux types de balisage qui demandent votre relecture, car ils doivent correspondre à ce que dit la page :"
+          ],
+          "list": [
+            "**FAQ** (`FAQPage`) : à partir de questions que la page pose et résout déjà, comme une section FAQ. Il en faut au moins deux.",
+            "**Informations d’entreprise** (`LocalBusiness` et sous-types) : nom, adresse, téléphone, e-mail et horaires que la page affiche déjà, souvent dans le pied de page."
+          ],
+          "note": "Rien n’est deviné. L’IA se contente de copier : une question doit figurer mot pour mot sur la page, une réponse doit reprendre les propres mots de la page, et un nom, une adresse, un numéro de téléphone ou un horaire doivent figurer sur la page. Tout le reste est écarté, et le contrôle est refait à l’application. Vous pouvez tout modifier ou décocher avant. S’applique à une page à la fois. Annuler le retire. Seules les pages sans ce balisage sont proposées, et les pages gérées par un plugin SEO devraient continuer à utiliser ce plugin."
+        },
+        {
           "heading": "Partage sur les réseaux sociaux",
           "entries": [
             {
@@ -365,7 +376,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, balises de partage social, carte de partage, un seul H1 par page"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page"
               ],
               [
                 "Sécurité",

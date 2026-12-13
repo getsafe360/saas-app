@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.15.0
+ * Version: 1.16.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.15.0';
+  const VERSION = '1.16.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -72,6 +72,7 @@ class GetSafe360_AI {
     add_action('wp_head', [$this, 'output_seo_injections'], 5);
     add_action('wp_head', [$this, 'output_meta_description'], 1);
     add_action('wp_head', [$this, 'output_schema'], 6);
+    add_action('wp_head', [$this, 'output_page_jsonld'], 7);
     add_filter('pre_get_document_title', [$this, 'filter_document_title'], 20);
     add_filter('robots_txt', [$this, 'filter_robots_txt'], 99, 2);
     add_action('parse_request', [$this, 'serve_llms_txt'], 0);
@@ -1894,6 +1895,7 @@ class GetSafe360_AI {
   const SHARE_IMAGE_HEIGHT = 630;
   const SHARE_IMAGE_MAX_BYTES = 614400;
   const HEADING_FIX_OPTION = 'getsafe360_heading_fix';
+  const PAGE_JSONLD_KEY = '_getsafe360_page_jsonld';
   const HEADING_CSS_MAX = 16000;
 
   /** Front-end HTML pages only: never admin, REST, AJAX, feeds or previews of other formats. */
@@ -2244,6 +2246,113 @@ class GetSafe360_AI {
       : 'Page schema from the connector is off.';
     return $this->action_result($action_id, $type, 'applied', $message, ['pageSchema' => $payload['enabled']],
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
+  /** Types a reviewed per-page block may declare (1.16): FAQ pages and a short list of local business types. */
+  const PAGE_JSONLD_KEYS = ['FAQPage', 'LocalBusiness'];
+  const LOCAL_BUSINESS_TYPES = ['LocalBusiness', 'Restaurant', 'Dentist', 'Store', 'LegalService', 'ProfessionalService', 'HealthAndBeautyBusiness',
+    'HomeAndConstructionBusiness', 'AutomotiveBusiness', 'FinancialService', 'MedicalBusiness', 'Physician', 'Attorney', 'Plumber', 'Electrician',
+    'HairSalon', 'BeautySalon', 'Bakery', 'CafeOrCoffeeShop', 'Hotel', 'RealEstateAgent', 'TravelAgency'];
+
+  /**
+   * One value of a reviewed block, cleaned: strings lose tags and control characters, nested data
+   * is limited in depth and size, keys must be plain schema.org property names. Returns null when
+   * the value is not usable.
+   */
+  private function clean_jsonld_value($value, $depth, &$count) {
+    if (++$count > 200 || $depth > 5) return null;
+    if (is_bool($value) || is_int($value) || is_float($value)) return $value;
+    if (is_string($value)) {
+      $text = trim(wp_strip_all_tags($value));
+      $text = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $text));
+      return $text === '' ? null : mb_substr($text, 0, 1000);
+    }
+    if (!is_array($value)) return null;
+    $out = [];
+    $is_list = array_keys($value) === range(0, count($value) - 1);
+    foreach ($value as $key => $child) {
+      if (!$is_list && (!is_string($key) || !preg_match('/^@?[A-Za-z]{1,40}$/', $key))) return null;
+      $clean = $this->clean_jsonld_value($child, $depth + 1, $count);
+      if ($clean === null) return null;
+      if ($is_list) $out[] = $clean; else $out[$key] = $clean;
+    }
+    return $out ? $out : null;
+  }
+
+  /** A block ready to store, or an error message. FAQPage needs questions with answers; a business needs a name and an address. */
+  private function clean_page_jsonld($key, $node, $restoring) {
+    if (!is_array($node)) return 'The structured data must be an object.';
+    $count = 0;
+    $clean = $this->clean_jsonld_value($node, 0, $count);
+    if (!is_array($clean)) return 'The structured data has a value the connector does not accept.';
+    $clean['@context'] = 'https://schema.org';
+    $type = isset($clean['@type']) && is_string($clean['@type']) ? $clean['@type'] : '';
+    if ($key === 'FAQPage') {
+      if ($type !== 'FAQPage') return 'This block must be a FAQPage.';
+      $items = isset($clean['mainEntity']) && is_array($clean['mainEntity']) ? $clean['mainEntity'] : [];
+      if (count($items) < 1 || count($items) > 10) return 'A FAQPage needs 1 to 10 questions.';
+      foreach ($items as $item) {
+        if (!is_array($item) || ($item['@type'] ?? '') !== 'Question' || empty($item['name'])
+          || ($item['acceptedAnswer']['@type'] ?? '') !== 'Answer' || empty($item['acceptedAnswer']['text'])) {
+          return 'Each FAQ entry needs a question and an answer.';
+        }
+      }
+    } else {
+      if (!in_array($type, self::LOCAL_BUSINESS_TYPES, true)) return 'This block must be a local business type.';
+      if (empty($clean['name']) || empty($clean['address']) || !is_array($clean['address'])) return 'A business needs a name and an address.';
+    }
+    return $clean;
+  }
+
+  private function apply_page_jsonld_action($action_id, $payload) {
+    $type = 'set_page_jsonld';
+    $key = isset($payload['key']) ? (string) $payload['key'] : '';
+    if (!in_array($key, self::PAGE_JSONLD_KEYS, true)) {
+      return $this->action_result($action_id, $type, 'failed', 'Unknown structured data type. Nothing was changed.');
+    }
+    $post_id = isset($payload['postId']) ? absint($payload['postId']) : $this->post_for_path(isset($payload['path']) ? $payload['path'] : '');
+    if (!$post_id || !get_post($post_id) || get_post_status($post_id) !== 'publish') {
+      return $this->action_result($action_id, $type, 'failed', 'No published page found for this address. Nothing was changed.');
+    }
+    if (!array_key_exists('jsonld', $payload)) {
+      return $this->action_result($action_id, $type, 'failed', 'No structured data given. Nothing was changed.');
+    }
+    $stored = get_post_meta($post_id, self::PAGE_JSONLD_KEY, true);
+    $blocks = is_string($stored) && $stored !== '' ? json_decode($stored, true) : [];
+    if (!is_array($blocks)) $blocks = [];
+    $old = isset($blocks[$key]) ? $blocks[$key] : null;
+
+    if ($payload['jsonld'] === null) {
+      unset($blocks[$key]);
+    } else {
+      $clean = $this->clean_page_jsonld($key, $payload['jsonld'], !empty($payload['restore']));
+      if (is_string($clean)) return $this->action_result($action_id, $type, 'failed', $clean . ' Nothing was changed.');
+      $blocks[$key] = $clean;
+    }
+    if ($blocks) {
+      update_post_meta($post_id, self::PAGE_JSONLD_KEY, wp_slash(wp_json_encode($blocks, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
+    } else {
+      delete_post_meta($post_id, self::PAGE_JSONLD_KEY);
+    }
+    $message = $payload['jsonld'] === null ? 'The structured data was removed from this page.' : 'This page now carries the reviewed structured data.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['postId' => $post_id, 'key' => $key],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['postId' => $post_id, 'key' => $key, 'jsonld' => $old, 'restore' => true]]);
+  }
+
+  /** Prints the reviewed blocks of the page being viewed. JSON encoded so nothing can close the script tag. */
+  public function output_page_jsonld() {
+    if (!is_singular() || !$this->is_front_html_request()) return;
+    $id = get_queried_object_id();
+    $post = $id ? get_post($id) : null;
+    if (!$post || post_password_required($post)) return;
+    $stored = get_post_meta($id, self::PAGE_JSONLD_KEY, true);
+    $blocks = is_string($stored) && $stored !== '' ? json_decode($stored, true) : null;
+    if (!is_array($blocks)) return;
+    foreach (self::PAGE_JSONLD_KEYS as $key) {
+      if (empty($blocks[$key]) || !is_array($blocks[$key])) continue;
+      $json = wp_json_encode($blocks[$key], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+      if ($json) echo "<!-- GetSafe 360 AI: page structured data -->\n<script type=\"application/ld+json\">" . $json . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encoded with JSON_HEX_TAG/AMP/APOS/QUOT.
+    }
   }
 
   /** Stored heading fix: on/off and the measured look of the headings it demotes. */
@@ -3026,6 +3135,7 @@ class GetSafe360_AI {
     'set_seo_meta'         => 'apply_seo_meta_action',
     'set_social_tags'      => 'apply_social_tags_action',
     'set_page_schema'      => 'apply_page_schema_action',
+    'set_page_jsonld'      => 'apply_page_jsonld_action',
     'set_heading_fix'      => 'apply_heading_fix_action',
   ];
 
@@ -3396,6 +3506,7 @@ class GetSafe360_AI {
         'socialTags'           => true,
         'shareImage'           => true,
         'pageSchema'           => true,
+        'pageJsonld'           => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

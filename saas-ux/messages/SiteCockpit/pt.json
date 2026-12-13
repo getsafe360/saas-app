@@ -1171,6 +1171,50 @@
         "CRAWL_FAILED": "Seu site não respondeu → Tente de novo.",
         "GENERIC": "Algo deu errado → Tente de novo."
       }
+    },
+    "pageJsonld": {
+      "title": "FAQ e dados da empresa",
+      "subtitle": "Dados estruturados para páginas individuais, lidos do que a página já diz. Você revisa tudo antes de qualquer coisa ser gravada.",
+      "readFaq": "Ler FAQ",
+      "readBusiness": "Ler dados da empresa",
+      "reading": "Lendo…",
+      "noneFaq": "Nenhuma pergunta com resposta encontrada nesta página, então não há o que marcar.",
+      "noneBusiness": "Nenhum nome e endereço da empresa encontrados nesta página.",
+      "reviewFaq": "Perguntas encontradas em {path}",
+      "reviewBusiness": "Dados da empresa encontrados em {path}",
+      "reviewNote": "Tudo aqui vem do próprio texto da página. Desmarque ou edite o que estiver errado; a página é verificada de novo ao aplicar.",
+      "needTwo": "Marque pelo menos duas perguntas.",
+      "dropped": "{count} deixados de fora porque a página não diz isso.",
+      "preview": "Mostrar a marcação",
+      "apply": "Aplicar a esta página",
+      "applying": "Aplicando…",
+      "cancel": "Cancelar",
+      "notConnected": "Conecte seu site WordPress para aplicar.",
+      "applied": "Aplicado.",
+      "undoHint": "Desfaça em Alterações aplicadas.",
+      "fields": {
+        "name": "Nome da empresa",
+        "streetAddress": "Rua",
+        "postalCode": "CEP",
+        "city": "Cidade",
+        "region": "Região",
+        "country": "País",
+        "telephone": "Telefone",
+        "email": "E-mail",
+        "openingHours": "Horário (uma linha cada)"
+      },
+      "errors": {
+        "NO_CRAWL": "Ainda não há análise → Execute uma análise primeiro.",
+        "RATE_LIMITED": "Muitas solicitações → Tente de novo mais tarde.",
+        "AI_UNAVAILABLE": "A leitura com IA não está disponível agora → Tente mais tarde.",
+        "DRAFT_FAILED": "Falha na leitura → Tente de novo.",
+        "INVALID_PATH": "Endereço de página inválido → Escolha outra página.",
+        "SITE_UNREACHABLE": "A página não respondeu → Tente de novo.",
+        "WORDPRESS_NOT_CONNECTED": "O WordPress não está conectado → Reconecte e tente de novo.",
+        "CONNECTOR_FAILED": "Seu site não aceitou → Verifique a conexão e tente de novo.",
+        "NOT_ON_PAGE": "O texto não corresponde mais à página → Use o que a página diz.",
+        "GENERIC": "Algo deu errado → Tente de novo."
+      }
     }
   }
 }

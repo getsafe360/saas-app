@@ -1171,6 +1171,50 @@
         "CRAWL_FAILED": "Your site did not answer → Try again.",
         "GENERIC": "Something went wrong → Try again."
       }
+    },
+    "pageJsonld": {
+      "title": "FAQ and business details",
+      "subtitle": "Structured data for single pages, read from what the page already says. You review it before anything is written.",
+      "readFaq": "Read FAQ",
+      "readBusiness": "Read business details",
+      "reading": "Reading…",
+      "noneFaq": "No questions with answers found on this page, so there is nothing to mark up.",
+      "noneBusiness": "No business name and address found on this page.",
+      "reviewFaq": "Questions found on {path}",
+      "reviewBusiness": "Business details found on {path}",
+      "reviewNote": "Everything here comes from the page's own text. Untick or edit what is wrong; the page is checked again when you apply.",
+      "needTwo": "Tick at least two questions.",
+      "dropped": "{count} left out because the page does not say it.",
+      "preview": "Show the markup",
+      "apply": "Apply to this page",
+      "applying": "Applying…",
+      "cancel": "Cancel",
+      "notConnected": "Connect your WordPress site to apply this.",
+      "applied": "Applied.",
+      "undoHint": "Undo it under Applied changes.",
+      "fields": {
+        "name": "Business name",
+        "streetAddress": "Street",
+        "postalCode": "Postal code",
+        "city": "City",
+        "region": "Region",
+        "country": "Country",
+        "telephone": "Phone",
+        "email": "Email",
+        "openingHours": "Opening hours (one line each)"
+      },
+      "errors": {
+        "NO_CRAWL": "No scan yet → Run an analysis first.",
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "AI_UNAVAILABLE": "AI reading is not available right now → Try again later.",
+        "DRAFT_FAILED": "Reading failed → Try again.",
+        "INVALID_PATH": "Invalid page address → Pick another page.",
+        "SITE_UNREACHABLE": "The page did not answer → Try again.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "NOT_ON_PAGE": "The text no longer matches the page → Use what the page says.",
+        "GENERIC": "Something went wrong → Try again."
+      }
     }
   }
 }

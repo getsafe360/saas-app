@@ -250,6 +250,17 @@
           "note": "Annulla disattiva il markup. Nei tuoi articoli non viene scritto nulla."
         },
         {
+          "heading": "FAQ e dati dell’attività",
+          "paragraphs": [
+            "Per singole pagine il plugin può aggiungere due tipi di markup che richiedono la tua revisione, perché devono corrispondere a ciò che dice la pagina:"
+          ],
+          "list": [
+            "**FAQ** (`FAQPage`): da domande che la pagina già pone e a cui risponde, come una sezione FAQ. Ne servono almeno due.",
+            "**Dati dell’attività** (`LocalBusiness` e sottotipi): nome, indirizzo, telefono, e-mail e orari che la pagina già mostra, spesso nel footer."
+          ],
+          "note": "Nulla viene indovinato. L’IA si limita a copiare: una domanda deve comparire nella pagina parola per parola, una risposta deve usare le parole della pagina stessa, e un nome, indirizzo, numero di telefono o orario devono essere nella pagina. Tutto il resto viene scartato, e il controllo si ripete quando applichi. Puoi modificare o deselezionare tutto prima. Si applica a una pagina alla volta. Annulla lo rimuove. Vengono proposte solo pagine senza quel markup, e le pagine gestite da un plugin SEO dovrebbero continuare a usare quel plugin."
+        },
+        {
           "heading": "Condivisione social",
           "entries": [
             {
@@ -365,7 +376,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina"
               ],
               [
                 "Sicurezza",

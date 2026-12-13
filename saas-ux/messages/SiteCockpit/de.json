@@ -1171,6 +1171,50 @@
         "CRAWL_FAILED": "Ihre Website antwortet nicht → Versuchen Sie es erneut.",
         "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
       }
+    },
+    "pageJsonld": {
+      "title": "FAQ und Unternehmensdaten",
+      "subtitle": "Strukturierte Daten für einzelne Seiten, gelesen aus dem, was die Seite bereits sagt. Sie prüfen alles, bevor etwas geschrieben wird.",
+      "readFaq": "FAQ lesen",
+      "readBusiness": "Unternehmensdaten lesen",
+      "reading": "Lese…",
+      "noneFaq": "Auf dieser Seite wurden keine Fragen mit Antworten gefunden, es gibt also nichts auszuzeichnen.",
+      "noneBusiness": "Auf dieser Seite wurden kein Firmenname und keine Adresse gefunden.",
+      "reviewFaq": "Gefundene Fragen auf {path}",
+      "reviewBusiness": "Gefundene Unternehmensdaten auf {path}",
+      "reviewNote": "Alles hier stammt aus dem Text der Seite selbst. Entfernen Sie Häkchen oder bearbeiten Sie, was nicht stimmt; die Seite wird beim Anwenden erneut geprüft.",
+      "needTwo": "Wählen Sie mindestens zwei Fragen aus.",
+      "dropped": "{count} weggelassen, weil die Seite es nicht sagt.",
+      "preview": "Markup anzeigen",
+      "apply": "Auf diese Seite anwenden",
+      "applying": "Wende an…",
+      "cancel": "Abbrechen",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um dies anzuwenden.",
+      "applied": "Angewendet.",
+      "undoHint": "Rückgängig unter „Angewendete Änderungen“.",
+      "fields": {
+        "name": "Firmenname",
+        "streetAddress": "Straße",
+        "postalCode": "Postleitzahl",
+        "city": "Ort",
+        "region": "Region",
+        "country": "Land",
+        "telephone": "Telefon",
+        "email": "E-Mail",
+        "openingHours": "Öffnungszeiten (je eine Zeile)"
+      },
+      "errors": {
+        "NO_CRAWL": "Noch kein Scan → Starten Sie zuerst eine Analyse.",
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "AI_UNAVAILABLE": "Das KI-Lesen ist gerade nicht verfügbar → Versuchen Sie es später erneut.",
+        "DRAFT_FAILED": "Lesen fehlgeschlagen → Versuchen Sie es erneut.",
+        "INVALID_PATH": "Ungültige Seitenadresse → Wählen Sie eine andere Seite.",
+        "SITE_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "NOT_ON_PAGE": "Der Text passt nicht mehr zur Seite → Verwenden Sie, was die Seite sagt.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
+      }
     }
   }
 }
