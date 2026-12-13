@@ -382,6 +382,18 @@
           "note": "Ein angegebenes Datum macht alte Inhalte nicht neuer: Meldet der Befund veraltete Inhalte, aktualisieren Sie die Seiten. Rückgängig schaltet die Tags ab. Danach wird an den Seiten geprüft, denen sie fehlten; ein Seiten-Cache kann die alte Seite eine Weile ausliefern."
         },
         {
+          "heading": "Hauptüberschrift (H1)",
+          "paragraphs": [
+            "Suchmaschinen und Screenreader erkennen an der H1, worum es auf einer Seite geht. Manche Themes und Page Builder zeichnen den Titel stattdessen als gestalteten Text, sodass die Seite gar keine H1 hat."
+          ],
+          "list": [
+            "**Ergänzt, wo sie fehlt**: Eine Seite ohne H1 bekommt eine mit ihrem Titel, am Anfang der Seite.",
+            "**Optisch ausgeblendet**: Sie ist visuell versteckt, das Design bleibt unverändert. Suchmaschinen und Screenreader lesen sie trotzdem.",
+            "**Unberührt, wo vorhanden**: Seiten, die schon eine H1 haben, bleiben wie sie sind. Mehrere H1 auf einer Seite behandelt die Korrektur für eine einzige H1."
+          ],
+          "note": "Rückgängig schaltet sie ab. Zeigt Ihr Theme den Titel als Nicht-Überschrift, hören Screenreader-Nutzer ihn eventuell doppelt. Danach wird an den Seiten geprüft, die keine hatten; ein Seiten-Cache kann die alte Seite eine Weile ausliefern."
+        },
+        {
           "heading": "Sicherheit und Rückgängig",
           "list": [
             "Jede automatische Korrektur wird nach dem Anwenden auf Ihrer Live-Website geprüft.",
@@ -460,7 +472,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne"
               ],
               [
                 "Sicherheit",

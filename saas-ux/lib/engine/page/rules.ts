@@ -130,6 +130,7 @@ export const PAGE_SEO_RULES: ReadonlyArray<Rule<PageFacts>> = [
     category: 'seo',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-h1-fallback', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['h1Fallback'] },
     evaluate: ({ dom }) => {
       if (!dom) return unknown('common.pageNotRead');
       return dom.h1Count === 0 ? { status: 'fail', message: 'missing' } : { status: 'pass', message: 'present' };

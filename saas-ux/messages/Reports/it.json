@@ -85,6 +85,8 @@
         "seo-social-tags": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
         "seo-page-schema": "Articoli, pagine e prodotti ora pubblicano dati strutturati, così i motori di ricerca e di risposta IA capiscono di cosa tratta ogni pagina.",
         "seo-og-missing": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
+        "seo-h1-missing": "Ogni pagina ha ora un titolo principale con il proprio titolo, che motori di ricerca e screen reader usano per capire di cosa tratta la pagina. È nascosto alla vista, quindi il design non cambia.",
+        "seo-page-h1": "Ogni pagina ha ora un titolo principale con il proprio titolo, che motori di ricerca e screen reader usano per capire di cosa tratta la pagina. È nascosto alla vista, quindi il design non cambia.",
         "geo-author-signals": "Gli articoli ora indicano il loro autore e ogni articolo e pagina dichiara quando è stato pubblicato e modificato l'ultima volta, così motori di ricerca e sistemi di IA possono valutare chi l'ha scritto e quanto è aggiornato.",
         "geo-content-freshness": "Gli articoli ora indicano il loro autore e ogni articolo e pagina dichiara quando è stato pubblicato e modificato l'ultima volta, così motori di ricerca e sistemi di IA possono valutare chi l'ha scritto e quanto è aggiornato.",
         "seo-xml-sitemap": "La sitemap di WordPress resta attiva e il file robots.txt la indica, così i crawler trovano ogni pagina senza dover indovinare.",

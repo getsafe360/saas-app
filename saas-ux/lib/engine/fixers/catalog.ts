@@ -32,6 +32,8 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'seo-sitemap',
   // Connector 1.23
   'seo-article-signals',
+  // Connector 1.24
+  'seo-h1-fallback',
 ]);
 
 /**

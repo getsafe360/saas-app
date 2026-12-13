@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { articleSignalsFixer, canonicalFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -162,4 +162,21 @@ test('article signals: planned from the crawl, left to an SEO plugin, stale cont
   const noAuthor = await articleSignalsFixer.verify(ctx(html('<meta property="article:modified_time" content="2026-05-01T10:00:00+00:00">') as never));
   assert.equal(noAuthor.success, false);
   assert.equal((await articleSignalsFixer.verify(ctx(html('<title>A</title>') as never))).success, false);
+});
+
+test('main heading: planned for either finding, sampled from pages without an H1, verified by counting H1s', async () => {
+  assert.equal(h1FallbackFixer.plan([{ id: 'seo-h1-multiple' }]), null);
+  const crawl = { pages: [{ url: 'https://a.de/x/', h1: [] }, { url: 'https://a.de/y/', h1: ['Y'] }] } as never;
+  const plan = h1FallbackFixer.plan([{ id: 'seo-page-h1' }], { crawl })!;
+  assert.deepEqual(plan.payload, { enabled: true, sample: ['https://a.de/x/'] });
+  assert.deepEqual(plan.requiredCapabilities, ['h1Fallback']);
+  assert.deepEqual(h1FallbackFixer.plan([{ id: 'seo-h1-missing' }])!.payload, { enabled: true, sample: [] });
+  assert.deepEqual(h1FallbackFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_h1_fallback', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-h1-fallback'));
+
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  const page = (body: string) => (async () => new Response(`<html><head></head><body>${body}</body></html>`)) as never;
+  assert.equal((await h1FallbackFixer.verify(ctx(page('<h1>About</h1>')))).success, true);
+  assert.equal((await h1FallbackFixer.verify(ctx(page('<p>none</p>')))).success, false);
+  assert.equal((await h1FallbackFixer.verify(ctx(page('<h1>A</h1><h1>B</h1>')))).success, false);
 });

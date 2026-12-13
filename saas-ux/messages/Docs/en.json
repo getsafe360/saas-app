@@ -382,6 +382,18 @@
           "note": "Stating the date does not make old content newer: if the finding says the content is stale, update the pages. Undo switches the tags off. Checked afterwards on the pages that lacked them; a page cache can serve the old page for a while."
         },
         {
+          "heading": "Main heading (H1)",
+          "paragraphs": [
+            "Search engines and screen readers use a page's H1 to tell what it is about. Some themes and page builders draw the title as styled text instead, so the page has no H1 at all."
+          ],
+          "list": [
+            "**Added where missing**: a page with no H1 gets one with its title, placed at the top of the page.",
+            "**Hidden from sight**: it is visually hidden, so the design does not change. Search engines and screen readers still read it.",
+            "**Untouched where present**: pages that already have an H1 stay as they are. Several H1s on one page are handled by the single-H1 fix."
+          ],
+          "note": "Undo switches it off. If your theme shows the title in a non-heading, screen reader users may hear it twice. Checked afterwards on the pages that had none; a page cache can serve the old page for a while."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -460,7 +472,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one"
               ],
               [
                 "Security",
