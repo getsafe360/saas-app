@@ -128,6 +128,7 @@ export type WordPressActionType =
   | 'set_article_signals'
   | 'set_h1_fallback'
   | 'set_schema_repair'
+  | 'set_page_language'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -267,6 +268,11 @@ export interface WordPressSchemaRepairPayload {
   enabled: boolean;
 }
 
+/** Connector 1.27: a page whose <html> tag names no language gets the site language. */
+export interface WordPressPageLanguagePayload {
+  enabled: boolean;
+}
+
 /** Connector 1.13: later H1s on a page are shown as H2s; `css` is the theme's H1 rules rewritten for them. */
 export interface WordPressHeadingFixPayload {
   enabled: boolean;
@@ -373,6 +379,8 @@ export interface WordPressSeoEnvironment {
   h1Fallback?: boolean;
   /** Broken structured data is repaired by the connector (1.25). */
   schemaRepair?: boolean;
+  /** Pages without a lang attribute get the site language from the connector (1.27). */
+  pageLanguage?: boolean;
   /** WooCommerce is active, so products get Product markup (1.15). */
   woocommerce?: boolean;
   headingFix?: boolean;
@@ -393,6 +401,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_article_signals'; payload: WordPressArticleSignalsPayload }
   | { id: string; type: 'set_h1_fallback'; payload: WordPressH1FallbackPayload }
   | { id: string; type: 'set_schema_repair'; payload: WordPressSchemaRepairPayload }
+  | { id: string; type: 'set_page_language'; payload: WordPressPageLanguagePayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }

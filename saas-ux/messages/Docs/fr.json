@@ -418,6 +418,18 @@
           "note": "Annuler, sous Modifications appliquées, réactive les pages de médias. Lancez ensuite une nouvelle analyse et videz le cache de pages si les anciennes apparaissent encore. Vous pouvez aussi le désactiver vous-même dans Réglages → Médias."
         },
         {
+          "heading": "Langue de la page",
+          "paragraphs": [
+            "Chaque page doit indiquer dans quelle langue elle est écrite, dans l'attribut lang de sa balise <html>. Les lecteurs d'écran s'en servent pour choisir la bonne voix, les navigateurs pour proposer la traduction et les moteurs de recherche pour présenter la page au bon public. Certains thèmes l'omettent."
+          ],
+          "list": [
+            "**Seulement là où elle manque** : une page qui indique déjà une langue, y compris via une extension multilingue, n'est pas modifiée.",
+            "**La langue que vous avez définie** : les pages reçoivent la langue choisie sous Réglages → Général.",
+            "**Vérifié ensuite** : la page d'accueil est rechargée et doit indiquer sa langue."
+          ],
+          "note": "Annuler le désactive. Un cache de pages peut servir l'ancienne page un moment. Sur un site multilingue, laissez l'extension multilingue définir la langue de chaque page."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -496,7 +508,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas"
               ],
               [
                 "Sécurité",

@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.26.0
+Stable tag: 1.27.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.27.0 =
+* Page language: a page whose <html> tag has no lang attribute gets the site language, which search engines and screen readers use to pick the page's language. Pages that already name a language are left alone. Undo switches it off.
+
 = 1.26.0 =
 * Media pages: on sites that upgraded from before WordPress 6.4, every file in the Media Library has its own thin page that search engines can index. The dashboard shows how many and, after you confirm, switches them off with WordPress's own setting (Settings > Media): the address of a file then opens the file itself. Undo switches them on again.
 
@@ -186,6 +189,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.27.0 =
+Optional language for pages that name none.
 
 = 1.26.0 =
 Optional reviewed switch for thin media file pages.

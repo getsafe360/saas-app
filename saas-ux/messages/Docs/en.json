@@ -418,6 +418,18 @@
           "note": "Undo, under Applied changes, switches media pages on again. Run a new analysis afterwards, and clear your page cache if the old pages still appear. You can also switch this off yourself in Settings → Media."
         },
         {
+          "heading": "Page language",
+          "paragraphs": [
+            "Every page should say which language it is written in, in the lang attribute of its <html> tag. Screen readers use it to pick the right voice, browsers use it to offer translation, and search engines use it to serve the page to the right audience. Some themes leave it out."
+          ],
+          "list": [
+            "**Only where it is missing**: a page that already names a language, including pages from a multilingual plugin, is left alone.",
+            "**The language you set**: pages get the language chosen under Settings → General.",
+            "**Checked afterwards**: the home page is fetched again and must name its language."
+          ],
+          "note": "Undo switches it off. A page cache can serve the old page for a while. On a site with several languages, let the multilingual plugin set the language of each page."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -496,7 +508,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none"
               ],
               [
                 "Security",

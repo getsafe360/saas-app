@@ -239,6 +239,7 @@ export const PAGE_ACCESSIBILITY_RULES: ReadonlyArray<Rule<PageFacts>> = [
     category: 'accessibility',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-page-language', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['pageLanguage'] },
     evaluate: ({ siteLang, meta }) => {
       if (!meta) return unknown('common.pageNotRead');
       return siteLang
