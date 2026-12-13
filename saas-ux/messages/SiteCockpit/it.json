@@ -1140,6 +1140,37 @@
         "CONNECTOR_FAILED": "Il tuo sito non ha risposto → Controlla la connessione e riprova.",
         "GENERIC": "Qualcosa è andato storto → Riprova."
       }
+    },
+    "coverage": {
+      "title": "Copertura",
+      "summary": "Controllate {checked} pagine su {total} della tua sitemap, per tipo di pagina. I siti grandi vengono controllati a campione; le stime sono approssimative.",
+      "pages": "{count} pagine",
+      "checked": "{checked} su {total} controllate",
+      "clean": "Nessun problema nelle pagine controllate.",
+      "estimate": "circa {count} pagine in totale",
+      "checkMore": "Controlla altre 10",
+      "checking": "Controllo…",
+      "full": "Limite del campione raggiunto. Correggi quanto elencato e avvia una nuova analisi per guardare altrove.",
+      "kinds": {
+        "home": "Home page",
+        "topLevel": "Pagine di primo livello (/about, /contact…)",
+        "dated": "Articoli con data (/2024/05/…)",
+        "plainLinks": "Pagine con link semplici (/?p=…)",
+        "other": "Altri tipi di pagina"
+      },
+      "problems": {
+        "missingTitle": "Nessun titolo",
+        "missingDescription": "Nessuna descrizione",
+        "notOneH1": "Non esattamente un H1",
+        "noStructuredData": "Nessun dato strutturato"
+      },
+      "errors": {
+        "NO_CRAWL": "Nessuna scansione ancora → Avvia prima un’analisi.",
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "LIMIT_REACHED": "Limite del campione raggiunto → Avvia una nuova analisi.",
+        "CRAWL_FAILED": "Il tuo sito non ha risposto → Riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova."
+      }
     }
   }
 }

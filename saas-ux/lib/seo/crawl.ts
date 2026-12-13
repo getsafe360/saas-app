@@ -13,6 +13,7 @@ import { fetchFollowingSafely, type UrlValidator } from '@/lib/net/safeFetch';
 import { parseSeoPage } from '@/lib/engine/seo/page';
 import { toCrawlPage, type SeoCrawl, type SeoCrawlPage, type SeoTextFile } from '@/lib/engine/seo/facts';
 import { parseRobots } from '@/lib/engine/seo/robots';
+import { coverageOf, pickAcrossTemplates, templateOf } from '@/lib/engine/seo/coverage';
 
 export const MAX_PAGES = 10;
 const PAGE_BYTES = 1_500_000;
@@ -130,13 +131,13 @@ async function readSitemap(candidates: string[], listedInRobots: boolean, valida
   return { status: unobserved ? ('error' as const) : ('missing' as const), url: null, urls: [] as string[], listedInRobots, hasLastmod: false };
 }
 
-function pickPages(home: string, candidates: string[], limit: number): string[] {
+/** Same-host page URLs from the candidates, without files, duplicates or the home page itself. */
+function pageCandidates(home: string, candidates: string[]): string[] {
   const homeUrl = new URL(home);
   const host = homeUrl.hostname.replace(/^www\./, '');
   const seen = new Set<string>([homeUrl.toString().replace(/\/$/, '')]);
-  const picked: string[] = [];
+  const out: string[] = [];
   for (const candidate of candidates) {
-    if (picked.length >= limit) break;
     let url: URL;
     try {
       url = new URL(candidate, homeUrl);
@@ -148,9 +149,67 @@ function pickPages(home: string, candidates: string[], limit: number): string[] 
     const key = url.toString().replace(/\/$/, '');
     if (seen.has(key)) continue;
     seen.add(key);
-    picked.push(url.toString());
+    out.push(url.toString());
   }
-  return picked;
+  return out;
+}
+
+/** Fetches and parses pages, a few at a time, until the deadline. */
+async function fetchPages(
+  urls: string[],
+  inSitemap: (url: string) => boolean,
+  validate: UrlValidator | undefined,
+  deadline: number,
+): Promise<{ pages: SeoCrawlPage[]; errors: number }> {
+  const pages: SeoCrawlPage[] = [];
+  let errors = 0;
+  for (let i = 0; i < urls.length; i += CONCURRENCY) {
+    const batch = await Promise.all(urls.slice(i, i + CONCURRENCY).map((url) => get(url, PAGE_BYTES, validate, deadline)));
+    batch.forEach((fetched, j) => {
+      if (fetched && fetched.status === 200 && fetched.contentType.includes('html') && fetched.body) {
+        const url = fetched.url || urls[i + j];
+        pages.push(toCrawlPage(parseSeoPage(fetched.body, url), inSitemap(url), false));
+      } else {
+        errors += 1;
+      }
+    });
+    if (Date.now() > deadline) break;
+  }
+  return { pages, errors };
+}
+
+async function loadSitemap(origin: string, validate: UrlValidator | undefined, deadline: number) {
+  const robots = textFile(await get(`${origin}/robots.txt`, TEXT_BYTES, validate, deadline));
+  const robotsSitemaps = robots.text ? parseRobots(robots.text).sitemaps : [];
+  return readSitemap(
+    [...robotsSitemaps, `${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`, `${origin}/wp-sitemap.xml`],
+    robotsSitemaps.length > 0,
+    validate,
+    deadline,
+  );
+}
+
+/**
+ * Checks more pages of one kind (a template from the crawl's coverage), spread over
+ * what the sitemap lists and skipping pages already checked. Reads the sitemap again
+ * instead of storing every address.
+ */
+export async function crawlMore(
+  siteUrl: string,
+  opts: { template: string; have: string[]; limit?: number; validate?: UrlValidator },
+): Promise<{ pages: SeoCrawlPage[]; remaining: number; errors: number }> {
+  const deadline = Date.now() + BUDGET_MS;
+  const origin = new URL(siteUrl).origin;
+  const sitemap = await loadSitemap(origin, opts.validate, deadline);
+  const listed = new Set(sitemap.urls.map((url) => url.replace(/\/$/, '')));
+  const haveKeys = new Set(opts.have.map((url) => url.replace(/\/$/, '')));
+  const candidates = pageCandidates(origin, sitemap.urls).filter(
+    (url) => templateOf(url) === opts.template && !haveKeys.has(url.replace(/\/$/, '')),
+  );
+  const limit = Math.max(1, Math.min(opts.limit ?? MAX_PAGES, MAX_PAGES));
+  const picked = pickAcrossTemplates(candidates, limit);
+  const { pages, errors } = await fetchPages(picked, (url) => listed.has(url.replace(/\/$/, '')), opts.validate, deadline);
+  return { pages, remaining: Math.max(0, candidates.length - picked.length), errors };
 }
 
 export async function crawlSite(siteUrl: string, opts: { validate?: UrlValidator; maxPages?: number } = {}): Promise<SeoCrawl> {
@@ -187,20 +246,15 @@ export async function crawlSite(siteUrl: string, opts: { validate?: UrlValidator
   if (homePage) pages.push(toCrawlPage(homePage, inSitemap(homeUrl), true));
   else pageErrors += 1;
 
+  // One page of every kind the sitemap lists before a second of any, so a site whose first
+  // sitemap entries are all blog posts still has its products and landing pages looked at.
   const fromLinks = homePage?.internalLinks ?? [];
-  const others = pickPages(homeUrl, [...sitemap.urls, ...fromLinks], maxPages - 1);
-  for (let i = 0; i < others.length; i += CONCURRENCY) {
-    const batch = await Promise.all(others.slice(i, i + CONCURRENCY).map((url) => get(url, PAGE_BYTES, validate, deadline)));
-    batch.forEach((fetched, j) => {
-      if (fetched && fetched.status === 200 && fetched.contentType.includes('html') && fetched.body) {
-        const url = fetched.url || others[i + j];
-        pages.push(toCrawlPage(parseSeoPage(fetched.body, url), inSitemap(url), false));
-      } else {
-        pageErrors += 1;
-      }
-    });
-    if (Date.now() > deadline) break;
-  }
+  const fromSitemap = pageCandidates(homeUrl, sitemap.urls);
+  const pool = pageCandidates(homeUrl, [...sitemap.urls, ...fromLinks]);
+  const others = pickAcrossTemplates(pool, maxPages - 1);
+  const fetched = await fetchPages(others, inSitemap, validate, deadline);
+  pages.push(...fetched.pages);
+  pageErrors += fetched.errors;
 
   return {
     origin,
@@ -210,5 +264,6 @@ export async function crawlSite(siteUrl: string, opts: { validate?: UrlValidator
     sitemap: { status: sitemap.status, url: sitemap.url, urlCount: sitemap.urls.length, listedInRobots: sitemap.listedInRobots, hasLastmod: sitemap.hasLastmod },
     pages,
     pageErrors,
+    coverage: fromSitemap.length > 0 ? coverageOf([homeUrl, ...fromSitemap]) : undefined,
   };
 }

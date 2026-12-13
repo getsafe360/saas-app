@@ -46,3 +46,20 @@ export async function loadScoreHistory(siteId: string): Promise<SeoScorePoint[]>
   const rows = await redis.lrange<SeoScorePoint | string>(historyKey(siteId), 0, HISTORY - 1);
   return rows.map((row) => (typeof row === 'string' ? (JSON.parse(row) as SeoScorePoint) : row));
 }
+
+/**
+ * Adds pages to the latest crawl (the "check more" action) without touching the score
+ * history. Returns the merged crawl, or null when there is none or it is full.
+ */
+export async function appendCrawlPages(siteId: string, pages: SeoCrawl['pages'], max: number): Promise<SeoCrawl | null> {
+  const redis = getRedis();
+  const crawl = await loadCrawl(siteId);
+  if (!redis || !crawl) return null;
+  const key = (url: string) => url.replace(/\/$/, '');
+  const have = new Set(crawl.pages.map((p) => key(p.url)));
+  const fresh = pages.filter((p) => !have.has(key(p.url)));
+  const room = Math.max(0, max - crawl.pages.length);
+  const merged: SeoCrawl = { ...crawl, pages: [...crawl.pages, ...fresh.slice(0, room)] };
+  await redis.set(latestKey(siteId), JSON.stringify(merged), { ex: TTL_SECONDS });
+  return merged;
+}

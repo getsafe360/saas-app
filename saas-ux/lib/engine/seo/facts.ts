@@ -4,6 +4,7 @@
 // lib/seo/crawl.ts on the server; the rules only read it. A file or page that
 // could not be fetched stays marked as such, so its checks report `unknown`.
 
+import type { SeoCoverage } from './coverage';
 import type { SeoPageFacts } from './page';
 
 export interface SeoTextFile {
@@ -39,6 +40,8 @@ export interface SeoCrawl {
   pages: SeoCrawlPage[];
   /** Pages that were picked but could not be read. */
   pageErrors: number;
+  /** The kinds of page the sitemap lists and how many of each (absent in older crawls). */
+  coverage?: SeoCoverage;
 }
 
 export function toCrawlPage(page: SeoPageFacts, inSitemap: boolean, isHome: boolean): SeoCrawlPage {

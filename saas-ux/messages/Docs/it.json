@@ -77,6 +77,14 @@
           ]
         },
         {
+          "heading": "Siti grandi",
+          "paragraphs": [
+            "Una scansione controlla fino a 10 pagine. Su un sito grande vengono scelte in modo che ogni tipo di pagina della sitemap, come articoli, prodotti e pagine di primo livello, sia visto una volta prima che un tipo sia visto due volte, e distribuite sull’intero elenco invece di prendere le prime voci.",
+            "La scheda **Copertura** mostra ogni tipo di pagina, quante ne elenca la tua sitemap e quante sono state controllate. Se sono state controllate almeno 3 pagine di un tipo e alcune avevano un problema, fornisce una stima approssimativa per l’intero tipo. Una stima non è una misura.",
+            "Fai clic su **Controlla altre 10** su un tipo per controllare altre sue pagine. Per sito vengono conservate fino a 60 pagine, e le bozze di titoli e descrizioni le usano tutte."
+          ]
+        },
+        {
           "heading": "Ricerca con IA (GEO)",
           "paragraphs": [
             "Gli assistenti IA e i motori di risposta decidono cosa citare dal tuo sito. Questi controlli assicurano che possano leggerlo e capire chi sei."
