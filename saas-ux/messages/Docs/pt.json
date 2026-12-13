@@ -273,6 +273,18 @@
           "note": "Nada é adivinhado. A IA apenas copia: uma pergunta deve aparecer na página palavra por palavra, uma resposta deve usar as palavras da própria página, e um nome, endereço, telefone ou horário devem estar na página. Todo o resto é descartado, e a verificação roda de novo ao aplicar. Você pode editar ou desmarcar tudo antes. Aplica-se a uma página por vez. Desfazer remove. Só são oferecidas páginas sem essa marcação, e páginas gerenciadas por um plugin de SEO devem continuar usando esse plugin."
         },
         {
+          "heading": "Perfis da marca",
+          "paragraphs": [
+            "Buscadores e IAs decidem quem é um negócio conectando o que encontram sobre ele. Listar seus perfis oficiais (Facebook, LinkedIn, YouTube, Wikipédia e semelhantes) na sua marcação Organization diz a eles que essas contas e este site são o mesmo negócio. Isso se chama `sameAs`."
+          ],
+          "list": [
+            "**Encontrados, não inventados**: o cartão lista os links de perfil que a sua página inicial já mostra, reduzidos ao endereço do perfil. Botões de compartilhar, publicações isoladas e páginas de recursos ficam de fora.",
+            "**Você escolhe**: marque os que são seus ou cole outro endereço oficial de perfil. Só são aceitos endereços de redes conhecidas.",
+            "**Sua lista é mantida**: os novos perfis são somados aos já salvos, até dez. Desfazer restaura a lista anterior."
+          ],
+          "note": "Isso exige que o plugin escreva a sua marcação Organization, então não é oferecido quando um plugin de SEO faz isso: adicione os perfis nesse plugin. Se o seu site ainda não tem marcação Organization, ela é adicionada a partir do nome e do logotipo do site. Depois de salvar, a página inicial é lida de novo para dizer se contém os perfis; um cache de páginas pode atrasar isso."
+        },
+        {
           "heading": "Descrições de imagens (texto alternativo)",
           "paragraphs": [
             "Imagens sem texto alternativo são invisíveis para os buscadores, a busca de imagens e os leitores de tela. O cartão lista as páginas que têm essas imagens. O Claude olha cada imagem da página escolhida e redige uma descrição curta."
@@ -412,7 +424,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”)"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`)"
               ],
               [
                 "Segurança",

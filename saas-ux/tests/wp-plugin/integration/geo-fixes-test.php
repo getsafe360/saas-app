@@ -83,6 +83,9 @@ check(get_option('getsafe360_ai_crawler_rules') === [] && robots() === $before, 
 $schema = run_action('set_schema', ['types' => ['Organization', 'WebSite'], 'sameAs' => ['https://www.instagram.com/test', 'javascript:alert(1)']]);
 check($schema['status'] === 'applied', 'schema settings stored');
 check(get_option('getsafe360_schema')['sameAs'] === ['https://www.instagram.com/test'], 'only https profile links kept');
+$pull = new WP_REST_Request('GET', '/getsafe360/v1/pull');
+$pull->set_header('X-API-Key', $GLOBALS['key']);
+check(rest_do_request($pull)->get_data()['seo']['schemaSameAs'] === ['https://www.instagram.com/test'], 'the connector reports the stored profile links (1.20)');
 check(run_action('set_schema', ['types' => ['Product']])['status'] === 'failed', 'only Organization and WebSite');
 $GLOBALS['wp_query']->is_home = true; // the front page (latest posts)
 ob_start();

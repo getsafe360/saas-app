@@ -210,7 +210,8 @@ export const siteSchemaFixer: ConnectorFixer = {
         expectation: 'The home page carries the schema types.',
         assertions: types.map((type) => `@type ${type}`),
       },
-      payload: { types },
+      // The connector replaces its stored profile list too: send back what it has, so this fix never erases it.
+      payload: { types, ...((seo?.schemaSameAs?.length ?? 0) > 0 ? { sameAs: seo!.schemaSameAs } : {}) },
     };
   },
 
@@ -219,7 +220,10 @@ export const siteSchemaFixer: ConnectorFixer = {
       ? action.payload.types.filter((type): type is 'Organization' | 'WebSite' => type === 'Organization' || type === 'WebSite')
       : [];
     if (types.length === 0) return null;
-    const payload: WordPressSchemaPayload = { types };
+    const sameAs = Array.isArray(action.payload.sameAs)
+      ? action.payload.sameAs.filter((url): url is string => typeof url === 'string' && url.startsWith('https://')).slice(0, 10)
+      : [];
+    const payload: WordPressSchemaPayload = sameAs.length > 0 ? { types, sameAs } : { types };
     return { id: action.id, type: 'set_schema', payload };
   },
 

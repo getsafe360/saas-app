@@ -273,6 +273,18 @@
           "note": "No se adivina nada. La IA solo copia: una pregunta debe aparecer en la página palabra por palabra, una respuesta debe usar las palabras de la propia página, y un nombre, dirección, teléfono u horario deben estar en la página. Todo lo demás se descarta, y la comprobación se repite al aplicar. Puedes editar o desmarcar todo antes. Se aplica a una página cada vez. Deshacer lo elimina. Solo se ofrecen páginas sin ese marcado, y las páginas gestionadas por un plugin de SEO deberían seguir usando ese plugin."
         },
         {
+          "heading": "Perfiles de marca",
+          "paragraphs": [
+            "Los buscadores y las IA deciden quién es un negocio conectando lo que encuentran sobre él. Incluir tus perfiles oficiales (Facebook, LinkedIn, YouTube, Wikipedia y similares) en tu marcado Organization les indica que esas cuentas y este sitio son el mismo negocio. Esto se llama `sameAs`."
+          ],
+          "list": [
+            "**Encontrados, no inventados**: la tarjeta lista los enlaces de perfil que tu página de inicio ya muestra, reducidos a la dirección del perfil. Los botones de compartir, las publicaciones sueltas y las páginas de funciones quedan fuera.",
+            "**Tú eliges**: marca los que son tuyos o pega otra dirección oficial de perfil. Solo se aceptan direcciones de redes conocidas.",
+            "**Se conserva tu lista**: los perfiles nuevos se añaden a los que ya están guardados, hasta diez. Deshacer recupera la lista anterior."
+          ],
+          "note": "Esto requiere que el plugin escriba tu marcado Organization, así que no se ofrece cuando lo hace un plugin de SEO: añade los perfiles en ese plugin. Si tu sitio aún no tiene marcado Organization, se añade a partir del nombre y el logotipo del sitio. Tras guardar, la página de inicio se lee de nuevo para decirte si incluye los perfiles; una caché de páginas puede retrasarlo."
+        },
+        {
           "heading": "Descripciones de imágenes (texto alternativo)",
           "paragraphs": [
             "Las imágenes sin texto alternativo son invisibles para los buscadores, la búsqueda de imágenes y los lectores de pantalla. La tarjeta lista las páginas que tienen esas imágenes. Claude mira cada imagen de la página que elijas y redacta una descripción breve."
@@ -412,7 +424,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»)"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`)"
               ],
               [
                 "Seguridad",
