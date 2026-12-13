@@ -23,6 +23,7 @@ function getsafe360_uninstall_site() {
     'getsafe360_share_image',
     'getsafe360_page_schema',
     'getsafe360_heading_fix',
+    'getsafe360_redirects',        // 301 rules for missing addresses
     'getsafe360_pending_actions',  // security changes waiting for approval
     'getsafe360_local_changes',    // approved changes that can be undone
   ] as $option) {

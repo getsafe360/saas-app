@@ -273,6 +273,18 @@
           "note": "Certains thèmes et constructeurs de pages gardent leur propre texte alternatif dans la page au lieu de lire la médiathèque. Après l’enregistrement, le tableau de bord relit la page et vous prévient si elle n’affiche toujours pas de texte ; ajoutez-le alors dans l’éditeur. Jusqu’à huit images par page à la fois. Annuler remet le texte précédent. Les fichiers d’image ne sont envoyés à Claude que pour rédiger la description."
         },
         {
+          "heading": "Liens cassés",
+          "paragraphs": [
+            "Un lien de votre site vers une page qui n’existe plus mène les visiteurs et les moteurs de recherche dans une impasse. La carte vérifie les liens internes de votre page d’accueil et d’un échantillon d’autres pages (jusqu’à six pages et 150 liens) et liste ceux qui aboutissent à une page absente, ainsi que ceux qui passent par deux redirections ou plus avant de s’afficher."
+          ],
+          "list": [
+            "**Vous choisissez la cible** : pour chaque adresse absente, la carte propose des pages dont l’adresse ou le titre partage des mots avec elle. Vous en choisissez une, ou la page d’accueil.",
+            "**Une redirection 301** : le plugin envoie les visiteurs et les moteurs de recherche de l’ancienne adresse vers celle que vous avez choisie. Elle n’agit que tant que l’ancienne adresse reste absente, jamais sur une page qui existe, et jamais en enchaînant deux redirections.",
+            "**Revérifié avant** : avant tout ajout, l’ancienne adresse doit toujours être absente et la nouvelle doit répondre."
+          ],
+          "note": "Les liens qui n’ont pas pu être vérifiés (délai dépassé ou erreur du serveur) ne sont jamais déclarés cassés. Une adresse avec paramètres (`?id=3`) est listée mais pas redirigée : modifiez le lien sur la page. Une chaîne de redirections est affichée pour que vous fassiez un lien direct vers la page finale. Jusqu’à 200 redirections par site ; Annuler en retire une, et la suppression du plugin les retire toutes. Si un plugin SEO gère déjà les redirections, continuez à l’utiliser."
+        },
+        {
           "heading": "Partage sur les réseaux sociaux",
           "entries": [
             {
@@ -388,7 +400,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif)"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés"
               ],
               [
                 "Sécurité",

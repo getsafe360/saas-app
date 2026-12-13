@@ -1246,6 +1246,40 @@
         "GENERIC": "Une erreur s’est produite → Réessayez.",
         "NOT_ON_PAGE": "Ces images ont changé sur la page → Décrivez à nouveau la page."
       }
+    },
+    "linkCheck": {
+      "title": "Liens cassés",
+      "subtitle": "Vérifie les liens internes de vos pages principales. Un lien vers une page absente fait perdre des visiteurs et de la valeur SEO. Vous choisissez où chacun doit mener.",
+      "check": "Vérifier les liens",
+      "checkAgain": "Vérifier à nouveau",
+      "checking": "Vérification…",
+      "summary": "{checked} liens vérifiés sur {pages} pages.",
+      "unchecked": "{count} n’ont pas pu être vérifiés → Réessayez plus tard.",
+      "clean": "Aucun lien cassé trouvé sur ces pages.",
+      "missing": "Absente ({status})",
+      "foundOn": "Lié depuis {pages}",
+      "chain": "Chaîne de redirections",
+      "chainText": "{hops} redirections avant l’affichage de la page → Faites un lien direct vers {final}.",
+      "redirectTo": "Rediriger vers",
+      "choose": "Choisir une page",
+      "home": "Page d’accueil",
+      "addRedirect": "Ajouter la redirection",
+      "adding": "Ajout…",
+      "added": "Redirection ajoutée.",
+      "undoHint": "Annulez-la dans Modifications appliquées.",
+      "queryString": "Cette adresse contient des paramètres → Modifiez plutôt le lien sur la page.",
+      "noSimilar": "Aucune page similaire trouvée → Choisissez-en une vous-même.",
+      "notConnected": "Connectez votre site WordPress pour ajouter des redirections.",
+      "errors": {
+        "NO_CRAWL": "Aucune analyse pour l’instant → Lancez d’abord une analyse.",
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "SITE_UNREACHABLE": "La page n’a pas répondu → Réessayez.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez.",
+        "NOT_BROKEN": "L’adresse fonctionne de nouveau → Rien à rediriger.",
+        "BAD_TARGET": "La nouvelle page ne répond pas → Choisissez une autre page."
+      }
     }
   }
 }

@@ -1246,6 +1246,40 @@
         "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
         "NOT_ON_PAGE": "Diese Bilder haben sich auf der Seite geändert → Beschreiben Sie die Seite erneut."
       }
+    },
+    "linkCheck": {
+      "title": "Defekte Links",
+      "subtitle": "Prüft die internen Links Ihrer wichtigsten Seiten. Ein Link auf eine fehlende Seite kostet Besucher und Suchwert. Sie entscheiden, wohin jeder führen soll.",
+      "check": "Links prüfen",
+      "checkAgain": "Erneut prüfen",
+      "checking": "Prüfe…",
+      "summary": "{checked} Links auf {pages} Seiten geprüft.",
+      "unchecked": "{count} konnten nicht geprüft werden → Versuchen Sie es später erneut.",
+      "clean": "Auf diesen Seiten wurden keine defekten Links gefunden.",
+      "missing": "Fehlt ({status})",
+      "foundOn": "Verlinkt von {pages}",
+      "chain": "Weiterleitungskette",
+      "chainText": "{hops} Weiterleitungen, bevor die Seite lädt → Verlinken Sie direkt auf {final}.",
+      "redirectTo": "Weiterleiten auf",
+      "choose": "Seite wählen",
+      "home": "Startseite",
+      "addRedirect": "Weiterleitung hinzufügen",
+      "adding": "Füge hinzu…",
+      "added": "Weiterleitung hinzugefügt.",
+      "undoHint": "Rückgängig unter „Angewendete Änderungen“.",
+      "queryString": "Diese Adresse hat einen Query-String → Ändern Sie stattdessen den Link auf der Seite.",
+      "noSimilar": "Keine ähnliche Seite gefunden → Wählen Sie selbst eine.",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um Weiterleitungen hinzuzufügen.",
+      "errors": {
+        "NO_CRAWL": "Noch kein Scan → Starten Sie zuerst eine Analyse.",
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "SITE_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "NOT_BROKEN": "Die Adresse funktioniert wieder → Nichts weiterzuleiten.",
+        "BAD_TARGET": "Die neue Seite antwortet nicht → Wählen Sie eine andere Seite."
+      }
     }
   }
 }

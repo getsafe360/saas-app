@@ -273,6 +273,18 @@
           "note": "Manche Themes und Page Builder führen einen eigenen Alt-Text in der Seite, statt die Mediathek zu lesen. Nach dem Speichern liest das Dashboard die Seite erneut und sagt Ihnen, wenn sie noch keinen Text zeigt; ergänzen Sie ihn dann im Editor. Bis zu acht Bilder pro Seite auf einmal. Rückgängig stellt den früheren Text wieder her. Die Bilddateien gehen nur an Claude, um die Beschreibung zu schreiben."
         },
         {
+          "heading": "Defekte Links",
+          "paragraphs": [
+            "Ein Link auf Ihrer Website zu einer Seite, die es nicht mehr gibt, schickt Besucher und Suchmaschinen in eine Sackgasse. Die Karte prüft die internen Links Ihrer Startseite und einer Auswahl weiterer Seiten (bis zu sechs Seiten und 150 Links) und listet die auf, die auf einer fehlenden Seite enden, sowie Links, die vor dem Laden über zwei oder mehr Weiterleitungen laufen."
+          ],
+          "list": [
+            "**Sie wählen das Ziel**: Zu jeder fehlenden Adresse schlägt die Karte Seiten vor, deren Adresse oder Titel dieselben Wörter enthält. Sie wählen eine davon oder die Startseite.",
+            "**Eine 301-Weiterleitung**: Das Plugin schickt Besucher und Suchmaschinen von der alten zur gewählten Adresse. Sie greift nur, solange die alte Adresse fehlt, nie über einer vorhandenen Seite und nie als Kette aus zwei Weiterleitungen.",
+            "**Vorher erneut geprüft**: Bevor etwas hinzugefügt wird, muss die alte Adresse noch fehlen und die neue antworten."
+          ],
+          "note": "Links, die nicht geprüft werden konnten (Zeitüberschreitung oder Serverfehler), gelten nie als defekt. Eine Adresse mit Query-String (`?id=3`) wird aufgelistet, aber nicht weitergeleitet: Ändern Sie den Link auf der Seite. Eine Weiterleitungskette wird angezeigt, damit Sie direkt auf die Zielseite verlinken. Bis zu 200 Weiterleitungen pro Website; Rückgängig entfernt eine, und das Löschen des Plugins entfernt alle. Verwaltet bereits ein SEO-Plugin Ihre Weiterleitungen, nutzen Sie weiter dieses."
+        },
+        {
           "heading": "Social Sharing",
           "entries": [
             {
@@ -388,7 +400,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text)"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links"
               ],
               [
                 "Sicherheit",

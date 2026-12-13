@@ -273,6 +273,18 @@
           "note": "Algunos temas y editores visuales guardan su propio texto alternativo dentro de la página en lugar de leer la biblioteca de medios. Tras guardar, el panel vuelve a leer la página y te avisa si todavía no muestra texto; entonces añádelo en el editor. Hasta ocho imágenes por página cada vez. Deshacer recupera el texto anterior. Los archivos de imagen solo se envían a Claude para redactar la descripción."
         },
         {
+          "heading": "Enlaces rotos",
+          "paragraphs": [
+            "Un enlace de tu sitio a una página que ya no existe lleva a los visitantes y a los buscadores a un callejón sin salida. La tarjeta revisa los enlaces internos de tu página de inicio y de una muestra de otras páginas (hasta seis páginas y 150 enlaces) y lista los que terminan en una página que no existe, y los que pasan por dos o más redirecciones antes de cargar."
+          ],
+          "list": [
+            "**Tú eliges el destino**: para cada dirección que no existe, la tarjeta sugiere páginas cuya dirección o título comparte palabras con ella. Eliges una, o la página de inicio.",
+            "**Una redirección 301**: el plugin envía a los visitantes y a los buscadores de la dirección antigua a la que elegiste. Solo actúa mientras la dirección antigua siga sin existir, nunca sobre una página que existe y nunca encadena dos redirecciones.",
+            "**Se revisa de nuevo antes**: antes de añadir nada, la dirección antigua debe seguir sin existir y la nueva debe responder."
+          ],
+          "note": "Los enlaces que no se pudieron revisar (un tiempo de espera o un error del servidor) nunca se consideran rotos. Una dirección con parámetros (`?id=3`) aparece en la lista pero no se redirige: edita el enlace en la página. Una cadena de redirecciones se muestra para que enlaces directamente a la página final. Hasta 200 redirecciones por sitio; Deshacer quita una y al eliminar el plugin se quitan todas. Si un plugin de SEO ya gestiona las redirecciones, sigue usándolo."
+        },
+        {
           "heading": "Compartir en redes",
           "entries": [
             {
@@ -388,7 +400,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo)"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos"
               ],
               [
                 "Seguridad",

@@ -273,6 +273,18 @@
           "note": "Alcuni temi e page builder conservano un proprio testo alternativo nella pagina invece di leggere la libreria multimediale. Dopo il salvataggio, la dashboard rilegge la pagina e ti avvisa se non mostra ancora il testo; aggiungilo allora nell’editor. Fino a otto immagini per pagina alla volta. Annulla ripristina il testo precedente. I file delle immagini vengono inviati a Claude solo per scrivere la descrizione."
         },
         {
+          "heading": "Link interrotti",
+          "paragraphs": [
+            "Un link del tuo sito verso una pagina che non esiste più porta visitatori e motori di ricerca in un vicolo cieco. La scheda controlla i link interni della home page e di una selezione di altre pagine (fino a sei pagine e 150 link) ed elenca quelli che finiscono in una pagina mancante e quelli che passano per due o più reindirizzamenti prima di caricarsi."
+          ],
+          "list": [
+            "**Scegli tu la destinazione**: per ogni indirizzo mancante la scheda suggerisce pagine il cui indirizzo o titolo condivide parole con esso. Ne scegli una, oppure la home page.",
+            "**Un reindirizzamento 301**: il plugin manda visitatori e motori di ricerca dal vecchio indirizzo a quello scelto. Agisce solo finché il vecchio indirizzo resta mancante, mai su una pagina esistente e mai concatenando due reindirizzamenti.",
+            "**Ricontrollato prima**: prima di aggiungere qualsiasi cosa, il vecchio indirizzo deve essere ancora mancante e il nuovo deve rispondere."
+          ],
+          "note": "I link che non è stato possibile controllare (timeout o errore del server) non vengono mai considerati interrotti. Un indirizzo con parametri (`?id=3`) è elencato ma non reindirizzato: modifica il link nella pagina. Una catena di reindirizzamenti viene mostrata così da collegare direttamente la pagina finale. Fino a 200 reindirizzamenti per sito; Annulla ne rimuove uno e l’eliminazione del plugin li rimuove tutti. Se un plugin SEO gestisce già i reindirizzamenti, continua a usare quello."
+        },
+        {
           "heading": "Condivisione social",
           "entries": [
             {
@@ -388,7 +400,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo)"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti"
               ],
               [
                 "Sicurezza",

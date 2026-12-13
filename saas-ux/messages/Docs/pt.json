@@ -273,6 +273,18 @@
           "note": "Alguns temas e construtores de páginas guardam o próprio texto alternativo dentro da página em vez de ler a biblioteca de mídia. Depois de salvar, o painel lê a página de novo e avisa se ela ainda não mostra o texto; então adicione-o no editor. Até oito imagens por página de cada vez. Desfazer devolve o texto anterior. Os arquivos de imagem só são enviados ao Claude para redigir a descrição."
         },
         {
+          "heading": "Links quebrados",
+          "paragraphs": [
+            "Um link do seu site para uma página que não existe mais leva visitantes e buscadores a um beco sem saída. O cartão verifica os links internos da sua página inicial e de uma amostra de outras páginas (até seis páginas e 150 links) e lista os que terminam em uma página inexistente e os que passam por dois ou mais redirecionamentos antes de carregar."
+          ],
+          "list": [
+            "**Você escolhe o destino**: para cada endereço inexistente, o cartão sugere páginas cujo endereço ou título compartilha palavras com ele. Você escolhe uma, ou a página inicial.",
+            "**Um redirecionamento 301**: o plugin envia visitantes e buscadores do endereço antigo para o que você escolheu. Ele só age enquanto o endereço antigo continuar inexistente, nunca sobre uma página que existe e nunca encadeando dois redirecionamentos.",
+            "**Verificado de novo antes**: antes de adicionar qualquer coisa, o endereço antigo deve continuar inexistente e o novo deve responder."
+          ],
+          "note": "Links que não puderam ser verificados (tempo esgotado ou erro do servidor) nunca são considerados quebrados. Um endereço com parâmetros (`?id=3`) aparece na lista, mas não é redirecionado: edite o link na própria página. Uma cadeia de redirecionamentos é mostrada para você apontar direto para a página final. Até 200 redirecionamentos por site; Desfazer remove um e excluir o plugin remove todos. Se um plugin de SEO já gerencia os redirecionamentos, continue usando-o."
+        },
+        {
           "heading": "Compartilhamento social",
           "entries": [
             {
@@ -388,7 +400,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo)"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados"
               ],
               [
                 "Segurança",

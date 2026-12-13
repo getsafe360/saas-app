@@ -273,6 +273,18 @@
           "note": "Some themes and page builders keep their own alt text inside the page instead of reading the Media Library. After saving, the dashboard reads the page again and tells you if it still shows no text; then add it in the editor. Up to eight images per page at a time. Undo puts back the previous text. The image files are sent to Claude only to write the description."
         },
         {
+          "heading": "Broken links",
+          "paragraphs": [
+            "A link on your site to a page that no longer exists sends visitors and search engines to a dead end. The card checks the internal links on your home page and a spread of other pages (up to six pages and 150 links) and lists the ones that end in a missing page, and links that pass through two or more redirects before they load."
+          ],
+          "list": [
+            "**You choose the target**: for each missing address the card suggests pages whose address or title shares words with it. You pick one, or the home page.",
+            "**A 301 redirect**: the plugin sends visitors and search engines from the old address to the one you picked. It only acts while the old address stays missing, never over a page that exists, and never chains two redirects.",
+            "**Checked again first**: before anything is added, the old address must still be missing and the new one must answer."
+          ],
+          "note": "Links that could not be checked (a timeout or a server error) are never called broken. An address with a query string (`?id=3`) is listed but not redirected: edit the link on the page. A chain of redirects is shown so you can link straight to the final page. Up to 200 redirects per site; Undo removes one, and deleting the plugin removes all of them. If an SEO plugin already manages redirects, keep using it."
+        },
+        {
           "heading": "Social sharing",
           "entries": [
             {
@@ -388,7 +400,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text)"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links"
               ],
               [
                 "Security",
