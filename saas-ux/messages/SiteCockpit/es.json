@@ -1301,6 +1301,32 @@
         "CONNECTOR_UPDATE": "Hace falta actualizar el plugin → Actualiza GetSafe 360 AI en WordPress.",
         "CONNECTOR_UNREACHABLE": "La página no respondió → Inténtalo de nuevo."
       }
+    },
+    "brandProfiles": {
+      "title": "Perfiles de marca",
+      "subtitle": "Tus perfiles oficiales en otros sitios, incluidos en tu marcado Organization, indican a los buscadores y a las IA que son el mismo negocio que este sitio. Son los enlaces de perfil que tu página de inicio ya muestra.",
+      "stored": "Ya están en tu marcado",
+      "found": "Encontrados en tu página de inicio, marca los tuyos",
+      "noneFound": "No se encontraron enlaces de perfil en tu página de inicio. Añade abajo las direcciones oficiales de tus perfiles.",
+      "extraLabel": "Otra dirección de perfil",
+      "add": "Añadir dirección",
+      "needsOrganization": "También se añade el marcado Organization a la página de inicio, a partir del nombre y el logotipo del sitio.",
+      "apply": "{count, plural, one {Añadir # perfil} other {Añadir # perfiles}}",
+      "applying": "Añadiendo…",
+      "done": "{count, plural, one {# perfil añadido a tu marcado Organization.} other {# perfiles añadidos a tu marcado Organization.}}",
+      "onPage": "La página de inicio los incluye.",
+      "cacheNote": "La página de inicio puede mostrar el marcado antiguo durante un tiempo → Vacía la caché de páginas o la CDN.",
+      "undoHint": "Deshazlo en Cambios aplicados.",
+      "notConnected": "Conecta tu sitio de WordPress para añadir perfiles.",
+      "errors": {
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no lo aceptó → Revisa la conexión e inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo.",
+        "NO_PROFILES": "No es una dirección de perfil → Usa la dirección de tu página de perfil, no la de una publicación ni un enlace para compartir.",
+        "SEO_PLUGIN": "Tu plugin de SEO escribe el marcado Organization → Añade los perfiles allí.",
+        "CONNECTOR_UPDATE": "Hace falta actualizar el plugin → Actualiza GetSafe 360 AI en WordPress."
+      }
     }
   }
 }

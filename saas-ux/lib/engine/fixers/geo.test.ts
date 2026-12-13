@@ -98,6 +98,16 @@ test('site schema: one action for both findings, none next to an SEO plugin', ()
   assert.deepEqual(onlyOrg?.payload.types, ['Organization', 'WebSite'], 'types the connector already adds are kept');
 });
 
+test('the schema fix sends back the profile links the connector already stores', () => {
+  const findings = [{ id: 'geo-organization-schema' }, { id: 'geo-website-schema' }];
+  const stored = ['https://www.facebook.com/bakery', 'https://x.com/bakery'];
+  const plan = siteSchemaFixer.plan(findings, { seo: seo({ schemaSameAs: stored }) });
+  assert.deepEqual(plan?.payload.sameAs, stored);
+  const request = siteSchemaFixer.toConnectorRequest({ id: 'a', payload: { types: ['Organization'], sameAs: [...stored, 'javascript:alert(1)', 7] } } as never);
+  assert.deepEqual(request?.type === 'set_schema' && request.payload.sameAs, stored, 'only https addresses go to the connector');
+  assert.equal('sameAs' in (siteSchemaFixer.plan(findings, { seo: seo() })?.payload ?? {}), false, 'nothing is added when nothing is stored');
+});
+
 test('measured findings route to the GEO fixers and plan through the connector', () => {
   const site = crawl(BLOCKS_AI);
   const findings = evaluateSeoGeo(site).findings.filter((f) => f.fix && (f.status === 'fail' || f.status === 'warn'));

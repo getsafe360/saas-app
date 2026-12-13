@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.19.0
+ * Version: 1.20.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.19.0';
+  const VERSION = '1.20.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2997,6 +2997,7 @@ class GetSafe360_AI {
       'llmsTxt'        => get_option(self::LLMS_TXT_OPTION, '') !== '',
       'aiCrawlerRules' => empty($this->get_ai_crawler_rules()) ? new \stdClass() : $this->get_ai_crawler_rules(),
       'schemaTypes'    => isset($this->get_schema_settings()['types']) ? $this->get_schema_settings()['types'] : [],
+      'schemaSameAs'   => isset($this->get_schema_settings()['sameAs']) ? array_values($this->get_schema_settings()['sameAs']) : [],
       'socialTags'     => (bool) get_option(self::SOCIAL_TAGS_OPTION),
       'socialImage'    => (bool) $this->social_image(),
       // 1.15: whether a designed share card is installed, and what the dashboard needs to design one.

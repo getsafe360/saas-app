@@ -1301,6 +1301,32 @@
         "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
       }
+    },
+    "brandProfiles": {
+      "title": "Markenprofile",
+      "subtitle": "Ihre offiziellen Profile auf anderen Websites, in Ihrem Organization-Markup aufgeführt, sagen Such- und KI-Systemen, dass sie zum selben Unternehmen gehören wie diese Website. Das sind die Profil-Links, die Ihre Startseite bereits zeigt.",
+      "stored": "Bereits im Markup",
+      "found": "Auf Ihrer Startseite gefunden, wählen Sie Ihre aus",
+      "noneFound": "Auf Ihrer Startseite wurden keine Profil-Links gefunden. Tragen Sie unten Ihre offiziellen Profiladressen ein.",
+      "extraLabel": "Weitere Profiladresse",
+      "add": "Adresse hinzufügen",
+      "needsOrganization": "Organization-Markup wird auf der Startseite ebenfalls ergänzt, aus Websitename und Logo.",
+      "apply": "{count, plural, one {# Profil hinzufügen} other {# Profile hinzufügen}}",
+      "applying": "Füge hinzu…",
+      "done": "{count, plural, one {# Profil zu Ihrem Organization-Markup hinzugefügt.} other {# Profile zu Ihrem Organization-Markup hinzugefügt.}}",
+      "onPage": "Die Startseite enthält sie.",
+      "cacheNote": "Die Startseite zeigt möglicherweise noch eine Weile das alte Markup → Leeren Sie Seiten-Cache oder CDN.",
+      "undoHint": "Rückgängig unter „Angewendete Änderungen“.",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um Profile hinzuzufügen.",
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "NO_PROFILES": "Keine Profiladresse → Verwenden Sie die Adresse Ihrer Profilseite, nicht die eines Beitrags oder Teilen-Links.",
+        "SEO_PLUGIN": "Ihr SEO-Plugin schreibt das Organization-Markup → Fügen Sie die Profile dort hinzu.",
+        "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress."
+      }
     }
   }
 }

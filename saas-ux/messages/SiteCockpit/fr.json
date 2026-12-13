@@ -1301,6 +1301,32 @@
         "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
         "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
       }
+    },
+    "brandProfiles": {
+      "title": "Profils de la marque",
+      "subtitle": "Vos profils officiels sur d’autres sites, listés dans votre balisage Organization, indiquent aux moteurs de recherche et aux IA qu’il s’agit de la même entreprise que ce site. Ce sont les liens de profil que votre page d’accueil affiche déjà.",
+      "stored": "Déjà dans votre balisage",
+      "found": "Trouvés sur votre page d’accueil, cochez les vôtres",
+      "noneFound": "Aucun lien de profil trouvé sur votre page d’accueil. Ajoutez ci-dessous les adresses officielles de vos profils.",
+      "extraLabel": "Autre adresse de profil",
+      "add": "Ajouter l’adresse",
+      "needsOrganization": "Le balisage Organization est aussi ajouté à la page d’accueil, d’après le nom et le logo du site.",
+      "apply": "{count, plural, one {Ajouter # profil} other {Ajouter # profils}}",
+      "applying": "Ajout…",
+      "done": "{count, plural, one {# profil ajouté à votre balisage Organization.} other {# profils ajoutés à votre balisage Organization.}}",
+      "onPage": "La page d’accueil les contient.",
+      "cacheNote": "La page d’accueil peut encore afficher l’ancien balisage un moment → Videz le cache des pages ou le CDN.",
+      "undoHint": "Annulez-le dans Modifications appliquées.",
+      "notConnected": "Connectez votre site WordPress pour ajouter des profils.",
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez.",
+        "NO_PROFILES": "Ce n’est pas une adresse de profil → Utilisez l’adresse de votre page de profil, pas celle d’une publication ni un lien de partage.",
+        "SEO_PLUGIN": "Votre plugin SEO écrit le balisage Organization → Ajoutez-y les profils.",
+        "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress."
+      }
     }
   }
 }

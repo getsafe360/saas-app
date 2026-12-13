@@ -310,6 +310,8 @@ export interface WordPressSeoEnvironment {
   llmsTxt: boolean;
   aiCrawlerRules: Record<string, 'allow' | 'block'>;
   schemaTypes: string[];
+  /** Profile addresses on the stored Organization markup (1.20). */
+  schemaSameAs?: string[];
   /** Connector 1.13. */
   socialTags?: boolean;
   /** A featured image, logo or site icon exists for share previews (1.13). */

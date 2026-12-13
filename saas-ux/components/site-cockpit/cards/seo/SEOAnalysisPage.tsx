@@ -17,6 +17,7 @@ import { PageJsonldCard } from "./PageJsonldCard";
 import { ImageAltCard } from "./ImageAltCard";
 import { LinkCheckCard } from "./LinkCheckCard";
 import { SearchVisibilityCard } from "./SearchVisibilityCard";
+import { BrandProfilesCard } from "./BrandProfilesCard";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
 import { AGENT_NAME } from "@/lib/ai/constants";
@@ -737,6 +738,7 @@ export function SEOAnalysisPage({
         {/* Measured checks: facts first, the AI analysis below builds on them. */}
         <SearchVisibilityCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         {/* FAQ and local business markup for single pages, read from what the page says and reviewed first. */}
+        <BrandProfilesCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <PageJsonldCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ImageAltCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <LinkCheckCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />

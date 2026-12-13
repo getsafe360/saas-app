@@ -273,6 +273,18 @@
           "note": "Nothing is guessed. The AI only copies: a question must appear on the page word for word, an answer must use the page's own words, and a name, address, phone number or opening time must be on the page. Anything else is dropped, and the check runs again when you apply. You can edit or untick everything first. Applies to one page at a time. Undo removes it. Only pages without that markup are offered, and pages managed by an SEO plugin should keep using that plugin."
         },
         {
+          "heading": "Brand profiles",
+          "paragraphs": [
+            "Search and AI engines decide who a business is by connecting what they find about it. Listing your official profiles (Facebook, LinkedIn, YouTube, Wikipedia and similar) in your Organization markup tells them that those accounts and this site are the same business. This is called `sameAs`."
+          ],
+          "list": [
+            "**Found, not invented**: the card lists the profile links your home page already shows, reduced to the profile address. Share buttons, single posts and feature pages are left out.",
+            "**You choose**: tick the ones that are yours, or paste another official profile address. Only addresses of known networks are accepted.",
+            "**Your list is kept**: new profiles are added to the ones already stored, up to ten. Undo restores the previous list."
+          ],
+          "note": "This needs the plugin to write your Organization markup, so it is not offered when an SEO plugin does that: add the profiles in that plugin instead. If your site has no Organization markup yet, it is added from your site name and logo. After saving, the home page is read again to tell you whether it carries the profiles; a page cache can delay that."
+        },
+        {
           "heading": "Image descriptions (alt text)",
           "paragraphs": [
             "Images without alt text are invisible to search engines, image search and screen readers. The card lists pages that have such images. Claude looks at each image on the page you pick and drafts one short description."
@@ -412,7 +424,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting)"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`)"
               ],
               [
                 "Security",

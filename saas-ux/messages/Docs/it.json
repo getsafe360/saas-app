@@ -273,6 +273,18 @@
           "note": "Nulla viene indovinato. L’IA si limita a copiare: una domanda deve comparire nella pagina parola per parola, una risposta deve usare le parole della pagina stessa, e un nome, indirizzo, numero di telefono o orario devono essere nella pagina. Tutto il resto viene scartato, e il controllo si ripete quando applichi. Puoi modificare o deselezionare tutto prima. Si applica a una pagina alla volta. Annulla lo rimuove. Vengono proposte solo pagine senza quel markup, e le pagine gestite da un plugin SEO dovrebbero continuare a usare quel plugin."
         },
         {
+          "heading": "Profili del brand",
+          "paragraphs": [
+            "I motori di ricerca e le IA stabiliscono chi è un’attività collegando ciò che trovano su di essa. Elencare i tuoi profili ufficiali (Facebook, LinkedIn, YouTube, Wikipedia e simili) nel markup Organization dice loro che quegli account e questo sito sono la stessa attività. Si chiama `sameAs`."
+          ],
+          "list": [
+            "**Trovati, non inventati**: la scheda elenca i link ai profili che la tua home page mostra già, ridotti all’indirizzo del profilo. Pulsanti di condivisione, singoli post e pagine di funzionalità restano fuori.",
+            "**Scegli tu**: seleziona quelli tuoi oppure incolla un altro indirizzo ufficiale di profilo. Sono accettati solo indirizzi di reti note.",
+            "**La tua lista resta**: i nuovi profili si aggiungono a quelli già salvati, fino a dieci. Annulla ripristina la lista precedente."
+          ],
+          "note": "Serve che il plugin scriva il tuo markup Organization, quindi non viene proposto quando se ne occupa un plugin SEO: aggiungi lì i profili. Se il tuo sito non ha ancora il markup Organization, viene aggiunto dal nome e dal logo del sito. Dopo il salvataggio la home page viene riletta per dirti se contiene i profili; una cache delle pagine può ritardarlo."
+        },
+        {
           "heading": "Descrizioni delle immagini (testo alternativo)",
           "paragraphs": [
             "Le immagini senza testo alternativo sono invisibili ai motori di ricerca, alla ricerca di immagini e agli screen reader. La scheda elenca le pagine che hanno queste immagini. Claude guarda ogni immagine della pagina scelta e prepara una breve descrizione."
@@ -412,7 +424,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»)"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`)"
               ],
               [
                 "Sicurezza",

@@ -1301,6 +1301,32 @@
         "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
       }
+    },
+    "brandProfiles": {
+      "title": "Profili del brand",
+      "subtitle": "I tuoi profili ufficiali su altri siti, elencati nel markup Organization, dicono ai motori di ricerca e alle IA che sono la stessa attività di questo sito. Sono i link ai profili che la tua home page mostra già.",
+      "stored": "Già nel tuo markup",
+      "found": "Trovati nella tua home page, seleziona i tuoi",
+      "noneFound": "Nessun link a profili trovato nella tua home page. Aggiungi qui sotto gli indirizzi ufficiali dei tuoi profili.",
+      "extraLabel": "Un altro indirizzo di profilo",
+      "add": "Aggiungi indirizzo",
+      "needsOrganization": "Alla home page viene aggiunto anche il markup Organization, dal nome e dal logo del sito.",
+      "apply": "{count, plural, one {Aggiungi # profilo} other {Aggiungi # profili}}",
+      "applying": "Aggiunta…",
+      "done": "{count, plural, one {# profilo aggiunto al tuo markup Organization.} other {# profili aggiunti al tuo markup Organization.}}",
+      "onPage": "La home page li contiene.",
+      "cacheNote": "La home page potrebbe mostrare ancora per un po’ il vecchio markup → Svuota la cache delle pagine o la CDN.",
+      "undoHint": "Annullalo in Modifiche applicate.",
+      "notConnected": "Collega il tuo sito WordPress per aggiungere profili.",
+      "errors": {
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova.",
+        "NO_PROFILES": "Non è un indirizzo di profilo → Usa l’indirizzo della tua pagina del profilo, non quello di un post o di un link di condivisione.",
+        "SEO_PLUGIN": "Il tuo plugin SEO scrive il markup Organization → Aggiungi lì i profili.",
+        "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress."
+      }
     }
   }
 }

@@ -273,6 +273,18 @@
           "note": "Rien n’est deviné. L’IA se contente de copier : une question doit figurer mot pour mot sur la page, une réponse doit reprendre les propres mots de la page, et un nom, une adresse, un numéro de téléphone ou un horaire doivent figurer sur la page. Tout le reste est écarté, et le contrôle est refait à l’application. Vous pouvez tout modifier ou décocher avant. S’applique à une page à la fois. Annuler le retire. Seules les pages sans ce balisage sont proposées, et les pages gérées par un plugin SEO devraient continuer à utiliser ce plugin."
         },
         {
+          "heading": "Profils de la marque",
+          "paragraphs": [
+            "Les moteurs de recherche et les IA déterminent qui est une entreprise en reliant ce qu’ils trouvent à son sujet. Lister vos profils officiels (Facebook, LinkedIn, YouTube, Wikipédia et similaires) dans votre balisage Organization leur indique que ces comptes et ce site sont la même entreprise. C’est ce qu’on appelle `sameAs`."
+          ],
+          "list": [
+            "**Trouvés, pas inventés** : la carte liste les liens de profil que votre page d’accueil affiche déjà, réduits à l’adresse du profil. Les boutons de partage, les publications isolées et les pages de fonctionnalités sont écartés.",
+            "**Vous choisissez** : cochez ceux qui sont les vôtres, ou collez une autre adresse de profil officielle. Seules les adresses de réseaux connus sont acceptées.",
+            "**Votre liste est conservée** : les nouveaux profils s’ajoutent à ceux déjà enregistrés, jusqu’à dix. Annuler rétablit la liste précédente."
+          ],
+          "note": "Cela suppose que le plugin écrive votre balisage Organization ; ce n’est donc pas proposé lorsqu’un plugin SEO s’en charge : ajoutez alors les profils dans ce plugin. Si votre site n’a pas encore de balisage Organization, il est ajouté d’après le nom et le logo du site. Après l’enregistrement, la page d’accueil est relue pour vous dire si elle contient les profils ; un cache de pages peut retarder cela."
+        },
+        {
           "heading": "Descriptions d’images (texte alternatif)",
           "paragraphs": [
             "Les images sans texte alternatif sont invisibles pour les moteurs de recherche, la recherche d’images et les lecteurs d’écran. La carte liste les pages qui contiennent de telles images. Claude regarde chaque image de la page choisie et rédige une courte description."
@@ -412,7 +424,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »)"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`)"
               ],
               [
                 "Sécurité",

@@ -1301,6 +1301,32 @@
         "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
       }
+    },
+    "brandProfiles": {
+      "title": "Brand profiles",
+      "subtitle": "Your official profiles on other sites, listed in your Organization markup, tell search and AI engines that they are the same business as this site. These are the profile links your home page already shows.",
+      "stored": "Already in your markup",
+      "found": "Found on your home page, tick the ones that are yours",
+      "noneFound": "No profile links found on your home page. Add your official profile addresses below.",
+      "extraLabel": "Another profile address",
+      "add": "Add address",
+      "needsOrganization": "Organization markup is added to the home page too, from your site name and logo.",
+      "apply": "{count, plural, one {Add # profile} other {Add # profiles}}",
+      "applying": "Adding…",
+      "done": "{count, plural, one {# profile added to your Organization markup.} other {# profiles added to your Organization markup.}}",
+      "onPage": "The home page carries them.",
+      "cacheNote": "The home page may still show the old markup for a while → Clear your page cache or CDN.",
+      "undoHint": "Undo it under Applied changes.",
+      "notConnected": "Connect your WordPress site to add profiles.",
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "NO_PROFILES": "Not a profile address → Use the address of your profile page, not a post or a share link.",
+        "SEO_PLUGIN": "Your SEO plugin writes the Organization markup → Add the profiles there.",
+        "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress."
+      }
     }
   }
 }
