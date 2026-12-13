@@ -1348,6 +1348,28 @@
         "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
       }
+    },
+    "archiveNoindex": {
+      "title": "Datumsarchive wiederholen Ihren Blog",
+      "subtitle": "WordPress veröffentlicht außerdem für jeden Monat und jedes Jahr Ihrer Beiträge eine Seite, etwa /2026/12/. Sie wiederholen, was Ihr Blog zeigt, und Suchmaschinen können sie als inhaltsarme Duplikate indexieren. Suchmaschinen werden gebeten, sie zu überspringen. Die Links darauf werden weiterhin verfolgt.",
+      "subtitleAuthor": "WordPress veröffentlicht außerdem für jeden Monat und jedes Jahr Ihrer Beiträge eine Seite und, da Sie der einzige Autor sind, eine Autorenseite, die Ihren Blog wiederholt. Suchmaschinen können sie als inhaltsarme Duplikate indexieren. Sie werden gebeten, diese Seiten zu überspringen, und die Autorenseite verschwindet aus der Sitemap. Die Links darauf werden weiterhin verfolgt.",
+      "confirm": "Datumsarchive und die Autorenseite müssen in den Suchergebnissen nicht erscheinen.",
+      "apply": "Aus den Suchergebnissen heraushalten",
+      "applying": "Wird angewendet…",
+      "done": "Datumsarchive bleiben jetzt aus den Suchergebnissen heraus.",
+      "notConfirmed": "Die Website meldet es noch nicht → Leeren Sie den Seiten-Cache und scannen Sie erneut.",
+      "rescan": "Suchmaschinen übernehmen das beim nächsten Besuch.",
+      "undoHint": "Machen Sie es unter Angewendete Änderungen rückgängig.",
+      "needUpdate": "Aktualisieren Sie das Plugin GetSafe 360 AI, um das von hier aus zu ändern.",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um das zu ändern.",
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
+      }
     }
   }
 }

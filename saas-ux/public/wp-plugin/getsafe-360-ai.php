@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.27.0
+ * Version: 1.28.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.27.0';
+  const VERSION = '1.28.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -76,6 +76,8 @@ class GetSafe360_AI {
     add_filter('pre_get_document_title', [$this, 'filter_document_title'], 20);
     add_filter('robots_txt', [$this, 'filter_robots_txt'], 99, 2);
     add_filter('wp_sitemaps_enabled', [$this, 'filter_sitemaps_enabled'], PHP_INT_MAX);
+    add_filter('wp_robots', [$this, 'filter_archive_robots'], 99);
+    add_filter('wp_sitemaps_add_provider', [$this, 'filter_archive_sitemap_provider'], 99, 2);
     add_action('parse_request', [$this, 'serve_llms_txt'], 0);
     add_action('wp_head', [$this, 'start_head_buffer'], PHP_INT_MIN);
     add_action('wp_head', [$this, 'end_head_buffer'], PHP_INT_MAX);
@@ -2539,6 +2541,65 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $was, 'restore' => true]]);
   }
 
+  /** Thin archives (1.28): on/off. Date archives, and the author archive of a single-author site, ask search engines not to index them. */
+  const ARCHIVE_NOINDEX_OPTION = 'getsafe360_archive_noindex';
+
+  /** True while only one person has published posts: their author page repeats the blog. */
+  private function single_author_site() {
+    $authors = get_users(['has_published_posts' => true, 'fields' => 'ID', 'number' => 2]);
+    return count($authors) <= 1;
+  }
+
+  /** wp_robots filter (WordPress 5.7+): noindex for date archives and a single author's archive. */
+  public function filter_archive_robots($robots) {
+    if (!get_option(self::ARCHIVE_NOINDEX_OPTION) || $this->seo_plugin() !== null || !is_array($robots)) return $robots;
+    if (is_date() || (is_author() && $this->single_author_site())) {
+      unset($robots['index'], $robots['max-image-preview']);
+      $robots['noindex'] = true;
+      $robots['follow'] = true;
+    }
+    return $robots;
+  }
+
+  /** A single author's page is noindex, so it leaves the sitemap too (a noindex page in a sitemap sends mixed signals). */
+  public function filter_archive_sitemap_provider($provider, $name) {
+    if ($name === 'users' && get_option(self::ARCHIVE_NOINDEX_OPTION) && $this->seo_plugin() === null && $this->single_author_site()) return false;
+    return $provider;
+  }
+
+  private function apply_archive_noindex_action($action_id, $payload) {
+    $type = 'set_archive_noindex';
+    $previous = (bool) get_option(self::ARCHIVE_NOINDEX_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether thin archives should stay out of search results. Nothing was changed.', ['archiveNoindex' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      if (version_compare(get_bloginfo('version'), '5.7', '<')) {
+        return $this->action_result($action_id, $type, 'failed', 'WordPress 5.7 or newer is needed for this. Nothing was changed.', ['archiveNoindex' => $previous]);
+      }
+      if ($this->seo_plugin() !== null) {
+        return $this->action_result($action_id, $type, 'failed', 'Your SEO plugin controls which archives search engines index. Change it there. Nothing was changed.', ['archiveNoindex' => $previous]);
+      }
+      if (!get_option('blog_public')) {
+        return $this->action_result($action_id, $type, 'failed', 'Search engines are already asked to skip the whole site (Settings > Reading). Nothing was changed.', ['archiveNoindex' => $previous]);
+      }
+    }
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Thin archives already stay out of search results. Nothing was changed.' : 'Archives are already indexed as before. Nothing was changed.', ['archiveNoindex' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::ARCHIVE_NOINDEX_OPTION, 1, true);
+    } else {
+      delete_option(self::ARCHIVE_NOINDEX_OPTION);
+    }
+    $message = $enabled
+      ? 'Date archives' . ($this->single_author_site() ? ' and the author page' : '') . ' now ask search engines not to index them. Links on them are still followed.'
+      : 'Archives are indexed as before.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['archiveNoindex' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -3387,6 +3448,9 @@ class GetSafe360_AI {
       // 1.26: whether every Media Library file has its own page (null before WordPress 6.4), and how many files there are.
       'attachmentPages' => $this->attachment_pages_supported() ? (get_option('wp_attachment_pages_enabled') === '1' || get_option('wp_attachment_pages_enabled') === 1) : null,
       'mediaCount'     => (int) array_sum(array_map('intval', (array) wp_count_attachments())),
+      'archiveNoindex' => (bool) get_option(self::ARCHIVE_NOINDEX_OPTION),
+      'postCount'      => (int) (wp_count_posts()->publish ?? 0),
+      'singleAuthor'   => $this->single_author_site(),
       'staticHomePage' => get_option('show_on_front') === 'page' && (int) get_option('page_on_front') > 0,
       'llmsTxt'        => get_option(self::LLMS_TXT_OPTION, '') !== '',
       'aiCrawlerRules' => empty($this->get_ai_crawler_rules()) ? new \stdClass() : $this->get_ai_crawler_rules(),
@@ -3706,6 +3770,7 @@ class GetSafe360_AI {
     'set_h1_fallback'      => 'apply_h1_fallback_action',
     'set_schema_repair'    => 'apply_schema_repair_action',
     'set_page_language'    => 'apply_page_language_action',
+    'set_archive_noindex'  => 'apply_archive_noindex_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
@@ -4094,6 +4159,7 @@ class GetSafe360_AI {
         'redirects'            => true,
         'searchVisibility'     => true,
         'attachmentPages'      => true,
+        'archiveNoindex'       => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

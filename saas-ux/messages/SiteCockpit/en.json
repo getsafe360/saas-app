@@ -1348,6 +1348,28 @@
         "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
       }
+    },
+    "archiveNoindex": {
+      "title": "Date archives repeat your blog",
+      "subtitle": "WordPress also publishes a page for every month and year of your posts, such as /2026/12/. They repeat what your blog shows, and search engines can index them as thin duplicates. Search engines will be asked to skip them. The links on them are still followed.",
+      "subtitleAuthor": "WordPress also publishes a page for every month and year of your posts, and, since you are the only author, an author page that repeats your blog. Search engines can index them as thin duplicates. They will be asked to skip those pages, and the author page leaves the sitemap. The links on them are still followed.",
+      "confirm": "I do not need date archives or the author page to show up in search results.",
+      "apply": "Keep them out of search results",
+      "applying": "Applying…",
+      "done": "Date archives are now kept out of search results.",
+      "notConfirmed": "The site does not report it yet → Clear your page cache, then scan again.",
+      "rescan": "Search engines pick this up the next time they visit.",
+      "undoHint": "Undo it under Applied changes.",
+      "needUpdate": "Update the GetSafe 360 AI plugin to change this from here.",
+      "notConnected": "Connect your WordPress site to change this.",
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
+      }
     }
   }
 }

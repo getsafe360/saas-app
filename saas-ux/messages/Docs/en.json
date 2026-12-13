@@ -430,6 +430,18 @@
           "note": "Undo switches it off. A page cache can serve the old page for a while. On a site with several languages, let the multilingual plugin set the language of each page."
         },
         {
+          "heading": "Date archives and author page",
+          "paragraphs": [
+            "WordPress publishes a page for every month and year of your posts (such as /2026/12/) and, on a site with one author, an author page. They repeat what your blog already shows, so search engines index them as thin duplicates that compete with your real pages."
+          ],
+          "list": [
+            "**Shown only when it applies**: the card appears when your site has posts, no SEO plugin decides this, and search engines are allowed on the site.",
+            "**You confirm first**: search engines are then asked not to index date archives, and the author page of a single-author site. The links on them are still followed.",
+            "**Sitemap stays consistent**: a single author's page also leaves the sitemap, so the sitemap never lists a page it asks search engines to skip."
+          ],
+          "note": "Undo, under Applied changes, lifts it. Search engines pick it up the next time they visit. With several authors, author pages stay indexed. With an SEO plugin, change this there."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -508,7 +520,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results"
               ],
               [
                 "Security",

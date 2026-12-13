@@ -28,6 +28,7 @@ function getsafe360_uninstall_site() {
     'getsafe360_h1_fallback',
     'getsafe360_schema_repair',
     'getsafe360_page_language',
+    'getsafe360_archive_noindex',
     'getsafe360_heading_fix',
     'getsafe360_redirects',        // 301 rules for missing addresses
     'getsafe360_pending_actions',  // security changes waiting for approval

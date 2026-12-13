@@ -106,6 +106,11 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_schema_repair', payload: { enabled: payload.enabled } };
   }
 
+  if (value.type === 'set_archive_noindex') {
+    if (typeof payload.enabled !== 'boolean') return null;
+    return { id: value.id, type: 'set_archive_noindex', payload: { enabled: payload.enabled } };
+  }
+
   if (value.type === 'set_page_language') {
     if (typeof payload.enabled !== 'boolean') return null;
     return { id: value.id, type: 'set_page_language', payload: { enabled: payload.enabled } };

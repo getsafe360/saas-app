@@ -430,6 +430,18 @@
           "note": "Desfazer desativa-o. Um cache de páginas pode servir a página antiga durante algum tempo. Num site com vários idiomas, deixe o plugin multilingue definir o idioma de cada página."
         },
         {
+          "heading": "Arquivos por data e página de autor",
+          "paragraphs": [
+            "O WordPress publica uma página para cada mês e ano das suas publicações (como /2026/12/) e, num site com um só autor, uma página de autor. Repetem o que o seu blogue já mostra, por isso os motores de busca indexam-nas como duplicados com pouco conteúdo que competem com as suas páginas reais."
+          ],
+          "list": [
+            "**Só aparece quando se aplica**: o cartão surge quando o site tem publicações, nenhum plugin SEO decide isto e os motores de busca são permitidos no site.",
+            "**Você confirma primeiro**: depois é pedido aos motores de busca que não indexem os arquivos por data nem a página de autor de um site com um só autor. As ligações que contêm continuam a ser seguidas.",
+            "**O sitemap mantém-se coerente**: a página de um autor único também sai do sitemap, para que o sitemap não liste uma página que pede para ignorar."
+          ],
+          "note": "Desfazer, em Alterações aplicadas, levanta-o. Os motores de busca recolhem-no na próxima visita. Com vários autores, as páginas de autor continuam indexadas. Com um plugin SEO, altere-o lá."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -508,7 +520,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa"
               ],
               [
                 "Segurança",
