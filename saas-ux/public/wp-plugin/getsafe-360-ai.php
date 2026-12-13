@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.16.0
+ * Version: 1.17.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.16.0';
+  const VERSION = '1.17.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2304,6 +2304,64 @@ class GetSafe360_AI {
     return $clean;
   }
 
+  /**
+   * Alt text of one image in the Media library. The image is named by its address on this site
+   * and must be a real image attachment. Text that is already there is never overwritten (an
+   * undo is the only way to change it back); undo returns the previous text, or removes it.
+   */
+  private function apply_image_alt_action($action_id, $payload) {
+    $type = 'set_image_alt';
+    $restoring = !empty($payload['restore']);
+    $attachment_id = 0;
+    if ($restoring) {
+      $attachment_id = isset($payload['attachmentId']) ? absint($payload['attachmentId']) : 0;
+    } else {
+      $url = isset($payload['url']) && is_string($payload['url']) ? esc_url_raw($payload['url']) : '';
+      $home_host = wp_parse_url(home_url(), PHP_URL_HOST);
+      $url_host = $url !== '' ? wp_parse_url($url, PHP_URL_HOST) : null;
+      if ($url === '' || !$url_host || strcasecmp((string) $url_host, (string) $home_host) !== 0) {
+        return $this->action_result($action_id, $type, 'failed', 'The image address is not on this site. Nothing was changed.');
+      }
+      $attachment_id = (int) attachment_url_to_postid($url);
+      if (!$attachment_id) {
+        // A resized copy a theme no longer lists (name-300x200.jpg): look the original up.
+        $original = preg_replace('/-\d+x\d+(\.[A-Za-z0-9]+)(\?.*)?$/', '$1', $url);
+        if ($original !== $url) $attachment_id = (int) attachment_url_to_postid($original);
+      }
+    }
+    if (!$attachment_id || get_post_type($attachment_id) !== 'attachment' || !wp_attachment_is_image($attachment_id)) {
+      return $this->action_result($action_id, $type, 'failed', 'No image in the Media library matches this address. Nothing was changed.');
+    }
+
+    $old = get_post_meta($attachment_id, '_wp_attachment_image_alt', true);
+    $old = is_string($old) ? $old : '';
+    $alt = array_key_exists('alt', $payload) ? $payload['alt'] : null;
+    if ($alt !== null && !is_string($alt)) {
+      return $this->action_result($action_id, $type, 'failed', 'The description must be text. Nothing was changed.');
+    }
+    if ($alt !== null) {
+      $alt = sanitize_text_field($alt);
+      $max = $restoring ? 2000 : 200;
+      if (mb_strlen($alt) > $max || (!$restoring && $alt === '')) {
+        return $this->action_result($action_id, $type, 'failed', sprintf('The description must be 1 to %d characters. Nothing was changed.', $max));
+      }
+    } elseif (!$restoring) {
+      return $this->action_result($action_id, $type, 'failed', 'No description given. Nothing was changed.');
+    }
+    if (!$restoring && trim($old) !== '') {
+      return $this->action_result($action_id, $type, 'skipped', 'This image already has a description in the Media library. Nothing was changed.');
+    }
+
+    if ($alt === null || $alt === '') {
+      delete_post_meta($attachment_id, '_wp_attachment_image_alt');
+    } else {
+      update_post_meta($attachment_id, '_wp_attachment_image_alt', $alt);
+    }
+    return $this->action_result($action_id, $type, 'applied', sprintf('Saved the description of "%s" in the Media library.', get_the_title($attachment_id)),
+      ['attachmentId' => $attachment_id],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['attachmentId' => $attachment_id, 'alt' => $old === '' ? null : $old, 'restore' => true]]);
+  }
+
   private function apply_page_jsonld_action($action_id, $payload) {
     $type = 'set_page_jsonld';
     $key = isset($payload['key']) ? (string) $payload['key'] : '';
@@ -3136,6 +3194,7 @@ class GetSafe360_AI {
     'set_social_tags'      => 'apply_social_tags_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
+    'set_image_alt'        => 'apply_image_alt_action',
     'set_heading_fix'      => 'apply_heading_fix_action',
   ];
 
@@ -3507,6 +3566,7 @@ class GetSafe360_AI {
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,
+        'imageAlt'             => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

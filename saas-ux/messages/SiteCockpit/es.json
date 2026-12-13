@@ -1215,6 +1215,37 @@
         "NOT_ON_PAGE": "El texto ya no coincide con la página → Usa lo que dice la página.",
         "GENERIC": "Algo salió mal → Inténtalo de nuevo."
       }
+    },
+    "imageAlt": {
+      "title": "Descripciones de imágenes",
+      "subtitle": "Texto alternativo para las imágenes que no lo tienen, escrito a partir de lo que muestra cada imagen. Lo revisas antes de guardar nada.",
+      "missing": "{count, plural, one {# imagen sin texto alternativo} other {# imágenes sin texto alternativo}}",
+      "describe": "Describir imágenes",
+      "reading": "Mirando…",
+      "none": "No hay nada que describir en esta página: las imágenes parecen decorativas o no se pudieron leer.",
+      "review": "Imágenes de {path}",
+      "reviewNote": "Edita o desmarca lo que no esté bien. Una imagen que ya tiene texto nunca se cambia.",
+      "decorative": "Parece decorativa, así que se deja sin texto.",
+      "unreadable": "No se pudo leer → Añade la descripción en tu biblioteca de medios.",
+      "apply": "{count, plural, one {Guardar # descripción} other {Guardar # descripciones}}",
+      "applying": "Guardando…",
+      "notConnected": "Conecta tu sitio de WordPress para guardarlo.",
+      "saved": "{count, plural, one {# descripción guardada en tu biblioteca de medios.} other {# descripciones guardadas en tu biblioteca de medios.}}",
+      "shown": "La página las muestra.",
+      "notShown": "{count, plural, one {# imagen sigue sin mostrar texto en la página: tu tema o editor visual guarda su propio texto → Añádelo en el editor.} other {# imágenes siguen sin mostrar texto en la página: tu tema o editor visual guarda su propio texto → Añádelo en el editor.}}",
+      "cancel": "Cancelar",
+      "undoHint": "Deshazlo en Cambios aplicados.",
+      "errors": {
+        "NO_CRAWL": "Aún no hay análisis → Ejecuta primero un análisis.",
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "AI_UNAVAILABLE": "La lectura con IA no está disponible ahora → Inténtalo más tarde.",
+        "INVALID_PATH": "Dirección de página no válida → Elige otra página.",
+        "SITE_UNREACHABLE": "La página no respondió → Inténtalo de nuevo.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no lo aceptó → Revisa la conexión e inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo.",
+        "NOT_ON_PAGE": "Estas imágenes han cambiado en la página → Describe la página de nuevo."
+      }
     }
   }
 }

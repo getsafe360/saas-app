@@ -1215,6 +1215,37 @@
         "NOT_ON_PAGE": "O texto não corresponde mais à página → Use o que a página diz.",
         "GENERIC": "Algo deu errado → Tente de novo."
       }
+    },
+    "imageAlt": {
+      "title": "Descrições de imagens",
+      "subtitle": "Texto alternativo para imagens que não têm, escrito a partir do que cada imagem mostra. Você revisa tudo antes de salvar.",
+      "missing": "{count, plural, one {# imagem sem texto alternativo} other {# imagens sem texto alternativo}}",
+      "describe": "Descrever imagens",
+      "reading": "Olhando…",
+      "none": "Não há nada a descrever nesta página: as imagens parecem decorativas ou não puderam ser lidas.",
+      "review": "Imagens de {path}",
+      "reviewNote": "Edite ou desmarque o que estiver errado. Uma imagem que já tem texto nunca é alterada.",
+      "decorative": "Parece decorativa, por isso fica sem texto.",
+      "unreadable": "Não foi possível ler → Adicione a descrição na sua biblioteca de mídia.",
+      "apply": "{count, plural, one {Salvar # descrição} other {Salvar # descrições}}",
+      "applying": "Salvando…",
+      "notConnected": "Conecte seu site WordPress para salvar.",
+      "saved": "{count, plural, one {# descrição salva na sua biblioteca de mídia.} other {# descrições salvas na sua biblioteca de mídia.}}",
+      "shown": "A página as mostra.",
+      "notShown": "{count, plural, one {# imagem ainda não mostra texto na página: seu tema ou construtor de páginas guarda um texto próprio → Adicione-o no editor.} other {# imagens ainda não mostram texto na página: seu tema ou construtor de páginas guarda um texto próprio → Adicione-o no editor.}}",
+      "cancel": "Cancelar",
+      "undoHint": "Desfaça em Alterações aplicadas.",
+      "errors": {
+        "NO_CRAWL": "Ainda não há análise → Execute uma análise primeiro.",
+        "RATE_LIMITED": "Muitas solicitações → Tente de novo mais tarde.",
+        "AI_UNAVAILABLE": "A leitura com IA não está disponível agora → Tente mais tarde.",
+        "INVALID_PATH": "Endereço de página inválido → Escolha outra página.",
+        "SITE_UNREACHABLE": "A página não respondeu → Tente de novo.",
+        "WORDPRESS_NOT_CONNECTED": "O WordPress não está conectado → Reconecte e tente de novo.",
+        "CONNECTOR_FAILED": "Seu site não aceitou → Verifique a conexão e tente de novo.",
+        "GENERIC": "Algo deu errado → Tente de novo.",
+        "NOT_ON_PAGE": "Estas imagens mudaram na página → Descreva a página novamente."
+      }
     }
   }
 }

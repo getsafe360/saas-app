@@ -261,6 +261,18 @@
           "note": "Nothing is guessed. The AI only copies: a question must appear on the page word for word, an answer must use the page's own words, and a name, address, phone number or opening time must be on the page. Anything else is dropped, and the check runs again when you apply. You can edit or untick everything first. Applies to one page at a time. Undo removes it. Only pages without that markup are offered, and pages managed by an SEO plugin should keep using that plugin."
         },
         {
+          "heading": "Image descriptions (alt text)",
+          "paragraphs": [
+            "Images without alt text are invisible to search engines, image search and screen readers. The card lists pages that have such images. Claude looks at each image on the page you pick and drafts one short description."
+          ],
+          "list": [
+            "**You review first**: every description can be edited or unticked. Nothing is saved until you save it.",
+            "**Saved in your Media Library** as the image's alt text, so it follows the image wherever it is used.",
+            "**Never overwrites**: an image that already has alt text is skipped. Images marked as decorative (empty alt text), icons, SVG files and images from other sites are left alone."
+          ],
+          "note": "Some themes and page builders keep their own alt text inside the page instead of reading the Media Library. After saving, the dashboard reads the page again and tells you if it still shows no text; then add it in the editor. Up to eight images per page at a time. Undo puts back the previous text. The image files are sent to Claude only to write the description."
+        },
+        {
           "heading": "Social sharing",
           "entries": [
             {
@@ -376,7 +388,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text)"
               ],
               [
                 "Security",

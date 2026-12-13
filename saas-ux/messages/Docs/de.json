@@ -261,6 +261,18 @@
           "note": "Nichts wird geraten. Die KI kopiert nur: Eine Frage muss wörtlich auf der Seite stehen, eine Antwort muss die eigenen Worte der Seite nutzen, und Name, Adresse, Telefonnummer oder Öffnungszeit müssen auf der Seite stehen. Alles andere wird verworfen, und die Prüfung läuft beim Anwenden erneut. Sie können vorher alles bearbeiten oder abwählen. Gilt für jeweils eine Seite. Rückgängig entfernt es. Angeboten werden nur Seiten ohne dieses Markup; Seiten, die ein SEO-Plugin verwaltet, sollten weiter dieses Plugin nutzen."
         },
         {
+          "heading": "Bildbeschreibungen (Alt-Text)",
+          "paragraphs": [
+            "Bilder ohne Alt-Text sind für Suchmaschinen, die Bildersuche und Screenreader unsichtbar. Die Karte listet Seiten mit solchen Bildern auf. Claude schaut sich jedes Bild der gewählten Seite an und entwirft eine kurze Beschreibung."
+          ],
+          "list": [
+            "**Sie prüfen zuerst**: Jede Beschreibung lässt sich ändern oder abwählen. Nichts wird gespeichert, bevor Sie es speichern.",
+            "**In Ihrer Mediathek gespeichert** als Alt-Text des Bilds, sodass er dem Bild überallhin folgt.",
+            "**Überschreibt nie**: Ein Bild, das schon einen Alt-Text hat, wird übersprungen. Als dekorativ markierte Bilder (leerer Alt-Text), Icons, SVG-Dateien und Bilder fremder Websites bleiben unberührt."
+          ],
+          "note": "Manche Themes und Page Builder führen einen eigenen Alt-Text in der Seite, statt die Mediathek zu lesen. Nach dem Speichern liest das Dashboard die Seite erneut und sagt Ihnen, wenn sie noch keinen Text zeigt; ergänzen Sie ihn dann im Editor. Bis zu acht Bilder pro Seite auf einmal. Rückgängig stellt den früheren Text wieder her. Die Bilddateien gehen nur an Claude, um die Beschreibung zu schreiben."
+        },
+        {
           "heading": "Social Sharing",
           "entries": [
             {
@@ -376,7 +388,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text)"
               ],
               [
                 "Sicherheit",

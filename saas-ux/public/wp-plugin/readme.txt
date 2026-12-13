@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.16.0
+Stable tag: 1.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.17.0 =
+* Image descriptions: the dashboard can draft alt text for images that have none, from what the image shows. You read and edit it first; the connector saves it as the image's alt text in your Media Library and never replaces text that is already there. Undo puts back what was there before.
+
 = 1.16.0 =
 * Reviewed structured data for a single page: the dashboard can draft FAQ markup from questions a page already answers, and local business details (name, address, phone, opening hours) from text the page already shows. You read and edit it first; the connector stores it for that page only and prints it in the page head. Undo removes it, and deleting the plugin removes it too.
 
@@ -156,6 +159,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.17.0 =
+Optional reviewed image descriptions (alt text) saved to your Media Library.
 
 = 1.16.0 =
 Optional reviewed FAQ and local business markup for single pages.

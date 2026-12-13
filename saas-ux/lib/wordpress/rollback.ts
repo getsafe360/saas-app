@@ -118,6 +118,13 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     };
   }
 
+  if (value.type === 'set_image_alt') {
+    if (typeof payload.attachmentId !== 'number' || !Number.isInteger(payload.attachmentId) || payload.attachmentId <= 0) return null;
+    const old = payload.alt;
+    if (old !== null && (typeof old !== 'string' || old.length > 2000)) return null;
+    return { id: value.id, type: 'set_image_alt', payload: { attachmentId: payload.attachmentId, alt: old, restore: true } };
+  }
+
   if (value.type === 'set_heading_fix') {
     if (typeof payload.enabled !== 'boolean') return null;
     const css = cleanHeadingCss(payload.css);

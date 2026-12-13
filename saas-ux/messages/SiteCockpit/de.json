@@ -1215,6 +1215,37 @@
         "NOT_ON_PAGE": "Der Text passt nicht mehr zur Seite → Verwenden Sie, was die Seite sagt.",
         "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
       }
+    },
+    "imageAlt": {
+      "title": "Bildbeschreibungen",
+      "subtitle": "Alt-Texte für Bilder, die keinen haben, geschrieben nach dem, was jedes Bild zeigt. Sie prüfen alles, bevor etwas gespeichert wird.",
+      "missing": "{count, plural, one {# Bild ohne Alt-Text} other {# Bilder ohne Alt-Text}}",
+      "describe": "Bilder beschreiben",
+      "reading": "Schaue…",
+      "none": "Auf dieser Seite gibt es nichts zu beschreiben: Die Bilder wirken dekorativ oder konnten nicht gelesen werden.",
+      "review": "Bilder auf {path}",
+      "reviewNote": "Ändern Sie, was nicht stimmt, oder entfernen Sie das Häkchen. Ein Bild, das schon einen Text hat, wird nie verändert.",
+      "decorative": "Wirkt dekorativ und bleibt deshalb ohne Text.",
+      "unreadable": "Konnte nicht gelesen werden → Ergänzen Sie die Beschreibung in Ihrer Mediathek.",
+      "apply": "{count, plural, one {# Beschreibung speichern} other {# Beschreibungen speichern}}",
+      "applying": "Speichere…",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um dies zu speichern.",
+      "saved": "{count, plural, one {# Beschreibung in Ihrer Mediathek gespeichert.} other {# Beschreibungen in Ihrer Mediathek gespeichert.}}",
+      "shown": "Die Seite zeigt sie an.",
+      "notShown": "{count, plural, one {# Bild zeigt auf der Seite noch keinen Text: Ihr Theme oder Page Builder führt einen eigenen Text → Ergänzen Sie ihn im Editor.} other {# Bilder zeigen auf der Seite noch keinen Text: Ihr Theme oder Page Builder führt einen eigenen Text → Ergänzen Sie ihn im Editor.}}",
+      "cancel": "Abbrechen",
+      "undoHint": "Rückgängig unter „Angewendete Änderungen“.",
+      "errors": {
+        "NO_CRAWL": "Noch kein Scan → Starten Sie zuerst eine Analyse.",
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "AI_UNAVAILABLE": "Das KI-Lesen ist gerade nicht verfügbar → Versuchen Sie es später erneut.",
+        "INVALID_PATH": "Ungültige Seitenadresse → Wählen Sie eine andere Seite.",
+        "SITE_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "NOT_ON_PAGE": "Diese Bilder haben sich auf der Seite geändert → Beschreiben Sie die Seite erneut."
+      }
     }
   }
 }
