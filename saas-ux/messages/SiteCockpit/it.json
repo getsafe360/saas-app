@@ -1348,6 +1348,28 @@
         "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
       }
+    },
+    "archiveNoindex": {
+      "title": "Gli archivi per data ripetono il tuo blog",
+      "subtitle": "WordPress pubblica anche una pagina per ogni mese e anno dei tuoi articoli, come /2026/12/. Ripetono ciò che mostra il tuo blog e i motori di ricerca possono indicizzarle come duplicati poveri. Ai motori di ricerca verrà chiesto di ignorarle. I link al loro interno continuano a essere seguiti.",
+      "subtitleAuthor": "WordPress pubblica anche una pagina per ogni mese e anno dei tuoi articoli e, poiché sei l'unico autore, una pagina autore che ripete il tuo blog. I motori di ricerca possono indicizzarle come duplicati poveri. Verrà chiesto loro di ignorare queste pagine e la pagina autore esce dalla sitemap. I link al loro interno continuano a essere seguiti.",
+      "confirm": "Non ho bisogno che gli archivi per data e la pagina autore compaiano nei risultati di ricerca.",
+      "apply": "Tienili fuori dai risultati di ricerca",
+      "applying": "Applicazione…",
+      "done": "Gli archivi per data restano ora fuori dai risultati di ricerca.",
+      "notConfirmed": "Il sito non lo segnala ancora → Svuota la cache delle pagine e analizza di nuovo.",
+      "rescan": "I motori di ricerca lo recepiranno alla prossima visita.",
+      "undoHint": "Annullalo in Modifiche applicate.",
+      "needUpdate": "Aggiorna il plugin GetSafe 360 AI per cambiarlo da qui.",
+      "notConnected": "Collega il tuo sito WordPress per cambiarlo.",
+      "errors": {
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova.",
+        "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
+      }
     }
   }
 }

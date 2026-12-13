@@ -430,6 +430,18 @@
           "note": "Annuler le désactive. Un cache de pages peut servir l'ancienne page un moment. Sur un site multilingue, laissez l'extension multilingue définir la langue de chaque page."
         },
         {
+          "heading": "Archives par date et page d'auteur",
+          "paragraphs": [
+            "WordPress publie une page pour chaque mois et chaque année de vos articles (comme /2026/12/) et, sur un site à un seul auteur, une page d'auteur. Elles répètent ce que votre blog montre déjà, si bien que les moteurs de recherche les indexent comme des doublons pauvres qui concurrencent vos vraies pages."
+          ],
+          "list": [
+            "**Affichée seulement si cela s'applique** : la carte apparaît quand votre site a des articles, qu'aucune extension SEO ne décide cela et que les moteurs de recherche sont autorisés sur le site.",
+            "**Vous confirmez d'abord** : les moteurs de recherche sont ensuite invités à ne pas indexer les archives par date ni la page d'auteur d'un site à un seul auteur. Les liens qu'elles contiennent restent suivis.",
+            "**Le sitemap reste cohérent** : la page d'un auteur unique quitte aussi le sitemap, qui ne liste ainsi jamais une page que les moteurs doivent ignorer."
+          ],
+          "note": "Annuler, sous Modifications appliquées, le lève. Les moteurs de recherche le prennent en compte à leur prochaine visite. Avec plusieurs auteurs, les pages d'auteur restent indexées. Avec une extension SEO, changez-le là-bas."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -508,7 +520,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique"
               ],
               [
                 "Sécurité",
