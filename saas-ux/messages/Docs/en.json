@@ -394,6 +394,18 @@
           "note": "Undo switches it off. If your theme shows the title in a non-heading, screen reader users may hear it twice. Checked afterwards on the pages that had none; a page cache can serve the old page for a while."
         },
         {
+          "heading": "Structured data repair",
+          "paragraphs": [
+            "Structured data (JSON-LD) tells search engines what a page is: a business, an article, a product. When a block has a typo in it, such as a trailing comma or a line break inside a text, search engines ignore the whole block and the page loses its rich results."
+          ],
+          "list": [
+            "**Repaired as the page is sent**: trailing commas, comments, raw line breaks inside text and stray wrappers are mended, and the data itself is kept.",
+            "**Nothing else changes**: valid blocks are never touched, and the plugin or theme that writes the data is not changed. A block that cannot be repaired stays exactly as it was.",
+            "**Checked afterwards**: the pages that had broken data are fetched again. The result names any page that still has a block to fix by hand."
+          ],
+          "note": "Undo switches the repair off. A repair is a patch: the writing plugin or theme still produces the mistake, so report it to its author, and check the result with Google's Rich Results Test. A page cache can serve the old page for a while."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -472,7 +484,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data"
               ],
               [
                 "Security",

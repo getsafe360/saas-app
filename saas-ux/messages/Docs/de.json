@@ -394,6 +394,18 @@
           "note": "Rückgängig schaltet sie ab. Zeigt Ihr Theme den Titel als Nicht-Überschrift, hören Screenreader-Nutzer ihn eventuell doppelt. Danach wird an den Seiten geprüft, die keine hatten; ein Seiten-Cache kann die alte Seite eine Weile ausliefern."
         },
         {
+          "heading": "Reparatur strukturierter Daten",
+          "paragraphs": [
+            "Strukturierte Daten (JSON-LD) sagen Suchmaschinen, was eine Seite ist: ein Unternehmen, ein Artikel, ein Produkt. Steckt in einem Block ein Tippfehler, etwa ein überzähliges Komma oder ein Zeilenumbruch in einem Text, ignorieren Suchmaschinen den ganzen Block, und die Seite verliert ihre Rich Results."
+          ],
+          "list": [
+            "**Beim Ausliefern repariert**: Überzählige Kommas, Kommentare, rohe Zeilenumbrüche in Texten und lose Umhüllungen werden korrigiert, die Daten bleiben erhalten.",
+            "**Sonst ändert sich nichts**: Gültige Blöcke werden nie angefasst, und das Plugin oder Theme, das die Daten schreibt, bleibt unverändert. Ein Block, der sich nicht reparieren lässt, bleibt genau wie er war.",
+            "**Danach geprüft**: Die Seiten mit defekten Daten werden erneut abgerufen. Das Ergebnis nennt jede Seite, bei der noch ein Block von Hand zu beheben ist."
+          ],
+          "note": "Rückgängig schaltet die Reparatur ab. Eine Reparatur ist ein Pflaster: Das schreibende Plugin oder Theme macht den Fehler weiterhin, melden Sie ihn also dessen Autor und prüfen Sie das Ergebnis mit Googles Test für Rich-Suchergebnisse. Ein Seiten-Cache kann die alte Seite eine Weile ausliefern."
+        },
+        {
           "heading": "Sicherheit und Rückgängig",
           "list": [
             "Jede automatische Korrektur wird nach dem Anwenden auf Ihrer Live-Website geprüft.",
@@ -472,7 +484,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten"
               ],
               [
                 "Sicherheit",

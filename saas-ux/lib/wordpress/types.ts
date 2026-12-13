@@ -127,6 +127,7 @@ export type WordPressActionType =
   | 'set_sitemap'
   | 'set_article_signals'
   | 'set_h1_fallback'
+  | 'set_schema_repair'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -260,6 +261,11 @@ export interface WordPressH1FallbackPayload {
   enabled: boolean;
 }
 
+/** Connector 1.25: structured data that is not valid JSON is repaired as the page is sent. */
+export interface WordPressSchemaRepairPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.13: later H1s on a page are shown as H2s; `css` is the theme's H1 rules rewritten for them. */
 export interface WordPressHeadingFixPayload {
   enabled: boolean;
@@ -354,6 +360,8 @@ export interface WordPressSeoEnvironment {
   articleSignals?: boolean;
   /** Pages without an H1 get a hidden one from the connector (1.24). */
   h1Fallback?: boolean;
+  /** Broken structured data is repaired by the connector (1.25). */
+  schemaRepair?: boolean;
   /** WooCommerce is active, so products get Product markup (1.15). */
   woocommerce?: boolean;
   headingFix?: boolean;
@@ -373,6 +381,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_sitemap'; payload: WordPressSitemapPayload }
   | { id: string; type: 'set_article_signals'; payload: WordPressArticleSignalsPayload }
   | { id: string; type: 'set_h1_fallback'; payload: WordPressH1FallbackPayload }
+  | { id: string; type: 'set_schema_repair'; payload: WordPressSchemaRepairPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }

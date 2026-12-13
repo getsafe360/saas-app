@@ -18,7 +18,7 @@ import {
   revisionsFixer,
 } from './wordpress/site-maintenance';
 import { aiSearchAccessFixer, llmsTxtFixer, siteSchemaFixer } from './wordpress/geo';
-import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, pageSchemaFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, schemaRepairFixer, pageSchemaFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const FIXERS: ReadonlyArray<ConnectorFixer> = [
   blockUserEnumerationFixer,
@@ -46,6 +46,8 @@ const FIXERS: ReadonlyArray<ConnectorFixer> = [
   articleSignalsFixer,
   // Connector 1.24
   h1FallbackFixer,
+  // Connector 1.25
+  schemaRepairFixer,
 ];
 
 const BY_ID = new Map(FIXERS.map((fixer) => [fixer.id, fixer]));

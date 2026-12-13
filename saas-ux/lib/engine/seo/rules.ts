@@ -234,6 +234,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'high',
     source: 'external-probe',
+    fix: { fixerId: 'seo-schema-repair', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['schemaRepair'] },
     evaluate: ({ pages }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const broken = pages.filter((page) => page.schema.invalidBlocks > 0);
