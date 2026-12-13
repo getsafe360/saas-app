@@ -125,6 +125,14 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_image_alt', payload: { attachmentId: payload.attachmentId, alt: old, restore: true } };
   }
 
+  if (value.type === 'set_redirect') {
+    const site = (v: unknown): v is string => typeof v === 'string' && /^\/(?!\/)[^\\\s]{0,299}$/.test(v);
+    if (!site(payload.from)) return null;
+    const to = payload.to;
+    if (to !== null && !site(to)) return null;
+    return { id: value.id, type: 'set_redirect', payload: { from: payload.from, to: to as string | null, restore: true } };
+  }
+
   if (value.type === 'set_heading_fix') {
     if (typeof payload.enabled !== 'boolean') return null;
     const css = cleanHeadingCss(payload.css);

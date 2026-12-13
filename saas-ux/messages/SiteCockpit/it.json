@@ -1246,6 +1246,40 @@
         "GENERIC": "Qualcosa è andato storto → Riprova.",
         "NOT_ON_PAGE": "Queste immagini sono cambiate nella pagina → Descrivi di nuovo la pagina."
       }
+    },
+    "linkCheck": {
+      "title": "Link interrotti",
+      "subtitle": "Controlla i link interni delle tue pagine principali. Un link a una pagina mancante fa perdere visitatori e valore nei motori di ricerca. Scegli tu dove deve portare ciascuno.",
+      "check": "Controlla i link",
+      "checkAgain": "Controlla di nuovo",
+      "checking": "Controllo…",
+      "summary": "{checked} link controllati su {pages} pagine.",
+      "unchecked": "{count} non è stato possibile controllarli → Riprova più tardi.",
+      "clean": "Nessun link interrotto trovato in queste pagine.",
+      "missing": "Mancante ({status})",
+      "foundOn": "Collegato da {pages}",
+      "chain": "Catena di reindirizzamenti",
+      "chainText": "{hops} reindirizzamenti prima che la pagina si carichi → Collega direttamente a {final}.",
+      "redirectTo": "Reindirizza a",
+      "choose": "Scegli una pagina",
+      "home": "Pagina iniziale",
+      "addRedirect": "Aggiungi reindirizzamento",
+      "adding": "Aggiunta…",
+      "added": "Reindirizzamento aggiunto.",
+      "undoHint": "Annullalo in Modifiche applicate.",
+      "queryString": "Questo indirizzo ha parametri → Modifica invece il link nella pagina.",
+      "noSimilar": "Nessuna pagina simile trovata → Sceglila tu.",
+      "notConnected": "Collega il tuo sito WordPress per aggiungere reindirizzamenti.",
+      "errors": {
+        "NO_CRAWL": "Nessuna scansione ancora → Avvia prima un’analisi.",
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "SITE_UNREACHABLE": "La pagina non ha risposto → Riprova.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova.",
+        "NOT_BROKEN": "L’indirizzo funziona di nuovo → Niente da reindirizzare.",
+        "BAD_TARGET": "La nuova pagina non risponde → Scegli un’altra pagina."
+      }
     }
   }
 }

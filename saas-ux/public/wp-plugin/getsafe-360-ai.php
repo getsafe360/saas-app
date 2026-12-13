@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.17.0
+ * Version: 1.18.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.17.0';
+  const VERSION = '1.18.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -82,6 +82,7 @@ class GetSafe360_AI {
     add_filter('xmlrpc_enabled', [$this, 'filter_xmlrpc_enabled']);
     add_filter('rest_endpoints', [$this, 'filter_rest_endpoints']);
     add_action('template_redirect', [$this, 'block_author_enumeration']);
+    add_action('template_redirect', [$this, 'maybe_redirect'], 1);
     add_action('send_headers', [$this, 'send_security_headers']);
     add_filter('map_meta_cap', [$this, 'filter_file_editor_caps'], 10, 2);
     add_filter('plugin_action_links_' . plugin_basename(GETSAFE360_PLUGIN_FILE), [$this, 'action_links']);
@@ -2362,6 +2363,87 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['attachmentId' => $attachment_id, 'alt' => $old === '' ? null : $old, 'restore' => true]]);
   }
 
+  const REDIRECTS_OPTION = 'getsafe360_redirects';
+  const REDIRECTS_MAX = 200;
+
+  /** A site path for a redirect rule: "/old-page", no query, no host, no trailing slash; null if unusable. */
+  private function clean_redirect_path($value) {
+    if (!is_string($value)) return null;
+    $value = trim($value);
+    if ($value === '' || $value[0] !== '/' || strpos($value, '//') === 0 || strpos($value, '\\') !== false || strlen($value) > 300) return null;
+    if (preg_match('/[\x00-\x1f\x7f]/', $value)) return null;
+    $path = wp_parse_url($value, PHP_URL_PATH);
+    if (!is_string($path) || $path === '' || $path[0] !== '/') return null;
+    if (preg_match('#^/(wp-admin|wp-json|wp-login\.php|wp-includes|wp-content)(/|$)#i', $path)) return null;
+    return $path === '/' ? '/' : untrailingslashit($path);
+  }
+
+  /** Where a missing address should go, or null. Only exact paths the owner approved. */
+  public function redirect_target_for($path) {
+    $rules = get_option(self::REDIRECTS_OPTION, []);
+    $path = $this->clean_redirect_path($path);
+    return $path !== null && is_array($rules) && isset($rules[$path]) && is_string($rules[$path]) ? $rules[$path] : null;
+  }
+
+  /** 301 for addresses that would otherwise be a 404. Pages that exist are never touched. */
+  public function maybe_redirect() {
+    if (!is_404()) return;
+    $request = isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed into a path and looked up in a fixed list.
+    $path = is_string($request) ? wp_parse_url($request, PHP_URL_PATH) : null;
+    if (!is_string($path)) return;
+    $base = (string) wp_parse_url(home_url(), PHP_URL_PATH);
+    if ($base !== '' && strpos($path, $base) === 0) $path = substr($path, strlen($base));
+    $target = $this->redirect_target_for(rawurldecode($path));
+    if ($target === null) return;
+    if (wp_safe_redirect(home_url($target), 301, 'GetSafe 360 AI')) exit;
+  }
+
+  /**
+   * One 301 rule from a missing address to a page of this site (connector 1.18). Refuses an
+   * address that has a page, chains and loops, and more than 200 rules; undo restores the
+   * previous target or removes the rule.
+   */
+  private function apply_redirect_action($action_id, $payload) {
+    $type = 'set_redirect';
+    $restoring = !empty($payload['restore']);
+    $from = $this->clean_redirect_path(isset($payload['from']) ? $payload['from'] : null);
+    if ($from === null || $from === '/') {
+      return $this->action_result($action_id, $type, 'failed', 'The old address is not a usable path on this site. Nothing was changed.');
+    }
+    $rules = get_option(self::REDIRECTS_OPTION, []);
+    if (!is_array($rules)) $rules = [];
+    $old = isset($rules[$from]) && is_string($rules[$from]) ? $rules[$from] : null;
+
+    $to = array_key_exists('to', $payload) ? $payload['to'] : null;
+    if ($to !== null) {
+      $to = $this->clean_redirect_path($to);
+      if ($to === null) return $this->action_result($action_id, $type, 'failed', 'The new address is not a usable path on this site. Nothing was changed.');
+    } elseif (!$restoring) {
+      return $this->action_result($action_id, $type, 'failed', 'No new address given. Nothing was changed.');
+    }
+
+    if ($to !== null && !$restoring) {
+      if ($to === $from) return $this->action_result($action_id, $type, 'failed', 'The old and new address are the same. Nothing was changed.');
+      if ($this->post_for_path($from)) return $this->action_result($action_id, $type, 'failed', 'A page exists at the old address, so it is not redirected. Nothing was changed.');
+      if (isset($rules[$to]) || in_array($from, $rules, true)) return $this->action_result($action_id, $type, 'failed', 'That would chain two redirects. Nothing was changed.');
+      if ($old === null && count($rules) >= self::REDIRECTS_MAX) return $this->action_result($action_id, $type, 'failed', sprintf('There are already %d redirects. Nothing was changed.', self::REDIRECTS_MAX));
+    }
+
+    if ($to === null) {
+      unset($rules[$from]);
+    } else {
+      $rules[$from] = $to;
+    }
+    if (empty($rules)) {
+      delete_option(self::REDIRECTS_OPTION);
+    } else {
+      update_option(self::REDIRECTS_OPTION, $rules, false);
+    }
+    $message = $to === null ? sprintf('Removed the redirect from %s.', $from) : sprintf('Redirects %s to %s with a 301 while the old address stays missing.', $from, $to);
+    return $this->action_result($action_id, $type, 'applied', $message, ['from' => $from],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['from' => $from, 'to' => $old, 'restore' => true]]);
+  }
+
   private function apply_page_jsonld_action($action_id, $payload) {
     $type = 'set_page_jsonld';
     $key = isset($payload['key']) ? (string) $payload['key'] : '';
@@ -3195,6 +3277,7 @@ class GetSafe360_AI {
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
     'set_image_alt'        => 'apply_image_alt_action',
+    'set_redirect'         => 'apply_redirect_action',
     'set_heading_fix'      => 'apply_heading_fix_action',
   ];
 
@@ -3567,6 +3650,7 @@ class GetSafe360_AI {
         'pageSchema'           => true,
         'pageJsonld'           => true,
         'imageAlt'             => true,
+        'redirects'            => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

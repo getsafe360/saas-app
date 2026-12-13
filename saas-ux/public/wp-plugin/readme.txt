@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.18.0 =
+* Broken internal links: the dashboard can check the links on your main pages and, for a link to a missing address, add a 301 redirect to a page you choose. The redirect only applies while the old address stays missing, never over a page that exists, and never chains. Undo removes it, and deleting the plugin removes all of them.
+
 = 1.17.0 =
 * Image descriptions: the dashboard can draft alt text for images that have none, from what the image shows. You read and edit it first; the connector saves it as the image's alt text in your Media Library and never replaces text that is already there. Undo puts back what was there before.
 
@@ -159,6 +162,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.18.0 =
+Optional 301 redirects for broken internal links, added only after you pick the target.
 
 = 1.17.0 =
 Optional reviewed image descriptions (alt text) saved to your Media Library.

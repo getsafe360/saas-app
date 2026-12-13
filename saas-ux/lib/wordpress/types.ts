@@ -126,6 +126,7 @@ export type WordPressActionType =
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
+  | 'set_redirect'
   | 'set_heading_fix'
   | 'flush_cache'
   | 'verify_render';
@@ -281,6 +282,16 @@ export interface WordPressImageAltPayload {
   restore?: boolean;
 }
 
+/**
+ * A 301 rule from a missing address to a page of the site (connector 1.18). `to: null` with
+ * `restore` removes the rule (an undo of a new rule).
+ */
+export interface WordPressRedirectPayload {
+  from: string;
+  to: string | null;
+  restore?: boolean;
+}
+
 /** What /pull and /capabilities report about SEO (connector 1.12). */
 export interface WordPressSeoEnvironment {
   seoPlugin: 'yoast' | 'rank-math' | 'aioseo' | 'seopress' | null;
@@ -320,6 +331,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }
+  | { id: string; type: 'set_redirect'; payload: WordPressRedirectPayload }
   | { id: string; type: 'set_heading_fix'; payload: WordPressHeadingFixPayload }
   | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload };
 

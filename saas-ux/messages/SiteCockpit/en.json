@@ -1246,6 +1246,40 @@
         "GENERIC": "Something went wrong → Try again.",
         "NOT_ON_PAGE": "These images changed on the page → Describe the page again."
       }
+    },
+    "linkCheck": {
+      "title": "Broken links",
+      "subtitle": "Checks the internal links on your main pages. A link to a missing page loses visitors and search value. You choose where each one should go.",
+      "check": "Check links",
+      "checkAgain": "Check again",
+      "checking": "Checking…",
+      "summary": "{checked} links checked on {pages} pages.",
+      "unchecked": "{count} could not be checked → Try again later.",
+      "clean": "No broken links found on these pages.",
+      "missing": "Missing ({status})",
+      "foundOn": "Linked from {pages}",
+      "chain": "Redirect chain",
+      "chainText": "{hops} redirects before the page loads → Link straight to {final}.",
+      "redirectTo": "Redirect to",
+      "choose": "Choose a page",
+      "home": "Home page",
+      "addRedirect": "Add redirect",
+      "adding": "Adding…",
+      "added": "Redirect added.",
+      "undoHint": "Undo it under Applied changes.",
+      "queryString": "This address has a query string → Edit the link on the page instead.",
+      "noSimilar": "No similar page found → Pick one yourself.",
+      "notConnected": "Connect your WordPress site to add redirects.",
+      "errors": {
+        "NO_CRAWL": "No scan yet → Run an analysis first.",
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "SITE_UNREACHABLE": "The page did not answer → Try again.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "NOT_BROKEN": "The address works again → Nothing to redirect.",
+        "BAD_TARGET": "The new page does not answer → Pick another page."
+      }
     }
   }
 }

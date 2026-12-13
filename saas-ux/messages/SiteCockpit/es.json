@@ -1246,6 +1246,40 @@
         "GENERIC": "Algo salió mal → Inténtalo de nuevo.",
         "NOT_ON_PAGE": "Estas imágenes han cambiado en la página → Describe la página de nuevo."
       }
+    },
+    "linkCheck": {
+      "title": "Enlaces rotos",
+      "subtitle": "Revisa los enlaces internos de tus páginas principales. Un enlace a una página que no existe pierde visitas y valor en buscadores. Tú eliges adónde debe ir cada uno.",
+      "check": "Revisar enlaces",
+      "checkAgain": "Revisar de nuevo",
+      "checking": "Revisando…",
+      "summary": "{checked} enlaces revisados en {pages} páginas.",
+      "unchecked": "{count} no se pudieron revisar → Inténtalo más tarde.",
+      "clean": "No se encontraron enlaces rotos en estas páginas.",
+      "missing": "No existe ({status})",
+      "foundOn": "Enlazado desde {pages}",
+      "chain": "Cadena de redirecciones",
+      "chainText": "{hops} redirecciones antes de cargar la página → Enlaza directamente a {final}.",
+      "redirectTo": "Redirigir a",
+      "choose": "Elige una página",
+      "home": "Página de inicio",
+      "addRedirect": "Añadir redirección",
+      "adding": "Añadiendo…",
+      "added": "Redirección añadida.",
+      "undoHint": "Deshazlo en Cambios aplicados.",
+      "queryString": "Esta dirección tiene parámetros → Edita el enlace en la página.",
+      "noSimilar": "No se encontró una página parecida → Elige una tú.",
+      "notConnected": "Conecta tu sitio de WordPress para añadir redirecciones.",
+      "errors": {
+        "NO_CRAWL": "Aún no hay análisis → Ejecuta primero un análisis.",
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "SITE_UNREACHABLE": "La página no respondió → Inténtalo de nuevo.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no lo aceptó → Revisa la conexión e inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo.",
+        "NOT_BROKEN": "La dirección vuelve a funcionar → No hay nada que redirigir.",
+        "BAD_TARGET": "La página nueva no responde → Elige otra página."
+      }
     }
   }
 }
