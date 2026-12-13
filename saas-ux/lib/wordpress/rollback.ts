@@ -133,6 +133,11 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_redirect', payload: { from: payload.from, to: to as string | null, restore: true } };
   }
 
+  if (value.type === 'set_search_visibility') {
+    if (typeof payload.visible !== 'boolean') return null;
+    return { id: value.id, type: 'set_search_visibility', payload: { visible: payload.visible, restore: true } };
+  }
+
   if (value.type === 'set_heading_fix') {
     if (typeof payload.enabled !== 'boolean') return null;
     const css = cleanHeadingCss(payload.css);

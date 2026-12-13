@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "Visibilità nei motori di ricerca",
+          "paragraphs": [
+            "Il motivo più comune per cui un nuovo sito WordPress non riceve traffico dalla ricerca è una sola impostazione: «Scoraggia i motori di ricerca dall’indicizzare questo sito» (Impostazioni → Lettura). È pensata per i siti in costruzione. Finché è attiva, WordPress chiede a Google e Bing di ignorare ogni pagina, e l’analisi segnala il sito come chiuso alla ricerca."
+          ],
+          "list": [
+            "**Confermi tu per primo**: quando l’impostazione è attiva, in cima alla vista SEO compare una scheda rossa. Un sito di prova è nascosto di proposito, quindi non cambia nulla finché non spunti che il sito è online.",
+            "**Un’impostazione, un passo**: il plugin disattiva quell’impostazione di WordPress. Nient’altro cambia nel sito.",
+            "**Controllato dopo**: robots.txt viene riletto per dirti se i motori di ricerca possono entrare. Una cache delle pagine o una CDN può servire il vecchio file ancora per un po’."
+          ],
+          "note": "Annulla riattiva l’impostazione. Se robots.txt è un file sul tuo server, o se un altro plugin chiude il sito, questa scheda non compare: lo si cambia dove si trova. I motori di ricerca possono impiegare giorni a tornare dopo l’apertura del sito."
+        },
+        {
           "heading": "Siti grandi",
           "paragraphs": [
             "Una scansione controlla fino a 10 pagine. Su un sito grande vengono scelte in modo che ogni tipo di pagina della sitemap, come articoli, prodotti e pagine di primo livello, sia visto una volta prima che un tipo sia visto due volte, e distribuite sull’intero elenco invece di prendere le prime voci.",
@@ -400,7 +412,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»)"
               ],
               [
                 "Sicurezza",

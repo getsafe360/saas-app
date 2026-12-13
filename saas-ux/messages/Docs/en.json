@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "Search visibility",
+          "paragraphs": [
+            "The most common reason a new WordPress site gets no search traffic is a single setting: “Discourage search engines from indexing this site” (Settings → Reading). It is meant for sites under construction. While it is on, WordPress asks Google and Bing to skip every page, and the analysis reports the site as closed to search."
+          ],
+          "list": [
+            "**You confirm first**: when the setting is on, a red card appears at the top of the SEO view. A staging site is hidden on purpose, so nothing changes until you tick that the site is live.",
+            "**One setting, one step**: the plugin switches that WordPress setting off. Nothing else on the site changes.",
+            "**Checked afterwards**: robots.txt is read again to tell you whether search engines are let in. A page cache or CDN can serve the old file for a while."
+          ],
+          "note": "Undo switches the setting back on. If robots.txt is a file on your server, or another plugin closes the site, this card does not appear: those are changed where they live. Search engines can take days to return after the site opens."
+        },
+        {
           "heading": "Large sites",
           "paragraphs": [
             "A scan checks up to 10 pages. On a big site they are chosen so that every kind of page in your sitemap, such as blog posts, products and top-level pages, is looked at before any kind is looked at twice, and spread across the list instead of taken from its first entries.",
@@ -400,7 +412,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting)"
               ],
               [
                 "Security",

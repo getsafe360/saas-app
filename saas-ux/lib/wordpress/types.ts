@@ -127,6 +127,7 @@ export type WordPressActionType =
   | 'set_page_jsonld'
   | 'set_image_alt'
   | 'set_redirect'
+  | 'set_search_visibility'
   | 'set_heading_fix'
   | 'flush_cache'
   | 'verify_render';
@@ -292,6 +293,12 @@ export interface WordPressRedirectPayload {
   restore?: boolean;
 }
 
+/** Show the site to search engines (connector 1.19); an undo hides it again. */
+export interface WordPressSearchVisibilityPayload {
+  visible: boolean;
+  restore?: boolean;
+}
+
 /** What /pull and /capabilities report about SEO (connector 1.12). */
 export interface WordPressSeoEnvironment {
   seoPlugin: 'yoast' | 'rank-math' | 'aioseo' | 'seopress' | null;
@@ -332,6 +339,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }
   | { id: string; type: 'set_redirect'; payload: WordPressRedirectPayload }
+  | { id: string; type: 'set_search_visibility'; payload: WordPressSearchVisibilityPayload }
   | { id: string; type: 'set_heading_fix'; payload: WordPressHeadingFixPayload }
   | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload };
 

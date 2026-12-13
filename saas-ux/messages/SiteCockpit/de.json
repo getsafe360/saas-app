@@ -1280,6 +1280,27 @@
         "NOT_BROKEN": "Die Adresse funktioniert wieder → Nichts weiterzuleiten.",
         "BAD_TARGET": "Die neue Seite antwortet nicht → Wählen Sie eine andere Seite."
       }
+    },
+    "searchVisibility": {
+      "title": "Ihre Website bittet Suchmaschinen, fernzubleiben",
+      "subtitle": "WordPress ist auf „Suchmaschinen davon abhalten, diese Website zu indexieren“ gestellt (Einstellungen → Lesen). Google und Bing sollen jede Seite überspringen, deshalb kann hier nichts ranken.",
+      "confirm": "Diese Website ist live und soll in Suchergebnissen erscheinen.",
+      "apply": "Meine Website für Suchmaschinen sichtbar machen",
+      "applying": "Schalte um…",
+      "done": "Suchmaschinen dürfen jetzt herein.",
+      "cacheNote": "Die robots.txt wirkt möglicherweise noch eine Weile geschlossen → Leeren Sie Seiten-Cache oder CDN und scannen Sie erneut.",
+      "rescan": "Starten Sie eine neue Analyse, um es zu bestätigen.",
+      "undoHint": "Rückgängig unter „Angewendete Änderungen“.",
+      "needUpdate": "Aktualisieren Sie das Plugin GetSafe 360 AI, um dies von hier zu ändern, oder schalten Sie es selbst unter Einstellungen → Lesen aus.",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um dies zu ändern, oder schalten Sie es selbst unter Einstellungen → Lesen aus.",
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
+      }
     }
   }
 }

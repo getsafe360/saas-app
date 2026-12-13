@@ -1280,6 +1280,27 @@
         "NOT_BROKEN": "The address works again → Nothing to redirect.",
         "BAD_TARGET": "The new page does not answer → Pick another page."
       }
+    },
+    "searchVisibility": {
+      "title": "Your site tells search engines to stay away",
+      "subtitle": "WordPress is set to “Discourage search engines from indexing this site” (Settings → Reading). Google and Bing are asked to skip every page, so nothing here can rank.",
+      "confirm": "This site is live and should appear in search results.",
+      "apply": "Show my site to search engines",
+      "applying": "Switching on…",
+      "done": "Search engines are now allowed in.",
+      "cacheNote": "robots.txt may still look closed for a while → Clear your page cache or CDN, then scan again.",
+      "rescan": "Run a new analysis to confirm.",
+      "undoHint": "Undo it under Applied changes.",
+      "needUpdate": "Update the GetSafe 360 AI plugin to change this from here, or switch it off yourself in Settings → Reading.",
+      "notConnected": "Connect your WordPress site to change this, or switch it off yourself in Settings → Reading.",
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
+      }
     }
   }
 }

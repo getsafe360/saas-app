@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "Visibilité dans les moteurs de recherche",
+          "paragraphs": [
+            "La raison la plus courante pour laquelle un nouveau site WordPress ne reçoit aucun trafic de recherche tient à un seul réglage : « Demander aux moteurs de recherche de ne pas indexer ce site » (Réglages → Lecture). Il est prévu pour les sites en construction. Tant qu’il est actif, WordPress demande à Google et Bing d’ignorer chaque page, et l’analyse signale le site comme fermé à la recherche."
+          ],
+          "list": [
+            "**Vous confirmez d’abord** : lorsque le réglage est actif, une carte rouge apparaît en haut de la vue SEO. Un site de test est caché volontairement, rien ne change donc tant que vous n’avez pas coché que le site est en ligne.",
+            "**Un réglage, une étape** : le plugin désactive ce réglage de WordPress. Rien d’autre ne change sur le site.",
+            "**Vérifié ensuite** : le fichier robots.txt est relu pour vous dire si les moteurs de recherche peuvent entrer. Un cache de pages ou un CDN peut servir l’ancien fichier pendant un moment."
+          ],
+          "note": "Annuler réactive le réglage. Si robots.txt est un fichier sur votre serveur, ou si un autre plugin ferme le site, cette carte n’apparaît pas : cela se change là où cela se trouve. Les moteurs de recherche peuvent mettre des jours à revenir une fois le site ouvert."
+        },
+        {
           "heading": "Grands sites",
           "paragraphs": [
             "Une analyse contrôle jusqu’à 10 pages. Sur un grand site, elles sont choisies de sorte que chaque type de page de votre sitemap, comme les articles, les produits et les pages de premier niveau, soit examiné une fois avant qu’un type le soit deux fois, et réparties sur toute la liste au lieu d’être prises parmi les premières entrées.",
@@ -400,7 +412,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »)"
               ],
               [
                 "Sécurité",

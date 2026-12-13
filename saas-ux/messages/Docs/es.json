@@ -77,6 +77,18 @@
           ]
         },
         {
+          "heading": "Visibilidad en buscadores",
+          "paragraphs": [
+            "La razón más común por la que un sitio WordPress nuevo no recibe tráfico de búsqueda es un solo ajuste: «Disuadir a los motores de búsqueda de indexar este sitio» (Ajustes → Lectura). Está pensado para sitios en construcción. Mientras está activo, WordPress pide a Google y Bing que ignoren todas las páginas, y el análisis informa de que el sitio está cerrado a la búsqueda."
+          ],
+          "list": [
+            "**Tú confirmas primero**: cuando el ajuste está activo, aparece una tarjeta roja al principio de la vista SEO. Un sitio de pruebas está oculto a propósito, así que no cambia nada hasta que marques que el sitio está en producción.",
+            "**Un ajuste, un paso**: el plugin desactiva ese ajuste de WordPress. Nada más cambia en el sitio.",
+            "**Se comprueba después**: robots.txt se lee de nuevo para decirte si los buscadores pueden entrar. Una caché de páginas o una CDN puede servir el archivo antiguo durante un tiempo."
+          ],
+          "note": "Deshacer vuelve a activar el ajuste. Si robots.txt es un archivo de tu servidor, o si otro plugin cierra el sitio, esta tarjeta no aparece: eso se cambia donde está. Los buscadores pueden tardar días en volver cuando el sitio se abre."
+        },
+        {
           "heading": "Sitios grandes",
           "paragraphs": [
             "Un análisis comprueba hasta 10 páginas. En un sitio grande se eligen de modo que cada tipo de página de tu sitemap, como entradas, productos y páginas de primer nivel, se mire una vez antes de mirar cualquier tipo dos veces, y se reparten por toda la lista en lugar de tomar las primeras entradas.",
@@ -400,7 +412,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»)"
               ],
               [
                 "Seguridad",

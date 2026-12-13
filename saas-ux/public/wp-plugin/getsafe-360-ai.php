@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.18.0
+ * Version: 1.19.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.18.0';
+  const VERSION = '1.19.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2363,6 +2363,32 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['attachmentId' => $attachment_id, 'alt' => $old === '' ? null : $old, 'restore' => true]]);
   }
 
+  /**
+   * "Discourage search engines from indexing this site" (Settings > Reading), the setting behind
+   * a robots.txt that blocks everything and a noindex tag on every page. The dashboard only
+   * asks to show the site, after the owner confirmed it is live; hiding it again is the undo.
+   */
+  private function apply_search_visibility_action($action_id, $payload) {
+    $type = 'set_search_visibility';
+    $restoring = !empty($payload['restore']);
+    if (!isset($payload['visible']) || !is_bool($payload['visible'])) {
+      return $this->action_result($action_id, $type, 'failed', 'No visibility given. Nothing was changed.');
+    }
+    $visible = $payload['visible'];
+    if (!$visible && !$restoring) {
+      return $this->action_result($action_id, $type, 'failed', 'Hiding the site from search engines is only done by undoing a change. Nothing was changed.');
+    }
+    $was_visible = (bool) get_option('blog_public');
+    if ($was_visible === $visible) {
+      return $this->action_result($action_id, $type, 'skipped', $visible ? 'The site is already visible to search engines. Nothing was changed.' : 'The site is already hidden from search engines. Nothing was changed.', ['searchVisible' => $visible]);
+    }
+    update_option('blog_public', $visible ? '1' : '0');
+    return $this->action_result($action_id, $type, 'applied',
+      $visible ? 'Search engines may now index the site (Settings > Reading).' : 'Search engines are asked to stay away again (Settings > Reading).',
+      ['searchVisible' => $visible],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['visible' => $was_visible, 'restore' => true]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -3278,6 +3304,7 @@ class GetSafe360_AI {
     'set_page_jsonld'      => 'apply_page_jsonld_action',
     'set_image_alt'        => 'apply_image_alt_action',
     'set_redirect'         => 'apply_redirect_action',
+    'set_search_visibility' => 'apply_search_visibility_action',
     'set_heading_fix'      => 'apply_heading_fix_action',
   ];
 
@@ -3651,6 +3678,7 @@ class GetSafe360_AI {
         'pageJsonld'           => true,
         'imageAlt'             => true,
         'redirects'            => true,
+        'searchVisibility'     => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),
