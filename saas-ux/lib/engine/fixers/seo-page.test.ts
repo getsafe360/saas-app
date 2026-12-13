@@ -56,3 +56,55 @@ test('both are automatic fixes, and their undo requests parse strictly', () => {
   assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'set_heading_fix', payload: { enabled: false, css: '' } })?.payload, { enabled: false, css: '' });
   assert.equal(parseRollbackRequest({ id: 'r', type: 'set_heading_fix', payload: { enabled: true, css: 'body{display:none}' } }), null, 'only rules for the demoted headings');
 });
+
+// ---- Page schema (connector 1.15) ----
+import { pageSchemaFixer } from './wordpress/seo-page';
+import { evaluateSeoGeo } from '../seo/report';
+
+const crawlPage = (path: string, types: string[], isHome = false) =>
+  ({ url: `https://a.de${path}`, isHome, schema: { types, invalidBlocks: 0, businessTypes: [], articles: [] } }) as never;
+
+test('page schema: planned from the crawled inner pages that have none, free and low-risk, undone by the inverse', () => {
+  assert.equal(pageSchemaFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  const crawl = { pages: [crawlPage('/', [], true), crawlPage('/a', []), crawlPage('/b', ['Article']), crawlPage('/c', []), crawlPage('/d', []), crawlPage('/e', [])] } as never;
+  const plan = pageSchemaFixer.plan([{ id: 'seo-page-schema' }], { crawl, seo: { seoPlugin: null, woocommerce: false } as never })!;
+  assert.equal(plan.risk, 'low');
+  assert.equal(plan.requiresApproval, false);
+  assert.deepEqual(plan.requiredCapabilities, ['pageSchema']);
+  assert.deepEqual((plan.payload as { sample: string[] }).sample, ['https://a.de/a', 'https://a.de/c', 'https://a.de/d'], 'a sample of three pages that had none, never the home page');
+  assert.doesNotMatch(plan.description, /WooCommerce/);
+  assert.match(pageSchemaFixer.plan([{ id: 'seo-page-schema' }], { crawl, seo: { seoPlugin: null, woocommerce: true } as never })!.description, /WooCommerce/);
+  assert.deepEqual(pageSchemaFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_page_schema', payload: { enabled: true } });
+  assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'set_page_schema', payload: { enabled: false } })?.payload, { enabled: false });
+  assert.equal(parseRollbackRequest({ id: 'r', type: 'set_page_schema', payload: {} }), null);
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-page-schema'));
+});
+
+test('page schema: not planned when an SEO plugin writes the schema, or no page lacked it', () => {
+  const crawl = { pages: [crawlPage('/', [], true), crawlPage('/a', [])] } as never;
+  assert.equal(pageSchemaFixer.plan([{ id: 'seo-page-schema' }], { crawl, seo: { seoPlugin: 'yoast' } as never }), null);
+  assert.equal(pageSchemaFixer.plan([{ id: 'seo-page-schema' }], { crawl: { pages: [crawlPage('/', [], true), crawlPage('/a', ['WebPage'])] } as never }), null);
+});
+
+test('page schema: verified on the sampled pages only, which must publish valid JSON-LD', async () => {
+  const crawl = { pages: [crawlPage('/', [], true), crawlPage('/a', [])] } as never;
+  const plan = pageSchemaFixer.plan([{ id: 'seo-page-schema' }], { crawl })!;
+  const ld = '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"A"}]}</script>';
+  const verify = (body: string, siteUrl = 'https://a.de/') =>
+    pageSchemaFixer.verify({ siteUrl, tokenHash: 'x', action: planned(plan), fetchImpl: html(body) as never });
+  assert.equal((await verify(ld)).success, true);
+  assert.equal((await verify('<title>A</title>')).success, false, 'no markup yet (a cache may serve the old page)');
+  assert.equal((await verify('<script type="application/ld+json">{broken</script>')).success, false, 'invalid JSON does not count');
+  assert.equal((await verify(ld, 'https://other.example/')).success, false, 'a sampled page of another site is never fetched');
+});
+
+test('page schema: the measured finding names the inner pages without structured data', () => {
+  const findingFor = (pages: unknown[]) =>
+    evaluateSeoGeo({ origin: 'https://a.de', checkedAt: '2026-12-13T00:00:00Z', robots: { status: 'missing', text: null }, llms: { status: 'missing', text: null }, sitemap: { status: 'missing', url: null, urlCount: 0, listedInRobots: false, hasLastmod: false }, pages, pageErrors: 0 } as never)
+      .findings.find((f) => f.id === 'seo-page-schema');
+  const warn = findingFor([crawlPage('/', [], true), crawlPage('/a', []), crawlPage('/b', ['Article'])])!;
+  assert.equal(warn.status, 'warn');
+  assert.equal(warn.fix?.fixerId, 'seo-page-schema');
+  assert.equal(findingFor([crawlPage('/', [], true), crawlPage('/b', ['Article'])])!.status, 'pass');
+  assert.equal(findingFor([crawlPage('/', [], true)])!.status, 'not-applicable');
+});

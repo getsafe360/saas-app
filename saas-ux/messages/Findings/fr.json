@@ -588,6 +588,13 @@
       "incomplete": "{count} pages sur {total} n’ont pas de titre ou d’image Open Graph : les liens partagés s’affichent sans aperçu correct.",
       "ok": "Les {total} pages ont un titre et une image Open Graph."
     },
+    "seo-page-schema": {
+      "title": "Données structurées sur les pages intérieures",
+      "recommendation": "Ajoutez le balisage schema.org à chaque article, page et produit pour que les moteurs de recherche et les moteurs de réponse IA comprennent de quoi parle chaque page.",
+      "missing": "{count, plural, one {# page sur {total} ne publie} other {# pages sur {total} ne publient}} aucune donnée structurée.",
+      "ok": "Les {total} pages intérieures analysées publient des données structurées.",
+      "homeOnly": "Seule la page d’accueil a été analysée."
+    },
     "seo-hreflang": {
       "title": "Versions linguistiques (hreflang)",
       "recommendation": "Reliez chaque version linguistique avec hreflang, y compris un x-default pour les visiteurs d’autres langues.",

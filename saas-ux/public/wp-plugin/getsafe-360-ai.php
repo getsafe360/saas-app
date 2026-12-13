@@ -1886,6 +1886,8 @@ class GetSafe360_AI {
 
   const SOCIAL_TAGS_OPTION = 'getsafe360_social_tags';
   /** The share card (1.15): the ID of the Media Library image the dashboard designed for this site. */
+  /** Page schema (1.15): on/off. Article, WebPage, breadcrumbs and WooCommerce Product markup, built per page as it is rendered. */
+  const PAGE_SCHEMA_OPTION = 'getsafe360_page_schema';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -1902,7 +1904,7 @@ class GetSafe360_AI {
   }
 
   public function start_head_buffer() {
-    if (!get_option(self::SOCIAL_TAGS_OPTION) || !$this->is_front_html_request()) return;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION)) || !$this->is_front_html_request()) return;
     $this->head_buffer_level = ob_get_level();
     ob_start();
   }
@@ -1914,8 +1916,10 @@ class GetSafe360_AI {
     $this->head_buffer_level = null;
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head output of WordPress and other plugins, unchanged.
     echo $head;
-    $missing = $this->missing_social_tags((string) $head);
+    $missing = get_option(self::SOCIAL_TAGS_OPTION) ? $this->missing_social_tags((string) $head) : '';
     if ($missing) echo "<!-- GetSafe 360 AI: social sharing tags -->\n" . $missing; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_attr/esc_url values.
+    $schema = get_option(self::PAGE_SCHEMA_OPTION) ? $this->page_schema_script((string) $head) : '';
+    if ($schema) echo $schema; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encoded with JSON_HEX_TAG/AMP/APOS/QUOT, see page_schema_script().
   }
 
   private $head_buffer_level = null;
@@ -2075,6 +2079,171 @@ class GetSafe360_AI {
     if ($touch_image && $payload['shareImage'] !== null) $inverse['shareImage'] = null;
     return $this->action_result($action_id, $type, 'applied', $message, ['socialTags' => $enabled, 'socialImage' => (bool) $this->social_image(), 'shareImage' => $this->share_image_url() !== null],
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => $inverse]);
+  }
+
+
+  // ---------- 1.15 page schema: Article, WebPage, breadcrumbs and Product, from WordPress's own data ----------
+
+  /** Every schema.org @type the head already declares in JSON-LD, so nothing is added twice. */
+  private function head_schema_types($head) {
+    $types = [];
+    if (!preg_match_all('/<script\b[^>]*type\s*=\s*["\']application\/ld\+json["\'][^>]*>(.*?)<\/script>/is', $head, $blocks)) return $types;
+    $walk = function ($value) use (&$walk, &$types) {
+      if (!is_array($value)) return;
+      if (isset($value['@type'])) foreach ((array) $value['@type'] as $type) if (is_string($type)) $types[$type] = true;
+      foreach ($value as $child) $walk($child);
+    };
+    foreach ($blocks[1] as $json) $walk(json_decode(html_entity_decode($json, ENT_QUOTES, 'UTF-8'), true));
+    return array_keys($types);
+  }
+
+  /** Home, then the page's ancestors (or a post's first category), then the page itself. */
+  private function page_breadcrumb_nodes($id) {
+    $trail = [['name' => get_bloginfo('name'), 'url' => home_url('/')]];
+    $ancestors = array_reverse(get_post_ancestors($id));
+    if (!$ancestors && get_post_type($id) === 'post') {
+      $cats = get_the_category($id);
+      if ($cats) {
+        $chain = array_reverse(get_ancestors($cats[0]->term_id, 'category'));
+        foreach (array_merge($chain, [$cats[0]->term_id]) as $term_id) {
+          $term = get_term($term_id, 'category');
+          $link = $term && !is_wp_error($term) ? get_term_link($term) : null;
+          if ($link && !is_wp_error($link)) $trail[] = ['name' => $term->name, 'url' => $link];
+        }
+      }
+    }
+    foreach ($ancestors as $ancestor) $trail[] = ['name' => get_the_title($ancestor), 'url' => get_permalink($ancestor)];
+    $trail[] = ['name' => get_the_title($id), 'url' => get_permalink($id)];
+    if (count($trail) < 2) return null;
+    $items = [];
+    foreach ($trail as $i => $crumb) {
+      if ($crumb['name'] === '' || !$crumb['url']) continue;
+      $items[] = ['@type' => 'ListItem', 'position' => count($items) + 1, 'name' => wp_strip_all_tags($crumb['name']), 'item' => $crumb['url']];
+    }
+    return count($items) >= 2 ? ['@type' => 'BreadcrumbList', '@id' => get_permalink($id) . '#breadcrumb', 'itemListElement' => $items] : null;
+  }
+
+  private function schema_logo_url() {
+    $logo_id = (int) get_theme_mod('custom_logo');
+    $logo = $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : get_site_icon_url(512);
+    return $logo ? $logo : null;
+  }
+
+  /** A WooCommerce product as schema.org Product (price, currency, stock and rating when it has reviews). */
+  private function product_schema_node($id) {
+    if (!function_exists('wc_get_product')) return null;
+    $product = wc_get_product($id);
+    if (!$product) return null;
+    $url = get_permalink($id);
+    $node = ['@type' => 'Product', '@id' => $url . '#product', 'name' => wp_strip_all_tags($product->get_name()), 'url' => $url];
+    $description = trim(wp_strip_all_tags($product->get_short_description() ? $product->get_short_description() : $product->get_description()));
+    if ($description !== '') $node['description'] = mb_substr($description, 0, 500);
+    if ($product->get_sku()) $node['sku'] = $product->get_sku();
+    $image = get_the_post_thumbnail_url($id, 'large');
+    if ($image) $node['image'] = [$image];
+    $price = $product->get_price();
+    if ($price !== '' && $price !== null) {
+      $availability = $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+      $currency = function_exists('get_woocommerce_currency') ? get_woocommerce_currency() : null;
+      if ($product->is_type('variable')) {
+        $offer = ['@type' => 'AggregateOffer', 'lowPrice' => (string) $product->get_variation_price('min'), 'highPrice' => (string) $product->get_variation_price('max'), 'offerCount' => count($product->get_children())];
+      } else {
+        $offer = ['@type' => 'Offer', 'price' => (string) $price, 'url' => $url];
+      }
+      if ($currency) $offer['priceCurrency'] = $currency;
+      $offer['availability'] = $availability;
+      $node['offers'] = $offer;
+    }
+    if ($product->get_review_count() > 0 && (float) $product->get_average_rating() > 0) {
+      $node['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => (string) $product->get_average_rating(), 'reviewCount' => (int) $product->get_review_count()];
+    }
+    return $node;
+  }
+
+  /**
+   * The JSON-LD this page lacks, as one <script> (or ''): breadcrumbs, an article
+   * for posts, a WebPage for pages, a Product for WooCommerce products. Built from
+   * the page's own data when it is rendered, so it covers every page at once. Types
+   * the head already declares are left alone, and nothing is added while an SEO
+   * plugin writes the schema.
+   */
+  private function page_schema_script($head) {
+    if (!is_singular() || is_front_page() || $this->seo_plugin() !== null) return '';
+    $id = get_queried_object_id();
+    $post = $id ? get_post($id) : null;
+    if (!$post || post_password_required($post)) return '';
+
+    $have = $this->head_schema_types($head);
+    $has = function (array $names) use ($have) { return (bool) array_intersect($names, $have); };
+    $home = home_url('/');
+    $url = get_permalink($id);
+    $title = wp_strip_all_tags(get_the_title($id));
+    $nodes = [];
+
+    if (!$has(['BreadcrumbList'])) {
+      $crumbs = $this->page_breadcrumb_nodes($id);
+      if ($crumbs) $nodes[] = $crumbs;
+    }
+
+    if ($post->post_type === 'product' && !$has(['Product'])) {
+      $product = $this->product_schema_node($id);
+      if ($product) $nodes[] = $product;
+    } elseif ($post->post_type === 'post' && !$has(['Article', 'BlogPosting', 'NewsArticle', 'TechArticle'])) {
+      $article = ['@type' => 'BlogPosting', '@id' => $url . '#article', 'headline' => mb_substr($title, 0, 110), 'url' => $url,
+        'datePublished' => get_the_date('c', $id), 'dateModified' => get_the_modified_date('c', $id),
+        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url], 'inLanguage' => get_bloginfo('language')];
+      $author = get_the_author_meta('display_name', $post->post_author);
+      if ($author) $article['author'] = ['@type' => 'Person', 'name' => $author, 'url' => get_author_posts_url($post->post_author)];
+      $image = get_the_post_thumbnail_url($id, 'large');
+      if ($image) $article['image'] = [$image];
+      $description = $this->schema_description($post);
+      if ($description) $article['description'] = $description;
+      $publisher = ['@type' => 'Organization', 'name' => wp_strip_all_tags(get_bloginfo('name'))];
+      $logo = $this->schema_logo_url();
+      if ($logo) $publisher['logo'] = ['@type' => 'ImageObject', 'url' => $logo];
+      $article['publisher'] = $publisher;
+      $nodes[] = $article;
+    } elseif ($post->post_type === 'page' && !$has(['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 'ProfilePage'])) {
+      $page = ['@type' => 'WebPage', '@id' => $url . '#webpage', 'url' => $url, 'name' => $title,
+        'datePublished' => get_the_date('c', $id), 'dateModified' => get_the_modified_date('c', $id),
+        'isPartOf' => ['@type' => 'WebSite', '@id' => $home . '#website', 'name' => wp_strip_all_tags(get_bloginfo('name')), 'url' => $home],
+        'inLanguage' => get_bloginfo('language')];
+      $description = $this->schema_description($post);
+      if ($description) $page['description'] = $description;
+      $nodes[] = $page;
+    }
+
+    if (!$nodes) return '';
+    $json = wp_json_encode(['@context' => 'https://schema.org', '@graph' => $nodes], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    return $json ? "<!-- GetSafe 360 AI: page schema -->\n<script type=\"application/ld+json\">" . $json . "</script>\n" : '';
+  }
+
+  private function schema_description($post) {
+    $text = $post->post_excerpt ? $post->post_excerpt : wp_trim_words(wp_strip_all_tags(str_replace('<', ' <', strip_shortcodes($post->post_content))), 30, '…');
+    $text = trim(preg_replace('/\s+/', ' ', (string) $text));
+    return $text !== '' ? mb_substr($text, 0, 300) : null;
+  }
+
+  private function apply_page_schema_action($action_id, $payload) {
+    $type = 'set_page_schema';
+    $previous = (bool) get_option(self::PAGE_SCHEMA_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether page schema should be on. Nothing was changed.', ['pageSchema' => $previous]);
+    }
+    $plugin = $this->seo_plugin();
+    if ($payload['enabled'] && $plugin !== null) {
+      return $this->action_result($action_id, $type, 'skipped', sprintf('%s already writes page schema; adding it here would duplicate it. Nothing was changed.', $plugin), ['pageSchema' => $previous]);
+    }
+    if ($payload['enabled']) {
+      update_option(self::PAGE_SCHEMA_OPTION, 1, true);
+    } else {
+      delete_option(self::PAGE_SCHEMA_OPTION);
+    }
+    $message = $payload['enabled']
+      ? 'Every post, page and product now carries its own schema.org markup (breadcrumbs, article or page details, and product price and stock), unless it already has it.'
+      : 'Page schema from the connector is off.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['pageSchema' => $payload['enabled']],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
   /** Stored heading fix: on/off and the measured look of the headings it demotes. */
@@ -2557,6 +2726,8 @@ class GetSafe360_AI {
       'socialImage'    => (bool) $this->social_image(),
       // 1.15: whether a designed share card is installed, and what the dashboard needs to design one.
       'shareImage'     => $this->share_image_url() !== null,
+      'pageSchema'     => (bool) get_option(self::PAGE_SCHEMA_OPTION),
+      'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
     ];
@@ -2854,6 +3025,7 @@ class GetSafe360_AI {
     'set_schema'           => 'apply_schema_action',
     'set_seo_meta'         => 'apply_seo_meta_action',
     'set_social_tags'      => 'apply_social_tags_action',
+    'set_page_schema'      => 'apply_page_schema_action',
     'set_heading_fix'      => 'apply_heading_fix_action',
   ];
 
@@ -3223,6 +3395,7 @@ class GetSafe360_AI {
         'seoMeta'              => true,
         'socialTags'           => true,
         'shareImage'           => true,
+        'pageSchema'           => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

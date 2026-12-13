@@ -121,6 +121,7 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 == Changelog ==
 
 = 1.15.0 =
+* Structured data for every page: posts get article markup, pages get page markup, WooCommerce products get price, stock and rating, and every page gets breadcrumbs. Built from your content as each page loads, so it covers the whole site at once; markup a page already has, or an SEO plugin writes, is left alone. Undo switches it off.
 * Social sharing: the dashboard can design a 1200 x 630 share card (site name, tagline and logo) and add it to your Media Library. Pages without a featured image share with it. Undo removes the card, and deleting the plugin removes it too.
 
 = 1.14.2 =
@@ -154,7 +155,7 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 == Upgrade Notice ==
 
 = 1.15.0 =
-Optional share card for links shared on social platforms.
+Optional share card and automatic structured data for every page.
 
 = 1.14.2 =
 Cleans up completely when the plugin is deleted. Tested with WordPress 7.2.

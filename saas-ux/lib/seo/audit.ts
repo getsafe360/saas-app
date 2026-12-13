@@ -46,6 +46,7 @@ const FIX_TYPE: Record<string, AutomatedFix['type']> = {
   'seo-schema-invalid': 'code',
   'seo-page-canonicals': 'code',
   'seo-social-tags': 'code',
+  'seo-page-schema': 'code',
   'seo-hreflang': 'code',
   'seo-page-descriptions': 'content',
   'seo-page-titles': 'content',

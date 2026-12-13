@@ -19,9 +19,11 @@ const USER_AGENT = 'GetSafe360-WordPressVerifier/1.0';
 
 export const SOCIAL_TAGS_FIXER_ID = 'seo-social-tags';
 export const SINGLE_H1_FIXER_ID = 'seo-single-h1';
+export const PAGE_SCHEMA_FIXER_ID = 'seo-page-schema';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
+export const PAGE_SCHEMA_FINDINGS = new Set(['seo-page-schema']);
 export const MULTIPLE_H1_FINDINGS = new Set(['seo-h1-multiple']);
 
 async function homePage(context: FixerVerifyContext): Promise<string> {
@@ -116,6 +118,92 @@ export const socialTagsFixer: ConnectorFixer = {
     } catch (error) {
       return verificationResult([failed('social:fetch', error, 'Could not reach the home page.')]);
     }
+  },
+};
+
+/** Pages the check looks at after the fix: crawled pages that had no structured data. */
+const SAMPLE_PAGES = 3;
+
+/**
+ * Structured data for every post, page and product (connector 1.15). The connector
+ * builds it from WordPress's own data as each page loads, so one switch covers the
+ * whole site, however many pages it has. It plans only without an SEO plugin, which
+ * writes its own markup, and is checked on a sample of the pages that had none.
+ */
+export const pageSchemaFixer: ConnectorFixer = {
+  id: PAGE_SCHEMA_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => PAGE_SCHEMA_FINDINGS.has(finding.id))) return null;
+    // An SEO plugin writes page schema itself and a second copy would be a duplicate: the finding stays guided.
+    if (context?.seo?.seoPlugin) return null;
+    const sample = (context?.crawl?.pages ?? [])
+      .filter((page) => !page.isHome && page.schema.types.length === 0)
+      .slice(0, SAMPLE_PAGES)
+      .map((page) => page.url);
+    if (sample.length === 0) return null;
+    const shop = context?.seo?.woocommerce === true;
+    return {
+      type: 'set_page_schema',
+      title: 'Add structured data to every page',
+      description:
+        'Posts get article markup, pages get page markup, and every page gets breadcrumbs' +
+        (shop ? ', and your WooCommerce products get price, stock and rating' : '') +
+        '. It is built from your content as each page loads, so it covers the whole site at once; markup a page already has is left alone. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['pageSchema'],
+      verification: {
+        kind: 'api',
+        expectation: 'Pages that had no structured data now publish valid JSON-LD.',
+        assertions: ['application/ld+json'],
+      },
+      payload: { enabled: true, sample },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_page_schema', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const sample = Array.isArray(context.action.payload.sample) ? (context.action.payload.sample as unknown[]).filter((url): url is string => typeof url === 'string') : [];
+    if (sample.length === 0) return verificationResult([{ name: 'schema:sample', ok: false, detail: 'No page was named to check.' }]);
+    const siteHost = new URL(context.siteUrl).host;
+    const checks: VerificationCheck[] = [];
+    for (const raw of sample) {
+      try {
+        const url = new URL(raw);
+        // Only pages of this site: the sample came from a crawl, but the plan is stored and sent back.
+        if (url.host !== siteHost) {
+          checks.push({ name: `schema:${raw}`, ok: false, detail: 'That page is not part of this site.' });
+          continue;
+        }
+        url.searchParams.set('gs360_verify', String(Date.now()));
+        const response = await (context.fetchImpl ?? fetch)(url.toString(), {
+          redirect: 'follow',
+          cache: 'no-store',
+          headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+        const page = parseSeoPage(await response.text(), raw);
+        const ok = page.schema.types.length > 0 && page.schema.invalidBlocks === 0;
+        checks.push({
+          name: `schema:${url.pathname}`,
+          ok,
+          detail: ok
+            ? `${url.pathname} publishes ${page.schema.types.join(', ')}.`
+            : page.schema.invalidBlocks > 0
+              ? `${url.pathname} has structured data that is not valid JSON.`
+              : `${url.pathname} still has no structured data. A page cache may still serve the old page.`,
+        });
+      } catch (error) {
+        checks.push(failed(`schema:${raw}`, error, 'Could not reach the page.'));
+      }
+    }
+    return verificationResult(checks);
   },
 };
 

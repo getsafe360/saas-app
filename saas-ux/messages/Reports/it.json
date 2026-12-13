@@ -83,6 +83,7 @@
         "geo-organization-schema": "Motori di ricerca e servizi IA ora sanno chi c'è dietro il sito: nome, logo e profili mostrati nei risultati.",
         "geo-website-schema": "I motori di ricerca ora riconoscono il nome del sito e la sua ricerca, il che li aiuta a presentarlo correttamente.",
         "seo-social-tags": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
+        "seo-page-schema": "Articoli, pagine e prodotti ora pubblicano dati strutturati, così i motori di ricerca e di risposta IA capiscono di cosa tratta ogni pagina.",
         "seo-og-missing": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
         "seo-h1-multiple": "Ogni pagina indica ora il suo tema principale in un solo H1, un segnale più chiaro per i motori di ricerca; i titoli restano uguali."
       },
