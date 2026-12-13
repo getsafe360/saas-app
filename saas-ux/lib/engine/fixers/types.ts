@@ -52,6 +52,8 @@ export interface FixerPlanContext {
   seo?: WordPressSeoEnvironment | null;
   /** The theme's H1 CSS rewritten for the demoted headings, read in a browser (single-H1 fix). */
   headingCss?: { css: string; themeRules: number } | null;
+  /** The site's address, for fixes that show its host (the share card). */
+  siteUrl?: string;
 }
 
 export interface FixerVerifyContext {
@@ -69,6 +71,11 @@ export interface ConnectorFixer {
   plan(findings: ReadonlyArray<FixerFindingInput>, context?: FixerPlanContext): FixerActionTemplate | null;
   toConnectorRequest(action: WordPressPlannedAction): WordPressConnectorActionRequest | null;
   verify(context: FixerVerifyContext): Promise<WordPressDetailedVerificationResult>;
+  /**
+   * Adds what is too large or too slow to keep in the stored plan (a rendered image)
+   * to the request, just before it is sent. The plan keeps only what the image is drawn from.
+   */
+  prepareRequest?(request: WordPressConnectorActionRequest, action: WordPressPlannedAction): Promise<WordPressConnectorActionRequest>;
 }
 
 export type VerificationCheck = WordPressDetailedVerificationResult['checks'][number];

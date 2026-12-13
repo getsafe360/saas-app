@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.14.2
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.15.0 =
+* Social sharing: the dashboard can design a 1200 x 630 share card (site name, tagline and logo) and add it to your Media Library. Pages without a featured image share with it. Undo removes the card, and deleting the plugin removes it too.
+
 = 1.14.2 =
 * Deleting the plugin now also removes the cached WordPress checksums it stored, so nothing is left behind.
 * Tested with WordPress 7.2.
@@ -149,6 +152,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.15.0 =
+Optional share card for links shared on social platforms.
 
 = 1.14.2 =
 Cleans up completely when the plugin is deleted. Tested with WordPress 7.2.

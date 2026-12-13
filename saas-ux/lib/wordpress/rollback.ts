@@ -96,6 +96,8 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
 
   if (value.type === 'set_social_tags') {
     if (typeof payload.enabled !== 'boolean') return null;
+    // The only share-image instruction an inverse may carry is "remove the card".
+    if (payload.shareImage === null) return { id: value.id, type: 'set_social_tags', payload: { enabled: payload.enabled, shareImage: null } };
     return { id: value.id, type: 'set_social_tags', payload: { enabled: payload.enabled } };
   }
 

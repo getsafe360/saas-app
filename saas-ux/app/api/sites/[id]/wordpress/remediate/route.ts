@@ -183,7 +183,7 @@ export async function POST(
       builder: inferBuilderFromPull(pull),
     },
     capabilities,
-    context: { crawl, seo: pull.seo ?? null, headingCss },
+    context: { crawl, seo: pull.seo ?? null, headingCss, siteUrl: site.siteUrl },
   });
 
   const actionResults = await executeWordPressActionPlan({

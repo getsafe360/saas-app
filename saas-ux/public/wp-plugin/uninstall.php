@@ -20,11 +20,18 @@ function getsafe360_uninstall_site() {
     'getsafe360_ai_crawler_rules',
     'getsafe360_schema',
     'getsafe360_social_tags',
+    'getsafe360_share_image',
     'getsafe360_heading_fix',
     'getsafe360_pending_actions',  // security changes waiting for approval
     'getsafe360_local_changes',    // approved changes that can be undone
   ] as $option) {
     delete_option($option);
+  }
+
+  // The share card this plugin added to the Media Library.
+  $cards = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'meta_key' => '_getsafe360_share_card', 'fields' => 'ids', 'posts_per_page' => -1]); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-off cleanup.
+  foreach ($cards as $card) {
+    wp_delete_attachment($card, true);
   }
 
   delete_transient('getsafe360_platform_status');

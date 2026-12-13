@@ -12,6 +12,7 @@
 import { parseSeoPage } from '@/lib/engine/seo/page';
 import type { WordPressHeadingFixPayload } from '@/lib/wordpress/types';
 import { cleanHeadingCss } from '@/lib/wordpress/rollback';
+import { renderShareCard, shareCardParams } from '@/lib/seo/share-card';
 import { type ConnectorFixer, type FixerVerifyContext, type VerificationCheck, verificationResult } from '../types';
 
 const USER_AGENT = 'GetSafe360-WordPressVerifier/1.0';
@@ -39,6 +40,25 @@ function failed(name: string, error: unknown, fallback: string): VerificationChe
   return { name, ok: false, detail: error instanceof Error ? error.message : fallback };
 }
 
+/** The home page's og:image must be an address that answers with an image. */
+async function shareImageCheck(context: FixerVerifyContext, html: string): Promise<VerificationCheck> {
+  const match = html.match(/<meta\b[^>]*property\s*=\s*["']og:image["'][^>]*>/i)?.[0] ?? '';
+  const src = match.match(/\bcontent\s*=\s*["']([^"']+)["']/i)?.[1];
+  if (!src) return { name: 'og:image', ok: false, detail: 'og:image is not on the home page yet. A page cache may still serve the old page.' };
+  try {
+    const response = await (context.fetchImpl ?? fetch)(new URL(src, context.siteUrl).toString(), {
+      redirect: 'follow',
+      cache: 'no-store',
+      headers: { Accept: 'image/*', 'User-Agent': USER_AGENT },
+    });
+    await response.body?.cancel().catch(() => undefined);
+    const ok = response.ok && (response.headers.get('content-type') ?? '').toLowerCase().startsWith('image/');
+    return { name: 'og:image', ok, detail: ok ? 'The share image loads.' : `The share image answered ${response.status}.` };
+  } catch (error) {
+    return failed('og:image', error, 'The share image could not be loaded.');
+  }
+}
+
 export const socialTagsFixer: ConnectorFixer = {
   id: SOCIAL_TAGS_FIXER_ID,
   executor: 'wp-connector',
@@ -46,12 +66,17 @@ export const socialTagsFixer: ConnectorFixer = {
   plan(findings, context) {
     if (!findings.some((finding) => SOCIAL_TAG_FINDINGS.has(finding.id))) return null;
     const noImage = context?.seo?.socialImage === false;
+    // Connector 1.15 reports its `brand`: the card is drawn for sites that have none yet.
+    const seo = context?.seo;
+    const card = seo?.brand && seo.shareImage === false ? shareCardParams(seo.brand, context?.siteUrl ?? seo.brand.name) : null;
     return {
       type: 'set_social_tags',
       title: 'Add social sharing tags to every page',
       description:
         'Each page gets the Open Graph and Twitter tags it is missing, from its own title, description, address and image (featured image, else the site logo or icon). Tags already there are kept. Undo removes them.' +
-        (noImage ? ' The site has no logo or icon yet: add one so shares show a picture.' : ''),
+        (card
+          ? ' Pages without a featured image share with a card showing the site name, tagline and logo, added to your Media Library. Undo removes the card.'
+          : noImage ? ' The site has no logo or icon yet: add one so shares show a picture.' : ''),
       risk: 'low',
       autoApplyEligible: true,
       requiresApproval: false,
@@ -61,7 +86,8 @@ export const socialTagsFixer: ConnectorFixer = {
         expectation: 'The home page carries og:title and twitter:card.',
         assertions: ['og:title', 'twitter:card'],
       },
-      payload: { enabled: true },
+      // The plan keeps only what the card is drawn from; the picture is rendered just before sending.
+      payload: card ? { enabled: true, card } : { enabled: true },
     };
   },
 
@@ -69,15 +95,24 @@ export const socialTagsFixer: ConnectorFixer = {
     return { id: action.id, type: 'set_social_tags', payload: { enabled: action.payload.enabled !== false } };
   },
 
+  async prepareRequest(request, action) {
+    const card = action.payload.card as Parameters<typeof renderShareCard>[0] | undefined;
+    if (!card || request.type !== 'set_social_tags') return request;
+    return { ...request, payload: { ...request.payload, shareImage: await renderShareCard(card) } };
+  },
+
   async verify(context) {
     try {
       const html = await homePage(context);
       const page = parseSeoPage(html, context.siteUrl);
       const twitter = /<meta\b[^>]*name\s*=\s*["']twitter:card["']/i.test(html);
-      return verificationResult([
+      const checks: VerificationCheck[] = [
         { name: 'og:title', ok: Boolean(page.og.title), detail: page.og.title ? 'The home page has og:title.' : 'og:title is not on the home page yet. A page cache may still serve the old page.' },
         { name: 'twitter:card', ok: twitter, detail: twitter ? 'The home page has twitter:card.' : 'twitter:card is not on the home page yet.' },
-      ]);
+      ];
+      // A card was added: the home page must point at a picture that loads.
+      if (context.action.payload.card) checks.push(await shareImageCheck(context, html));
+      return verificationResult(checks);
     } catch (error) {
       return verificationResult([failed('social:fetch', error, 'Could not reach the home page.')]);
     }
