@@ -406,6 +406,18 @@
           "note": "Desfazer desativa a reparação. Uma reparação é um remendo: o plugin ou tema que escreve os dados continua a cometer o erro, por isso avise o seu autor e verifique o resultado com o Teste de resultados avançados da Google. Um cache de páginas pode servir a página antiga durante algum tempo."
         },
         {
+          "heading": "Páginas de multimédia",
+          "paragraphs": [
+            "Desde o WordPress 6.4, cada ficheiro da biblioteca de multimédia pode ter a sua própria página: uma imagem, sem texto. Nos sites atualizados esta definição continua ativa, pelo que os motores de busca podem indexar centenas de páginas com pouco conteúdo que competem com as suas páginas reais."
+          ],
+          "list": [
+            "**Só aparece quando se aplica**: o cartão surge quando as páginas de multimédia estão ativas e a biblioteca tem ficheiros.",
+            "**Você confirma primeiro**: marque que nada no seu site liga a páginas de multimédia, por exemplo uma galeria que abre uma página de anexo. Depois são desativadas.",
+            "**O que os visitantes veem**: o endereço de um ficheiro abre o próprio ficheiro e as suas páginas ficam como estão."
+          ],
+          "note": "Desfazer, em Alterações aplicadas, volta a ativar as páginas de multimédia. Depois execute uma nova análise e limpe o cache de páginas se ainda surgirem as antigas. Também pode desativá-las você mesmo em Definições → Multimédia."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -484,7 +496,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia"
               ],
               [
                 "Segurança",

@@ -1327,6 +1327,27 @@
         "SEO_PLUGIN": "Votre plugin SEO écrit le balisage Organization → Ajoutez-y les profils.",
         "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress."
       }
+    },
+    "attachmentPages": {
+      "title": "Chaque image a sa propre page pauvre en contenu",
+      "subtitle": "WordPress donne à chacun des {count, plural, one {# fichier} other {# fichiers}} de votre médiathèque sa propre page : une image, aucun texte. Les moteurs de recherche peuvent indexer ces pages, qui concurrencent vos vraies pages. Les désactiver fait ouvrir le fichier lui-même à l'adresse d'un fichier.",
+      "confirm": "Rien sur mon site ne renvoie vers des pages de médias (par exemple une galerie qui ouvre une page de fichier joint).",
+      "apply": "Désactiver les pages de médias",
+      "applying": "Désactivation…",
+      "done": "Les fichiers médias n'ont plus leur propre page.",
+      "notConfirmed": "Le site les indique encore comme actives → Videz le cache de pages, puis relancez l'analyse.",
+      "rescan": "Lancez une nouvelle analyse pour confirmer.",
+      "undoHint": "Annulez-le sous Modifications appliquées.",
+      "needUpdate": "Mettez à jour l'extension GetSafe 360 AI pour le changer d'ici, ou désactivez-le vous-même dans Réglages → Médias.",
+      "notConnected": "Connectez votre site WordPress pour le changer, ou désactivez-le vous-même dans Réglages → Médias.",
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez.",
+        "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
+        "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
+      }
     }
   }
 }

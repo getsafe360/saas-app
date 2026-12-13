@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.25.0
+Stable tag: 1.26.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.26.0 =
+* Media pages: on sites that upgraded from before WordPress 6.4, every file in the Media Library has its own thin page that search engines can index. The dashboard shows how many and, after you confirm, switches them off with WordPress's own setting (Settings > Media): the address of a file then opens the file itself. Undo switches them on again.
+
 = 1.25.0 =
 * Structured data repair: JSON-LD that is not valid JSON, which search engines ignore, is repaired as the page is sent (trailing commas, comments, raw line breaks). The plugin or theme that writes it is not changed, blocks that cannot be repaired stay as they were, and valid blocks are never touched. Undo switches it off.
 
@@ -183,6 +186,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.26.0 =
+Optional reviewed switch for thin media file pages.
 
 = 1.25.0 =
 Optional repair for structured data with common mistakes.

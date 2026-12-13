@@ -406,6 +406,18 @@
           "note": "Deshacer desactiva la reparación. Una reparación es un parche: el plugin o tema que escribe los datos sigue cometiendo el error, así que avise a su autor y compruebe el resultado con la Prueba de resultados enriquecidos de Google. Una caché de páginas puede servir la página antigua durante un tiempo."
         },
         {
+          "heading": "Páginas de medios",
+          "paragraphs": [
+            "Desde WordPress 6.4 cada archivo de la biblioteca de medios puede tener su propia página: una imagen, sin texto. En los sitios actualizados este ajuste sigue activo, así que los buscadores pueden indexar cientos de páginas pobres que compiten con las verdaderas."
+          ],
+          "list": [
+            "**Solo aparece si corresponde**: la tarjeta se muestra cuando las páginas de medios están activas y su biblioteca tiene archivos.",
+            "**Usted confirma primero**: marque que nada en su sitio enlaza a páginas de medios, por ejemplo una galería que abre una página de adjunto. Después se desactivan.",
+            "**Lo que ven los visitantes**: la dirección de un archivo abre el archivo mismo y sus páginas no cambian."
+          ],
+          "note": "Deshacer, en Cambios aplicados, vuelve a activar las páginas de medios. Después ejecute un nuevo análisis y vacíe la caché de páginas si aún aparecen las antiguas. También puede desactivarlo usted mismo en Ajustes → Medios."
+        },
+        {
           "heading": "Seguridad y deshacer",
           "list": [
             "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
@@ -484,7 +496,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios"
               ],
               [
                 "Seguridad",

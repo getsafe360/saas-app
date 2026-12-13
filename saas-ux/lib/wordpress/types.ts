@@ -133,6 +133,7 @@ export type WordPressActionType =
   | 'set_image_alt'
   | 'set_redirect'
   | 'set_search_visibility'
+  | 'set_attachment_pages'
   | 'set_heading_fix'
   | 'flush_cache'
   | 'verify_render';
@@ -329,6 +330,12 @@ export interface WordPressSearchVisibilityPayload {
   restore?: boolean;
 }
 
+/** Switch media pages off (connector 1.26); an undo switches them on again. */
+export interface WordPressAttachmentPagesPayload {
+  enabled: boolean;
+  restore?: boolean;
+}
+
 /** What /pull and /capabilities report about SEO (connector 1.12). */
 export interface WordPressSeoEnvironment {
   seoPlugin: 'yoast' | 'rank-math' | 'aioseo' | 'seopress' | null;
@@ -336,6 +343,10 @@ export interface WordPressSeoEnvironment {
   robotsFile: boolean;
   llmsFile: boolean;
   searchVisible: boolean;
+  /** Every Media Library file has its own page; null before WordPress 6.4 (1.26). */
+  attachmentPages?: boolean | null;
+  /** Files in the Media Library (1.26). */
+  mediaCount?: number;
   staticHomePage: boolean;
   llmsTxt: boolean;
   aiCrawlerRules: Record<string, 'allow' | 'block'>;
@@ -387,6 +398,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }
   | { id: string; type: 'set_redirect'; payload: WordPressRedirectPayload }
   | { id: string; type: 'set_search_visibility'; payload: WordPressSearchVisibilityPayload }
+  | { id: string; type: 'set_attachment_pages'; payload: WordPressAttachmentPagesPayload }
   | { id: string; type: 'set_heading_fix'; payload: WordPressHeadingFixPayload }
   | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload };
 

@@ -406,6 +406,18 @@
           "note": "Rückgängig schaltet die Reparatur ab. Eine Reparatur ist ein Pflaster: Das schreibende Plugin oder Theme macht den Fehler weiterhin, melden Sie ihn also dessen Autor und prüfen Sie das Ergebnis mit Googles Test für Rich-Suchergebnisse. Ein Seiten-Cache kann die alte Seite eine Weile ausliefern."
         },
         {
+          "heading": "Medienseiten",
+          "paragraphs": [
+            "Seit WordPress 6.4 kann jede Datei der Mediathek eine eigene Seite haben: ein Bild, kein Text. Auf Websites, die aktualisiert wurden, ist diese Einstellung weiter aktiv, sodass Suchmaschinen Hunderte inhaltsarmer Seiten indexieren können, die mit Ihren eigentlichen Seiten konkurrieren."
+          ],
+          "list": [
+            "**Nur sichtbar, wenn es zutrifft**: Die Karte erscheint, wenn Medienseiten aktiv sind und Ihre Mediathek Dateien enthält.",
+            "**Sie bestätigen zuerst**: Bestätigen Sie, dass nichts auf Ihrer Website auf Medienseiten verlinkt, zum Beispiel eine Galerie, die eine Anhangsseite öffnet. Danach werden sie abgeschaltet.",
+            "**Was Besucher sehen**: Die Adresse einer Datei öffnet die Datei selbst, Ihre Seiten bleiben unverändert."
+          ],
+          "note": "Rückgängig machen unter Angewendete Änderungen schaltet die Medienseiten wieder ein. Starten Sie danach eine neue Analyse und leeren Sie den Seiten-Cache, falls noch alte Seiten erscheinen. Sie können das auch selbst unter Einstellungen → Medien abschalten."
+        },
+        {
           "heading": "Sicherheit und Rückgängig",
           "list": [
             "Jede automatische Korrektur wird nach dem Anwenden auf Ihrer Live-Website geprüft.",
@@ -484,7 +496,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten, Abschalten der Medienseiten"
               ],
               [
                 "Sicherheit",
