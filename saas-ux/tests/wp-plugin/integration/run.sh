@@ -33,6 +33,7 @@ $WP eval-file "$HERE/social-h1-test.php"
 $WP eval-file "$HERE/share-image-test.php"
 $WP eval-file "$HERE/page-schema-test.php"
 $WP eval-file "$HERE/page-jsonld-test.php"
+$WP eval-file "$HERE/image-alt-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 
 # The flaw lab needs the site to load itself over HTTP: serve it locally.

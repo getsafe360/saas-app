@@ -261,6 +261,18 @@
           "note": "Nulla viene indovinato. L’IA si limita a copiare: una domanda deve comparire nella pagina parola per parola, una risposta deve usare le parole della pagina stessa, e un nome, indirizzo, numero di telefono o orario devono essere nella pagina. Tutto il resto viene scartato, e il controllo si ripete quando applichi. Puoi modificare o deselezionare tutto prima. Si applica a una pagina alla volta. Annulla lo rimuove. Vengono proposte solo pagine senza quel markup, e le pagine gestite da un plugin SEO dovrebbero continuare a usare quel plugin."
         },
         {
+          "heading": "Descrizioni delle immagini (testo alternativo)",
+          "paragraphs": [
+            "Le immagini senza testo alternativo sono invisibili ai motori di ricerca, alla ricerca di immagini e agli screen reader. La scheda elenca le pagine che hanno queste immagini. Claude guarda ogni immagine della pagina scelta e prepara una breve descrizione."
+          ],
+          "list": [
+            "**Rivedi tu per primo**: ogni descrizione si può modificare o deselezionare. Non viene salvato nulla finché non lo salvi.",
+            "**Salvata nella tua libreria multimediale** come testo alternativo dell’immagine, così la segue ovunque venga usata.",
+            "**Non sovrascrive mai**: un’immagine che ha già un testo alternativo viene saltata. Le immagini segnate come decorative (testo alternativo vuoto), le icone, i file SVG e le immagini di altri siti non vengono toccati."
+          ],
+          "note": "Alcuni temi e page builder conservano un proprio testo alternativo nella pagina invece di leggere la libreria multimediale. Dopo il salvataggio, la dashboard rilegge la pagina e ti avvisa se non mostra ancora il testo; aggiungilo allora nell’editor. Fino a otto immagini per pagina alla volta. Annulla ripristina il testo precedente. I file delle immagini vengono inviati a Claude solo per scrivere la descrizione."
+        },
+        {
           "heading": "Condivisione social",
           "entries": [
             {
@@ -376,7 +388,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo)"
               ],
               [
                 "Sicurezza",

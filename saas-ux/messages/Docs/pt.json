@@ -261,6 +261,18 @@
           "note": "Nada é adivinhado. A IA apenas copia: uma pergunta deve aparecer na página palavra por palavra, uma resposta deve usar as palavras da própria página, e um nome, endereço, telefone ou horário devem estar na página. Todo o resto é descartado, e a verificação roda de novo ao aplicar. Você pode editar ou desmarcar tudo antes. Aplica-se a uma página por vez. Desfazer remove. Só são oferecidas páginas sem essa marcação, e páginas gerenciadas por um plugin de SEO devem continuar usando esse plugin."
         },
         {
+          "heading": "Descrições de imagens (texto alternativo)",
+          "paragraphs": [
+            "Imagens sem texto alternativo são invisíveis para os buscadores, a busca de imagens e os leitores de tela. O cartão lista as páginas que têm essas imagens. O Claude olha cada imagem da página escolhida e redige uma descrição curta."
+          ],
+          "list": [
+            "**Você revisa primeiro**: cada descrição pode ser editada ou desmarcada. Nada é salvo até você salvar.",
+            "**Salva na sua biblioteca de mídia** como texto alternativo da imagem, e por isso acompanha a imagem onde quer que ela seja usada.",
+            "**Nunca sobrescreve**: uma imagem que já tem texto alternativo é ignorada. Imagens marcadas como decorativas (texto alternativo vazio), ícones, arquivos SVG e imagens de outros sites ficam intactos."
+          ],
+          "note": "Alguns temas e construtores de páginas guardam o próprio texto alternativo dentro da página em vez de ler a biblioteca de mídia. Depois de salvar, o painel lê a página de novo e avisa se ela ainda não mostra o texto; então adicione-o no editor. Até oito imagens por página de cada vez. Desfazer devolve o texto anterior. Os arquivos de imagem só são enviados ao Claude para redigir a descrição."
+        },
+        {
           "heading": "Compartilhamento social",
           "entries": [
             {
@@ -376,7 +388,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo)"
               ],
               [
                 "Segurança",

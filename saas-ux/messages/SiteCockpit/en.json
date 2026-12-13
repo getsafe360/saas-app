@@ -1215,6 +1215,37 @@
         "NOT_ON_PAGE": "The text no longer matches the page → Use what the page says.",
         "GENERIC": "Something went wrong → Try again."
       }
+    },
+    "imageAlt": {
+      "title": "Image descriptions",
+      "subtitle": "Alt text for images that have none, written from what each image shows. You review it before anything is saved.",
+      "missing": "{count, plural, one {# image without alt text} other {# images without alt text}}",
+      "describe": "Describe images",
+      "reading": "Looking…",
+      "none": "Nothing to describe on this page: the images look decorative or could not be read.",
+      "review": "Images on {path}",
+      "reviewNote": "Edit or untick what is wrong. An image that already has text is never changed.",
+      "decorative": "Looks decorative, so it is left without text.",
+      "unreadable": "Could not be read → Add the description in your Media Library.",
+      "apply": "{count, plural, one {Save # description} other {Save # descriptions}}",
+      "applying": "Saving…",
+      "notConnected": "Connect your WordPress site to save this.",
+      "saved": "{count, plural, one {Saved # description in your Media Library.} other {Saved # descriptions in your Media Library.}}",
+      "shown": "The page shows them.",
+      "notShown": "{count, plural, one {# image still shows no text on the page: your theme or page builder keeps its own text → Add it in the editor.} other {# images still show no text on the page: your theme or page builder keeps its own text → Add it in the editor.}}",
+      "cancel": "Cancel",
+      "undoHint": "Undo it under Applied changes.",
+      "errors": {
+        "NO_CRAWL": "No scan yet → Run an analysis first.",
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "AI_UNAVAILABLE": "AI reading is not available right now → Try again later.",
+        "INVALID_PATH": "Invalid page address → Pick another page.",
+        "SITE_UNREACHABLE": "The page did not answer → Try again.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "NOT_ON_PAGE": "These images changed on the page → Describe the page again."
+      }
     }
   }
 }

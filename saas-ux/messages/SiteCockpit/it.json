@@ -1215,6 +1215,37 @@
         "NOT_ON_PAGE": "Il testo non corrisponde più alla pagina → Usa ciò che dice la pagina.",
         "GENERIC": "Qualcosa è andato storto → Riprova."
       }
+    },
+    "imageAlt": {
+      "title": "Descrizioni delle immagini",
+      "subtitle": "Testo alternativo per le immagini che non ne hanno, scritto in base a ciò che mostra ogni immagine. Rivedi tutto prima di salvare.",
+      "missing": "{count, plural, one {# immagine senza testo alternativo} other {# immagini senza testo alternativo}}",
+      "describe": "Descrivi le immagini",
+      "reading": "Osservo…",
+      "none": "Niente da descrivere in questa pagina: le immagini sembrano decorative o non è stato possibile leggerle.",
+      "review": "Immagini di {path}",
+      "reviewNote": "Modifica o deseleziona ciò che non va. Un’immagine che ha già un testo non viene mai modificata.",
+      "decorative": "Sembra decorativa, quindi resta senza testo.",
+      "unreadable": "Impossibile leggerla → Aggiungi la descrizione nella tua libreria multimediale.",
+      "apply": "{count, plural, one {Salva # descrizione} other {Salva # descrizioni}}",
+      "applying": "Salvataggio…",
+      "notConnected": "Collega il tuo sito WordPress per salvarlo.",
+      "saved": "{count, plural, one {# descrizione salvata nella tua libreria multimediale.} other {# descrizioni salvate nella tua libreria multimediale.}}",
+      "shown": "La pagina le mostra.",
+      "notShown": "{count, plural, one {# immagine non mostra ancora testo nella pagina: il tuo tema o page builder usa un testo proprio → Aggiungilo nell’editor.} other {# immagini non mostrano ancora testo nella pagina: il tuo tema o page builder usa un testo proprio → Aggiungilo nell’editor.}}",
+      "cancel": "Annulla",
+      "undoHint": "Annullalo in Modifiche applicate.",
+      "errors": {
+        "NO_CRAWL": "Nessuna scansione ancora → Avvia prima un’analisi.",
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "AI_UNAVAILABLE": "La lettura con IA non è disponibile ora → Riprova più tardi.",
+        "INVALID_PATH": "Indirizzo di pagina non valido → Scegli un’altra pagina.",
+        "SITE_UNREACHABLE": "La pagina non ha risposto → Riprova.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova.",
+        "NOT_ON_PAGE": "Queste immagini sono cambiate nella pagina → Descrivi di nuovo la pagina."
+      }
     }
   }
 }

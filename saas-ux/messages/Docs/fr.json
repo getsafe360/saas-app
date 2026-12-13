@@ -261,6 +261,18 @@
           "note": "Rien n’est deviné. L’IA se contente de copier : une question doit figurer mot pour mot sur la page, une réponse doit reprendre les propres mots de la page, et un nom, une adresse, un numéro de téléphone ou un horaire doivent figurer sur la page. Tout le reste est écarté, et le contrôle est refait à l’application. Vous pouvez tout modifier ou décocher avant. S’applique à une page à la fois. Annuler le retire. Seules les pages sans ce balisage sont proposées, et les pages gérées par un plugin SEO devraient continuer à utiliser ce plugin."
         },
         {
+          "heading": "Descriptions d’images (texte alternatif)",
+          "paragraphs": [
+            "Les images sans texte alternatif sont invisibles pour les moteurs de recherche, la recherche d’images et les lecteurs d’écran. La carte liste les pages qui contiennent de telles images. Claude regarde chaque image de la page choisie et rédige une courte description."
+          ],
+          "list": [
+            "**Vous relisez d’abord** : chaque description peut être modifiée ou décochée. Rien n’est enregistré tant que vous ne l’enregistrez pas.",
+            "**Enregistrée dans votre médiathèque** comme texte alternatif de l’image, elle suit donc l’image partout où elle est utilisée.",
+            "**N’écrase jamais** : une image qui a déjà un texte alternatif est ignorée. Les images marquées comme décoratives (texte alternatif vide), les icônes, les fichiers SVG et les images d’autres sites ne sont pas touchés."
+          ],
+          "note": "Certains thèmes et constructeurs de pages gardent leur propre texte alternatif dans la page au lieu de lire la médiathèque. Après l’enregistrement, le tableau de bord relit la page et vous prévient si elle n’affiche toujours pas de texte ; ajoutez-le alors dans l’éditeur. Jusqu’à huit images par page à la fois. Annuler remet le texte précédent. Les fichiers d’image ne sont envoyés à Claude que pour rédiger la description."
+        },
+        {
           "heading": "Partage sur les réseaux sociaux",
           "entries": [
             {
@@ -376,7 +388,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif)"
               ],
               [
                 "Sécurité",

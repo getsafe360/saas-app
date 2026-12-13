@@ -14,6 +14,7 @@ import { SharePreview } from "./SharePreview";
 import { MetaDrafts } from "./MetaDrafts";
 import { CoverageAudit } from "./CoverageAudit";
 import { PageJsonldCard } from "./PageJsonldCard";
+import { ImageAltCard } from "./ImageAltCard";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
 import { AGENT_NAME } from "@/lib/ai/constants";
@@ -734,6 +735,7 @@ export function SEOAnalysisPage({
         {/* Measured checks: facts first, the AI analysis below builds on them. */}
         {/* FAQ and local business markup for single pages, read from what the page says and reviewed first. */}
         <PageJsonldCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+        <ImageAltCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
 
         {/* How much of a large site the checks looked at, by kind of page, with a way to check more. */}
         <CoverageAudit siteId={siteId} />

@@ -261,6 +261,18 @@
           "note": "No se adivina nada. La IA solo copia: una pregunta debe aparecer en la página palabra por palabra, una respuesta debe usar las palabras de la propia página, y un nombre, dirección, teléfono u horario deben estar en la página. Todo lo demás se descarta, y la comprobación se repite al aplicar. Puedes editar o desmarcar todo antes. Se aplica a una página cada vez. Deshacer lo elimina. Solo se ofrecen páginas sin ese marcado, y las páginas gestionadas por un plugin de SEO deberían seguir usando ese plugin."
         },
         {
+          "heading": "Descripciones de imágenes (texto alternativo)",
+          "paragraphs": [
+            "Las imágenes sin texto alternativo son invisibles para los buscadores, la búsqueda de imágenes y los lectores de pantalla. La tarjeta lista las páginas que tienen esas imágenes. Claude mira cada imagen de la página que elijas y redacta una descripción breve."
+          ],
+          "list": [
+            "**Tú revisas primero**: cada descripción se puede editar o desmarcar. No se guarda nada hasta que lo guardas.",
+            "**Se guarda en tu biblioteca de medios** como texto alternativo de la imagen, así que la acompaña allí donde se use.",
+            "**Nunca sobrescribe**: una imagen que ya tiene texto alternativo se omite. Las imágenes marcadas como decorativas (texto alternativo vacío), los iconos, los archivos SVG y las imágenes de otros sitios no se tocan."
+          ],
+          "note": "Algunos temas y editores visuales guardan su propio texto alternativo dentro de la página en lugar de leer la biblioteca de medios. Tras guardar, el panel vuelve a leer la página y te avisa si todavía no muestra texto; entonces añádelo en el editor. Hasta ocho imágenes por página cada vez. Deshacer recupera el texto anterior. Los archivos de imagen solo se envían a Claude para redactar la descripción."
+        },
+        {
           "heading": "Compartir en redes",
           "entries": [
             {
@@ -376,7 +388,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo)"
               ],
               [
                 "Seguridad",
