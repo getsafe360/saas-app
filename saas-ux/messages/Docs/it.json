@@ -169,7 +169,15 @@
               "facts": [
                 {
                   "label": "Correzione",
-                  "value": "Passaggi. Modificali nel tuo plugin SEO o nelle impostazioni della pagina."
+                  "value": "Scritti con l’IA in gruppi di massimo 10 pagine dello stesso tipo. Leggi e modifichi ogni bozza, scegli le pagine e applichi. Ogni pagina è una modifica a sé."
+                },
+                {
+                  "label": "Annulla",
+                  "value": "Pagina per pagina, in Modifiche applicate."
+                },
+                {
+                  "label": "Requisiti",
+                  "value": "Connettore WordPress. Scritti in Yoast SEO o Rank Math se attivi; senza plugin SEO li stampa il connettore. All in One SEO e SEOPress non sono ancora supportati."
                 }
               ]
             },

@@ -169,7 +169,15 @@
               "facts": [
                 {
                   "label": "Correctif",
-                  "value": "Étapes. Modifiez-les dans votre plugin SEO ou dans les réglages de la page."
+                  "value": "Rédigés avec l’IA par groupes de 10 pages maximum du même type. Vous relisez et modifiez chaque brouillon, choisissez les pages, puis appliquez. Chaque page est une modification à part."
+                },
+                {
+                  "label": "Annuler",
+                  "value": "Page par page, dans Modifications appliquées."
+                },
+                {
+                  "label": "Prérequis",
+                  "value": "Connecteur WordPress. Écrits dans Yoast SEO ou Rank Math s’ils sont actifs ; sans plugin SEO, le connecteur les affiche. All in One SEO et SEOPress ne sont pas encore pris en charge."
                 }
               ]
             },

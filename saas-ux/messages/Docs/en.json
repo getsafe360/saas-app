@@ -169,7 +169,15 @@
               "facts": [
                 {
                   "label": "Fix",
-                  "value": "Steps. Edit them in your SEO plugin or page settings."
+                  "value": "Drafted with AI in groups of up to 10 pages of the same type. You read and edit every draft, choose the pages, then apply. Each page is its own change."
+                },
+                {
+                  "label": "Undo",
+                  "value": "Per page, under Applied changes."
+                },
+                {
+                  "label": "Needs",
+                  "value": "WordPress connector. Written to Yoast SEO or Rank Math if active; with no SEO plugin, the connector prints them. All in One SEO and SEOPress are not supported yet."
                 }
               ]
             },

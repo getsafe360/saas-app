@@ -1093,6 +1093,53 @@
     "seoCard": {
       "aiSearchLink": "Pesquisa com IA e visibilidade",
       "aiSearchHint": "Verificações GEO medidas, se o Claude recomenda o site e a auditoria com IA"
+    },
+    "metaDrafts": {
+      "title": "Títulos e descrições",
+      "subtitle": "Rascunhos para as páginas analisadas que não têm um bom título ou descrição. Nada muda até você aplicar.",
+      "start": "Redigir com IA",
+      "drafting": "Redigindo…",
+      "none": "Todas as páginas analisadas têm um bom título e descrição.",
+      "group": "Grupo {n} de {total}: páginas do tipo {kind}",
+      "review": "Revise e edite antes de aplicar. Os rascunhos usam apenas o texto da própria página.",
+      "select": "Aplicar em {path}",
+      "titleLabel": "Título",
+      "descriptionLabel": "Descrição",
+      "current": "Agora",
+      "noDraft": "Sem rascunho utilizável para esta página. Tente de novo ou escreva o seu.",
+      "done": "Aplicado",
+      "notDone": "Não aplicado",
+      "apply": "Aplicar {count} selecionados",
+      "applying": "Aplicando…",
+      "next": "Redigir o próximo grupo",
+      "notConnected": "Conecte seu site WordPress para aplicá-los.",
+      "appliedCount": "{count} aplicados.",
+      "undoHint": "Você pode desfazer qualquer um em Alterações aplicadas.",
+      "kinds": {
+        "home": "início",
+        "product": "produto",
+        "post": "post",
+        "page": "página"
+      },
+      "reasons": {
+        "missingTitle": "Sem título",
+        "duplicateTitle": "Título repetido em outra página",
+        "shortTitle": "Título curto demais",
+        "longTitle": "Título longo demais",
+        "missingDescription": "Sem descrição",
+        "duplicateDescription": "Descrição repetida em outra página",
+        "shortDescription": "Descrição curta demais",
+        "longDescription": "Descrição longa demais"
+      },
+      "errors": {
+        "RATE_LIMITED": "Muitas solicitações → Tente de novo mais tarde.",
+        "AI_UNAVAILABLE": "A redação com IA não está disponível agora → Tente mais tarde.",
+        "NO_CRAWL": "Ainda não há análise → Execute uma análise primeiro.",
+        "DRAFT_FAILED": "Falha ao redigir → Tente de novo.",
+        "WORDPRESS_NOT_CONNECTED": "O WordPress não está conectado → Reconecte e tente de novo.",
+        "CONNECTOR_FAILED": "Seu site não respondeu → Verifique a conexão e tente de novo.",
+        "GENERIC": "Algo deu errado → Tente de novo."
+      }
     }
   }
 }

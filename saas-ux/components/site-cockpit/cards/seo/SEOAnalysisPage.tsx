@@ -11,6 +11,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TokenUsageBar } from "@/components/ui/TokenUsageBar";
 import { SeoGeoChecks } from "./SeoGeoChecks";
 import { SharePreview } from "./SharePreview";
+import { MetaDrafts } from "./MetaDrafts";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
 import { AGENT_NAME } from "@/lib/ai/constants";
@@ -733,6 +734,9 @@ export function SEOAnalysisPage({
 
         {/* How a shared link to the home page looks, read from the live page. */}
         <SharePreview siteId={siteId} />
+
+        {/* Titles and meta descriptions drafted for the pages that lack them, reviewed before they are applied. */}
+        <MetaDrafts siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
 
         {/* AI visibility: does Claude, with web search, name and cite the site? Measured per question. */}
         <AiVisibilityPanel siteId={siteId} />
