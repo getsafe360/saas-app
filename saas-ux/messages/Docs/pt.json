@@ -394,6 +394,18 @@
           "note": "Desfazer desativa-o. Se o seu tema mostra o título num elemento que não é um título, os utilizadores de leitores de ecrã podem ouvi-lo duas vezes. Verificado depois nas páginas que não tinham; um cache de páginas pode servir a página antiga durante algum tempo."
         },
         {
+          "heading": "Reparação de dados estruturados",
+          "paragraphs": [
+            "Os dados estruturados (JSON-LD) dizem aos motores de busca o que é uma página: um negócio, um artigo, um produto. Quando um bloco tem um erro, como uma vírgula a mais ou uma quebra de linha dentro de um texto, os motores de busca ignoram o bloco inteiro e a página perde os resultados enriquecidos."
+          ],
+          "list": [
+            "**Reparados ao enviar a página**: vírgulas a mais, comentários, quebras de linha em bruto dentro de textos e invólucros soltos são corrigidos, e os dados mantêm-se.",
+            "**Nada mais muda**: os blocos válidos nunca são tocados, e o plugin ou tema que escreve os dados não é alterado. Um bloco que não pode ser reparado fica exatamente como estava.",
+            "**Verificado depois**: as páginas que tinham dados quebrados são pedidas de novo. O resultado nomeia qualquer página que ainda tenha um bloco para corrigir à mão."
+          ],
+          "note": "Desfazer desativa a reparação. Uma reparação é um remendo: o plugin ou tema que escreve os dados continua a cometer o erro, por isso avise o seu autor e verifique o resultado com o Teste de resultados avançados da Google. Um cache de páginas pode servir a página antiga durante algum tempo."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -472,7 +484,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados"
               ],
               [
                 "Segurança",

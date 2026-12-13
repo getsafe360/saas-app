@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -179,4 +179,20 @@ test('main heading: planned for either finding, sampled from pages without an H1
   assert.equal((await h1FallbackFixer.verify(ctx(page('<h1>About</h1>')))).success, true);
   assert.equal((await h1FallbackFixer.verify(ctx(page('<p>none</p>')))).success, false);
   assert.equal((await h1FallbackFixer.verify(ctx(page('<h1>A</h1><h1>B</h1>')))).success, false);
+});
+
+test('schema repair: planned from pages with broken blocks, verified by counting invalid blocks', async () => {
+  assert.equal(schemaRepairFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  const crawl = { pages: [{ url: 'https://a.de/x/', schema: { invalidBlocks: 1 } }, { url: 'https://a.de/y/', schema: { invalidBlocks: 0 } }] } as never;
+  assert.equal(schemaRepairFixer.plan([{ id: 'seo-schema-invalid' }]), null, 'no crawl, no sample');
+  const plan = schemaRepairFixer.plan([{ id: 'seo-schema-invalid' }], { crawl })!;
+  assert.deepEqual(plan.payload, { enabled: true, sample: ['https://a.de/x/'] });
+  assert.deepEqual(plan.requiredCapabilities, ['schemaRepair']);
+  assert.deepEqual(schemaRepairFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_schema_repair', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-schema-repair'));
+
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  const ld = (body: string) => html(`<script type="application/ld+json">${body}</script>`) as never;
+  assert.equal((await schemaRepairFixer.verify(ctx(ld('{"@type":"Organization"}')))).success, true);
+  assert.equal((await schemaRepairFixer.verify(ctx(ld('{"@type":"Organization",}')))).success, false);
 });

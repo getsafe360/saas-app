@@ -85,6 +85,7 @@
         "seo-social-tags": "Os links para o site partilhados nas redes sociais e em apps de mensagens mostram agora o título, a descrição e a imagem de cada página.",
         "seo-page-schema": "Os artigos, páginas e produtos passam a publicar dados estruturados, para que os motores de pesquisa e de resposta com IA percebam do que trata cada página.",
         "seo-og-missing": "Os links para o site partilhados nas redes sociais e em apps de mensagens mostram agora o título, a descrição e a imagem de cada página.",
+        "seo-schema-invalid": "Os dados estruturados que os motores de busca não conseguiam ler foram reparados, para que a página volte a poder aparecer com resultados enriquecidos.",
         "seo-h1-missing": "Cada página tem agora um título principal com o seu título, que os motores de busca e os leitores de ecrã usam para perceber o assunto da página. Está oculto à vista, por isso o design não muda.",
         "seo-page-h1": "Cada página tem agora um título principal com o seu título, que os motores de busca e os leitores de ecrã usam para perceber o assunto da página. Está oculto à vista, por isso o design não muda.",
         "geo-author-signals": "Os artigos passam a indicar o seu autor e cada artigo e página declara quando foi publicado e alterado pela última vez, para que os motores de busca e os sistemas de IA possam avaliar quem o escreveu e quão atual é.",

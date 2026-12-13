@@ -24,6 +24,7 @@ export const CANONICAL_FIXER_ID = 'seo-canonical';
 export const SITEMAP_FIXER_ID = 'seo-sitemap';
 export const ARTICLE_SIGNALS_FIXER_ID = 'seo-article-signals';
 export const H1_FALLBACK_FIXER_ID = 'seo-h1-fallback';
+export const SCHEMA_REPAIR_FIXER_ID = 'seo-schema-repair';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -33,6 +34,7 @@ export const CANONICAL_FINDINGS = new Set(['seo-page-canonicals', 'seo-canonical
 /** No sitemap found, or one that robots.txt does not name. */
 export const SITEMAP_FINDINGS = new Set(['seo-xml-sitemap', 'seo-sitemap-in-robots']);
 export const ARTICLE_SIGNAL_FINDINGS = new Set(['geo-author-signals', 'geo-content-freshness']);
+export const SCHEMA_REPAIR_FINDINGS = new Set(['seo-schema-invalid']);
 export const MISSING_H1_FINDINGS = new Set(['seo-h1-missing', 'seo-page-h1']);
 export const MULTIPLE_H1_FINDINGS = new Set(['seo-h1-multiple']);
 
@@ -509,6 +511,82 @@ export const h1FallbackFixer: ConnectorFixer = {
         });
       } catch (error) {
         checks.push(failed(`h1:${address}`, error, 'Could not reach the page.'));
+      }
+    }
+    return verificationResult(checks);
+  },
+};
+
+/**
+ * Repairs structured data that is not valid JSON (connector 1.25), as the page is sent. It mends
+ * the common mistakes: comment or CDATA wrappers, comments, trailing commas, raw line breaks inside
+ * strings. The plugin or theme that writes the data is not changed, a block that cannot be repaired
+ * is left as it was, and valid blocks are never touched. The check names the pages that still have
+ * a broken block, since those need the writing plugin or theme fixed.
+ */
+export const schemaRepairFixer: ConnectorFixer = {
+  id: SCHEMA_REPAIR_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => SCHEMA_REPAIR_FINDINGS.has(finding.id))) return null;
+    const sample = (context?.crawl?.pages ?? [])
+      .filter((page) => page.schema.invalidBlocks > 0)
+      .slice(0, SAMPLE_PAGES)
+      .map((page) => page.url);
+    if (sample.length === 0) return null;
+    return {
+      type: 'set_schema_repair',
+      title: 'Repair broken structured data',
+      description:
+        'Structured data that is not valid JSON, which search engines ignore, is repaired as the page is sent: trailing commas, comments and raw line breaks are mended and the data is kept. The plugin or theme that writes it is not changed, blocks that cannot be repaired stay as they were, and valid blocks are never touched. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['schemaRepair'],
+      verification: {
+        kind: 'api',
+        expectation: 'The pages that had broken structured data now publish valid JSON-LD.',
+        assertions: ['application/ld+json'],
+      },
+      payload: { enabled: true, sample },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_schema_repair', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const sample = Array.isArray(context.action.payload.sample) ? (context.action.payload.sample as unknown[]).filter((url): url is string => typeof url === 'string') : [];
+    if (sample.length === 0) return verificationResult([{ name: 'schema:sample', ok: false, detail: 'No page was named to check.' }]);
+    const siteHost = new URL(context.siteUrl).host;
+    const checks: VerificationCheck[] = [];
+    for (const address of sample) {
+      try {
+        const url = new URL(address);
+        if (url.host !== siteHost) {
+          checks.push({ name: `schema-repair:${address}`, ok: false, detail: 'That page is not part of this site.' });
+          continue;
+        }
+        url.searchParams.set('gs360_verify', String(Date.now()));
+        const response = await (context.fetchImpl ?? fetch)(url.toString(), {
+          redirect: 'follow',
+          cache: 'no-store',
+          headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+        const page = parseSeoPage(await response.text(), address);
+        const ok = page.schema.invalidBlocks === 0;
+        checks.push({
+          name: `schema-repair:${url.pathname}`,
+          ok,
+          detail: ok
+            ? `${url.pathname} now publishes valid structured data.`
+            : `${url.pathname} still has ${page.schema.invalidBlocks} block(s) that cannot be repaired automatically. Check the plugin or theme that writes them with Google's Rich Results Test. A page cache may also serve the old page.`,
+        });
+      } catch (error) {
+        checks.push(failed(`schema-repair:${address}`, error, 'Could not reach the page.'));
       }
     }
     return verificationResult(checks);

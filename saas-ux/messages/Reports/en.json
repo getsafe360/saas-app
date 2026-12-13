@@ -85,6 +85,7 @@
         "seo-social-tags": "Links to the site shared on social media and in messaging apps now show the page's own title, description and image.",
         "seo-page-schema": "Posts, pages and products now publish structured data, so search engines and AI answer engines can read what each page is.",
         "seo-og-missing": "Links to the site shared on social media and in messaging apps now show the page's own title, description and image.",
+        "seo-schema-invalid": "Structured data that search engines could not read has been repaired, so the page can qualify for rich results again.",
         "seo-h1-missing": "Every page now has a main heading with its title, which search engines and screen readers use to tell what the page is about. It is hidden from sight, so the design is unchanged.",
         "seo-page-h1": "Every page now has a main heading with its title, which search engines and screen readers use to tell what the page is about. It is hidden from sight, so the design is unchanged.",
         "geo-author-signals": "Posts now name their author and every post and page states when it was published and last changed, so search and AI engines can judge who wrote it and how current it is.",

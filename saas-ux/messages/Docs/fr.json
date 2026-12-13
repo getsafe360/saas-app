@@ -394,6 +394,18 @@
           "note": "Annuler le désactive. Si votre thème affiche le titre dans un élément qui n'est pas un titre, les utilisateurs de lecteurs d'écran peuvent l'entendre deux fois. Vérifié ensuite sur les pages qui n'en avaient pas ; un cache de pages peut servir l'ancienne page pendant un moment."
         },
         {
+          "heading": "Réparation des données structurées",
+          "paragraphs": [
+            "Les données structurées (JSON-LD) disent aux moteurs de recherche ce qu'est une page : une entreprise, un article, un produit. Quand un bloc contient une faute, comme une virgule en trop ou un saut de ligne dans un texte, les moteurs ignorent tout le bloc et la page perd ses résultats enrichis."
+          ],
+          "list": [
+            "**Réparées à l'envoi de la page** : les virgules en trop, les commentaires, les sauts de ligne bruts dans les textes et les enveloppes parasites sont corrigés, et les données sont conservées.",
+            "**Rien d'autre ne change** : les blocs valides ne sont jamais touchés, et l'extension ou le thème qui écrit les données n'est pas modifié. Un bloc impossible à réparer reste exactement tel quel.",
+            "**Vérifié ensuite** : les pages qui avaient des données cassées sont rechargées. Le résultat nomme toute page qui a encore un bloc à corriger à la main."
+          ],
+          "note": "Annuler désactive la réparation. Une réparation est un pansement : l'extension ou le thème qui écrit les données continue de faire l'erreur, signalez-la donc à son auteur et vérifiez le résultat avec le test des résultats enrichis de Google. Un cache de pages peut servir l'ancienne page pendant un moment."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -472,7 +484,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées"
               ],
               [
                 "Sécurité",

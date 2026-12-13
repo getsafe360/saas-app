@@ -394,6 +394,18 @@
           "note": "Deshacer lo desactiva. Si su tema muestra el título como un elemento que no es encabezado, los usuarios de lectores de pantalla pueden oírlo dos veces. Se comprueba después en las páginas que no tenían; una caché de páginas puede servir la página antigua durante un tiempo."
         },
         {
+          "heading": "Reparación de datos estructurados",
+          "paragraphs": [
+            "Los datos estructurados (JSON-LD) dicen a los buscadores qué es una página: un negocio, un artículo, un producto. Si un bloque tiene un error, como una coma sobrante o un salto de línea dentro de un texto, los buscadores ignoran el bloque entero y la página pierde sus resultados enriquecidos."
+          ],
+          "list": [
+            "**Reparados al servir la página**: se corrigen las comas sobrantes, los comentarios, los saltos de línea dentro de textos y las envolturas sueltas, y los datos se conservan.",
+            "**Nada más cambia**: los bloques válidos nunca se tocan, y el plugin o tema que escribe los datos no se modifica. Un bloque que no se puede reparar queda exactamente como estaba.",
+            "**Se comprueba después**: las páginas con datos rotos se vuelven a pedir. El resultado nombra cualquier página que aún tenga un bloque que arreglar a mano."
+          ],
+          "note": "Deshacer desactiva la reparación. Una reparación es un parche: el plugin o tema que escribe los datos sigue cometiendo el error, así que avise a su autor y compruebe el resultado con la Prueba de resultados enriquecidos de Google. Una caché de páginas puede servir la página antigua durante un tiempo."
+        },
+        {
           "heading": "Seguridad y deshacer",
           "list": [
             "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
@@ -472,7 +484,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos"
               ],
               [
                 "Seguridad",

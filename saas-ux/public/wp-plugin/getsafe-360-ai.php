@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.24.0
+ * Version: 1.25.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.24.0';
+  const VERSION = '1.25.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -81,6 +81,7 @@ class GetSafe360_AI {
     add_action('wp_head', [$this, 'end_head_buffer'], PHP_INT_MAX);
     add_action('template_redirect', [$this, 'start_heading_buffer'], 0);
     add_action('template_redirect', [$this, 'start_h1_fallback_buffer'], 0);
+    add_action('template_redirect', [$this, 'start_schema_repair_buffer'], 0);
     add_filter('xmlrpc_enabled', [$this, 'filter_xmlrpc_enabled']);
     add_filter('rest_endpoints', [$this, 'filter_rest_endpoints']);
     add_action('template_redirect', [$this, 'block_author_enumeration']);
@@ -1900,6 +1901,8 @@ class GetSafe360_AI {
   const ARTICLE_SIGNALS_OPTION = 'getsafe360_article_signals';
   /** Main heading fallback (1.24): on/off. A page with no H1 gets one with its title, hidden from sight and read by search engines and screen readers. */
   const H1_FALLBACK_OPTION = 'getsafe360_h1_fallback';
+  /** Structured data repair (1.25): on/off. JSON-LD blocks that are not valid JSON are repaired as the page is sent. */
+  const SCHEMA_REPAIR_OPTION = 'getsafe360_schema_repair';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -2699,6 +2702,93 @@ class GetSafe360_AI {
     return $out;
   }
 
+  public function start_schema_repair_buffer() {
+    if (!get_option(self::SCHEMA_REPAIR_OPTION) || !$this->is_front_html_request()) return;
+    ob_start([$this, 'repair_schema_blocks']);
+  }
+
+  /**
+   * Repairs the mistakes that make JSON-LD unreadable: a byte order mark, comment or CDATA wrappers, comments,
+   * trailing commas and raw line breaks inside strings. A block that cannot be repaired is left exactly as it was,
+   * and a valid block is never touched. Returns null when the text is not repairable.
+   */
+  private function repair_json($text) {
+    $text = trim(preg_replace('/^\xEF\xBB\xBF/', '', $text));
+    $text = trim(preg_replace(['/^<!--/', '/-->$/', '/^\/\/\s*<!\[CDATA\[/', '/^<!\[CDATA\[/', '/\]\]>$/', '/\/\/\s*\]\]>$/'], '', $text));
+    $out = '';
+    $in_string = false;
+    $n = strlen($text);
+    for ($i = 0; $i < $n; $i++) {
+      $c = $text[$i];
+      if ($in_string) {
+        if ($c === '\\') { $out .= $c . ($i + 1 < $n ? $text[++$i] : ''); continue; }
+        if ($c === '"') { $in_string = false; $out .= $c; continue; }
+        $code = ord($c);
+        if ($code < 0x20) {
+          $out .= $c === "\n" ? '\\n' : ($c === "\r" ? '\\r' : ($c === "\t" ? '\\t' : sprintf('\\u%04x', $code)));
+          continue;
+        }
+        $out .= $c;
+        continue;
+      }
+      if ($c === '"') { $in_string = true; $out .= $c; continue; }
+      if ($c === '/' && $i + 1 < $n && $text[$i + 1] === '/') {
+        while ($i < $n && $text[$i] !== "\n") $i++;
+        continue;
+      }
+      if ($c === '/' && $i + 1 < $n && $text[$i + 1] === '*') {
+        $end = strpos($text, '*/', $i + 2);
+        if ($end === false) return null;
+        $i = $end + 1;
+        continue;
+      }
+      if ($c === ',') {
+        $j = $i + 1;
+        while ($j < $n && ctype_space($text[$j])) $j++;
+        if ($j < $n && ($text[$j] === '}' || $text[$j] === ']')) continue; // trailing comma
+      }
+      $out .= $c;
+    }
+    if ($in_string) return null;
+    $data = json_decode($out, true);
+    if (json_last_error() !== JSON_ERROR_NONE || !is_array($data)) return null;
+    return wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+  }
+
+  /** Output handler: repairs invalid JSON-LD blocks on whole pages (a response sent in parts is left alone). */
+  public function repair_schema_blocks($html, $phase = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL) {
+    $whole = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL;
+    if (!is_string($html) || ($phase & $whole) !== $whole || stripos($html, 'ld+json') === false) return $html;
+    $out = preg_replace_callback('/(<script\b[^>]*type\s*=\s*["\']application\/ld\+json["\'][^>]*>)(.*?)(<\/script\s*>)/is', function ($m) {
+      $body = trim($m[2]);
+      if ($body === '') return $m[0];
+      json_decode($body);
+      if (json_last_error() === JSON_ERROR_NONE) return $m[0];
+      $fixed = $this->repair_json($body);
+      return $fixed === null ? $m[0] : $m[1] . $fixed . $m[3];
+    }, $html);
+    return is_string($out) ? $out : $html;
+  }
+
+  private function apply_schema_repair_action($action_id, $payload) {
+    $type = 'set_schema_repair';
+    $previous = (bool) get_option(self::SCHEMA_REPAIR_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether broken structured data should be repaired. Nothing was changed.', ['schemaRepair' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      update_option(self::SCHEMA_REPAIR_OPTION, 1, true);
+    } else {
+      delete_option(self::SCHEMA_REPAIR_OPTION);
+    }
+    $message = $enabled
+      ? 'Structured data with common mistakes (trailing commas, comments, raw line breaks) is now repaired as the page is sent. The plugin or theme that writes it is not changed, and blocks that cannot be repaired stay as they were.'
+      : 'Structured data repair is off.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['schemaRepair' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   public function start_h1_fallback_buffer() {
     if (!get_option(self::H1_FALLBACK_OPTION) || !$this->is_front_html_request()) return;
     if (!is_singular() && !is_front_page() && !is_home()) return;
@@ -3226,6 +3316,7 @@ class GetSafe360_AI {
       'sitemap'        => (bool) get_option(self::SITEMAP_OPTION),
       'articleSignals' => (bool) get_option(self::ARTICLE_SIGNALS_OPTION),
       'h1Fallback'     => (bool) get_option(self::H1_FALLBACK_OPTION),
+      'schemaRepair'   => (bool) get_option(self::SCHEMA_REPAIR_OPTION),
       'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
@@ -3527,6 +3618,7 @@ class GetSafe360_AI {
     'set_canonical'        => 'apply_canonical_action',
     'set_sitemap'          => 'apply_sitemap_action',
     'set_h1_fallback'      => 'apply_h1_fallback_action',
+    'set_schema_repair'    => 'apply_schema_repair_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
@@ -3905,6 +3997,7 @@ class GetSafe360_AI {
         'sitemap'              => true,
         'articleSignals'       => true,
         'h1Fallback'           => true,
+        'schemaRepair'         => true,
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,
