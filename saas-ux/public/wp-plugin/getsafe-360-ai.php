@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.14.2
+ * Version: 1.15.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.14.2';
+  const VERSION = '1.15.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1885,6 +1885,12 @@ class GetSafe360_AI {
   // ---------- 1.13 social sharing tags and a single H1 per page ----------
 
   const SOCIAL_TAGS_OPTION = 'getsafe360_social_tags';
+  /** The share card (1.15): the ID of the Media Library image the dashboard designed for this site. */
+  const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
+  const SHARE_IMAGE_META = '_getsafe360_share_card';
+  const SHARE_IMAGE_WIDTH = 1200;
+  const SHARE_IMAGE_HEIGHT = 630;
+  const SHARE_IMAGE_MAX_BYTES = 614400;
   const HEADING_FIX_OPTION = 'getsafe360_heading_fix';
   const HEADING_CSS_MAX = 16000;
 
@@ -1930,6 +1936,8 @@ class GetSafe360_AI {
       $url = get_the_post_thumbnail_url(get_queried_object_id(), 'large');
       if ($url) return $url;
     }
+    $card = $this->share_image_url();
+    if ($card) return $card;
     $logo = (int) get_theme_mod('custom_logo');
     if ($logo) {
       $url = wp_get_attachment_image_url($logo, 'full');
@@ -1937,6 +1945,54 @@ class GetSafe360_AI {
     }
     $icon = get_site_icon_url(512);
     return $icon ? $icon : null;
+  }
+
+  /** The share card in the Media Library, or null when none was added or it was deleted. */
+  private function share_image_url() {
+    $id = (int) get_option(self::SHARE_IMAGE_OPTION);
+    if (!$id || !get_post_meta($id, self::SHARE_IMAGE_META, true)) return null;
+    $url = wp_get_attachment_url($id);
+    return $url ? $url : null;
+  }
+
+  /** Removes the share card: the option and the Media Library image this plugin added. */
+  private function remove_share_image() {
+    $id = (int) get_option(self::SHARE_IMAGE_OPTION);
+    delete_option(self::SHARE_IMAGE_OPTION);
+    if ($id && get_post_meta($id, self::SHARE_IMAGE_META, true)) wp_delete_attachment($id, true);
+  }
+
+  /**
+   * Adds the designed share card to the Media Library. The dashboard sends a
+   * base64 PNG or JPEG; it is checked as an image of exactly 1200 x 630 pixels
+   * and under 600 KB before anything is written. Returns the attachment ID or an error message.
+   */
+  private function store_share_image($image) {
+    if (!is_array($image) || empty($image['data']) || !is_string($image['data'])) return 'The share image is missing.';
+    if (strlen($image['data']) > (int) (self::SHARE_IMAGE_MAX_BYTES * 1.4)) return 'The share image is larger than 600 KB.';
+    $bytes = base64_decode($image['data'], true);
+    if ($bytes === false || $bytes === '' || strlen($bytes) > self::SHARE_IMAGE_MAX_BYTES) return 'The share image is not valid or is larger than 600 KB.';
+    $info = @getimagesizefromstring($bytes); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- reports a non-image as false, handled below.
+    $types = [IMAGETYPE_PNG => 'png', IMAGETYPE_JPEG => 'jpg'];
+    if (!$info || !isset($types[$info[2]])) return 'The share image must be a PNG or JPEG.';
+    if ((int) $info[0] !== self::SHARE_IMAGE_WIDTH || (int) $info[1] !== self::SHARE_IMAGE_HEIGHT) return 'The share image must be 1200 x 630 pixels.';
+
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    $upload = wp_upload_bits('getsafe360-share-card-' . wp_generate_password(6, false) . '.' . $types[$info[2]], null, $bytes);
+    if (!empty($upload['error'])) return 'The image could not be saved: ' . $upload['error'];
+    $attachment = wp_insert_attachment([
+      'post_mime_type' => $info['mime'],
+      'post_title'     => 'Share card',
+      'post_content'   => '',
+      'post_status'    => 'inherit',
+    ], $upload['file']);
+    if (!$attachment || is_wp_error($attachment)) {
+      wp_delete_file($upload['file']);
+      return 'The image could not be added to the Media Library.';
+    }
+    wp_update_attachment_metadata($attachment, wp_generate_attachment_metadata($attachment, $upload['file']));
+    update_post_meta($attachment, self::SHARE_IMAGE_META, 1);
+    return (int) $attachment;
   }
 
   /** The page's own address: the canonical WordPress or a plugin printed, else this page. */
@@ -1978,6 +2034,10 @@ class GetSafe360_AI {
     $add('property', 'og:site_name', get_bloginfo('name'));
     $add('property', 'og:locale', get_locale());
     $add('property', 'og:image', $image, true);
+    if ($image && $image === $this->share_image_url()) {
+      $add('property', 'og:image:width', (string) self::SHARE_IMAGE_WIDTH);
+      $add('property', 'og:image:height', (string) self::SHARE_IMAGE_HEIGHT);
+    }
     $add('name', 'twitter:card', $image ? 'summary_large_image' : 'summary');
     return $tags ? implode("\n", $tags) . "\n" : '';
   }
@@ -1989,6 +2049,19 @@ class GetSafe360_AI {
       return $this->action_result($action_id, $type, 'failed', 'Say whether social sharing tags should be on. Nothing was changed.', ['socialTags' => $previous]);
     }
     $enabled = $payload['enabled'];
+    // 1.15: `shareImage` adds the designed card; null removes it; absent leaves it as it is.
+    $touch_image = array_key_exists('shareImage', $payload);
+    $has_card = $this->share_image_url() !== null;
+    if ($touch_image && $payload['shareImage'] !== null) {
+      $stored = $this->store_share_image($payload['shareImage']);
+      if (is_string($stored)) {
+        return $this->action_result($action_id, $type, 'failed', $stored . ' Nothing was changed.', ['socialTags' => $previous, 'shareImage' => $has_card]);
+      }
+      $this->remove_share_image(); // replaces an earlier card of this plugin
+      update_option(self::SHARE_IMAGE_OPTION, $stored, false);
+    } elseif ($touch_image) {
+      $this->remove_share_image();
+    }
     if ($enabled) {
       update_option(self::SOCIAL_TAGS_OPTION, 1, true);
     } else {
@@ -1997,8 +2070,11 @@ class GetSafe360_AI {
     $message = $enabled
       ? ($this->social_image() ? 'Every page now carries the social sharing tags it was missing, from its own title, description and image.' : 'Every page now carries the social sharing tags it was missing. Add a site logo or icon (or featured images) so shares show a picture.')
       : 'Social sharing tags from the connector are off.';
-    return $this->action_result($action_id, $type, 'applied', $message, ['socialTags' => $enabled, 'socialImage' => (bool) $this->social_image()],
-      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+    $inverse = ['enabled' => $previous];
+    // Undoing a fix that added the card removes the card; a card that was already there is not touched.
+    if ($touch_image && $payload['shareImage'] !== null) $inverse['shareImage'] = null;
+    return $this->action_result($action_id, $type, 'applied', $message, ['socialTags' => $enabled, 'socialImage' => (bool) $this->social_image(), 'shareImage' => $this->share_image_url() !== null],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => $inverse]);
   }
 
   /** Stored heading fix: on/off and the measured look of the headings it demotes. */
@@ -2452,6 +2528,19 @@ class GetSafe360_AI {
     }
   }
 
+  /** Name, tagline and logo the dashboard puts on the share card. Public site data only. */
+  private function brand_for_share_card() {
+    $logo = (int) get_theme_mod('custom_logo');
+    $logo_url = $logo ? wp_get_attachment_image_url($logo, 'medium') : '';
+    $mime = $logo ? get_post_mime_type($logo) : '';
+    return [
+      'name'    => wp_strip_all_tags(get_bloginfo('name')),
+      'tagline' => wp_strip_all_tags(get_bloginfo('description')),
+      // Only raster logos: the card is drawn from PNG, JPEG, GIF or WebP.
+      'logo'    => ($logo_url && in_array($mime, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true)) ? $logo_url : null,
+    ];
+  }
+
   /** What the SaaS needs to choose GEO fixes that fit this site. */
   private function seo_environment() {
     return [
@@ -2466,6 +2555,9 @@ class GetSafe360_AI {
       'schemaTypes'    => isset($this->get_schema_settings()['types']) ? $this->get_schema_settings()['types'] : [],
       'socialTags'     => (bool) get_option(self::SOCIAL_TAGS_OPTION),
       'socialImage'    => (bool) $this->social_image(),
+      // 1.15: whether a designed share card is installed, and what the dashboard needs to design one.
+      'shareImage'     => $this->share_image_url() !== null,
+      'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
     ];
   }
@@ -3130,6 +3222,7 @@ class GetSafe360_AI {
         'schemaGaps'           => true,
         'seoMeta'              => true,
         'socialTags'           => true,
+        'shareImage'           => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

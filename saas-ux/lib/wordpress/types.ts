@@ -219,6 +219,11 @@ export interface WordPressAiCrawlerRulesPayload {
 /** Connector 1.13: every page gets the Open Graph / Twitter tags it lacks, from its own data. */
 export interface WordPressSocialTagsPayload {
   enabled: boolean;
+  /**
+   * Connector 1.15: the designed share card (1200 x 630 PNG, base64) to add to the
+   * Media Library; null removes the card the connector added; absent leaves it.
+   */
+  shareImage?: { data: string; mime: 'image/png' } | null;
 }
 
 /** Connector 1.13: later H1s on a page are shown as H2s; `css` is the theme's H1 rules rewritten for them. */
@@ -259,6 +264,10 @@ export interface WordPressSeoEnvironment {
   socialTags?: boolean;
   /** A featured image, logo or site icon exists for share previews (1.13). */
   socialImage?: boolean;
+  /** A share card designed by GetSafe 360 is installed (1.15). */
+  shareImage?: boolean;
+  /** Public site data the share card is drawn from (1.15). */
+  brand?: { name: string; tagline: string; logo: string | null };
   headingFix?: boolean;
 }
 

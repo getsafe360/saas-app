@@ -53,13 +53,15 @@ export async function executeWordPressActionPlan(params: {
       continue;
     }
 
-    const request = toConnectorRequest(action);
+    let request = toConnectorRequest(action);
     if (!request) {
       results.push(buildSkippedResult(action, 'No connector request could be derived for this action.'));
       continue;
     }
 
     try {
+      const prepare = getFixer(action.id)?.prepareRequest;
+      if (prepare) request = await prepare(request, action);
       const connectorResponse = await clientFor(request.type).applyActions([request]);
       const connectorResult = connectorResponse.results.find((item) => item.id === action.id) ?? null;
 
