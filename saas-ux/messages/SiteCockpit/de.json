@@ -1327,6 +1327,27 @@
         "SEO_PLUGIN": "Ihr SEO-Plugin schreibt das Organization-Markup → Fügen Sie die Profile dort hinzu.",
         "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress."
       }
+    },
+    "attachmentPages": {
+      "title": "Jedes Bild hat eine eigene, inhaltsarme Seite",
+      "subtitle": "WordPress gibt jeder der {count, plural, one {# Datei} other {# Dateien}} in Ihrer Mediathek eine eigene Seite: ein Bild, kein Text. Suchmaschinen können diese Seiten indexieren, und sie konkurrieren mit Ihren eigentlichen Seiten. Schalten Sie sie ab, öffnet die Adresse einer Datei die Datei selbst.",
+      "confirm": "Nichts auf meiner Website verlinkt auf Medienseiten (zum Beispiel eine Galerie, die eine Anhangsseite öffnet).",
+      "apply": "Medienseiten abschalten",
+      "applying": "Wird abgeschaltet…",
+      "done": "Mediendateien haben keine eigenen Seiten mehr.",
+      "notConfirmed": "Die Website meldet sie noch als aktiv → Leeren Sie den Seiten-Cache und scannen Sie erneut.",
+      "rescan": "Starten Sie eine neue Analyse zur Bestätigung.",
+      "undoHint": "Machen Sie es unter Angewendete Änderungen rückgängig.",
+      "needUpdate": "Aktualisieren Sie das Plugin GetSafe 360 AI, um das von hier aus zu ändern, oder schalten Sie es selbst unter Einstellungen → Medien ab.",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um das zu ändern, oder schalten Sie es selbst unter Einstellungen → Medien ab.",
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
+      }
     }
   }
 }

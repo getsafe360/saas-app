@@ -406,6 +406,18 @@
           "note": "Annulla disattiva la riparazione. Una riparazione è un cerotto: il plugin o tema che scrive i dati continua a fare l'errore, quindi segnalalo al suo autore e controlla il risultato con il Test dei risultati multimediali di Google. Una cache delle pagine può servire la vecchia pagina per un po'."
         },
         {
+          "heading": "Pagine dei media",
+          "paragraphs": [
+            "Da WordPress 6.4 ogni file della libreria multimediale può avere una pagina propria: un'immagine, nessun testo. Sui siti aggiornati questa impostazione resta attiva, quindi i motori di ricerca possono indicizzare centinaia di pagine povere che competono con le tue vere pagine."
+          ],
+          "list": [
+            "**Mostrata solo quando serve**: la scheda compare quando le pagine dei media sono attive e la libreria contiene file.",
+            "**Confermi prima tu**: spunta che nulla sul tuo sito rimanda a pagine dei media, per esempio una galleria che apre una pagina allegato. Poi vengono disattivate.",
+            "**Cosa vedono i visitatori**: l'indirizzo di un file apre il file stesso e le tue pagine restano invariate."
+          ],
+          "note": "Annulla, in Modifiche applicate, riattiva le pagine dei media. Poi avvia una nuova analisi e svuota la cache delle pagine se compaiono ancora le vecchie. Puoi anche disattivarle tu stesso in Impostazioni → Media."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -484,7 +496,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media"
               ],
               [
                 "Sicurezza",

@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.25.0
+ * Version: 1.26.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.25.0';
+  const VERSION = '1.26.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2503,6 +2503,39 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['visible' => $was_visible, 'restore' => true]]);
   }
 
+  /**
+   * Media pages (1.26): since WordPress 6.4 a core setting decides whether every Media Library file gets its own
+   * page. Sites that upgraded keep them on; they are thin pages that compete with the real ones in search. The dashboard
+   * asks to turn them off after the owner confirmed; turning them on again is the undo.
+   */
+  private function attachment_pages_supported() {
+    return version_compare(get_bloginfo('version'), '6.4', '>=');
+  }
+
+  private function apply_attachment_pages_action($action_id, $payload) {
+    $type = 'set_attachment_pages';
+    $restoring = !empty($payload['restore']);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether media pages should be on. Nothing was changed.');
+    }
+    if (!$this->attachment_pages_supported()) {
+      return $this->action_result($action_id, $type, 'failed', 'WordPress 6.4 or newer is needed to switch media pages off. Nothing was changed.');
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled && !$restoring) {
+      return $this->action_result($action_id, $type, 'failed', 'Turning media pages on is only done by undoing a change. Nothing was changed.');
+    }
+    $was = get_option('wp_attachment_pages_enabled') === '1' || get_option('wp_attachment_pages_enabled') === 1;
+    if ($was === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Media pages are already on. Nothing was changed.' : 'Media pages are already off. Nothing was changed.', ['attachmentPages' => $enabled]);
+    }
+    update_option('wp_attachment_pages_enabled', $enabled ? '1' : '0');
+    return $this->action_result($action_id, $type, 'applied',
+      $enabled ? 'Media files have their own pages again (Settings > Media).' : 'Media files no longer have their own pages: their address now opens the file itself.',
+      ['attachmentPages' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $was, 'restore' => true]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -3302,6 +3335,9 @@ class GetSafe360_AI {
       'robotsFile'     => file_exists(ABSPATH . 'robots.txt'),
       'llmsFile'       => file_exists(ABSPATH . 'llms.txt'),
       'searchVisible'  => (bool) get_option('blog_public'),
+      // 1.26: whether every Media Library file has its own page (null before WordPress 6.4), and how many files there are.
+      'attachmentPages' => $this->attachment_pages_supported() ? (get_option('wp_attachment_pages_enabled') === '1' || get_option('wp_attachment_pages_enabled') === 1) : null,
+      'mediaCount'     => (int) array_sum(array_map('intval', (array) wp_count_attachments())),
       'staticHomePage' => get_option('show_on_front') === 'page' && (int) get_option('page_on_front') > 0,
       'llmsTxt'        => get_option(self::LLMS_TXT_OPTION, '') !== '',
       'aiCrawlerRules' => empty($this->get_ai_crawler_rules()) ? new \stdClass() : $this->get_ai_crawler_rules(),
@@ -3625,6 +3661,7 @@ class GetSafe360_AI {
     'set_image_alt'        => 'apply_image_alt_action',
     'set_redirect'         => 'apply_redirect_action',
     'set_search_visibility' => 'apply_search_visibility_action',
+    'set_attachment_pages' => 'apply_attachment_pages_action',
     'set_heading_fix'      => 'apply_heading_fix_action',
   ];
 
@@ -4004,6 +4041,7 @@ class GetSafe360_AI {
         'imageAlt'             => true,
         'redirects'            => true,
         'searchVisibility'     => true,
+        'attachmentPages'      => true,
         'headingFix'           => true,
       ],
       'seo'                => $this->seo_environment(),

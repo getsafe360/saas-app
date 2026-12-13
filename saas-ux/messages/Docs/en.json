@@ -406,6 +406,18 @@
           "note": "Undo switches the repair off. A repair is a patch: the writing plugin or theme still produces the mistake, so report it to its author, and check the result with Google's Rich Results Test. A page cache can serve the old page for a while."
         },
         {
+          "heading": "Media pages",
+          "paragraphs": [
+            "Since WordPress 6.4 every file in the Media Library can have its own page: one picture, no text. On sites that upgraded this setting is still on, so search engines can index hundreds of thin pages that compete with your real ones."
+          ],
+          "list": [
+            "**Shown only when it applies**: the card appears when media pages are on and your library has files.",
+            "**You confirm first**: tick that nothing on your site links to media pages, for example a gallery that opens an attachment page. Then they are switched off.",
+            "**What visitors see**: the address of a file opens the file itself, and your pages stay as they are."
+          ],
+          "note": "Undo, under Applied changes, switches media pages on again. Run a new analysis afterwards, and clear your page cache if the old pages still appear. You can also switch this off yourself in Settings → Media."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -484,7 +496,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages"
               ],
               [
                 "Security",

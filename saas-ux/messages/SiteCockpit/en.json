@@ -1327,6 +1327,27 @@
         "SEO_PLUGIN": "Your SEO plugin writes the Organization markup → Add the profiles there.",
         "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress."
       }
+    },
+    "attachmentPages": {
+      "title": "Every image has its own thin page",
+      "subtitle": "WordPress gives each of the {count, plural, one {# file} other {# files}} in your Media Library its own page: one picture, no text. Search engines can index those pages, and they compete with your real ones. Switching them off makes a file’s address open the file itself.",
+      "confirm": "Nothing on my site links to media pages (for example a gallery that opens an attachment page).",
+      "apply": "Switch off media pages",
+      "applying": "Switching off…",
+      "done": "Media files no longer have their own pages.",
+      "notConfirmed": "The site still reports them as on → Clear your page cache, then scan again.",
+      "rescan": "Run a new analysis to confirm.",
+      "undoHint": "Undo it under Applied changes.",
+      "needUpdate": "Update the GetSafe 360 AI plugin to change this from here, or switch it off yourself in Settings → Media.",
+      "notConnected": "Connect your WordPress site to change this, or switch it off yourself in Settings → Media.",
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
+      }
     }
   }
 }

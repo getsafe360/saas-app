@@ -17,6 +17,7 @@ import { PageJsonldCard } from "./PageJsonldCard";
 import { ImageAltCard } from "./ImageAltCard";
 import { LinkCheckCard } from "./LinkCheckCard";
 import { SearchVisibilityCard } from "./SearchVisibilityCard";
+import { AttachmentPagesCard } from "./AttachmentPagesCard";
 import { BrandProfilesCard } from "./BrandProfilesCard";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
@@ -742,6 +743,7 @@ export function SEOAnalysisPage({
         <PageJsonldCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ImageAltCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <LinkCheckCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+        <AttachmentPagesCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
 
         {/* How much of a large site the checks looked at, by kind of page, with a way to check more. */}
         <CoverageAudit siteId={siteId} />

@@ -406,6 +406,18 @@
           "note": "Annuler désactive la réparation. Une réparation est un pansement : l'extension ou le thème qui écrit les données continue de faire l'erreur, signalez-la donc à son auteur et vérifiez le résultat avec le test des résultats enrichis de Google. Un cache de pages peut servir l'ancienne page pendant un moment."
         },
         {
+          "heading": "Pages de médias",
+          "paragraphs": [
+            "Depuis WordPress 6.4, chaque fichier de la médiathèque peut avoir sa propre page : une image, aucun texte. Sur les sites mis à jour, ce réglage reste actif, si bien que les moteurs de recherche peuvent indexer des centaines de pages pauvres qui concurrencent vos vraies pages."
+          ],
+          "list": [
+            "**Affichée seulement si cela s'applique** : la carte apparaît quand les pages de médias sont actives et que votre médiathèque contient des fichiers.",
+            "**Vous confirmez d'abord** : cochez que rien sur votre site ne renvoie vers des pages de médias, par exemple une galerie qui ouvre une page de fichier joint. Elles sont alors désactivées.",
+            "**Ce que voient les visiteurs** : l'adresse d'un fichier ouvre le fichier lui-même, et vos pages restent inchangées."
+          ],
+          "note": "Annuler, sous Modifications appliquées, réactive les pages de médias. Lancez ensuite une nouvelle analyse et videz le cache de pages si les anciennes apparaissent encore. Vous pouvez aussi le désactiver vous-même dans Réglages → Médias."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -484,7 +496,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias"
               ],
               [
                 "Sécurité",
