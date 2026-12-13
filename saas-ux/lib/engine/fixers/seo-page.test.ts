@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { singleH1Fixer, socialTagsFixer } from './wordpress/seo-page';
+import { canonicalFixer, singleH1Fixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -107,4 +107,20 @@ test('page schema: the measured finding names the inner pages without structured
   assert.equal(warn.fix?.fixerId, 'seo-page-schema');
   assert.equal(findingFor([crawlPage('/', [], true), crawlPage('/b', ['Article'])])!.status, 'pass');
   assert.equal(findingFor([crawlPage('/', [], true)])!.status, 'not-applicable');
+});
+
+test('canonical: planned for either finding, left to an SEO plugin, verified on the pages that had none', async () => {
+  assert.equal(canonicalFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  assert.equal(canonicalFixer.plan([{ id: 'seo-page-canonicals' }], { seo: { seoPlugin: 'Yoast SEO' } as never }), null);
+  const plan = canonicalFixer.plan([{ id: 'seo-canonical-missing' }])!;
+  assert.deepEqual(plan.payload, { enabled: true, sample: [] });
+  assert.deepEqual(plan.requiredCapabilities, ['canonical']);
+  assert.equal(plan.risk, 'low');
+  assert.deepEqual(canonicalFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_canonical', payload: { enabled: true } });
+
+  const ok = await canonicalFixer.verify({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl: html('<link rel="canonical" href="https://a.de/">') as never });
+  assert.equal(ok.success, true);
+  const missing = await canonicalFixer.verify({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl: html('<title>A</title>') as never });
+  assert.equal(missing.success, false);
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-canonical'));
 });

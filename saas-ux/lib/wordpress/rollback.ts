@@ -101,6 +101,11 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_social_tags', payload: { enabled: payload.enabled } };
   }
 
+  if (value.type === 'set_canonical') {
+    if (typeof payload.enabled !== 'boolean') return null;
+    return { id: value.id, type: 'set_canonical', payload: { enabled: payload.enabled } };
+  }
+
   if (value.type === 'set_page_schema') {
     if (typeof payload.enabled !== 'boolean') return null;
     return { id: value.id, type: 'set_page_schema', payload: { enabled: payload.enabled } };

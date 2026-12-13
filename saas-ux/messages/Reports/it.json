@@ -85,6 +85,8 @@
         "seo-social-tags": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
         "seo-page-schema": "Articoli, pagine e prodotti ora pubblicano dati strutturati, così i motori di ricerca e di risposta IA capiscono di cosa tratta ogni pagina.",
         "seo-og-missing": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
+        "seo-page-canonicals": "Ogni pagina indica ora il proprio indirizzo come quello preferito, così i motori di ricerca la contano una sola volta, comunque vi si arrivi.",
+        "seo-canonical-missing": "Ogni pagina indica ora il proprio indirizzo come quello preferito, così i motori di ricerca la contano una sola volta, comunque vi si arrivi.",
         "seo-h1-multiple": "Ogni pagina indica ora il suo tema principale in un solo H1, un segnale più chiaro per i motori di ricerca; i titoli restano uguali."
       },
       "aiSearch": {

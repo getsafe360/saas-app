@@ -31,6 +31,7 @@ const CAPABILITY_LABELS: Record<string, string> = {
   schemaGaps: 'add home-page schema (connector 1.12 or newer)',
   seoMeta: 'write page titles and descriptions (connector 1.12 or newer)',
   socialTags: 'add social sharing tags per page (connector 1.13 or newer)',
+  canonical: 'add canonical tags to pages without one (connector 1.21 or newer)',
   headingFix: 'keep one H1 per page (connector 1.13 or newer)',
 };
 

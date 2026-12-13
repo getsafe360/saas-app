@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.20.0
+Stable tag: 1.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.21.0 =
+* Canonical tags: pages without a canonical tag (home page, archives, categories, authors, later pages of a list) get one that points to themselves, so search engines count each page once. Tags from WordPress, your theme or an SEO plugin are never replaced. Undo switches it off.
+
 = 1.20.0 =
 * Brand profiles: the dashboard can find the social and company profiles your home page already links to (Facebook, LinkedIn, YouTube and more) and, after you review them, add them to your Organization markup so search and AI engines know they belong to your business. Undo restores the previous list. The connector now reports the stored profiles so a later schema change keeps them.
 
@@ -168,6 +171,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.21.0 =
+Optional canonical tags for pages that have none.
 
 = 1.20.0 =
 Optional reviewed brand profile links for your Organization markup.

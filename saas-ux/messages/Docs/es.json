@@ -346,6 +346,18 @@
           ]
         },
         {
+          "heading": "Direcciones canónicas",
+          "paragraphs": [
+            "Una etiqueta canónica indica a los buscadores cuál es la dirección real de una página. Sin ella, la misma página alcanzada por un enlace de seguimiento, un número de página u otra grafía puede contarse varias veces. WordPress la imprime para entradas y páginas, pero no para la página de inicio, las categorías, los autores ni las fechas."
+          ],
+          "list": [
+            "**Las páginas sin etiqueta reciben una**: cada una apunta a sí misma; la página de inicio a su propia dirección, una categoría a su propia página, la página 2 de una lista a la página 2.",
+            "**No se sustituye nada**: una etiqueta de WordPress, de su tema o de un plugin SEO siempre se conserva. Con un plugin SEO activo, la corrección se deja a ese plugin.",
+            "**Se comprueba después**: las páginas que no tenían etiqueta se vuelven a pedir para confirmar que ya la tienen. Una caché de páginas puede servir la página antigua durante un tiempo."
+          ],
+          "note": "Deshacer desactiva las etiquetas. Los resultados de búsqueda y las páginas de error nunca la reciben. Un solo ajuste cubre todo el sitio, tenga las páginas que tenga."
+        },
+        {
           "heading": "Seguridad y deshacer",
           "list": [
             "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
@@ -424,7 +436,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`)"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen"
               ],
               [
                 "Seguridad",

@@ -284,6 +284,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'low',
     source: 'external-probe',
+    fix: { fixerId: 'seo-canonical', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['canonical'] },
     evaluate: ({ pages }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const missing = pages.filter((page) => !page.canonical);

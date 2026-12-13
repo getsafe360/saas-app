@@ -20,10 +20,13 @@ const USER_AGENT = 'GetSafe360-WordPressVerifier/1.0';
 export const SOCIAL_TAGS_FIXER_ID = 'seo-social-tags';
 export const SINGLE_H1_FIXER_ID = 'seo-single-h1';
 export const PAGE_SCHEMA_FIXER_ID = 'seo-page-schema';
+export const CANONICAL_FIXER_ID = 'seo-canonical';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
 export const PAGE_SCHEMA_FINDINGS = new Set(['seo-page-schema']);
+/** The crawl's finding (several pages) and the page scan's (one page). */
+export const CANONICAL_FINDINGS = new Set(['seo-page-canonicals', 'seo-canonical-missing']);
 export const MULTIPLE_H1_FINDINGS = new Set(['seo-h1-multiple']);
 
 async function homePage(context: FixerVerifyContext): Promise<string> {
@@ -201,6 +204,80 @@ export const pageSchemaFixer: ConnectorFixer = {
         });
       } catch (error) {
         checks.push(failed(`schema:${raw}`, error, 'Could not reach the page.'));
+      }
+    }
+    return verificationResult(checks);
+  },
+};
+
+/**
+ * A canonical address on every page that has none (connector 1.21): the home page,
+ * archives, category and author pages, and the pages of a list. A tag WordPress, the
+ * theme or an SEO plugin already prints is never replaced, and with an SEO plugin
+ * active the finding stays guided, since that plugin owns the tag.
+ */
+export const canonicalFixer: ConnectorFixer = {
+  id: CANONICAL_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => CANONICAL_FINDINGS.has(finding.id))) return null;
+    if (context?.seo?.seoPlugin) return null;
+    const sample = (context?.crawl?.pages ?? [])
+      .filter((page) => !page.canonical)
+      .slice(0, SAMPLE_PAGES)
+      .map((page) => page.url);
+    return {
+      type: 'set_canonical',
+      title: 'Add a canonical address to every page',
+      description:
+        'Pages without a canonical tag get one that points to themselves, so search engines count each page once however it is reached (tracking parameters, page numbers, other spellings). Tags already there are kept. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['canonical'],
+      verification: {
+        kind: 'api',
+        expectation: 'Pages that had no canonical tag now publish one.',
+        assertions: ['rel=canonical'],
+      },
+      payload: { enabled: true, sample },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_canonical', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const named = Array.isArray(context.action.payload.sample) ? (context.action.payload.sample as unknown[]).filter((url): url is string => typeof url === 'string') : [];
+    const sample = named.length > 0 ? named : [new URL('/', context.siteUrl).toString()];
+    const siteHost = new URL(context.siteUrl).host;
+    const checks: VerificationCheck[] = [];
+    for (const raw of sample) {
+      try {
+        const url = new URL(raw);
+        if (url.host !== siteHost) {
+          checks.push({ name: `canonical:${raw}`, ok: false, detail: 'That page is not part of this site.' });
+          continue;
+        }
+        url.searchParams.set('gs360_verify', String(Date.now()));
+        const response = await (context.fetchImpl ?? fetch)(url.toString(), {
+          redirect: 'follow',
+          cache: 'no-store',
+          headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+        });
+        if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+        const page = parseSeoPage(await response.text(), raw);
+        checks.push({
+          name: `canonical:${url.pathname}`,
+          ok: Boolean(page.canonical),
+          detail: page.canonical
+            ? `${url.pathname} points to ${page.canonical}.`
+            : `${url.pathname} still has no canonical tag. A page cache may still serve the old page.`,
+        });
+      } catch (error) {
+        checks.push(failed(`canonical:${raw}`, error, 'Could not reach the page.'));
       }
     }
     return verificationResult(checks);

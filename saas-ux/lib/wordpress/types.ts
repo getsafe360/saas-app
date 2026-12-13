@@ -123,6 +123,7 @@ export type WordPressActionType =
   | 'set_schema'
   | 'set_seo_meta'
   | 'set_social_tags'
+  | 'set_canonical'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -236,6 +237,11 @@ export interface WordPressSocialTagsPayload {
   shareImage?: { data: string; mime: 'image/png' } | null;
 }
 
+/** Connector 1.21: pages without a canonical tag get one that points to themselves. */
+export interface WordPressCanonicalPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.13: later H1s on a page are shown as H2s; `css` is the theme's H1 rules rewritten for them. */
 export interface WordPressHeadingFixPayload {
   enabled: boolean;
@@ -322,6 +328,8 @@ export interface WordPressSeoEnvironment {
   brand?: { name: string; tagline: string; logo: string | null };
   /** Page schema from the connector is on (1.15). */
   pageSchema?: boolean;
+  /** Canonical tags from the connector are on (1.21). */
+  canonical?: boolean;
   /** WooCommerce is active, so products get Product markup (1.15). */
   woocommerce?: boolean;
   headingFix?: boolean;
@@ -337,6 +345,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_ai_crawler_rules'; payload: WordPressAiCrawlerRulesPayload }
   | { id: string; type: 'set_schema'; payload: WordPressSchemaPayload }
   | { id: string; type: 'set_social_tags'; payload: WordPressSocialTagsPayload }
+  | { id: string; type: 'set_canonical'; payload: WordPressCanonicalPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }
