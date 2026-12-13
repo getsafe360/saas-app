@@ -85,6 +85,8 @@
         "seo-social-tags": "Os links para o site partilhados nas redes sociais e em apps de mensagens mostram agora o título, a descrição e a imagem de cada página.",
         "seo-page-schema": "Os artigos, páginas e produtos passam a publicar dados estruturados, para que os motores de pesquisa e de resposta com IA percebam do que trata cada página.",
         "seo-og-missing": "Os links para o site partilhados nas redes sociais e em apps de mensagens mostram agora o título, a descrição e a imagem de cada página.",
+        "seo-xml-sitemap": "O mapa do site do WordPress fica ativo e o robots.txt indica-o, para que os rastreadores encontrem cada página sem adivinhar.",
+        "seo-sitemap-in-robots": "O mapa do site do WordPress fica ativo e o robots.txt indica-o, para que os rastreadores encontrem cada página sem adivinhar.",
         "seo-page-canonicals": "Cada página passa a indicar o seu próprio endereço como o preferido, para que os motores de busca a contem uma só vez, seja qual for o caminho de acesso.",
         "seo-canonical-missing": "Cada página passa a indicar o seu próprio endereço como o preferido, para que os motores de busca a contem uma só vez, seja qual for o caminho de acesso.",
         "seo-h1-multiple": "Cada página indica agora o seu tema principal num único H1, um sinal mais claro para os motores de pesquisa; os títulos mantêm o aspeto."

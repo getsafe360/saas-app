@@ -85,6 +85,8 @@
         "seo-social-tags": "Links zur Website in sozialen Netzwerken und Messengern zeigen jetzt Titel, Beschreibung und Bild der jeweiligen Seite.",
         "seo-page-schema": "Beiträge, Seiten und Produkte veröffentlichen jetzt strukturierte Daten, damit Suchmaschinen und KI-Antwortmaschinen erkennen, worum es auf jeder Seite geht.",
         "seo-og-missing": "Links zur Website in sozialen Netzwerken und Messengern zeigen jetzt Titel, Beschreibung und Bild der jeweiligen Seite.",
+        "seo-xml-sitemap": "Die WordPress-Sitemap bleibt aktiv und die robots.txt nennt sie, sodass Crawler jede Seite finden, ohne zu raten.",
+        "seo-sitemap-in-robots": "Die WordPress-Sitemap bleibt aktiv und die robots.txt nennt sie, sodass Crawler jede Seite finden, ohne zu raten.",
         "seo-page-canonicals": "Jede Seite nennt jetzt ihre eigene Adresse als bevorzugte, sodass Suchmaschinen sie nur einmal zählen, egal wie sie aufgerufen wird.",
         "seo-canonical-missing": "Jede Seite nennt jetzt ihre eigene Adresse als bevorzugte, sodass Suchmaschinen sie nur einmal zählen, egal wie sie aufgerufen wird.",
         "seo-h1-multiple": "Jede Seite nennt ihr Hauptthema jetzt in einer einzigen H1, ein klareres Signal für Suchmaschinen; die Überschriften sehen gleich aus."

@@ -358,6 +358,18 @@
           "note": "Undo switches the tags off. Search results and error pages never get one. One setting covers the whole site, however many pages it has."
         },
         {
+          "heading": "XML sitemap",
+          "paragraphs": [
+            "A sitemap lists the pages you want search engines to find, and robots.txt tells crawlers where it is. WordPress publishes its own at `/wp-sitemap.xml`, but a plugin or theme can switch it off, and then crawlers have to guess."
+          ],
+          "list": [
+            "**Kept on**: the plugin switches WordPress's sitemap back on and adds the `Sitemap:` line to robots.txt unless one is there.",
+            "**Hands off with an SEO plugin**: Yoast, Rank Math, All in One SEO and SEOPress publish their own sitemap, so nothing changes and the finding stays a to-do for that plugin.",
+            "**Checked afterwards**: the sitemap and robots.txt are fetched again. A page cache can serve the old files for a while."
+          ],
+          "note": "Undo removes the switch. It does nothing while “Discourage search engines” is on (see Search visibility), and if robots.txt is a real file on your server you add the line there yourself: the result says so."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -436,7 +448,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt"
               ],
               [
                 "Security",

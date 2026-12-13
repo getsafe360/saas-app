@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { canonicalFixer, singleH1Fixer, socialTagsFixer } from './wordpress/seo-page';
+import { canonicalFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -123,4 +123,23 @@ test('canonical: planned for either finding, left to an SEO plugin, verified on 
   const missing = await canonicalFixer.verify({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl: html('<title>A</title>') as never });
   assert.equal(missing.success, false);
   assert.ok(AUTOMATIC_FIXER_IDS.has('seo-canonical'));
+});
+
+test('sitemap: planned for either finding, left to an SEO plugin, verified by the sitemap and robots.txt', async () => {
+  assert.equal(sitemapFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  assert.equal(sitemapFixer.plan([{ id: 'seo-xml-sitemap' }], { seo: { seoPlugin: 'yoast' } as never }), null);
+  const plan = sitemapFixer.plan([{ id: 'seo-sitemap-in-robots' }], { seo: { seoPlugin: null, robotsFile: true } as never })!;
+  assert.deepEqual(plan.payload, { enabled: true });
+  assert.deepEqual(plan.requiredCapabilities, ['sitemap']);
+  assert.match(plan.description, /robots\.txt file exists/);
+  assert.deepEqual(sitemapFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_sitemap', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-sitemap'));
+
+  const site = (map: string, robots: string) => (async (url: string) =>
+    new URL(url).pathname === '/robots.txt' ? new Response(robots) : new URL(url).pathname === '/wp-sitemap.xml' ? new Response(map, { status: map ? 200 : 404 }) : new Response('', { status: 404 })) as never;
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  const ok = await sitemapFixer.verify(ctx(site('<?xml version="1.0"?><sitemapindex></sitemapindex>', 'User-agent: *\nSitemap: https://a.de/wp-sitemap.xml')));
+  assert.equal(ok.success, true);
+  assert.equal((await sitemapFixer.verify(ctx(site('', 'Sitemap: https://a.de/wp-sitemap.xml')))).success, false);
+  assert.equal((await sitemapFixer.verify(ctx(site('<urlset></urlset>', 'User-agent: *')))).success, false);
 });

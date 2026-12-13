@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.21.0
+ * Version: 1.22.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.21.0';
+  const VERSION = '1.22.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -75,6 +75,7 @@ class GetSafe360_AI {
     add_action('wp_head', [$this, 'output_page_jsonld'], 7);
     add_filter('pre_get_document_title', [$this, 'filter_document_title'], 20);
     add_filter('robots_txt', [$this, 'filter_robots_txt'], 99, 2);
+    add_filter('wp_sitemaps_enabled', [$this, 'filter_sitemaps_enabled'], PHP_INT_MAX);
     add_action('parse_request', [$this, 'serve_llms_txt'], 0);
     add_action('wp_head', [$this, 'start_head_buffer'], PHP_INT_MIN);
     add_action('wp_head', [$this, 'end_head_buffer'], PHP_INT_MAX);
@@ -1892,6 +1893,8 @@ class GetSafe360_AI {
   const PAGE_SCHEMA_OPTION = 'getsafe360_page_schema';
   /** Canonical tags (1.21): on/off. Pages whose head has no rel=canonical get one. */
   const CANONICAL_OPTION = 'getsafe360_canonical';
+  /** XML sitemap (1.22): on/off. Keeps WordPress's own sitemap switched on and named in robots.txt. */
+  const SITEMAP_OPTION = 'getsafe360_sitemap';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -2796,9 +2799,64 @@ class GetSafe360_AI {
     return array_values(array_unique($rules));
   }
 
+  /** The address of WordPress's own sitemap index. */
+  private function core_sitemap_url() {
+    if (function_exists('wp_sitemaps_get_server')) {
+      $server = wp_sitemaps_get_server();
+      if ($server && isset($server->index) && method_exists($server->index, 'get_index_url')) {
+        $url = $server->index->get_index_url();
+        if ($url) return $url;
+      }
+    }
+    return home_url('/wp-sitemap.xml');
+  }
+
+  /** With the sitemap switch on, WordPress's sitemap stays enabled (another plugin or theme may have turned it off). */
+  public function filter_sitemaps_enabled($enabled) {
+    if (!get_option(self::SITEMAP_OPTION) || $this->seo_plugin()) return $enabled;
+    return (bool) get_option('blog_public');
+  }
+
+  /** Names the sitemap in robots.txt when nothing else did. */
+  private function with_sitemap_line($output) {
+    if (!get_option(self::SITEMAP_OPTION) || $this->seo_plugin()) return $output;
+    if (preg_match('/^\s*sitemap\s*:/mi', $output)) return $output;
+    return rtrim($output) . "\n\n# GetSafe 360 AI: sitemap\nSitemap: " . esc_url_raw($this->core_sitemap_url()) . "\n";
+  }
+
+  private function apply_sitemap_action($action_id, $payload) {
+    $type = 'set_sitemap';
+    $previous = (bool) get_option(self::SITEMAP_OPTION);
+    $state = function ($on) { return ['sitemap' => $on, 'sitemapUrl' => $on ? $this->core_sitemap_url() : null]; };
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether the sitemap should be kept on. Nothing was changed.', $state($previous));
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      if ($this->seo_plugin()) {
+        return $this->action_result($action_id, $type, 'failed', 'An SEO plugin manages the sitemap on this site. Change it there. Nothing was changed.', $state($previous));
+      }
+      if (!get_option('blog_public')) {
+        return $this->action_result($action_id, $type, 'failed', '"Discourage search engines" is on in Settings > Reading, so WordPress publishes no sitemap. Nothing was changed.', $state($previous));
+      }
+      update_option(self::SITEMAP_OPTION, 1, true);
+    } else {
+      delete_option(self::SITEMAP_OPTION);
+    }
+    $message = $enabled
+      ? 'The sitemap is kept on and named in robots.txt.'
+      : 'The sitemap switch from the connector is off.';
+    if ($enabled && file_exists(ABSPATH . 'robots.txt')) {
+      $message .= ' A robots.txt file exists on the server, so add the line "Sitemap: ' . $this->core_sitemap_url() . '" to it yourself.';
+    }
+    return $this->action_result($action_id, $type, 'applied', $message, $state($enabled),
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   /** Appends the connector's AI crawler groups to the virtual robots.txt. */
   public function filter_robots_txt($output, $public) {
     if (!$public) return $output; // "Discourage search engines" stays absolute (WordPress passes a bool).
+    $output = $this->with_sitemap_line($output);
     $rules = $this->get_ai_crawler_rules();
     if (empty($rules)) return $output;
     $existing = $this->robots_agents($output);
@@ -3059,6 +3117,7 @@ class GetSafe360_AI {
       'shareImage'     => $this->share_image_url() !== null,
       'pageSchema'     => (bool) get_option(self::PAGE_SCHEMA_OPTION),
       'canonical'      => (bool) get_option(self::CANONICAL_OPTION),
+      'sitemap'        => (bool) get_option(self::SITEMAP_OPTION),
       'woocommerce'    => function_exists('wc_get_product'),
       'brand'          => $this->brand_for_share_card(),
       'headingFix'     => !empty($this->get_heading_fix()['enabled']),
@@ -3358,6 +3417,7 @@ class GetSafe360_AI {
     'set_seo_meta'         => 'apply_seo_meta_action',
     'set_social_tags'      => 'apply_social_tags_action',
     'set_canonical'        => 'apply_canonical_action',
+    'set_sitemap'          => 'apply_sitemap_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
     'set_image_alt'        => 'apply_image_alt_action',
@@ -3732,6 +3792,7 @@ class GetSafe360_AI {
         'seoMeta'              => true,
         'socialTags'           => true,
         'canonical'            => true,
+        'sitemap'              => true,
         'shareImage'           => true,
         'pageSchema'           => true,
         'pageJsonld'           => true,

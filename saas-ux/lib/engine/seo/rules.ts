@@ -206,6 +206,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-sitemap', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['sitemap'] },
     evaluate: ({ sitemap }) => {
       if (sitemap.status === 'error') return unknown('common.notEvaluated');
       return sitemap.status === 'ok'
@@ -218,6 +219,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'low',
     source: 'external-probe',
+    fix: { fixerId: 'seo-sitemap', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['sitemap'] },
     evaluate: ({ sitemap, robots }) => {
       if (sitemap.status === 'error') return unknown('common.notEvaluated');
       if (sitemap.status !== 'ok') return { status: 'not-applicable', message: 'noSitemap' };
