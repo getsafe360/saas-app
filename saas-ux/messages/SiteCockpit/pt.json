@@ -1009,6 +1009,39 @@
         "error": "Não foi possível executar a correção → Tente novamente daqui a pouco."
       }
     },
+    "sharePreview": {
+      "title": "Pré-visualização do link",
+      "subtitle": "Como um link para a sua página inicial aparece quando é partilhado, lido a partir da página real como o rastreador de uma plataforma.",
+      "refresh": "Atualizar",
+      "platforms": "Plataforma",
+      "noImage": "Sem imagem de partilha",
+      "noTitle": "Nenhum título encontrado",
+      "fallback": "Nenhuma etiqueta de partilha encontrada: as plataformas usam o título e a descrição da própria página.",
+      "allGood": "A pré-visualização do seu link está completa.",
+      "platform": {
+        "facebook": "Facebook e LinkedIn",
+        "x": "X"
+      },
+      "errors": {
+        "RATE_LIMITED": "Demasiadas verificações → Tente novamente dentro de alguns minutos.",
+        "SITE_UNREACHABLE": "O seu site não responde → Verifique se está online e tente novamente.",
+        "INVALID_PATH": "Essa página não faz parte deste site → Escolha uma página do seu site.",
+        "GENERIC": "Não foi possível carregar a pré-visualização → Tente novamente."
+      },
+      "issues": {
+        "no-title": "Sem título ao partilhar → Adicione uma etiqueta og:title.",
+        "no-description": "Sem descrição ao partilhar → Adicione uma etiqueta og:description.",
+        "no-image": "Sem imagem de partilha → Adicione um og:image com pelo menos 1200×630 píxeis.",
+        "image-unusable": "A imagem de partilha não carrega → Aponte og:image para um ficheiro de imagem público.",
+        "image-not-https": "A imagem usa http → Sirva-a por https.",
+        "image-too-large": "A imagem tem mais de 8 MB → Use um ficheiro mais pequeno.",
+        "title-long": "O título é longo e será cortado → Mantenha-o abaixo de 70 caracteres.",
+        "description-short": "A descrição é muito curta → Escreva uma ou duas frases completas.",
+        "description-long": "A descrição é longa e será cortada → Mantenha-a abaixo de 200 caracteres.",
+        "no-twitter-card": "Sem tipo de cartão do X → Adicione uma etiqueta twitter:card.",
+        "no-image-size": "O tamanho da imagem não está indicado → Adicione og:image:width e og:image:height para que a imagem apareça na primeira partilha."
+      }
+    },
     "aiVisibility": {
       "title": "Visibilidade em IA",
       "subtitle": "Fazemos ao Claude, com pesquisa na web, as perguntas dos seus clientes e medimos se a resposta menciona e cita o seu site.",

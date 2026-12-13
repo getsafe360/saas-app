@@ -1009,6 +1009,39 @@
         "error": "Impossibile eseguire la correzione → Riprova tra poco."
       }
     },
+    "sharePreview": {
+      "title": "Anteprima del link",
+      "subtitle": "Come appare un link alla tua home page quando viene condiviso, letto dalla pagina online come fa il crawler di una piattaforma.",
+      "refresh": "Aggiorna",
+      "platforms": "Piattaforma",
+      "noImage": "Nessuna immagine di condivisione",
+      "noTitle": "Nessun titolo trovato",
+      "fallback": "Nessun tag di condivisione trovato: le piattaforme usano il titolo e la descrizione della pagina.",
+      "allGood": "L’anteprima del tuo link è completa.",
+      "platform": {
+        "facebook": "Facebook e LinkedIn",
+        "x": "X"
+      },
+      "errors": {
+        "RATE_LIMITED": "Troppi controlli → Riprova tra qualche minuto.",
+        "SITE_UNREACHABLE": "Il tuo sito non risponde → Verifica che sia online e riprova.",
+        "INVALID_PATH": "Questa pagina non fa parte del sito → Scegli una pagina del tuo sito.",
+        "GENERIC": "Impossibile caricare l’anteprima → Riprova."
+      },
+      "issues": {
+        "no-title": "Nessun titolo nelle condivisioni → Aggiungi un tag og:title.",
+        "no-description": "Nessuna descrizione nelle condivisioni → Aggiungi un tag og:description.",
+        "no-image": "Nessuna immagine di condivisione → Aggiungi un og:image di almeno 1200×630 pixel.",
+        "image-unusable": "L’immagine di condivisione non si carica → Fai puntare og:image a un file immagine pubblico.",
+        "image-not-https": "L’immagine usa http → Servila tramite https.",
+        "image-too-large": "L’immagine supera 8 MB → Usa un file più piccolo.",
+        "title-long": "Il titolo è lungo e verrà tagliato → Mantienilo sotto i 70 caratteri.",
+        "description-short": "La descrizione è molto breve → Scrivi una o due frasi complete.",
+        "description-long": "La descrizione è lunga e verrà tagliata → Mantienila sotto i 200 caratteri.",
+        "no-twitter-card": "Nessun tipo di card X → Aggiungi un tag twitter:card.",
+        "no-image-size": "La dimensione dell’immagine non è dichiarata → Aggiungi og:image:width e og:image:height perché l’immagine compaia alla prima condivisione."
+      }
+    },
     "aiVisibility": {
       "title": "Visibilità nell'IA",
       "subtitle": "Poniamo a Claude, con la ricerca web, le domande dei tuoi clienti e misuriamo se la risposta nomina e cita il tuo sito.",

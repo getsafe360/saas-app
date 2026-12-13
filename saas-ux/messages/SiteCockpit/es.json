@@ -1009,6 +1009,39 @@
         "error": "No se pudo ejecutar la corrección → Inténtalo de nuevo en un momento."
       }
     },
+    "sharePreview": {
+      "title": "Vista previa del enlace",
+      "subtitle": "Cómo se ve un enlace a tu página de inicio al compartirlo, leído desde la página real como lo hace el rastreador de una plataforma.",
+      "refresh": "Actualizar",
+      "platforms": "Plataforma",
+      "noImage": "Sin imagen para compartir",
+      "noTitle": "No se encontró título",
+      "fallback": "No hay etiquetas para compartir: las plataformas usan el título y la descripción de la propia página.",
+      "allGood": "La vista previa de tu enlace está completa.",
+      "platform": {
+        "facebook": "Facebook y LinkedIn",
+        "x": "X"
+      },
+      "errors": {
+        "RATE_LIMITED": "Demasiadas comprobaciones → Inténtalo de nuevo en unos minutos.",
+        "SITE_UNREACHABLE": "Tu sitio no responde → Comprueba que está en línea e inténtalo de nuevo.",
+        "INVALID_PATH": "Esa página no pertenece a este sitio → Elige una página de tu sitio.",
+        "GENERIC": "No se pudo cargar la vista previa → Inténtalo de nuevo."
+      },
+      "issues": {
+        "no-title": "Sin título al compartir → Añade una etiqueta og:title.",
+        "no-description": "Sin descripción al compartir → Añade una etiqueta og:description.",
+        "no-image": "Sin imagen para compartir → Añade un og:image de al menos 1200×630 píxeles.",
+        "image-unusable": "La imagen para compartir no carga → Apunta og:image a un archivo de imagen público.",
+        "image-not-https": "La imagen usa http → Sírvela por https.",
+        "image-too-large": "La imagen pesa más de 8 MB → Usa un archivo más pequeño.",
+        "title-long": "El título es largo y se cortará → Mantenlo por debajo de 70 caracteres.",
+        "description-short": "La descripción es muy corta → Escribe una o dos frases completas.",
+        "description-long": "La descripción es larga y se cortará → Mantenla por debajo de 200 caracteres.",
+        "no-twitter-card": "Sin tipo de tarjeta de X → Añade una etiqueta twitter:card.",
+        "no-image-size": "No se indica el tamaño de la imagen → Añade og:image:width y og:image:height para que la imagen aparezca al compartir por primera vez."
+      }
+    },
     "aiVisibility": {
       "title": "Visibilidad en IA",
       "subtitle": "Hacemos a Claude, con búsqueda web, las preguntas de tus clientes y medimos si la respuesta nombra y cita tu sitio.",

@@ -1009,6 +1009,39 @@
         "error": "The fix could not run → Try again in a moment."
       }
     },
+    "sharePreview": {
+      "title": "Link preview",
+      "subtitle": "How a link to your home page looks when it is shared, read from the live page like a platform's crawler reads it.",
+      "refresh": "Refresh",
+      "platforms": "Platform",
+      "noImage": "No share image",
+      "noTitle": "No title found",
+      "fallback": "No sharing tags found: platforms fall back to the page's own title and description.",
+      "allGood": "Your link preview is complete.",
+      "platform": {
+        "facebook": "Facebook & LinkedIn",
+        "x": "X"
+      },
+      "errors": {
+        "RATE_LIMITED": "Too many checks → Try again in a few minutes.",
+        "SITE_UNREACHABLE": "Your site did not answer → Check that it is online and try again.",
+        "INVALID_PATH": "That page is not part of this site → Choose a page of your site.",
+        "GENERIC": "The preview could not be loaded → Try again."
+      },
+      "issues": {
+        "no-title": "No title for shares → Add an og:title tag.",
+        "no-description": "No description for shares → Add an og:description tag.",
+        "no-image": "No share image → Add an og:image of at least 1200×630 pixels.",
+        "image-unusable": "The share image does not load → Point og:image to a public image file.",
+        "image-not-https": "The share image uses http → Serve it over https.",
+        "image-too-large": "The share image is larger than 8 MB → Use a smaller file.",
+        "title-long": "The title is long and will be cut off → Keep it under 70 characters.",
+        "description-short": "The description is very short → Write one or two full sentences.",
+        "description-long": "The description is long and will be cut off → Keep it under 200 characters.",
+        "no-twitter-card": "No X card type → Add a twitter:card tag.",
+        "no-image-size": "The image size is not declared → Add og:image:width and og:image:height so the picture shows on the first share."
+      }
+    },
     "aiVisibility": {
       "title": "AI visibility",
       "subtitle": "We ask Claude, with web search, the questions your customers ask, and measure whether the answer names and cites your site.",

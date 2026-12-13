@@ -1009,6 +1009,39 @@
         "error": "La correction n’a pas pu s’exécuter → Réessayez dans un instant."
       }
     },
+    "sharePreview": {
+      "title": "Aperçu du lien",
+      "subtitle": "L’aspect d’un lien vers votre page d’accueil lorsqu’il est partagé, lu sur la page en ligne comme le fait le robot d’une plateforme.",
+      "refresh": "Actualiser",
+      "platforms": "Plateforme",
+      "noImage": "Aucune image de partage",
+      "noTitle": "Aucun titre trouvé",
+      "fallback": "Aucune balise de partage trouvée : les plateformes reprennent le titre et la description de la page.",
+      "allGood": "L’aperçu de votre lien est complet.",
+      "platform": {
+        "facebook": "Facebook et LinkedIn",
+        "x": "X"
+      },
+      "errors": {
+        "RATE_LIMITED": "Trop de vérifications → Réessayez dans quelques minutes.",
+        "SITE_UNREACHABLE": "Votre site ne répond pas → Vérifiez qu’il est en ligne et réessayez.",
+        "INVALID_PATH": "Cette page ne fait pas partie de ce site → Choisissez une page de votre site.",
+        "GENERIC": "L’aperçu n’a pas pu être chargé → Réessayez."
+      },
+      "issues": {
+        "no-title": "Aucun titre au partage → Ajoutez une balise og:title.",
+        "no-description": "Aucune description au partage → Ajoutez une balise og:description.",
+        "no-image": "Aucune image de partage → Ajoutez une og:image d’au moins 1200×630 pixels.",
+        "image-unusable": "L’image de partage ne se charge pas → Faites pointer og:image vers un fichier image public.",
+        "image-not-https": "L’image utilise http → Servez-la en https.",
+        "image-too-large": "L’image dépasse 8 Mo → Utilisez un fichier plus petit.",
+        "title-long": "Le titre est long et sera coupé → Gardez-le sous 70 caractères.",
+        "description-short": "La description est très courte → Écrivez une ou deux phrases complètes.",
+        "description-long": "La description est longue et sera coupée → Gardez-la sous 200 caractères.",
+        "no-twitter-card": "Aucun type de carte X → Ajoutez une balise twitter:card.",
+        "no-image-size": "La taille de l’image n’est pas indiquée → Ajoutez og:image:width et og:image:height pour que l’image s’affiche dès le premier partage."
+      }
+    },
     "aiVisibility": {
       "title": "Visibilité dans l'IA",
       "subtitle": "Nous posons à Claude, avec la recherche web, les questions de vos clients et mesurons si la réponse nomme et cite votre site.",
