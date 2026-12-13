@@ -129,6 +129,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-article-signals', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['articleSignals'] },
     evaluate: ({ pages }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const articles = pages.filter((page) => page.schema.articles.length > 0);
@@ -144,6 +145,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-article-signals', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['articleSignals'] },
     evaluate: ({ pages, checkedAt }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const dated = pages.filter((page) => page.modifiedAt);
@@ -151,7 +153,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
       const newest = Math.max(...dated.map((page) => Date.parse(page.modifiedAt as string)));
       const days = Math.floor((Date.parse(checkedAt) - newest) / 86_400_000);
       return days > STALE_DAYS
-        ? { status: 'warn', message: 'stale', values: { days }, observed: new Date(newest).toISOString().slice(0, 10) }
+        ? { status: 'warn', message: 'stale', fix: null, values: { days }, observed: new Date(newest).toISOString().slice(0, 10) }
         : { status: 'pass', message: 'fresh', values: { days: Math.max(0, days) }, observed: new Date(newest).toISOString().slice(0, 10) };
     },
   },

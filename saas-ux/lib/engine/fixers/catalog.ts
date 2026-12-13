@@ -30,6 +30,8 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'seo-canonical',
   // Connector 1.22
   'seo-sitemap',
+  // Connector 1.23
+  'seo-article-signals',
 ]);
 
 /**

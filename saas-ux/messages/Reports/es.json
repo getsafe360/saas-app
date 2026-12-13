@@ -85,6 +85,8 @@
         "seo-social-tags": "Los enlaces al sitio compartidos en redes sociales y mensajería muestran ahora el título, la descripción y la imagen de cada página.",
         "seo-page-schema": "Las entradas, páginas y productos ahora publican datos estructurados, para que los buscadores y los motores de respuesta con IA entiendan de qué trata cada página.",
         "seo-og-missing": "Los enlaces al sitio compartidos en redes sociales y mensajería muestran ahora el título, la descripción y la imagen de cada página.",
+        "geo-author-signals": "Las entradas ahora nombran a su autor y cada entrada y página indica cuándo se publicó y cuándo cambió por última vez, para que los buscadores y los sistemas de IA puedan juzgar quién la escribió y lo actual que es.",
+        "geo-content-freshness": "Las entradas ahora nombran a su autor y cada entrada y página indica cuándo se publicó y cuándo cambió por última vez, para que los buscadores y los sistemas de IA puedan juzgar quién la escribió y lo actual que es.",
         "seo-xml-sitemap": "El mapa del sitio de WordPress se mantiene activo y robots.txt lo indica, así que los rastreadores encuentran cada página sin adivinar.",
         "seo-sitemap-in-robots": "El mapa del sitio de WordPress se mantiene activo y robots.txt lo indica, así que los rastreadores encuentran cada página sin adivinar.",
         "seo-page-canonicals": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",

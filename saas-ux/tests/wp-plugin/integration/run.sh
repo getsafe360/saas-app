@@ -38,6 +38,7 @@ $WP eval-file "$HERE/redirect-test.php"
 $WP eval-file "$HERE/search-visibility-test.php"
 $WP eval-file "$HERE/canonical-test.php"
 $WP eval-file "$HERE/sitemap-test.php"
+$WP eval-file "$HERE/article-signals-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 
 # The flaw lab needs the site to load itself over HTTP: serve it locally.
