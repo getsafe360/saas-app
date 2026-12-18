@@ -543,6 +543,13 @@
       "listed": "robots.txt indica la sitemap.",
       "notListed": "robots.txt non indica la sitemap, quindi i crawler devono trovarla da soli."
     },
+    "seo-crawl-traps": {
+      "title": "Ricerca interna fuori dai piedi dei crawler",
+      "recommendation": "Aggiungi \"Disallow: /?s=\" e \"Disallow: /search/\" a robots.txt perché i crawler saltino i risultati della ricerca interna.",
+      "noRobots": "Non c'è un robots.txt da controllare.",
+      "open": "robots.txt lascia che i crawler leggano i risultati della ricerca interna, un insieme infinito di pagine povere che ripetono il tuo sito.",
+      "skipped": "robots.txt tiene i crawler lontani dalla ricerca interna."
+    },
     "seo-schema-invalid": {
       "title": "Dati strutturati non validi",
       "recommendation": "Correggi i blocchi JSON-LD che non sono JSON valido; verificali con il Test dei risultati multimediali di Google.",

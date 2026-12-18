@@ -96,6 +96,7 @@
         "geo-content-freshness": "Os artigos passam a indicar o seu autor e cada artigo e página declara quando foi publicado e alterado pela última vez, para que os motores de busca e os sistemas de IA possam avaliar quem o escreveu e quão atual é.",
         "seo-xml-sitemap": "O mapa do site do WordPress fica ativo e o robots.txt indica-o, para que os rastreadores encontrem cada página sem adivinhar.",
         "seo-sitemap-in-robots": "O mapa do site do WordPress fica ativo e o robots.txt indica-o, para que os rastreadores encontrem cada página sem adivinhar.",
+        "seo-crawl-traps": "Os resultados da pesquisa interna e as ligações de resposta a comentários são endereços sem fim que repetem as suas páginas. O robots.txt pede agora aos rastreadores que os ignorem, para que as visitas vão ao seu conteúdo real.",
         "seo-page-canonicals": "Cada página passa a indicar o seu próprio endereço como o preferido, para que os motores de busca a contem uma só vez, seja qual for o caminho de acesso.",
         "seo-canonical-missing": "Cada página passa a indicar o seu próprio endereço como o preferido, para que os motores de busca a contem uma só vez, seja qual for o caminho de acesso.",
         "seo-h1-multiple": "Cada página indica agora o seu tema principal num único H1, um sinal mais claro para os motores de pesquisa; os títulos mantêm o aspeto."

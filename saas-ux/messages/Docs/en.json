@@ -493,6 +493,18 @@
           "note": "Needs WordPress 6.9 or newer and no SEO plugin. Reviewed descriptions you write later take its place. Undo switches it off. A page cache can serve the old page for a while."
         },
         {
+          "heading": "Internal search and reply links",
+          "paragraphs": [
+            "Every search on your site (/?s=word) and every comment reply link (?replytocom=) is a separate address that shows nothing new. Crawlers can follow thousands of them and spend their visits there instead of on your real pages."
+          ],
+          "list": [
+            "**Shown when robots.txt allows it**: the finding appears when robots.txt does not already skip internal search.",
+            "**Automatic**: robots.txt then asks crawlers to skip /?s=, /search/ and ?replytocom=. Your other rules stay.",
+            "**Left alone when something else decides**: a robots.txt file on the server, WordPress in a subfolder, or “Discourage search engines” being on."
+          ],
+          "note": "Undo, under Applied changes, removes the rules. Crawlers pick it up the next time they read robots.txt."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -571,7 +583,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links"
               ],
               [
                 "Security",

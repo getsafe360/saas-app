@@ -230,6 +230,21 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     },
   },
   {
+    id: 'seo-crawl-traps',
+    category: 'seo',
+    severity: 'low',
+    source: 'external-probe',
+    fix: { fixerId: 'seo-crawl-traps', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['crawlTraps'] },
+    evaluate: (crawl) => {
+      if (crawl.robots.status === 'error') return unknown(NO_ROBOTS);
+      if (crawl.robots.status === 'missing') return { status: 'not-applicable', message: 'noRobots' };
+      const robots = robotsOf(crawl)!;
+      return isAllowed(robots, 'Googlebot', '/?s=test')
+        ? { status: 'warn', message: 'open' }
+        : { status: 'pass', message: 'skipped' };
+    },
+  },
+  {
     id: 'seo-schema-invalid',
     category: 'seo',
     severity: 'high',

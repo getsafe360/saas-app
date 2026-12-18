@@ -543,6 +543,13 @@
       "listed": "robots.txt names the sitemap.",
       "notListed": "robots.txt does not name the sitemap, so crawlers have to find it themselves."
     },
+    "seo-crawl-traps": {
+      "title": "Internal search kept out of crawlers' way",
+      "recommendation": "Add \"Disallow: /?s=\" and \"Disallow: /search/\" to robots.txt so crawlers skip internal search results.",
+      "noRobots": "There is no robots.txt to check.",
+      "open": "robots.txt lets crawlers fetch internal search results, an endless set of thin pages that repeat your site.",
+      "skipped": "robots.txt keeps crawlers out of internal search results."
+    },
     "seo-schema-invalid": {
       "title": "Broken structured data",
       "recommendation": "Fix the JSON-LD blocks that are not valid JSON; check them with Google's Rich Results Test.",

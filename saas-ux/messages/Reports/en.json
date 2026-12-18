@@ -96,6 +96,7 @@
         "geo-content-freshness": "Posts now name their author and every post and page states when it was published and last changed, so search and AI engines can judge who wrote it and how current it is.",
         "seo-xml-sitemap": "WordPress's sitemap is kept on and robots.txt names it, so crawlers find every page without guessing.",
         "seo-sitemap-in-robots": "WordPress's sitemap is kept on and robots.txt names it, so crawlers find every page without guessing.",
+        "seo-crawl-traps": "Internal search results and comment-reply links are endless URLs that repeat your pages. robots.txt now asks crawlers to skip them, so their visits go to your real content.",
         "seo-page-canonicals": "Every page now names its own address as the preferred one, so search engines count it once however it is reached.",
         "seo-canonical-missing": "Every page now names its own address as the preferred one, so search engines count it once however it is reached.",
         "seo-h1-multiple": "Each page now states its main topic in a single H1, a clearer signal for search engines; the headings look the same."

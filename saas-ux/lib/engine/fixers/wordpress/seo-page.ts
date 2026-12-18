@@ -28,6 +28,7 @@ export const SCHEMA_REPAIR_FIXER_ID = 'seo-schema-repair';
 export const PAGE_LANGUAGE_FIXER_ID = 'seo-page-language';
 export const CONDITIONAL_GET_FIXER_ID = 'seo-conditional-get';
 export const META_FALLBACK_FIXER_ID = 'seo-meta-fallback';
+export const CRAWL_TRAPS_FIXER_ID = 'seo-crawl-traps';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -712,6 +713,57 @@ export const conditionalGetFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('conditional-get', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Keeps crawlers out of internal search results and comment-reply links in robots.txt (connector 1.36):
+ * those URLs are endless and repeat the site, so crawlers waste their visits there. Verified by reading robots.txt.
+ */
+export const crawlTrapsFixer: ConnectorFixer = {
+  id: CRAWL_TRAPS_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings, context) {
+    if (!findings.some((finding) => finding.id === 'seo-crawl-traps')) return null;
+    const file = context?.seo?.robotsFile === true;
+    return {
+      type: 'set_crawl_traps',
+      title: 'Keep crawlers out of internal search and reply links',
+      description:
+        'robots.txt asks crawlers to skip your internal search results (/?s=, /search/) and comment-reply links (?replytocom=). They are endless and repeat your pages, so crawlers spend their visits on real content instead. Undo removes the rules.' +
+        (file ? ' A robots.txt file exists on the server: add the lines to it yourself.' : ''),
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['crawlTraps'],
+      verification: {
+        kind: 'api',
+        expectation: 'robots.txt now disallows internal search.',
+        assertions: ['Disallow: /?s='],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_crawl_traps', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const fetchImpl = context.fetchImpl ?? fetch;
+    try {
+      const url = new URL('/robots.txt', context.siteUrl);
+      url.searchParams.set('gs360_verify', String(Date.now()));
+      const response = await fetchImpl(url.toString(), { redirect: 'follow', cache: 'no-store', headers: { Accept: '*/*', 'User-Agent': USER_AGENT } });
+      const text = response.ok ? await response.text() : '';
+      const ok = /^\s*disallow\s*:\s*\/\?s=/im.test(text);
+      return verificationResult([
+        { name: 'robots.txt', ok, detail: ok ? 'robots.txt now skips internal search.' : 'robots.txt does not skip internal search yet. A cache may still serve the old file, or a robots.txt file on the server needs the lines added by hand.' },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('robots.txt', error, 'Could not read robots.txt.')]);
     }
   },
 };

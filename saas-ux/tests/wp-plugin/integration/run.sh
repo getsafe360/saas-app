@@ -48,6 +48,7 @@ $WP eval-file "$HERE/conditional-get-test.php"
 $WP eval-file "$HERE/page-social-images-test.php"
 $WP eval-file "$HERE/thin-term-noindex-test.php"
 $WP eval-file "$HERE/meta-fallback-test.php"
+$WP eval-file "$HERE/crawl-traps-test.php"
 $WP eval-file "$HERE/output-enhancement-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 

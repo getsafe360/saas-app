@@ -493,6 +493,18 @@
           "note": "Precisa do WordPress 6.9 ou mais recente e de nenhum plugin de SEO. As descrições revisadas que você escrever depois a substituem. Desfazer desativa. Um cache de páginas pode servir a página antiga por um tempo."
         },
         {
+          "heading": "Pesquisa interna e ligações de resposta",
+          "paragraphs": [
+            "Cada pesquisa no seu site (/?s=palavra) e cada ligação de resposta a um comentário (?replytocom=) é um endereço próprio que não mostra nada de novo. Os rastreadores podem seguir milhares e gastar aí as visitas em vez de nas suas páginas reais."
+          ],
+          "list": [
+            "**Mostrado quando se aplica**: o resultado aparece quando o robots.txt ainda não ignora a pesquisa interna.",
+            "**Automático**: depois o robots.txt pede aos rastreadores que ignorem /?s=, /search/ e ?replytocom=. As suas outras regras ficam.",
+            "**Deixado em paz se outra coisa decide**: um ficheiro robots.txt no servidor, WordPress numa subpasta ou «Desencorajar os motores de pesquisa» ativo."
+          ],
+          "note": "Anular, em Alterações aplicadas, remove as regras. Os rastreadores notam na próxima leitura do robots.txt."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -571,7 +583,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa, revalidação para rastreadores (Last-Modified e respostas «não modificada»), uma imagem de compartilhamento por página nas páginas sem imagem destacada, manter fora dos resultados as páginas de tags e categorias com pouco conteúdo, uma meta descrição de reserva para as páginas que não têm nenhuma"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa, revalidação para rastreadores (Last-Modified e respostas «não modificada»), uma imagem de compartilhamento por página nas páginas sem imagem destacada, manter fora dos resultados as páginas de tags e categorias com pouco conteúdo, uma meta descrição de reserva para as páginas que não têm nenhuma, manter os rastreadores fora da pesquisa interna e das ligações de resposta"
               ],
               [
                 "Segurança",
