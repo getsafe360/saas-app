@@ -1396,6 +1396,28 @@
         "SOCIAL_TAGS_OFF": "I tag di condivisione social sono disattivati → Attivateli prima.",
         "NOTHING_TO_DO": "Niente da creare → Ogni pagina ha già un’immagine."
       }
+    },
+    "thinTerms": {
+      "title": "Pagine di tag e categorie troppo scarne",
+      "subtitle": "{count, plural, one {# tag o categoria ha} other {# tag e categorie hanno}} meno di {min} articoli. Ognuna ripete quei pochi articoli su una propria pagina, che i motori di ricerca possono indicizzare come quasi duplicato. Ai motori verrà chiesto di ignorarle, ed escono dalla sitemap. I link al loro interno restano seguiti, e una pagina torna a contare appena raggiunge {min} articoli.",
+      "examples": "Per esempio: {names}.",
+      "confirm": "Non ho bisogno che queste pagine di tag e categorie compaiano nei risultati di ricerca.",
+      "apply": "Tienile fuori dai risultati",
+      "applying": "Applicazione…",
+      "done": "Le pagine di tag e categorie troppo scarne restano ora fuori dai risultati di ricerca.",
+      "notConfirmed": "Il sito non lo segnala ancora → Svuotate la cache delle pagine e rifate la scansione.",
+      "rescan": "I motori di ricerca lo recepiscono alla prossima visita.",
+      "undoHint": "Annullatelo in Modifiche applicate.",
+      "needUpdate": "Aggiornate il plugin GetSafe 360 AI per cambiarlo da qui.",
+      "notConnected": "Collegate il vostro sito WordPress per cambiarlo.",
+      "errors": {
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova.",
+        "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
+      }
     }
   }
 }

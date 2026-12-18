@@ -1396,6 +1396,28 @@
         "SOCIAL_TAGS_OFF": "Las etiquetas para compartir en redes están desactivadas → Actívelas primero.",
         "NOTHING_TO_DO": "Nada que crear → Todas las páginas ya tienen imagen."
       }
+    },
+    "thinTerms": {
+      "title": "Páginas de etiquetas y categorías con poco contenido",
+      "subtitle": "{count, plural, one {# etiqueta o categoría tiene} other {# etiquetas y categorías tienen}} menos de {min} entradas. Cada una repite esas pocas entradas en su propia página, que los buscadores pueden indexar como casi duplicado. Se pedirá a los buscadores que las omitan y saldrán del mapa del sitio. Los enlaces en ellas se siguen rastreando, y una página vuelve a contar en cuanto tiene {min} entradas.",
+      "examples": "Por ejemplo: {names}.",
+      "confirm": "No necesito que estas páginas de etiquetas y categorías aparezcan en los resultados de búsqueda.",
+      "apply": "Mantenerlas fuera de los resultados",
+      "applying": "Aplicando…",
+      "done": "Las páginas de etiquetas y categorías con poco contenido quedan fuera de los resultados de búsqueda.",
+      "notConfirmed": "El sitio aún no lo indica → Vacíe la caché de páginas y vuelva a analizar.",
+      "rescan": "Los buscadores lo recogerán en su próxima visita.",
+      "undoHint": "Deshágalo en Cambios aplicados.",
+      "needUpdate": "Actualice el plugin GetSafe 360 AI para cambiarlo desde aquí.",
+      "notConnected": "Conecte su sitio WordPress para cambiarlo.",
+      "errors": {
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no lo aceptó → Revisa la conexión e inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo.",
+        "CONNECTOR_UPDATE": "Hace falta actualizar el plugin → Actualiza GetSafe 360 AI en WordPress.",
+        "CONNECTOR_UNREACHABLE": "La página no respondió → Inténtalo de nuevo."
+      }
     }
   }
 }

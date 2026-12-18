@@ -466,6 +466,19 @@
           "note": "Richiede che i tag di condivisione social siano attivi. Annulla, in Modifiche applicate, rimuove le schede. I social conservano per un po’ l’immagine di un link; i loro strumenti di debug aggiornano un link già condiviso."
         },
         {
+          "heading": "Pagine di tag e categorie troppo scarne",
+          "paragraphs": [
+            "Un tag o una categoria con solo uno o due articoli ripete quegli articoli su una propria pagina, che i motori di ricerca possono indicizzare come quasi duplicato. Ai motori viene chiesto di ignorarle, così le vostre pagine più solide ricevono l’attenzione."
+          ],
+          "list": [
+            "**Solo quelle scarne**: un tag o una categoria con tre o più articoli resta indicizzato.",
+            "**Prima la revisione**: vedete quante sono e qualche esempio, poi confermate.",
+            "**Anche fuori dalla sitemap**: una pagina che i motori devono ignorare non va nella sitemap. I link al suo interno restano seguiti.",
+            "**Si corregge da sola**: una pagina torna a contare appena raggiunge tre articoli."
+          ],
+          "note": "Solo quando nessun plugin SEO decide e i motori di ricerca sono ammessi sul sito. Annulla, in Modifiche applicate, lo disattiva."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -544,7 +557,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»), un’immagine di condivisione per pagina per le pagine senza immagine in evidenza"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»), un’immagine di condivisione per pagina per le pagine senza immagine in evidenza, tenere fuori dai risultati le pagine di tag e categorie troppo scarne"
               ],
               [
                 "Sicurezza",

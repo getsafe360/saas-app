@@ -1396,6 +1396,28 @@
         "SOCIAL_TAGS_OFF": "Les balises de partage social sont désactivées → Activez-les d’abord.",
         "NOTHING_TO_DO": "Rien à créer → Chaque page a déjà une image."
       }
+    },
+    "thinTerms": {
+      "title": "Pages d’étiquettes et de catégories trop minces",
+      "subtitle": "{count, plural, one {# étiquette ou catégorie compte} other {# étiquettes et catégories comptent}} moins de {min} articles. Chacune répète ces quelques articles sur sa propre page, que les moteurs de recherche peuvent indexer comme quasi-doublon. Les moteurs seront invités à les ignorer, et elles quittent le plan du site. Les liens qu’elles contiennent restent suivis, et une page compte de nouveau dès qu’elle atteint {min} articles.",
+      "examples": "Par exemple : {names}.",
+      "confirm": "Je n’ai pas besoin que ces pages d’étiquettes et de catégories apparaissent dans les résultats de recherche.",
+      "apply": "Les garder hors des résultats",
+      "applying": "Application…",
+      "done": "Les pages d’étiquettes et de catégories trop minces restent désormais hors des résultats de recherche.",
+      "notConfirmed": "Le site ne l’indique pas encore → Videz le cache de pages, puis relancez l’analyse.",
+      "rescan": "Les moteurs de recherche en tiendront compte lors de leur prochaine visite.",
+      "undoHint": "Annulez-le dans Modifications appliquées.",
+      "needUpdate": "Mettez à jour l’extension GetSafe 360 AI pour le modifier d’ici.",
+      "notConnected": "Connectez votre site WordPress pour le modifier.",
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez.",
+        "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
+        "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
+      }
     }
   }
 }

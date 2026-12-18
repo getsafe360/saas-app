@@ -25,7 +25,9 @@ function pull_seo() {
 }
 /** The headers WordPress would send for a front-end page, as a given visitor. */
 function headers_for($agent, $since = null, $existing = []) {
-  $id = wp_insert_post(['post_title' => 'Revalidation test ' . wp_generate_password(6, false), 'post_content' => 'x', 'post_status' => 'publish']);
+  // One page for every request: saving a page moves the change date, which these checks must control themselves.
+  static $id = null;
+  if ($id === null) $id = wp_insert_post(['post_title' => 'Revalidation test', 'post_content' => 'x', 'post_status' => 'publish']);
   $GLOBALS['wp_query'] = new WP_Query();
   $GLOBALS['wp_query']->query(['p' => $id]);
   $_SERVER['REQUEST_METHOD'] = 'GET';

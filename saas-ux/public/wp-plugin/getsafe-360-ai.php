@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.30.0
+ * Version: 1.31.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.30.0';
+  const VERSION = '1.31.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -78,6 +78,8 @@ class GetSafe360_AI {
     add_filter('wp_sitemaps_enabled', [$this, 'filter_sitemaps_enabled'], PHP_INT_MAX);
     add_filter('wp_robots', [$this, 'filter_archive_robots'], 99);
     add_filter('wp_headers', [$this, 'filter_conditional_headers'], 99);
+    add_filter('wp_robots', [$this, 'filter_thin_term_robots'], 99);
+    add_filter('wp_sitemaps_taxonomies_query_args', [$this, 'filter_thin_term_sitemap'], 99, 2);
     add_action('before_delete_post', [$this, 'delete_page_card_with_post']);
     $this->watch_content_changes();
     add_filter('wp_sitemaps_add_provider', [$this, 'filter_archive_sitemap_provider'], 99, 2);
@@ -2823,6 +2825,84 @@ class GetSafe360_AI {
     return count($ids);
   }
 
+  /**
+   * Thin tag and category pages (1.31): on/off. A tag or category with only one or two posts repeats
+   * those posts on its own page, which search engines index as a near-duplicate. They are asked to skip
+   * those pages (links still followed), and the pages leave the XML sitemap. Counts as soon as a third post joins.
+   */
+  const THIN_TERMS_OPTION = 'getsafe360_thin_terms';
+  const THIN_TERM_MIN_POSTS = 3;
+  const THIN_TERM_TAXONOMIES = ['category', 'post_tag'];
+
+  /** Tags and categories with fewer posts than the minimum, fewest posts first (at most 500 are read). */
+  private function thin_terms() {
+    $terms = get_terms(['taxonomy' => self::THIN_TERM_TAXONOMIES, 'hide_empty' => false, 'number' => 500, 'orderby' => 'count', 'order' => 'ASC']);
+    if (is_wp_error($terms) || !is_array($terms)) return [];
+    return array_values(array_filter($terms, function ($term) { return (int) $term->count < self::THIN_TERM_MIN_POSTS; }));
+  }
+
+  /** How many tag and category pages are thin, with a few names to show the owner. */
+  private function thin_terms_summary() {
+    $thin = $this->thin_terms();
+    return ['count' => count($thin), 'minPosts' => self::THIN_TERM_MIN_POSTS,
+      'examples' => array_map(function ($term) { return mb_substr(wp_strip_all_tags($term->name), 0, 60); }, array_slice($thin, 0, 5))];
+  }
+
+  /** wp_robots filter (WordPress 5.7+): noindex, follow for a tag or category page with too few posts. */
+  public function filter_thin_term_robots($robots) {
+    if (!get_option(self::THIN_TERMS_OPTION) || $this->seo_plugin() !== null || !is_array($robots)) return $robots;
+    if (!is_category() && !is_tag()) return $robots;
+    $term = get_queried_object();
+    if ($term instanceof WP_Term && in_array($term->taxonomy, self::THIN_TERM_TAXONOMIES, true) && (int) $term->count < self::THIN_TERM_MIN_POSTS) {
+      unset($robots['index'], $robots['max-image-preview']);
+      $robots['noindex'] = true;
+      $robots['follow'] = true;
+    }
+    return $robots;
+  }
+
+  /** A noindex page does not belong in the sitemap (mixed signals): thin terms are left out of the tag and category sitemaps. */
+  public function filter_thin_term_sitemap($args, $taxonomy) {
+    if (!get_option(self::THIN_TERMS_OPTION) || $this->seo_plugin() !== null || !in_array($taxonomy, self::THIN_TERM_TAXONOMIES, true) || !is_array($args)) return $args;
+    $ids = [];
+    foreach ($this->thin_terms() as $term) if ($term->taxonomy === $taxonomy) $ids[] = (int) $term->term_id;
+    if ($ids) $args['exclude'] = array_values(array_unique(array_merge((array) ($args['exclude'] ?? []), $ids)));
+    return $args;
+  }
+
+  private function apply_thin_term_noindex_action($action_id, $payload) {
+    $type = 'set_thin_term_noindex';
+    $previous = (bool) get_option(self::THIN_TERMS_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether thin tag and category pages should stay out of search results. Nothing was changed.', ['thinTermNoindex' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      if (version_compare(get_bloginfo('version'), '5.7', '<')) {
+        return $this->action_result($action_id, $type, 'failed', 'WordPress 5.7 or newer is needed for this. Nothing was changed.', ['thinTermNoindex' => $previous]);
+      }
+      if ($this->seo_plugin() !== null) {
+        return $this->action_result($action_id, $type, 'failed', 'Your SEO plugin controls which tag and category pages search engines index. Change it there. Nothing was changed.', ['thinTermNoindex' => $previous]);
+      }
+      if (!get_option('blog_public')) {
+        return $this->action_result($action_id, $type, 'failed', 'Search engines are already asked to skip the whole site (Settings > Reading). Nothing was changed.', ['thinTermNoindex' => $previous]);
+      }
+    }
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Thin tag and category pages already stay out of search results. Nothing was changed.' : 'Tag and category pages are already indexed as before. Nothing was changed.', ['thinTermNoindex' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::THIN_TERMS_OPTION, 1, true);
+    } else {
+      delete_option(self::THIN_TERMS_OPTION);
+    }
+    $message = $enabled
+      ? 'Tag and category pages with fewer than ' . self::THIN_TERM_MIN_POSTS . ' posts now ask search engines not to index them, and leave the sitemap. Links on them are still followed. A page counts again as soon as it has ' . self::THIN_TERM_MIN_POSTS . ' posts.'
+      : 'Tag and category pages are indexed as before.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['thinTermNoindex' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -3648,6 +3728,8 @@ class GetSafe360_AI {
       'mediaCount'     => (int) array_sum(array_map('intval', (array) wp_count_attachments())),
       'archiveNoindex' => (bool) get_option(self::ARCHIVE_NOINDEX_OPTION),
       'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
+      'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
+      'thinTerms'      => $this->thin_terms_summary(),
       'pageCards'      => ['count' => $this->page_card_count(), 'candidates' => $this->page_card_candidates()],
       'postCount'      => (int) (wp_count_posts()->publish ?? 0),
       'singleAuthor'   => $this->single_author_site(),
@@ -3972,6 +4054,7 @@ class GetSafe360_AI {
     'set_page_language'    => 'apply_page_language_action',
     'set_archive_noindex'  => 'apply_archive_noindex_action',
     'set_conditional_get'  => 'apply_conditional_get_action',
+    'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
     'set_page_social_images' => 'apply_page_social_images_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
@@ -4363,6 +4446,7 @@ class GetSafe360_AI {
         'attachmentPages'      => true,
         'archiveNoindex'       => true,
         'conditionalGet'       => !class_exists('WooCommerce'),
+        'thinTermNoindex'      => true,
         'pageSocialImages'     => $this->output_enhancement_supported(),
         'headingFix'           => $this->output_enhancement_supported(),
       ],

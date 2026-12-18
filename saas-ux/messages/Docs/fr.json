@@ -466,6 +466,19 @@
           "note": "Nécessite que les balises de partage social soient activées. Annuler, dans Modifications appliquées, supprime les cartes. Les réseaux sociaux gardent l’image d’un lien un certain temps ; leurs outils de débogage actualisent un lien déjà partagé."
         },
         {
+          "heading": "Pages d’étiquettes et de catégories trop minces",
+          "paragraphs": [
+            "Une étiquette ou une catégorie avec seulement un ou deux articles répète ces articles sur sa propre page, que les moteurs de recherche peuvent indexer comme quasi-doublon. Les moteurs sont invités à les ignorer, pour que vos pages les plus solides reçoivent l’attention."
+          ],
+          "list": [
+            "**Seulement les minces** : une étiquette ou une catégorie avec trois articles ou plus reste indexée.",
+            "**Vérifié d’abord** : vous voyez combien il y en a et quelques exemples, puis vous confirmez.",
+            "**Aussi hors du plan du site** : une page que les moteurs doivent ignorer n’a pas sa place dans le plan du site. Les liens qu’elle contient restent suivis.",
+            "**Se corrige seul** : une page compte de nouveau dès qu’elle atteint trois articles."
+          ],
+          "note": "Seulement quand aucune extension SEO ne décide et que les moteurs de recherche sont autorisés sur le site. Annuler, dans Modifications appliquées, le désactive."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -544,7 +557,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant, garder hors des résultats les pages d’étiquettes et de catégories trop minces"
               ],
               [
                 "Sécurité",

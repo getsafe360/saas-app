@@ -466,6 +466,19 @@
           "note": "Needs social sharing tags to be on. Undo, under Applied changes, removes the cards. Social networks keep a link's picture for a while; their debugger tools refresh a link you shared before."
         },
         {
+          "heading": "Thin tag and category pages",
+          "paragraphs": [
+            "A tag or category with only one or two posts repeats those posts on its own page, which search engines can index as a near-duplicate. Search engines are asked to skip them, so your stronger pages get the attention."
+          ],
+          "list": [
+            "**Only the thin ones**: a tag or category with three or more posts stays indexed.",
+            "**Reviewed first**: you see how many there are and a few examples, and confirm.",
+            "**Out of the sitemap too**: a page search engines are asked to skip does not belong in the sitemap. Links on it are still followed.",
+            "**Self-correcting**: a page counts again as soon as it has three posts."
+          ],
+          "note": "Only when no SEO plugin decides it and search engines are allowed on the site. Undo, under Applied changes, switches it off."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -544,7 +557,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results"
               ],
               [
                 "Security",

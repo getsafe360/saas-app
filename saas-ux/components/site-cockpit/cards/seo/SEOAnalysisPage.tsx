@@ -20,6 +20,7 @@ import { SearchVisibilityCard } from "./SearchVisibilityCard";
 import { AttachmentPagesCard } from "./AttachmentPagesCard";
 import { ArchiveNoindexCard } from "./ArchiveNoindexCard";
 import { PageCardsCard } from "./PageCardsCard";
+import { ThinTermsCard } from "./ThinTermsCard";
 import { BrandProfilesCard } from "./BrandProfilesCard";
 import { AiVisibilityPanel } from "./AiVisibilityPanel";
 import { SEOFixerPanel } from "./SEOFixerPanel";
@@ -747,6 +748,7 @@ export function SEOAnalysisPage({
         <LinkCheckCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <AttachmentPagesCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ArchiveNoindexCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+        <ThinTermsCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <PageCardsCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
 
         {/* How much of a large site the checks looked at, by kind of page, with a way to check more. */}
