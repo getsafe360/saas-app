@@ -257,7 +257,8 @@
             "**Migas de pan** (`BreadcrumbList`) en cada página y entrada excepto la página de inicio.",
             "**Artículos** (`BlogPosting`) en las entradas, con titular, fechas, autor e imagen.",
             "**Páginas** (`WebPage`) en las páginas.",
-            "**Productos** (`Product`) en los productos de WooCommerce, con precio y disponibilidad; los productos variables usan el rango de precios."
+            "**Productos** (`Product`) en los productos de WooCommerce, con precio y disponibilidad; los productos variables usan el rango de precios.",
+            "**Vídeos** (`VideoObject`) para los vídeos de YouTube incrustados en la página (hasta tres), con el título y la descripción de la página, la miniatura del vídeo y su dirección de inserción. Como fecha de subida se usa la fecha de la página. No se solicita nada a YouTube."
           ],
           "note": "Deshacer desactiva el marcado. No se escribe nada en tus entradas."
         },

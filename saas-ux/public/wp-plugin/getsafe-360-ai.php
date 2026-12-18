@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.32.0
+ * Version: 1.33.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.32.0';
+  const VERSION = '1.33.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2342,6 +2342,37 @@ class GetSafe360_AI {
    * the head already declares are left alone, and nothing is added while an SEO
    * plugin writes the schema.
    */
+  /**
+   * YouTube videos in the page's own content (1.33): the block editor's embeds, plain video links, [embed]
+   * and iframes. Returns the 11-character ids, at most three, in the order they appear.
+   */
+  private function youtube_ids($content) {
+    $pattern = '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^"\'\s<>]*?[&;])?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])~i';
+    if (!preg_match_all($pattern, (string) $content, $m)) return [];
+    return array_slice(array_values(array_unique($m[1])), 0, 3);
+  }
+
+  /** VideoObject nodes for the YouTube videos on this page. No request is made: the thumbnail address follows from the id. */
+  private function video_nodes($post, $url, $title) {
+    $ids = $this->youtube_ids($post->post_content);
+    if (!$ids) return [];
+    $description = $this->schema_description($post);
+    $nodes = [];
+    foreach ($ids as $i => $id) {
+      $nodes[] = [
+        '@type'        => 'VideoObject',
+        '@id'          => $url . '#video-' . ($i + 1),
+        // One video: the page's own title and description. Several: told apart by their position on the page.
+        'name'         => count($ids) > 1 ? mb_substr($title, 0, 90) . ' (' . ($i + 1) . '/' . count($ids) . ')' : mb_substr($title, 0, 110),
+        'description'  => $description ? $description : mb_substr($title, 0, 110),
+        'thumbnailUrl' => ['https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg'],
+        'uploadDate'   => get_the_date('c', $post->ID),
+        'embedUrl'     => 'https://www.youtube.com/embed/' . $id,
+      ];
+    }
+    return $nodes;
+  }
+
   private function page_schema_script($head) {
     if (!is_singular() || is_front_page() || $this->seo_plugin() !== null) return '';
     $id = get_queried_object_id();
@@ -2386,6 +2417,10 @@ class GetSafe360_AI {
       $description = $this->schema_description($post);
       if ($description) $page['description'] = $description;
       $nodes[] = $page;
+    }
+
+    if (!$has(['VideoObject'])) {
+      foreach ($this->video_nodes($post, $url, $title) as $video) $nodes[] = $video;
     }
 
     if (!$nodes) return '';

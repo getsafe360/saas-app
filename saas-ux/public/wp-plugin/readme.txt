@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.32.0
+Stable tag: 1.33.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.33.0 =
+* Video markup: a page that embeds a YouTube video (block editor embed, plain link, iframe or [embed]) now publishes `VideoObject` structured data with the page's title and description, the video's thumbnail and embed address, so search engines can show it as a video result. Up to three videos per page. No request to YouTube is made. Part of the page structured data switch: nothing new to turn on, and Undo removes it with the rest.
+
 = 1.32.0 =
 * Fallback meta description: a page with no description (and no SEO plugin) gets one made from its own words: the excerpt, else the first sentences, else the category, tag or author description, else the site tagline. 50 to 155 characters, cut at a sentence or word end. Descriptions you or the dashboard wrote are never replaced, and the page's content is not changed. Needs WordPress 6.9 or newer. Undo switches it off.
 
@@ -207,6 +210,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.33.0 =
+Pages with YouTube videos get video structured data.
 
 = 1.32.0 =
 Optional fallback description for pages that have none.
