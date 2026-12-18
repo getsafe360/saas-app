@@ -257,7 +257,8 @@
             "**Breadcrumbs** (`BreadcrumbList`) on every page and post except the front page.",
             "**Articles** (`BlogPosting`) on posts, with headline, dates, author and image.",
             "**Pages** (`WebPage`) on pages.",
-            "**Products** (`Product`) on WooCommerce products, with price and availability; variable products use the price range."
+            "**Products** (`Product`) on WooCommerce products, with price and availability; variable products use the price range.",
+            "**Videos** (`VideoObject`) for YouTube videos embedded in the page (up to three), with the page's title and description, the video's thumbnail and embed address. The page's date is used as the upload date. Nothing is requested from YouTube."
           ],
           "note": "Undo turns the markup off. Nothing is written to your posts."
         },

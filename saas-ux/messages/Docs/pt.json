@@ -257,7 +257,8 @@
             "**Trilha de navegação** (`BreadcrumbList`) em cada página e post, exceto a página inicial.",
             "**Artigos** (`BlogPosting`) nos posts, com título, datas, autor e imagem.",
             "**Páginas** (`WebPage`) nas páginas.",
-            "**Produtos** (`Product`) nos produtos do WooCommerce, com preço e disponibilidade; produtos variáveis usam a faixa de preço."
+            "**Produtos** (`Product`) nos produtos do WooCommerce, com preço e disponibilidade; produtos variáveis usam a faixa de preço.",
+            "**Vídeos** (`VideoObject`) para os vídeos do YouTube incorporados na página (até três), com o título e a descrição da página, a miniatura do vídeo e o endereço de incorporação. A data da página é usada como data de envio. Nada é solicitado ao YouTube."
           ],
           "note": "Desfazer desativa a marcação. Nada é gravado nos seus posts."
         },

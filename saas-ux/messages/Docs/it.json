@@ -257,7 +257,8 @@
             "**Breadcrumb** (`BreadcrumbList`) su ogni pagina e articolo tranne la home page.",
             "**Articoli** (`BlogPosting`) sugli articoli, con titolo, date, autore e immagine.",
             "**Pagine** (`WebPage`) sulle pagine.",
-            "**Prodotti** (`Product`) sui prodotti WooCommerce, con prezzo e disponibilità; i prodotti variabili usano la fascia di prezzo."
+            "**Prodotti** (`Product`) sui prodotti WooCommerce, con prezzo e disponibilità; i prodotti variabili usano la fascia di prezzo.",
+            "**Video** (`VideoObject`) per i video YouTube incorporati nella pagina (fino a tre), con titolo e descrizione della pagina, miniatura del video e indirizzo di incorporamento. Come data di caricamento si usa la data della pagina. Non viene richiesto nulla a YouTube."
           ],
           "note": "Annulla disattiva il markup. Nei tuoi articoli non viene scritto nulla."
         },

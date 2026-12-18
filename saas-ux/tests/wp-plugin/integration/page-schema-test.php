@@ -78,6 +78,24 @@ check(array_slice($crumbs, 1, 2) === ['News', 'Local'], 'a post is placed under 
 check(strpos($head, '</script><script>alert(1)') === false, 'a title cannot break out of the script tag');
 check(trim($nodes['BlogPosting']['headline'] ?? '') === 'Opening hours', 'markup in a title is stripped from the headline');
 
+// --- YouTube videos ---
+$video = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Herbal tea basics', 'post_name' => 'herbal-tea-video', 'post_excerpt' => 'How to brew herbal tea at home.',
+  'post_content' => "<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\"providerNameSlug\":\"youtube\"} -->\n<figure class=\"wp-block-embed\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ\n</div></figure>\n<!-- /wp:embed -->\n<iframe src=\"https://www.youtube-nocookie.com/embed/9bZkp7q19f0\"></iframe> https://youtu.be/dQw4w9WgXcQ"]);
+$head = head_for($video);
+preg_match('/<!-- GetSafe 360 AI: page schema -->\s*<script type="application\/ld\+json">(.*?)<\/script>/s', $head, $m);
+$videos = array_values(array_filter(json_decode($m[1] ?? '{}', true)['@graph'] ?? [], function ($n) { return $n['@type'] === 'VideoObject'; }));
+check(count($videos) === 2, 'two different YouTube videos give two VideoObjects (the repeat of one is ignored)');
+check(($videos[0]['embedUrl'] ?? '') === 'https://www.youtube.com/embed/dQw4w9WgXcQ' && ($videos[0]['thumbnailUrl'][0] ?? '') === 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', 'the embed and thumbnail addresses follow from the video id');
+check(($videos[1]['embedUrl'] ?? '') === 'https://www.youtube.com/embed/9bZkp7q19f0', 'a privacy-enhanced iframe is found too');
+check(!empty($videos[0]['uploadDate']) && ($videos[0]['description'] ?? '') === 'How to brew herbal tea at home.' && strpos($videos[0]['name'] ?? '', 'Herbal tea basics') === 0, 'name, description and date come from the page');
+$one = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Watch', 'post_name' => 'watch-one', 'post_content' => 'Here is the talk: https://www.youtube.com/shorts/abcdefghijk and more words so the page has enough text.']);
+$nodes = schema_nodes(head_for($one));
+check(($nodes['VideoObject']['name'] ?? '') === 'Watch' && ($nodes['VideoObject']['embedUrl'] ?? '') === 'https://www.youtube.com/embed/abcdefghijk', 'one video uses the page title as its name');
+$none = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'No video', 'post_name' => 'no-video', 'post_content' => 'A link to https://example.com/watch?v=dQw4w9WgXcQ and https://www.youtube.com/watch?v=tooShort only.']);
+check(!isset(schema_nodes(head_for($none))['VideoObject']), 'other sites and ids that are not 11 characters give no video');
+$declared = '<script type="application/ld+json">{"@type":"VideoObject","name":"Theirs"}</script>' . "\n";
+check(!isset(schema_nodes(head_for($video, $declared))['VideoObject']), 'a page that already declares a video gets none from the connector');
+
 // --- Nothing is added twice ---
 $existing = '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Theirs"},{"@type":"BreadcrumbList","itemListElement":[]}]}</script>' . "\n";
 $head = head_for($post, $existing);

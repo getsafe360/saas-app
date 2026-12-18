@@ -257,7 +257,8 @@
             "**Fil d’Ariane** (`BreadcrumbList`) sur chaque page et article sauf la page d’accueil.",
             "**Articles** (`BlogPosting`) sur les articles, avec titre, dates, auteur et image.",
             "**Pages** (`WebPage`) sur les pages.",
-            "**Produits** (`Product`) sur les produits WooCommerce, avec prix et disponibilité ; les produits variables utilisent la fourchette de prix."
+            "**Produits** (`Product`) sur les produits WooCommerce, avec prix et disponibilité ; les produits variables utilisent la fourchette de prix.",
+            "**Vidéos** (`VideoObject`) pour les vidéos YouTube intégrées à la page (jusqu’à trois), avec le titre et la description de la page, la vignette de la vidéo et son adresse d’intégration. La date de la page sert de date de mise en ligne. Rien n’est demandé à YouTube."
           ],
           "note": "Annuler désactive le balisage. Rien n’est écrit dans vos articles."
         },

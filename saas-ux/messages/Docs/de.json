@@ -257,7 +257,8 @@
             "**Brotkrumen** (`BreadcrumbList`) auf jeder Seite und jedem Beitrag außer der Startseite.",
             "**Artikel** (`BlogPosting`) bei Beiträgen, mit Überschrift, Datum, Autor und Bild.",
             "**Seiten** (`WebPage`) bei Seiten.",
-            "**Produkte** (`Product`) bei WooCommerce-Produkten, mit Preis und Verfügbarkeit; variable Produkte nutzen die Preisspanne."
+            "**Produkte** (`Product`) bei WooCommerce-Produkten, mit Preis und Verfügbarkeit; variable Produkte nutzen die Preisspanne.",
+            "**Videos** (`VideoObject`) für in die Seite eingebettete YouTube-Videos (bis zu drei), mit Titel und Beschreibung der Seite sowie Vorschaubild und Einbettungsadresse des Videos. Als Upload-Datum dient das Datum der Seite. Es wird nichts bei YouTube angefragt."
           ],
           "note": "Rückgängig schaltet das Markup ab. In Ihre Beiträge wird nichts geschrieben."
         },
