@@ -454,6 +454,18 @@
           "note": "Annuler le désactive. Un cache de pages ou un CDN devant le site peut envoyer ses propres en-têtes ; dans ce cas, cela n’apporte rien de plus."
         },
         {
+          "heading": "Image de partage par page",
+          "paragraphs": [
+            "Les articles et pages sans image mise en avant partagent la même carte pour tout le site, si bien que de nombreux liens se ressemblent. Cette option donne à chacune sa propre carte de 1200 × 630, dessinée à partir du titre de la page avec le nom, les couleurs et le logo de votre site, et ajoutée à votre médiathèque."
+          ],
+          "list": [
+            "**Seulement où elle manque** : les pages avec une image mise en avant ne sont pas modifiées.",
+            "**Vérifié d’abord** : vous voyez un exemple et la liste des pages, puis vous confirmez. Jusqu’à dix pages sont dessinées par exécution.",
+            "**Rien d’autre ne change** : l’image mise en avant et la page elle-même ne sont pas touchées. Une page que vous supprimez emporte sa carte."
+          ],
+          "note": "Nécessite que les balises de partage social soient activées. Annuler, dans Modifications appliquées, supprime les cartes. Les réseaux sociaux gardent l’image d’un lien un certain temps ; leurs outils de débogage actualisent un lien déjà partagé."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -532,7 +544,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »)"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant"
               ],
               [
                 "Sécurité",

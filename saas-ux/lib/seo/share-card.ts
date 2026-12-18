@@ -100,3 +100,49 @@ export async function renderShareCard(params: ShareCardParams): Promise<{ data: 
   const image = new ImageResponse(tree as never, { width: SHARE_CARD_WIDTH, height: SHARE_CARD_HEIGHT });
   return { data: Buffer.from(await image.arrayBuffer()).toString('base64'), mime: 'image/png' };
 }
+
+export interface PageCardParams {
+  title: string;
+  siteName: string;
+  host: string;
+  logo: string | null;
+  palette: [string, string];
+}
+
+/** One page's card as a PNG: the page title big, the site small above it. Same size and colours as the site card. */
+export async function renderPageCard(params: PageCardParams): Promise<{ data: string; mime: 'image/png' }> {
+  const { ImageResponse } = await import('next/og');
+  const el = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}) => ({
+    type,
+    props: { style, children, ...extra },
+  });
+  const header = el('div', { display: 'flex', alignItems: 'center', marginBottom: 48 }, [
+    params.logo
+      ? el('div', { display: 'flex', background: '#ffffff', borderRadius: 12, padding: 12, marginRight: 24 }, [
+          el('img', { width: 140, height: 44, objectFit: 'contain' }, undefined, { src: params.logo, width: 140, height: 44 }),
+        ])
+      : null,
+    el('div', { fontSize: 34, fontWeight: 600, opacity: 0.92 }, params.siteName),
+  ].filter(Boolean));
+  const size = params.title.length > 80 ? 56 : params.title.length > 50 ? 68 : 84;
+  const tree = el(
+    'div',
+    {
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      padding: '0 90px',
+      color: '#ffffff',
+      backgroundImage: `linear-gradient(135deg, ${params.palette[0]}, ${params.palette[1]})`,
+    },
+    [
+      header,
+      el('div', { fontSize: size, fontWeight: 700, lineHeight: 1.15 }, params.title),
+      el('div', { fontSize: 30, marginTop: 44, opacity: 0.75 }, params.host),
+    ],
+  );
+  const image = new ImageResponse(tree as never, { width: SHARE_CARD_WIDTH, height: SHARE_CARD_HEIGHT });
+  return { data: Buffer.from(await image.arrayBuffer()).toString('base64'), mime: 'image/png' };
+}

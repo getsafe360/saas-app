@@ -454,6 +454,18 @@
           "note": "Undo switches it off. A page cache or CDN in front of the site may send its own headers; then this does nothing extra."
         },
         {
+          "heading": "Social image per page",
+          "paragraphs": [
+            "Posts and pages without a featured image share with the same site-wide card, so many links look alike. This gives each one its own 1200 × 630 card, drawn from the page's title with your site's name, colours and logo, and added to your Media Library."
+          ],
+          "list": [
+            "**Only where it is missing**: pages with a featured image are left alone.",
+            "**Reviewed first**: you see a sample and the list of pages, and confirm. Up to ten pages are drawn per run.",
+            "**Nothing else changes**: the featured image and the page itself are not touched. A page you delete takes its card with it."
+          ],
+          "note": "Needs social sharing tags to be on. Undo, under Applied changes, removes the cards. Social networks keep a link's picture for a while; their debugger tools refresh a link you shared before."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -532,7 +544,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers)"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image"
               ],
               [
                 "Security",

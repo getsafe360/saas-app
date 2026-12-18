@@ -45,6 +45,13 @@ function getsafe360_uninstall_site() {
     wp_delete_attachment($card, true);
   }
 
+  // The per-page social images (1.30) and the notes that point at them.
+  $page_cards = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'meta_key' => '_getsafe360_page_card', 'fields' => 'ids', 'posts_per_page' => -1]); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-off cleanup.
+  foreach ($page_cards as $card) {
+    wp_delete_attachment($card, true);
+  }
+  delete_post_meta_by_key('_getsafe360_social_image');
+
   delete_transient('getsafe360_platform_status');
 
   // Titles and descriptions the connector kept itself (those in Yoast or Rank Math fields stay theirs).

@@ -106,6 +106,13 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_schema_repair', payload: { enabled: payload.enabled } };
   }
 
+  if (value.type === 'set_page_social_images') {
+    // Only the undo of a creation: the pages whose cards are taken away.
+    if (!Array.isArray(payload.remove) || payload.remove.length === 0 || payload.remove.length > 200) return null;
+    if (!payload.remove.every((id) => Number.isInteger(id) && (id as number) > 0)) return null;
+    return { id: value.id, type: 'set_page_social_images', payload: { remove: payload.remove as number[] } };
+  }
+
   if (value.type === 'set_conditional_get') {
     if (typeof payload.enabled !== 'boolean') return null;
     return { id: value.id, type: 'set_conditional_get', payload: { enabled: payload.enabled } };
