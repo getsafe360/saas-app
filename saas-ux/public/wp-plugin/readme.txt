@@ -2,7 +2,7 @@
 Contributors: miamifrank
 Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
 Stable tag: 1.14.2
 License: GPLv2 or later
