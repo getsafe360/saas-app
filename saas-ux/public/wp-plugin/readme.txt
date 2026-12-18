@@ -1,10 +1,10 @@
 === GetSafe 360 AI ===
 Contributors: miamifrank
 Tags: security, site health, seo, performance, accessibility
-Requires at least: 5.6
-Tested up to: 7.1
+Requires at least: 5.7
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.14.1
+Stable tag: 1.14.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.14.2 =
+* Plugin review fixes: the plugin no longer opens output buffers of its own. Adding missing social sharing tags and turning extra H1 headings into H2s now use the template enhancement output buffer that WordPress 6.9 provides, so those two features need WordPress 6.9 or newer. The heading style is enqueued with wp_add_inline_style(), and the home-page structured data is printed with wp_print_inline_script_tag(). The plugin now requires WordPress 5.7.
+
 = 1.14.1 =
 * The plugin-site and author links on the Plugins screen open in a new tab.
 
@@ -145,6 +148,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.14.2 =
+Social tags and the H1 fix now use WordPress 6.9's output buffer and need WordPress 6.9 or newer.
 
 = 1.14.0 =
 Security changes now need your approval in WordPress; updates and core repairs are left to WordPress itself.

@@ -89,7 +89,7 @@ ob_start();
 do_action('wp_head');
 $head = ob_get_clean();
 $GLOBALS['wp_query']->is_home = false;
-check(preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/', $head, $m) === 1, 'schema printed on the home page');
+check(preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $head, $m) === 1, 'schema printed on the home page');
 $graph = json_decode($m[1] ?? '', true)['@graph'] ?? [];
 check(array_column($graph, '@type') === ['Organization', 'WebSite'] && $graph[0]['name'] === 'Test', 'Organization and WebSite from WordPress settings');
 undo($schema);

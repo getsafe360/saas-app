@@ -3,12 +3,12 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.14.1
+ * Version: 1.14.2
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Requires at least: 5.6
+ * Requires at least: 5.7
  * Requires PHP: 7.2
  * Text Domain: getsafe-360-ai
  */
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.14.1';
+  const VERSION = '1.14.2';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -75,9 +75,8 @@ class GetSafe360_AI {
     add_filter('pre_get_document_title', [$this, 'filter_document_title'], 20);
     add_filter('robots_txt', [$this, 'filter_robots_txt'], 99, 2);
     add_action('parse_request', [$this, 'serve_llms_txt'], 0);
-    add_action('wp_head', [$this, 'start_head_buffer'], PHP_INT_MIN);
-    add_action('wp_head', [$this, 'end_head_buffer'], PHP_INT_MAX);
-    add_action('template_redirect', [$this, 'start_heading_buffer'], 0);
+    add_action('template_redirect', [$this, 'maybe_enhance_output'], 0);
+    add_action('wp_enqueue_scripts', [$this, 'enqueue_heading_css']);
     add_filter('xmlrpc_enabled', [$this, 'filter_xmlrpc_enabled']);
     add_filter('rest_endpoints', [$this, 'filter_rest_endpoints']);
     add_action('template_redirect', [$this, 'block_author_enumeration']);
@@ -1895,24 +1894,47 @@ class GetSafe360_AI {
     return true;
   }
 
-  public function start_head_buffer() {
-    if (!get_option(self::SOCIAL_TAGS_OPTION) || !$this->is_front_html_request()) return;
-    $this->head_buffer_level = ob_get_level();
-    ob_start();
+  /**
+   * Whole-page changes (missing social tags, extra H1s) go through the template enhancement output
+   * buffer WordPress 6.9 added: WordPress owns the one buffer, calls this filter once with the
+   * finished page and closes it. Before 6.9 there is no such buffer, and this plugin does not open
+   * its own, so those two features are not offered there.
+   */
+  private function output_enhancement_supported() {
+    return function_exists('wp_start_template_enhancement_output_buffer');
   }
 
-  /** Prints wp_head as written by WordPress, the theme and other plugins, then the social tags it lacks. */
-  public function end_head_buffer() {
-    if ($this->head_buffer_level === null) return;
-    $head = ob_get_level() > $this->head_buffer_level ? ob_get_clean() : '';
-    $this->head_buffer_level = null;
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head output of WordPress and other plugins, unchanged.
-    echo $head;
-    $missing = $this->missing_social_tags((string) $head);
-    if ($missing) echo "<!-- GetSafe 360 AI: social sharing tags -->\n" . $missing; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_attr/esc_url values.
+  /** Why a whole-page feature cannot be switched on here, as an action result; null when it can. */
+  private function without_output_enhancement($action_id, $type) {
+    if ($this->output_enhancement_supported()) return null;
+    return $this->action_result($action_id, $type, 'failed', 'This needs WordPress 6.9 or newer, which can change a finished page safely. Update WordPress to use it. Nothing was changed.');
   }
 
-  private $head_buffer_level = null;
+  /** Asks WordPress for its output buffer (only when a feature needs it, and only for front-end HTML pages). */
+  public function maybe_enhance_output() {
+    $fix = $this->get_heading_fix();
+    if (!$this->output_enhancement_supported() || !$this->is_front_html_request()) return;
+    if (!get_option(self::SOCIAL_TAGS_OPTION) && empty($fix['enabled'])) return;
+    add_filter('wp_template_enhancement_output_buffer', [$this, 'enhance_output']);
+  }
+
+  /** The finished page, with the social tags its head lacks and extra H1s demoted. A response that is not a whole page is returned as it is. */
+  public function enhance_output($html) {
+    if (!is_string($html) || stripos($html, '<html') === false) return $html;
+    if (get_option(self::SOCIAL_TAGS_OPTION)) $html = $this->add_missing_head_tags($html);
+    $fix = $this->get_heading_fix();
+    if (!empty($fix['enabled'])) $html = $this->demote_extra_h1($html);
+    return $html;
+  }
+
+  /** The social tags the head lacks, added just before </head>: WordPress, the theme and other plugins always win. */
+  private function add_missing_head_tags($html) {
+    $end = stripos($html, '</head>');
+    if ($end === false) return $html;
+    $missing = $this->missing_social_tags(substr($html, 0, $end));
+    if (!$missing) return $html;
+    return substr($html, 0, $end) . "<!-- GetSafe 360 AI: social sharing tags -->\n" . $missing . substr($html, $end);
+  }
 
   /** Content of a <meta> in the head, by its property or name. */
   private function head_meta($head, $key) {
@@ -1984,6 +2006,7 @@ class GetSafe360_AI {
 
   private function apply_social_tags_action($action_id, $payload) {
     $type = 'set_social_tags';
+    if (!empty($payload['enabled']) && ($gate = $this->without_output_enhancement($action_id, $type))) return $gate;
     $previous = (bool) get_option(self::SOCIAL_TAGS_OPTION);
     if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
       return $this->action_result($action_id, $type, 'failed', 'Say whether social sharing tags should be on. Nothing was changed.', ['socialTags' => $previous]);
@@ -2018,27 +2041,25 @@ class GetSafe360_AI {
     return strpos($css, 'h2.gs360-h1') !== false ? $css : '';
   }
 
-  public function start_heading_buffer() {
+  /** The theme's H1 look for demoted headings, as a registered and enqueued stylesheet with inline CSS. */
+  public function enqueue_heading_css() {
     $fix = $this->get_heading_fix();
-    if (empty($fix['enabled']) || !$this->is_front_html_request()) return;
-    ob_start([$this, 'demote_extra_h1']);
+    if (empty($fix['enabled']) || !$this->output_enhancement_supported()) return;
+    $css = $this->clean_heading_css(isset($fix['css']) ? $fix['css'] : '');
+    if ($css === '') return;
+    wp_register_style('getsafe360-heading-fix', false, [], self::VERSION);
+    wp_enqueue_style('getsafe360-heading-fix');
+    wp_add_inline_style('getsafe360-heading-fix', $css);
   }
 
-  /** H1s seen so far in this response (the buffer can be flushed in parts). */
-  private $h1_seen = 0;
-  private $h1_style_printed = false;
-
   /** Keeps the page's first H1 and turns later ones into H2s that keep the look measured for them. */
-  public function demote_extra_h1($html, $phase = PHP_OUTPUT_HANDLER_START | PHP_OUTPUT_HANDLER_FINAL) {
-    if ($phase & PHP_OUTPUT_HANDLER_START) {
-      $this->h1_seen = 0;
-      $this->h1_style_printed = false;
-    }
+  public function demote_extra_h1($html) {
     if (!is_string($html) || stripos($html, '<h1') === false) return $html;
+    $seen = 0;
     $demoted = 0;
-    $demote = function ($m) use (&$demoted) {
-      $this->h1_seen++;
-      if ($this->h1_seen === 1) return $m[0];
+    $demote = function ($m) use (&$demoted, &$seen) {
+      $seen++;
+      if ($seen === 1) return $m[0];
       $demoted++;
       $attrs = isset($m[1]) ? $m[1] : '';
       if (preg_match('/\bclass\s*=\s*(["\'])(.*?)\1/is', $attrs)) {
@@ -2056,20 +2077,12 @@ class GetSafe360_AI {
       $replaced = preg_replace_callback('/<h1(\s[^>]*)?>(.*?)<\/h1\s*>/is', $demote, $part);
       if (is_string($replaced)) $parts[$i] = $replaced;
     }
-    $out = implode('', $parts);
-    if ($demoted === 0) return $html;
-    $fix = $this->get_heading_fix();
-    $css = $this->clean_heading_css(isset($fix['css']) ? $fix['css'] : '');
-    if ($css !== '' && !$this->h1_style_printed) {
-      $this->h1_style_printed = true;
-      $tag = '<style id="gs360-h1">' . $css . '</style>';
-      $out = stripos($out, '</head>') !== false ? preg_replace('/<\/head>/i', $tag . '</head>', $out, 1) : $tag . $out;
-    }
-    return $out;
+    return $demoted === 0 ? $html : implode('', $parts);
   }
 
   private function apply_heading_fix_action($action_id, $payload) {
     $type = 'set_heading_fix';
+    if (!empty($payload['enabled']) && ($gate = $this->without_output_enhancement($action_id, $type))) return $gate;
     $previous = $this->get_heading_fix();
     $rollback = ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => !empty($previous['enabled']), 'css' => isset($previous['css']) ? $previous['css'] : '']];
     if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
@@ -2328,9 +2341,10 @@ class GetSafe360_AI {
     if (!is_front_page() || $this->seo_plugin() !== null) return;
     $graph = $this->schema_graph($this->get_schema_settings());
     if (empty($graph)) return;
-    echo "\n<script type=\"application/ld+json\">"
-      . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-      . "</script>\n";
+    wp_print_inline_script_tag(
+      wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+      ['type' => 'application/ld+json']
+    );
   }
 
   private function apply_schema_action($action_id, $payload) {
@@ -3129,8 +3143,8 @@ class GetSafe360_AI {
         'aiCrawlerRules'       => true,
         'schemaGaps'           => true,
         'seoMeta'              => true,
-        'socialTags'           => true,
-        'headingFix'           => true,
+        'socialTags'           => $this->output_enhancement_supported(),
+        'headingFix'           => $this->output_enhancement_supported(),
       ],
       'seo'                => $this->seo_environment(),
     ];
