@@ -118,6 +118,11 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_thin_term_noindex', payload: { enabled: payload.enabled } };
   }
 
+  if (value.type === 'set_meta_fallback') {
+    if (typeof payload.enabled !== 'boolean') return null;
+    return { id: value.id, type: 'set_meta_fallback', payload: { enabled: payload.enabled } };
+  }
+
   if (value.type === 'set_conditional_get') {
     if (typeof payload.enabled !== 'boolean') return null;
     return { id: value.id, type: 'set_conditional_get', payload: { enabled: payload.enabled } };

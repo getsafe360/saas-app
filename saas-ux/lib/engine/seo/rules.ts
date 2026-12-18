@@ -262,6 +262,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'medium',
     source: 'external-probe',
+    fix: { fixerId: 'seo-meta-fallback', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['metaFallback'] },
     evaluate: ({ pages }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const missing = pages.filter((page) => !page.description);

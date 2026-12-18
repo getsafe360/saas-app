@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { conditionalGetFixer, articleSignalsFixer, canonicalFixer, h1FallbackFixer, pageLanguageFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { conditionalGetFixer, metaFallbackFixer, articleSignalsFixer, canonicalFixer, h1FallbackFixer, pageLanguageFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -222,4 +222,19 @@ test('crawler revalidation: planned for the cache finding, verified by the home 
   const both = { 'last-modified': 'Mon, 14 Dec 2026 10:00:00 GMT', 'cache-control': 'max-age=0, must-revalidate' };
   assert.equal((await conditionalGetFixer.verify(ctx((async () => page(both)) as never))).success, true);
   assert.equal((await conditionalGetFixer.verify(ctx((async () => page({ 'cache-control': 'no-cache' })) as never))).success, false);
+});
+
+test('fallback description: planned for either finding, verified by the home page description', async () => {
+  assert.equal(metaFallbackFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  for (const id of ['seo-meta-desc-missing', 'seo-page-descriptions']) assert.ok(metaFallbackFixer.plan([{ id }]));
+  const plan = metaFallbackFixer.plan([{ id: 'seo-meta-desc-missing' }])!;
+  assert.deepEqual(plan.requiredCapabilities, ['metaFallback']);
+  assert.deepEqual(metaFallbackFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_meta_fallback', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-meta-fallback'));
+
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  const doc = (head: string) => ({ ok: true, status: 200, text: async () => `<!doctype html><html lang="en"><head><title>x</title>${head}</head><body></body></html>` }) as never;
+  const withDescription = '<meta name="description" content="A page about natural medicine therapies and how they can help you every day.">';
+  assert.equal((await metaFallbackFixer.verify(ctx((async () => doc(withDescription)) as never))).success, true);
+  assert.equal((await metaFallbackFixer.verify(ctx((async () => doc('')) as never))).success, false);
 });

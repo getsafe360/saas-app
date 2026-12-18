@@ -30,6 +30,7 @@ function getsafe360_uninstall_site() {
     'getsafe360_page_language',
     'getsafe360_archive_noindex',
     'getsafe360_conditional_get',
+    'getsafe360_meta_fallback',
     'getsafe360_thin_terms',
     'getsafe360_change_stamp',
     'getsafe360_heading_fix',

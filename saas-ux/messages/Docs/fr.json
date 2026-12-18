@@ -479,6 +479,19 @@
           "note": "Seulement quand aucune extension SEO ne décide et que les moteurs de recherche sont autorisés sur le site. Annuler, dans Modifications appliquées, le désactive."
         },
         {
+          "heading": "Méta-description de secours",
+          "paragraphs": [
+            "La méta-description est le résumé que les moteurs de recherche affichent sous le titre de votre page. Une page qui n’en a pas reçoit le texte que choisit le moteur, souvent un menu ou un bandeau de cookies. Une fois activé, chaque page sans description en reçoit une tirée de ses propres mots."
+          ],
+          "list": [
+            "**Ses propres mots** : l’extrait s’il existe, sinon les premières phrases de la page. Les pages de catégories et d’étiquettes utilisent leur description, celles des auteurs la biographie, et la page d’accueil le slogan du site.",
+            "**Ne remplace jamais la vôtre** : une description écrite par vous, par le tableau de bord ou par une extension SEO reste intacte.",
+            "**Honnête sur les lacunes** : une page avec trop peu de texte n’en reçoit pas, plutôt qu’une description inventée.",
+            "**Vérifié ensuite** : la page d’accueil est relue et doit porter une description."
+          ],
+          "note": "Nécessite WordPress 6.9 ou plus récent et aucune extension SEO. Les descriptions vérifiées que vous écrivez ensuite la remplacent. Annuler la désactive. Un cache de pages peut servir l’ancienne page un moment."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -557,7 +570,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant, garder hors des résultats les pages d’étiquettes et de catégories trop minces"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant, garder hors des résultats les pages d’étiquettes et de catégories trop minces, une méta-description de secours pour les pages qui n’en ont pas"
               ],
               [
                 "Sécurité",

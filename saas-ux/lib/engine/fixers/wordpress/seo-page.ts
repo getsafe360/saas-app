@@ -27,6 +27,7 @@ export const H1_FALLBACK_FIXER_ID = 'seo-h1-fallback';
 export const SCHEMA_REPAIR_FIXER_ID = 'seo-schema-repair';
 export const PAGE_LANGUAGE_FIXER_ID = 'seo-page-language';
 export const CONDITIONAL_GET_FIXER_ID = 'seo-conditional-get';
+export const META_FALLBACK_FIXER_ID = 'seo-meta-fallback';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -711,6 +712,59 @@ export const conditionalGetFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('conditional-get', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Gives pages that have no meta description one made from their own words (connector 1.32): the excerpt,
+ * else the first sentences, else the term, author or site description. Descriptions that exist are never
+ * replaced. Verified by reading the home page, which must now carry a description.
+ */
+export const metaFallbackFixer: ConnectorFixer = {
+  id: META_FALLBACK_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'seo-meta-desc-missing' || finding.id === 'seo-page-descriptions')) return null;
+    return {
+      type: 'set_meta_fallback',
+      title: 'Give pages without a description one',
+      description:
+        'A page with no meta description gets one made from its own words: the excerpt, else the first sentences, else the category, tag or author description, else the site tagline. Descriptions that exist are never replaced, and the page itself is not changed. Reviewed descriptions you write later take its place. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['metaFallback'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now has a meta description.',
+        assertions: ['meta name="description"'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_meta_fallback', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    try {
+      const html = await homePage(context);
+      const page = parseSeoPage(html, context.siteUrl);
+      const found = Boolean(page.description);
+      return verificationResult([
+        {
+          name: 'meta-description',
+          ok: found,
+          detail: found
+            ? `The home page has a description (${page.description!.length} characters).`
+            : 'The home page still has no description. It needs a tagline (Settings → General) or text of its own, and a page cache may serve the old page.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('meta-description', error, 'Could not reach the page.')]);
     }
   },
 };

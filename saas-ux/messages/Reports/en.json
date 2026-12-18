@@ -86,6 +86,8 @@
         "seo-page-schema": "Posts, pages and products now publish structured data, so search engines and AI answer engines can read what each page is.",
         "seo-og-missing": "Links to the site shared on social media and in messaging apps now show the page's own title, description and image.",
         "a11y-lang-missing": "Every page now names its language, so screen readers pronounce it correctly, and search engines and translation tools know which language the page is in.",
+        "seo-meta-desc-missing": "Every page without a meta description now has one made from its own words, so search results show a meaningful summary instead of whatever text the engine picks.",
+        "seo-page-descriptions": "Every page without a meta description now has one made from its own words, so search results show a meaningful summary instead of whatever text the engine picks.",
         "perf-no-cache-header": "Search and AI crawlers can now ask whether a page changed since their last visit and get a short “not modified” answer, so their visits go to pages that did change. Visitors always get the full page.",
         "seo-schema-invalid": "Structured data that search engines could not read has been repaired, so the page can qualify for rich results again.",
         "seo-h1-missing": "Every page now has a main heading with its title, which search engines and screen readers use to tell what the page is about. It is hidden from sight, so the design is unchanged.",

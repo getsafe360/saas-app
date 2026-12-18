@@ -479,6 +479,19 @@
           "note": "Solo cuando ningún plugin de SEO lo decide y los buscadores están permitidos en el sitio. Deshacer, en Cambios aplicados, lo desactiva."
         },
         {
+          "heading": "Meta descripción de reserva",
+          "paragraphs": [
+            "La meta descripción es el resumen que los buscadores muestran bajo el título de su página. Una página sin ella recibe el texto que elija el buscador, a menudo un menú o un aviso de cookies. Con esto activado, cada página sin descripción recibe una hecha con sus propias palabras."
+          ],
+          "list": [
+            "**Sus propias palabras**: el extracto si lo hay, si no las primeras frases de la página. Las páginas de categorías y etiquetas usan su descripción, las de autor la biografía y la página de inicio el eslogan del sitio.",
+            "**Nunca reemplaza la suya**: una descripción escrita por usted, por el panel o por un plugin de SEO se deja como está.",
+            "**Sincero con los vacíos**: una página con muy poco texto no recibe ninguna, en vez de una inventada.",
+            "**Comprobado después**: la página de inicio se vuelve a obtener y debe llevar una descripción."
+          ],
+          "note": "Necesita WordPress 6.9 o superior y ningún plugin de SEO. Las descripciones revisadas que escriba más adelante la sustituyen. Deshacer lo desactiva. Una caché de páginas puede servir la página antigua durante un tiempo."
+        },
+        {
           "heading": "Seguridad y deshacer",
           "list": [
             "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
@@ -557,7 +570,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna"
               ],
               [
                 "Seguridad",

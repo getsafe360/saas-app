@@ -131,6 +131,7 @@ export type WordPressActionType =
   | 'set_page_language'
   | 'set_archive_noindex'
   | 'set_conditional_get'
+  | 'set_meta_fallback'
   | 'set_thin_term_noindex'
   | 'set_page_social_images'
   | 'set_page_schema'
@@ -277,6 +278,11 @@ export interface WordPressPageLanguagePayload {
   enabled: boolean;
 }
 
+/** Connector 1.32: pages without a meta description get one made from their own words. */
+export interface WordPressMetaFallbackPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.31: tag and category pages with fewer than three posts ask search engines not to index them. */
 export interface WordPressThinTermNoindexPayload {
   enabled: boolean;
@@ -408,6 +414,8 @@ export interface WordPressSeoEnvironment {
   pageLanguage?: boolean;
   /** Pages without a featured image that could get their own share image, and how many already have one (1.30). */
   pageCards?: { count: number; candidates: Array<{ id: number; title: string; url: string }> };
+  /** Pages without a meta description get a fallback from the connector (1.32). */
+  metaFallback?: boolean;
   /** Thin tag and category pages are kept out of search results (1.31), and how many there are. */
   thinTermNoindex?: boolean;
   thinTerms?: { count: number; minPosts: number; examples: string[] };
@@ -441,6 +449,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_page_language'; payload: WordPressPageLanguagePayload }
   | { id: string; type: 'set_archive_noindex'; payload: WordPressArchiveNoindexPayload }
   | { id: string; type: 'set_conditional_get'; payload: WordPressConditionalGetPayload }
+  | { id: string; type: 'set_meta_fallback'; payload: WordPressMetaFallbackPayload }
   | { id: string; type: 'set_thin_term_noindex'; payload: WordPressThinTermNoindexPayload }
   | { id: string; type: 'set_page_social_images'; payload: WordPressPageSocialImagesPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }

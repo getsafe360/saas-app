@@ -31,6 +31,7 @@ const CAPABILITY_LABELS: Record<string, string> = {
   schemaGaps: 'add home-page schema (connector 1.12 or newer)',
   seoMeta: 'write page titles and descriptions (connector 1.12 or newer)',
   socialTags: 'add social sharing tags per page (connector 1.13 or newer)',
+  metaFallback: 'give pages without a description one (connector 1.32 or newer, WordPress 6.9 or newer)',
   conditionalGet: 'let crawlers check for changes (connector 1.29 or newer)',
   pageLanguage: 'give pages without a language the site language (connector 1.27 or newer)',
   schemaRepair: 'repair broken structured data (connector 1.25 or newer)',

@@ -479,6 +479,19 @@
           "note": "Only when no SEO plugin decides it and search engines are allowed on the site. Undo, under Applied changes, switches it off."
         },
         {
+          "heading": "Fallback meta description",
+          "paragraphs": [
+            "The meta description is the summary search engines show under your page title. A page without one gets whatever text the engine picks, which is often a menu or a cookie notice. With this switched on, each page without a description gets one made from its own words."
+          ],
+          "list": [
+            "**Its own words**: the excerpt if there is one, else the first sentences of the page. Category and tag pages use their description, author pages the author's bio, and the home page the site tagline.",
+            "**Never replaces yours**: a description you or the dashboard wrote, or one from an SEO plugin, is left alone.",
+            "**Honest about gaps**: a page with too little text gets none, rather than an invented one.",
+            "**Checked afterwards**: the home page is fetched again and must carry a description."
+          ],
+          "note": "Needs WordPress 6.9 or newer and no SEO plugin. Reviewed descriptions you write later take its place. Undo switches it off. A page cache can serve the old page for a while."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -557,7 +570,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none"
               ],
               [
                 "Security",
