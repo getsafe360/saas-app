@@ -1371,6 +1371,28 @@
         "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
       }
     },
+    "indexNow": {
+      "title": "Avvisa i motori di ricerca appena una pagina cambia",
+      "subtitle": "Bing, Yandex e altri motori che supportano IndexNow (alimenta anche la ricerca con IA) possono sapere subito di una pagina nuova o aggiornata, senza aspettare una visita. Il tuo sito invia solo l’indirizzo della pagina, mai il suo contenuto.",
+      "confirm": "Voglio che i motori di ricerca vengano avvisati quando pubblico o aggiorno una pagina.",
+      "apply": "Attiva IndexNow",
+      "applying": "Applicazione…",
+      "done": "I motori di ricerca saranno ora avvisati delle pagine modificate.",
+      "notConfirmed": "Il sito non lo segnala ancora → Svuota la cache delle pagine e analizza di nuovo.",
+      "rescan": "La prossima pagina che pubblichi o aggiorni verrà segnalata.",
+      "undoHint": "Annullalo in Modifiche applicate.",
+      "needUpdate": "Aggiorna il plugin GetSafe 360 AI per cambiarlo da qui.",
+      "notConnected": "Collega il tuo sito WordPress per cambiarlo.",
+      "errors": {
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress non è collegato → Ricollegalo e riprova.",
+        "CONNECTOR_FAILED": "Il tuo sito non l’ha accettato → Controlla la connessione e riprova.",
+        "GENERIC": "Qualcosa è andato storto → Riprova.",
+        "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
+      },
+      "notLive": "Sembra una copia di prova del tuo sito, quindi da qui non viene inviato nulla."
+    },
     "pageCards": {
       "title": "Date alle vostre pagine una propria immagine di condivisione",
       "subtitle": "Questi articoli e queste pagine non hanno un’immagine in evidenza, quindi i link che puntano a esse condividono la stessa scheda di tutto il sito. Ognuna può avere la propria scheda, disegnata con il suo titolo e con nome, colori e logo del vostro sito. Le immagini in evidenza e le pagine non vengono toccate.",

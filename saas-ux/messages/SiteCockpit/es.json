@@ -1371,6 +1371,28 @@
         "CONNECTOR_UNREACHABLE": "La página no respondió → Inténtalo de nuevo."
       }
     },
+    "indexNow": {
+      "title": "Avisa a los buscadores en cuanto cambie una página",
+      "subtitle": "Bing, Yandex y otros buscadores compatibles con IndexNow (también alimenta la búsqueda con IA) pueden enterarse de inmediato de una página nueva o actualizada, sin esperar a una visita. Tu sitio envía solo la dirección de la página, nunca su contenido.",
+      "confirm": "Quiero que se avise a los buscadores cuando publique o actualice una página.",
+      "apply": "Activar IndexNow",
+      "applying": "Aplicando…",
+      "done": "Los buscadores ya recibirán aviso de las páginas que cambien.",
+      "notConfirmed": "El sitio aún no lo indica → Vacíe la caché de páginas y analice de nuevo.",
+      "rescan": "La próxima página que publiques o actualices se avisará.",
+      "undoHint": "Deshágalo en Cambios aplicados.",
+      "needUpdate": "Actualice el plugin GetSafe 360 AI para cambiarlo desde aquí.",
+      "notConnected": "Conecte su sitio de WordPress para cambiarlo.",
+      "errors": {
+        "RATE_LIMITED": "Demasiadas solicitudes → Inténtalo más tarde.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress no está conectado → Vuelve a conectarlo e inténtalo de nuevo.",
+        "CONNECTOR_FAILED": "Tu sitio no lo aceptó → Revisa la conexión e inténtalo de nuevo.",
+        "GENERIC": "Algo salió mal → Inténtalo de nuevo.",
+        "CONNECTOR_UPDATE": "Hace falta actualizar el plugin → Actualiza GetSafe 360 AI en WordPress.",
+        "CONNECTOR_UNREACHABLE": "La página no respondió → Inténtalo de nuevo."
+      },
+      "notLive": "Parece una copia de prueba de tu sitio, así que desde aquí no se envía nada."
+    },
     "pageCards": {
       "title": "Dé a sus páginas su propia imagen para compartir",
       "subtitle": "Estas entradas y páginas no tienen imagen destacada, así que los enlaces a ellas comparten la misma tarjeta de todo el sitio. Cada una puede tener su propia tarjeta, dibujada con su título, el nombre, los colores y el logotipo de su sitio. Sus imágenes destacadas y sus páginas no se tocan.",

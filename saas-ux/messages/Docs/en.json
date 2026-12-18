@@ -505,6 +505,19 @@
           "note": "Undo, under Applied changes, removes the rules. Crawlers pick it up the next time they read robots.txt."
         },
         {
+          "heading": "IndexNow",
+          "paragraphs": [
+            "Search engines normally find a new or changed page when they next visit, which can take days. IndexNow lets your site tell Bing, Yandex and other search engines that support it the moment a page is published or updated. It also helps AI search that builds on those indexes."
+          ],
+          "list": [
+            "**You confirm first**: nothing is sent until you turn it on. The card appears while it is off and search engines are allowed on the site.",
+            "**What is sent**: your site's host name, a random key, and the addresses of changed pages (up to 100 at a time), to api.indexnow.org. Never page content and never visitor data.",
+            "**Proof it is your site**: the key is also served as a small text file at your site address (`/<key>.txt`), which is how search engines check.",
+            "**Only for a live site**: local, development and staging copies send nothing, and neither does a site that asks search engines to stay away. Password-protected pages are skipped."
+          ],
+          "note": "Undo, under Applied changes, switches it off and removes the key."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -583,7 +596,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow)"
               ],
               [
                 "Security",

@@ -19,6 +19,7 @@ import { LinkCheckCard } from "./LinkCheckCard";
 import { SearchVisibilityCard } from "./SearchVisibilityCard";
 import { AttachmentPagesCard } from "./AttachmentPagesCard";
 import { ArchiveNoindexCard } from "./ArchiveNoindexCard";
+import { IndexNowCard } from "./IndexNowCard";
 import { PageCardsCard } from "./PageCardsCard";
 import { ThinTermsCard } from "./ThinTermsCard";
 import { BrandProfilesCard } from "./BrandProfilesCard";
@@ -748,6 +749,7 @@ export function SEOAnalysisPage({
         <LinkCheckCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <AttachmentPagesCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ArchiveNoindexCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+        <IndexNowCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ThinTermsCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <PageCardsCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
 

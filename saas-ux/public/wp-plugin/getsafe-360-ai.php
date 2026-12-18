@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.36.0
+ * Version: 1.37.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.36.0';
+  const VERSION = '1.37.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -79,6 +79,9 @@ class GetSafe360_AI {
     add_filter('wp_robots', [$this, 'filter_archive_robots'], 99);
     add_filter('wp_headers', [$this, 'filter_conditional_headers'], 99);
     add_filter('wp_headers', [$this, 'filter_feed_headers'], 98);
+    add_action('parse_request', [$this, 'serve_indexnow_key'], 0);
+    add_action('transition_post_status', [$this, 'queue_indexnow'], 10, 3);
+    add_action('shutdown', [$this, 'send_indexnow']);
     add_filter('wp_robots', [$this, 'filter_thin_term_robots'], 99);
     add_filter('wp_sitemaps_taxonomies_query_args', [$this, 'filter_thin_term_sitemap'], 99, 2);
     add_action('before_delete_post', [$this, 'delete_page_card_with_post']);
@@ -1913,6 +1916,11 @@ class GetSafe360_AI {
   const META_FALLBACK_OPTION = 'getsafe360_meta_fallback';
   /** Crawl traps (1.36): on/off. robots.txt keeps crawlers out of internal search results and reply links. */
   const CRAWL_TRAPS_OPTION = 'getsafe360_crawl_traps';
+  /** IndexNow (1.37): on/off. Stores the key and a count; changed pages are announced to search engines that support IndexNow. */
+  const INDEXNOW_OPTION = 'getsafe360_indexnow';
+  const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+  const INDEXNOW_MAX_URLS = 100;
+  private $indexnow_queue = [];
   const CRAWL_TRAP_RULES = ['Disallow: /?s=', 'Disallow: /*?s=', 'Disallow: /search/', 'Disallow: /*?replytocom='];
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
@@ -3603,6 +3611,118 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  /** The IndexNow key while the feature is on, else null. */
+  private function indexnow_key() {
+    $state = get_option(self::INDEXNOW_OPTION);
+    return is_array($state) && !empty($state['key']) && preg_match('/^[A-Za-z0-9]{16,64}$/', $state['key']) ? $state['key'] : null;
+  }
+
+  /** Where the key file lives: the site address plus the key, so search engines can check we own the site. */
+  private function indexnow_key_location($key) {
+    return home_url('/' . $key . '.txt');
+  }
+
+  /** The key file's text for this request path, or null when the path is not the key file. */
+  public function indexnow_key_response($path) {
+    $key = $this->indexnow_key();
+    if ($key === null || !is_string($path)) return null;
+    $base = wp_parse_url(home_url('/'), PHP_URL_PATH);
+    $base = is_string($base) ? $base : '/';
+    return $path === $base . $key . '.txt' ? $key : null;
+  }
+
+  /** Answers /<key>.txt with the key, the way IndexNow asks (a real file on disk would win at the web server). */
+  public function serve_indexnow_key() {
+    if (!isset($_SERVER['REQUEST_URI'])) return;
+    $path = wp_parse_url(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), PHP_URL_PATH);
+    $text = $this->indexnow_key_response($path);
+    if ($text === null) return;
+    status_header(200);
+    header('Content-Type: text/plain; charset=utf-8');
+    header('X-Robots-Tag: noindex');
+    echo esc_html($text);
+    if (apply_filters('getsafe360_exit_after_indexnow_key', true)) exit;
+  }
+
+  /** Only a live site announces changes: not local, development or staging copies. */
+  private function indexnow_environment_ok() {
+    return (bool) apply_filters('getsafe360_indexnow_environment_ok', wp_get_environment_type() === 'production');
+  }
+
+  /** transition_post_status: a post that is published or updated is queued, and sent once when the request ends. */
+  public function queue_indexnow($new_status, $old_status, $post) {
+    if ($new_status !== 'publish' || !($post instanceof WP_Post) || $this->indexnow_key() === null) return;
+    if (wp_is_post_revision($post) || wp_is_post_autosave($post) || !empty($post->post_password) || $post->post_type === 'attachment' || !is_post_type_viewable($post->post_type)) return;
+    $url = get_permalink($post);
+    if (is_string($url) && $url !== '') $this->indexnow_queue[$url] = true;
+  }
+
+  /** shutdown: one non-blocking request for everything changed during this request. */
+  public function send_indexnow() {
+    if (!$this->indexnow_queue) return;
+    $key = $this->indexnow_key();
+    $queue = array_keys($this->indexnow_queue);
+    $this->indexnow_queue = [];
+    if ($key === null || !get_option('blog_public') || !$this->indexnow_environment_ok()) return;
+    $host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+    if (!is_string($host) || $host === '' || filter_var($host, FILTER_VALIDATE_IP) || $host === 'localhost') return;
+    $urls = [];
+    foreach ($queue as $url) {
+      if (wp_parse_url($url, PHP_URL_HOST) === $host) $urls[] = $url;
+    }
+    $urls = array_slice($urls, 0, self::INDEXNOW_MAX_URLS);
+    if (!$urls) return;
+    wp_remote_post(self::INDEXNOW_ENDPOINT, [
+      'timeout'  => 5,
+      'blocking' => false,
+      'headers'  => ['Content-Type' => 'application/json; charset=utf-8'],
+      'body'     => wp_json_encode(['host' => $host, 'key' => $key, 'keyLocation' => $this->indexnow_key_location($key), 'urlList' => $urls]),
+    ]);
+    $state = get_option(self::INDEXNOW_OPTION);
+    $state = is_array($state) ? $state : [];
+    $state['sent'] = (int) ($state['sent'] ?? 0) + count($urls);
+    $state['last'] = time();
+    update_option(self::INDEXNOW_OPTION, $state, false);
+  }
+
+  /** What the connector reports about IndexNow. */
+  private function indexnow_summary() {
+    $state = get_option(self::INDEXNOW_OPTION);
+    $on = $this->indexnow_key() !== null;
+    return [
+      'on'          => $on,
+      'sent'        => $on ? (int) ($state['sent'] ?? 0) : 0,
+      'last'        => $on && !empty($state['last']) ? (int) $state['last'] : null,
+      'environment' => $this->indexnow_environment_ok(),
+    ];
+  }
+
+  private function apply_indexnow_action($action_id, $payload) {
+    $type = 'set_indexnow';
+    $previous = $this->indexnow_key() !== null;
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether search engines should be told about changed pages. Nothing was changed.', ['indexNow' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled && !get_option('blog_public')) {
+      return $this->action_result($action_id, $type, 'failed', '"Discourage search engines" is on in Settings > Reading, so nothing is sent. Nothing was changed.', ['indexNow' => $previous]);
+    }
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Search engines are already told about changed pages. Nothing was changed.' : 'IndexNow is already off. Nothing was changed.', ['indexNow' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::INDEXNOW_OPTION, ['key' => wp_generate_password(32, false, false), 'sent' => 0, 'last' => 0], false);
+      $this->indexnow_queue[home_url('/')] = true;
+    } else {
+      delete_option(self::INDEXNOW_OPTION);
+    }
+    $message = $enabled
+      ? 'Search engines that support IndexNow (Bing, Yandex and others) are now told when a page is published or updated.' . ($this->indexnow_environment_ok() ? '' : ' This copy of the site is not a live site, so nothing is sent from here.')
+      : 'Search engines are no longer told about changes.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['indexNow' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   /** Adds the crawl-trap rules to the `*` group (or a new one), skipping lines already there. */
   private function with_crawl_trap_rules($output) {
     if (!get_option(self::CRAWL_TRAPS_OPTION)) return $output;
@@ -3911,6 +4031,7 @@ class GetSafe360_AI {
       'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
       'metaFallback'   => (bool) get_option(self::META_FALLBACK_OPTION),
       'crawlTraps'     => (bool) get_option(self::CRAWL_TRAPS_OPTION),
+      'indexNow'       => $this->indexnow_summary(),
       'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
       'thinTerms'      => $this->thin_terms_summary(),
       'pageCards'      => ['count' => $this->page_card_count(), 'candidates' => $this->page_card_candidates()],
@@ -4239,6 +4360,7 @@ class GetSafe360_AI {
     'set_conditional_get'  => 'apply_conditional_get_action',
     'set_meta_fallback'    => 'apply_meta_fallback_action',
     'set_crawl_traps'      => 'apply_crawl_traps_action',
+    'set_indexnow'         => 'apply_indexnow_action',
     'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
     'set_page_social_images' => 'apply_page_social_images_action',
     'set_article_signals'  => 'apply_article_signals_action',
@@ -4633,6 +4755,7 @@ class GetSafe360_AI {
         'conditionalGet'       => !class_exists('WooCommerce'),
         'metaFallback'         => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'thinTermNoindex'      => true,
+        'indexNow'             => true,
         'crawlTraps'           => !file_exists(ABSPATH . 'robots.txt') && $this->serves_domain_root(),
         'pageSocialImages'     => $this->output_enhancement_supported(),
         'headingFix'           => $this->output_enhancement_supported(),

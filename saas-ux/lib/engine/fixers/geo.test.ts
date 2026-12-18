@@ -161,6 +161,11 @@ test('verification reads the live site', async () => {
   assert.deepEqual(schema.checks.map((c) => c.ok), [true, false]);
 });
 
+test('indexnow: undo requests are accepted only with a true or false setting', () => {
+  assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'set_indexnow', payload: { enabled: false } })?.payload, { enabled: false });
+  assert.equal(parseRollbackRequest({ id: 'r', type: 'set_indexnow', payload: { enabled: 'yes' } }), null);
+});
+
 test('crawl traps: the fixer undoes cleanly and verifies robots.txt', async () => {
   assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'set_crawl_traps', payload: { enabled: false } })?.payload, { enabled: false });
   assert.equal(parseRollbackRequest({ id: 'r', type: 'set_crawl_traps', payload: { enabled: 'yes' } }), null);

@@ -133,6 +133,7 @@ export type WordPressActionType =
   | 'set_conditional_get'
   | 'set_meta_fallback'
   | 'set_crawl_traps'
+  | 'set_indexnow'
   | 'set_thin_term_noindex'
   | 'set_page_social_images'
   | 'set_page_schema'
@@ -276,6 +277,11 @@ export interface WordPressSchemaRepairPayload {
 
 /** Connector 1.27: a page whose <html> tag names no language gets the site language. */
 export interface WordPressPageLanguagePayload {
+  enabled: boolean;
+}
+
+/** Connector 1.37: tell search engines that support IndexNow when a page is published or updated. */
+export interface WordPressIndexNowPayload {
   enabled: boolean;
 }
 
@@ -424,6 +430,8 @@ export interface WordPressSeoEnvironment {
   metaFallback?: boolean;
   /** robots.txt keeps crawlers out of internal search and reply links (1.36). */
   crawlTraps?: boolean;
+  /** IndexNow (1.37): whether it is on, how many addresses were sent, when last, and whether this is a live site. */
+  indexNow?: { on: boolean; sent: number; last: number | null; environment: boolean };
   /** Thin tag and category pages are kept out of search results (1.31), and how many there are. */
   thinTermNoindex?: boolean;
   thinTerms?: { count: number; minPosts: number; examples: string[] };
@@ -459,6 +467,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_conditional_get'; payload: WordPressConditionalGetPayload }
   | { id: string; type: 'set_meta_fallback'; payload: WordPressMetaFallbackPayload }
   | { id: string; type: 'set_crawl_traps'; payload: WordPressCrawlTrapsPayload }
+  | { id: string; type: 'set_indexnow'; payload: WordPressIndexNowPayload }
   | { id: string; type: 'set_thin_term_noindex'; payload: WordPressThinTermNoindexPayload }
   | { id: string; type: 'set_page_social_images'; payload: WordPressPageSocialImagesPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }

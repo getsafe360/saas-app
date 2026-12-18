@@ -505,6 +505,19 @@
           "note": "Deshacer, en Cambios aplicados, quita las reglas. Los rastreadores lo notan la próxima vez que lean robots.txt."
         },
         {
+          "heading": "IndexNow",
+          "paragraphs": [
+            "Los buscadores suelen encontrar una página nueva o modificada en su próxima visita, que puede tardar días. IndexNow permite que tu sitio avise a Bing, Yandex y otros buscadores compatibles en cuanto se publica o actualiza una página. También ayuda a la búsqueda con IA que se apoya en esos índices."
+          ],
+          "list": [
+            "**Usted confirma primero**: no se envía nada hasta que lo actives. La tarjeta aparece mientras está desactivado y los buscadores están permitidos en el sitio.",
+            "**Qué se envía**: el nombre de host de tu sitio, una clave aleatoria y las direcciones de las páginas modificadas (hasta 100 a la vez) a api.indexnow.org. Nunca el contenido de las páginas ni datos de visitantes.",
+            "**Prueba de que el sitio es tuyo**: la clave también se sirve como un pequeño archivo de texto en la dirección de tu sitio (`/<key>.txt`), que es como los buscadores lo comprueban.",
+            "**Solo para un sitio en producción**: las copias locales, de desarrollo y de pruebas no envían nada, ni tampoco un sitio que pide a los buscadores que se mantengan al margen. Las páginas protegidas con contraseña se omiten."
+          ],
+          "note": "Deshacer, en Cambios aplicados, lo desactiva y elimina la clave."
+        },
+        {
           "heading": "Seguridad y deshacer",
           "list": [
             "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
@@ -583,7 +596,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta, avisar a los buscadores en cuanto cambia una página (IndexNow)"
               ],
               [
                 "Seguridad",

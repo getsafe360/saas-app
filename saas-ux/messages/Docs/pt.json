@@ -505,6 +505,19 @@
           "note": "Anular, em Alterações aplicadas, remove as regras. Os rastreadores notam na próxima leitura do robots.txt."
         },
         {
+          "heading": "IndexNow",
+          "paragraphs": [
+            "Os motores de pesquisa costumam encontrar uma página nova ou alterada na visita seguinte, o que pode demorar dias. O IndexNow permite que o seu site avise o Bing, o Yandex e outros motores compatíveis assim que uma página é publicada ou atualizada. Também ajuda a pesquisa com IA que se apoia nesses índices."
+          ],
+          "list": [
+            "**Você confirma primeiro**: nada é enviado até o ativar. O cartão aparece enquanto está desativado e os motores de pesquisa são permitidos no site.",
+            "**O que é enviado**: o nome de anfitrião do seu site, uma chave aleatória e os endereços das páginas alteradas (até 100 de cada vez) para api.indexnow.org. Nunca o conteúdo das páginas nem dados de visitantes.",
+            "**Prova de que o site é seu**: a chave também é servida como um pequeno ficheiro de texto no endereço do seu site (`/<key>.txt`), que é como os motores verificam.",
+            "**Só para um site em produção**: as cópias locais, de desenvolvimento e de teste não enviam nada, nem um site que pede aos motores que fiquem de fora. As páginas protegidas por palavra-passe são ignoradas."
+          ],
+          "note": "Anular, em Alterações aplicadas, desativa-o e remove a chave."
+        },
+        {
           "heading": "Segurança e desfazer",
           "list": [
             "Cada correção automática é verificada no seu site publicado depois de aplicada.",
@@ -583,7 +596,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa, revalidação para rastreadores (Last-Modified e respostas «não modificada»), uma imagem de compartilhamento por página nas páginas sem imagem destacada, manter fora dos resultados as páginas de tags e categorias com pouco conteúdo, uma meta descrição de reserva para as páginas que não têm nenhuma, manter os rastreadores fora da pesquisa interna e das ligações de resposta"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa, revalidação para rastreadores (Last-Modified e respostas «não modificada»), uma imagem de compartilhamento por página nas páginas sem imagem destacada, manter fora dos resultados as páginas de tags e categorias com pouco conteúdo, uma meta descrição de reserva para as páginas que não têm nenhuma, manter os rastreadores fora da pesquisa interna e das ligações de resposta, avisar os motores de pesquisa assim que uma página muda (IndexNow)"
               ],
               [
                 "Segurança",
