@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.34.0
+Stable tag: 1.35.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.35.0 =
+* Richer social previews: with social sharing tags on, the picture now gets alt text (`og:image:alt`, from the featured image's description, else the page title), and posts get `article:section` (their category) and up to five `article:tag` tags. Tags you or another plugin already print are never duplicated. Part of the social tags switch: nothing new to turn on, and Undo removes them with the rest.
+
 = 1.34.0 =
 * Comment feeds out of search results: with thin archives switched on (and no SEO plugin), comment feeds and search-result feeds now send an `X-Robots-Tag: noindex` header, so search engines stop listing them. Your main post feed is not touched. Nothing new to turn on; Undo switches it off with the archive setting.
 
@@ -213,6 +216,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.35.0 =
+Shared links get image alt text, category and tags.
 
 = 1.34.0 =
 With thin archives on, comment feeds stay out of search results.

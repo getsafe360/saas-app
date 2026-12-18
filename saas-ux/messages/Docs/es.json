@@ -318,7 +318,7 @@
               "facts": [
                 {
                   "label": "Corrección",
-                  "value": "Automática. Añade título, descripción, imagen y tipo de tarjeta a las páginas que no los tienen."
+                  "value": "Automática. Añade título, descripción, imagen y tipo de tarjeta a las páginas que no los tienen. Las imágenes reciben una descripción de texto y las entradas, su categoría y hasta cinco etiquetas."
                 },
                 {
                   "label": "Deshacer",
