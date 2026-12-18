@@ -1371,6 +1371,28 @@
         "CONNECTOR_UNREACHABLE": "A página não respondeu → Tente de novo."
       }
     },
+    "indexNow": {
+      "title": "Avise os motores de pesquisa assim que uma página mudar",
+      "subtitle": "O Bing, o Yandex e outros motores compatíveis com IndexNow (que também alimenta a pesquisa com IA) podem saber logo de uma página nova ou atualizada, sem esperar por uma visita. O seu site envia apenas o endereço da página, nunca o conteúdo.",
+      "confirm": "Quero que os motores de pesquisa sejam avisados quando eu publicar ou atualizar uma página.",
+      "apply": "Ativar o IndexNow",
+      "applying": "A aplicar…",
+      "done": "Os motores de pesquisa passam a ser avisados das páginas alteradas.",
+      "notConfirmed": "O site ainda não o indica → Limpe o cache de páginas e analise de novo.",
+      "rescan": "A próxima página que publicar ou atualizar será comunicada.",
+      "undoHint": "Desfaça em Alterações aplicadas.",
+      "needUpdate": "Atualize o plugin GetSafe 360 AI para o alterar a partir daqui.",
+      "notConnected": "Ligue o seu site WordPress para o alterar.",
+      "errors": {
+        "RATE_LIMITED": "Muitas solicitações → Tente de novo mais tarde.",
+        "WORDPRESS_NOT_CONNECTED": "O WordPress não está conectado → Reconecte e tente de novo.",
+        "CONNECTOR_FAILED": "Seu site não aceitou → Verifique a conexão e tente de novo.",
+        "GENERIC": "Algo deu errado → Tente de novo.",
+        "CONNECTOR_UPDATE": "É preciso atualizar o plugin → Atualize o GetSafe 360 AI no WordPress.",
+        "CONNECTOR_UNREACHABLE": "A página não respondeu → Tente de novo."
+      },
+      "notLive": "Isto parece uma cópia de teste do seu site, por isso daqui não é enviado nada."
+    },
     "pageCards": {
       "title": "Dê às suas páginas a própria imagem de compartilhamento",
       "subtitle": "Estes posts e páginas não têm imagem destacada, então os links para eles compartilham o mesmo cartão do site inteiro. Cada um pode ter o próprio cartão, desenhado com o seu título e com o nome, as cores e o logotipo do seu site. Suas imagens destacadas e suas páginas não são alteradas.",

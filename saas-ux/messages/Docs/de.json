@@ -505,6 +505,19 @@
           "note": "Rückgängig machen unter „Angewendete Änderungen“ entfernt die Regeln. Crawler übernehmen es beim nächsten Lesen der robots.txt."
         },
         {
+          "heading": "IndexNow",
+          "paragraphs": [
+            "Suchmaschinen finden eine neue oder geänderte Seite normalerweise erst beim nächsten Besuch, was Tage dauern kann. Mit IndexNow meldet Ihre Website Bing, Yandex und anderen unterstützenden Suchmaschinen eine Seite, sobald sie veröffentlicht oder aktualisiert wird. Das hilft auch der KI-Suche, die auf diesen Indizes aufbaut."
+          ],
+          "list": [
+            "**Sie bestätigen zuerst**: Es wird nichts gesendet, bevor Sie es aktivieren. Die Karte erscheint, solange es aus ist und Suchmaschinen auf der Website erlaubt sind.",
+            "**Was gesendet wird**: der Host-Name Ihrer Website, ein zufälliger Schlüssel und die Adressen geänderter Seiten (bis zu 100 auf einmal) an api.indexnow.org. Nie Seiteninhalt und nie Besucherdaten.",
+            "**Nachweis, dass es Ihre Website ist**: Der Schlüssel wird zusätzlich als kleine Textdatei unter Ihrer Website-Adresse bereitgestellt (`/<key>.txt`), so prüfen Suchmaschinen das.",
+            "**Nur für eine Live-Website**: Lokale, Entwicklungs- und Staging-Kopien senden nichts, ebenso wenig eine Website, die Suchmaschinen fernhält. Passwortgeschützte Seiten werden übersprungen."
+          ],
+          "note": "Rückgängig machen unter „Angewendete Änderungen“ schaltet es ab und entfernt den Schlüssel."
+        },
+        {
           "heading": "Sicherheit und Rückgängig",
           "list": [
             "Jede automatische Korrektur wird nach dem Anwenden auf Ihrer Live-Website geprüft.",
@@ -583,7 +596,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten, Abschalten der Medienseiten, Seitensprache für Seiten ohne Angabe, Datumsarchive und die Seite eines einzigen Autors aus den Suchergebnissen heraushalten, Änderungsprüfung für Crawler (Last-Modified und „nicht geändert“-Antworten), Vorschaubild pro Seite für Seiten ohne Beitragsbild, dünne Schlagwort- und Kategorieseiten aus den Suchergebnissen heraushalten, eine Ersatz-Meta-Beschreibung für Seiten ohne eine, Crawler von interner Suche und Antwort-Links fernhalten"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten, Abschalten der Medienseiten, Seitensprache für Seiten ohne Angabe, Datumsarchive und die Seite eines einzigen Autors aus den Suchergebnissen heraushalten, Änderungsprüfung für Crawler (Last-Modified und „nicht geändert“-Antworten), Vorschaubild pro Seite für Seiten ohne Beitragsbild, dünne Schlagwort- und Kategorieseiten aus den Suchergebnissen heraushalten, eine Ersatz-Meta-Beschreibung für Seiten ohne eine, Crawler von interner Suche und Antwort-Links fernhalten, Suchmaschinen sofort über Änderungen informieren (IndexNow)"
               ],
               [
                 "Sicherheit",

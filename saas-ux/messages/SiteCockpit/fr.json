@@ -1371,6 +1371,28 @@
         "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
       }
     },
+    "indexNow": {
+      "title": "Prévenez les moteurs de recherche dès qu’une page change",
+      "subtitle": "Bing, Yandex et d’autres moteurs compatibles IndexNow (qui alimente aussi la recherche IA) peuvent apprendre tout de suite l’existence d’une page nouvelle ou mise à jour, sans attendre une visite. Votre site n’envoie que l’adresse de la page, jamais son contenu.",
+      "confirm": "Je veux que les moteurs de recherche soient prévenus quand je publie ou mets à jour une page.",
+      "apply": "Activer IndexNow",
+      "applying": "Application…",
+      "done": "Les moteurs de recherche seront désormais prévenus des pages modifiées.",
+      "notConfirmed": "Le site ne l'indique pas encore → Videz le cache de pages, puis relancez l'analyse.",
+      "rescan": "La prochaine page que vous publiez ou mettez à jour sera signalée.",
+      "undoHint": "Annulez-le sous Modifications appliquées.",
+      "needUpdate": "Mettez à jour l'extension GetSafe 360 AI pour le changer d'ici.",
+      "notConnected": "Connectez votre site WordPress pour le changer.",
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur s’est produite → Réessayez.",
+        "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
+        "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
+      },
+      "notLive": "Il s’agit apparemment d’une copie de test de votre site : rien n’est envoyé d’ici."
+    },
     "pageCards": {
       "title": "Donnez à vos pages leur propre image de partage",
       "subtitle": "Ces articles et pages n’ont pas d’image mise en avant : les liens qui y mènent partagent donc la même carte pour tout le site. Chacune peut avoir sa propre carte, dessinée à partir de son titre avec le nom, les couleurs et le logo de votre site. Vos images mises en avant et vos pages ne sont pas modifiées.",

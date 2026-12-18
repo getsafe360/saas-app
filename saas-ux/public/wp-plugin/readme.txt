@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.36.0
+Stable tag: 1.37.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,8 @@ This plugin connects your site to GetSafe 360 AI (https://www.getsafe360.ai), a 
 
 **Connection check:** while connected, the plugin page asks https://www.getsafe360.ai/api/connect/status at most every 10 minutes whether the connection is still valid, sending the site ID and a hash of the site key.
 
+**IndexNow (optional, off until you switch it on in the GetSafe 360 AI dashboard):** when you publish or update a page, the plugin sends the site host name, a random key, the key file address and the address of each changed page (up to 100 per request) to https://api.indexnow.org/indexnow, which passes them on to the search engines that take part in IndexNow (for example Bing and Yandex). No visitor data and no page content is sent. About the service: https://www.indexnow.org.
+
 **WordPress.org:** to find modified core files, the plugin loads the official checksums from https://api.wordpress.org. To show the changed lines of a modified core file, it downloads the official copy from https://core.svn.wordpress.org for comparison; nothing is written to your site.
 
 GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy Policy](https://www.getsafe360.ai/privacy).
@@ -119,6 +121,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.37.0 =
+* IndexNow: after you confirm in the dashboard, the plugin tells search engines that support IndexNow (Bing, Yandex and others, which also feed AI search) the moment you publish or update a page, instead of waiting for them to come by. A key file is served at your site address (`/<key>.txt`) so they can check the site is yours. Only a live site sends anything (not local, development or staging copies), never while "Discourage search engines" is on, and never for password-protected pages. Undo switches it off and removes the key.
 
 = 1.36.0 =
 * Crawl traps: robots.txt now asks crawlers to skip internal search results (`/?s=`, `/search/`) and comment-reply links (`?replytocom=`), endless addresses that repeat your pages, so crawlers spend their visits on real content. Added to the `*` group; your other rules stay. Left alone when a robots.txt file exists on the server, WordPress runs in a subfolder, or "Discourage search engines" is on. Undo removes the rules.
@@ -219,6 +224,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.37.0 =
+Optional: tell Bing and other search engines the moment a page changes (IndexNow).
 
 = 1.36.0 =
 robots.txt keeps crawlers out of internal search and reply links.
