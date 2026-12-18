@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.37.0
+ * Version: 1.38.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.37.0';
+  const VERSION = '1.38.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2118,6 +2118,35 @@ class GetSafe360_AI {
     return $title !== '' ? mb_substr($title, 0, 200) : null;
   }
 
+  /** The picture for an article's structured data (1.38): the featured image, else the page's own card, else the first picture in the text. */
+  private function article_image($post) {
+    $url = get_the_post_thumbnail_url($post->ID, 'large');
+    if ($url) return $url;
+    $card = $this->page_card_url($post->ID);
+    if ($card) return $card;
+    if (preg_match('/<img\b[^>]*\bsrc\s*=\s*(["\'])(.*?)\1/is', (string) $post->post_content, $m)) {
+      $src = trim(html_entity_decode($m[2], ENT_QUOTES, 'UTF-8'));
+      if (strpos($src, '//') === 0) $src = 'https:' . $src;
+      elseif (isset($src[0]) && $src[0] === '/') $src = home_url($src);
+      $parts = wp_parse_url($src);
+      if (is_array($parts) && isset($parts['scheme'], $parts['host']) && in_array($parts['scheme'], ['http', 'https'], true) && strpos($src, 'data:') !== 0) return esc_url_raw($src);
+    }
+    return null;
+  }
+
+  /** The post's first category, unless it is the catch-all default one. */
+  private function article_section($post) {
+    $cats = get_the_category($post->ID);
+    if (!$cats || $cats[0]->term_id === (int) get_option('default_category')) return null;
+    return wp_strip_all_tags($cats[0]->name);
+  }
+
+  /** Words in the post's own text (shortcodes and tags left out). */
+  private function article_word_count($post) {
+    $text = wp_strip_all_tags(strip_shortcodes((string) $post->post_content));
+    return (int) preg_match_all('/[\p{L}\p{N}][\p{L}\p{N}\'’-]*/u', $text);
+  }
+
   /** The Open Graph and Twitter tags this page lacks, each from this page's own data. */
   private function missing_social_tags($head) {
     $tags = [];
@@ -2433,8 +2462,14 @@ class GetSafe360_AI {
         'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url], 'inLanguage' => get_bloginfo('language')];
       $author = get_the_author_meta('display_name', $post->post_author);
       if ($author) $article['author'] = ['@type' => 'Person', 'name' => $author, 'url' => get_author_posts_url($post->post_author)];
-      $image = get_the_post_thumbnail_url($id, 'large');
+      $image = $this->article_image($post);
       if ($image) $article['image'] = [$image];
+      $section = $this->article_section($post);
+      if ($section) $article['articleSection'] = $section;
+      $keywords = wp_get_post_tags($id, ['fields' => 'names']);
+      if (is_array($keywords) && $keywords) $article['keywords'] = implode(', ', array_map('wp_strip_all_tags', array_slice($keywords, 0, 10)));
+      $words = $this->article_word_count($post);
+      if ($words > 0) $article['wordCount'] = $words;
       $description = $this->schema_description($post);
       if ($description) $article['description'] = $description;
       $publisher = ['@type' => 'Organization', 'name' => wp_strip_all_tags(get_bloginfo('name'))];
