@@ -1,10 +1,10 @@
 === GetSafe 360 AI ===
 Contributors: miamifrank
 Tags: security, site health, seo, performance, accessibility
-Requires at least: 5.6
+Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.28.0
+Stable tag: 1.28.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.28.1 =
+* Plugin review fixes: pages are no longer changed with plugin-owned output buffers. Whole-page features (missing head tags, extra H1s, page language, structured data repair) use the template enhancement output buffer that WordPress 6.9 provides, so they need WordPress 6.9 or newer. The heading style is enqueued with wp_add_inline_style(), and structured data is printed with wp_print_inline_script_tag(). The plugin now requires WordPress 5.7.
+
 = 1.28.0 =
 * Thin archives: date archives, and the author page of a single-author site, ask search engines not to index them (the links on them are still followed), and the single author page leaves the sitemap. Only when no SEO plugin controls this. Undo switches it off.
 
@@ -192,6 +195,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.28.1 =
+Whole-page features now use WordPress 6.9's output buffer and need WordPress 6.9 or newer.
 
 = 1.28.0 =
 Optional: keep date archives and a single author's page out of search results.

@@ -2,6 +2,7 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // 1.21: canonical tags for pages that have none, never over a tag that is already there; undo switches it off.
 
+require_once __DIR__ . '/helpers.php';
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
   echo ($ok ? 'ok: ' : 'FAIL: '), $label, "\n";
@@ -24,9 +25,7 @@ function head_for($args) {
   $GLOBALS['wp_query'] = new WP_Query();
   $GLOBALS['wp_query']->query($args); // an empty query is the posts home
   $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
-  ob_start();
-  do_action('wp_head');
-  return ob_get_clean();
+  return gs_wp_head();
 }
 
 $cat = wp_insert_term('Cakes', 'category');

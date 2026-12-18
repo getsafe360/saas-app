@@ -2,6 +2,7 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // 1.15: schema.org markup for posts and pages (and breadcrumbs), built per page as it renders, with undo.
 
+require_once __DIR__ . '/helpers.php';
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
   echo ($ok ? 'ok: ' : 'FAIL: '), $label, "\n";
@@ -28,7 +29,7 @@ function head_for($post_id, $before = '') {
   if ($before !== '') { $hook = function () use ($before) { echo $before; }; add_action('wp_head', $hook, 5); }
   ob_start();
   do_action('wp_head');
-  $head = ob_get_clean();
+  $head = gs_head(ob_get_clean());
   if ($before !== '') remove_action('wp_head', $hook, 5);
   return $head;
 }
@@ -92,7 +93,7 @@ update_option('page_on_front', $front);
 $GLOBALS['wp_query'] = new WP_Query(['page_id' => $front]);
 $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
 $GLOBALS['wp_query']->the_post();
-ob_start(); do_action('wp_head'); $front_head = ob_get_clean();
+ob_start(); do_action('wp_head'); $front_head = gs_head(ob_get_clean());
 check(strpos($front_head, 'GetSafe 360 AI: page schema') === false, 'the front page is left to the home-page schema');
 update_option('show_on_front', 'posts');
 delete_option('page_on_front');

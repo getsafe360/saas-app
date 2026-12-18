@@ -48,7 +48,6 @@ check(substr_count($out, '<h1') === 1, 'exactly one H1');
 
 check($c->add_missing_h1('<html><body><h1>Own</h1></body></html>', $whole) === '<html><body><h1>Own</h1></body></html>', 'a page with an H1 is untouched');
 check(strpos($c->add_missing_h1('<html><body><script>var s = "<h1>x</h1>";</script><!-- <h1>c</h1> --><p>t</p></body></html>', $whole), 'gs360-h1-fallback') !== false, 'an H1 inside a script or comment does not count');
-check($c->add_missing_h1($bare, PHP_OUTPUT_HANDLER_START) === $bare, 'a response sent in parts is left alone');
 check($c->add_missing_h1('<div>fragment</div>', $whole) === '<div>fragment</div>', 'markup without <body> is left alone');
 
 go($draft);
@@ -57,8 +56,8 @@ check($c->add_missing_h1($bare, $whole) === $bare, 'a draft gets no heading');
 // Gating by the setting.
 go($page);
 $level = ob_get_level();
-$c->start_h1_fallback_buffer();
-check(ob_get_level() === $level, 'nothing is buffered while the setting is off');
+$c->maybe_enhance_output();
+check(ob_get_level() === $level && !has_filter('wp_template_enhancement_output_buffer', [$c, 'enhance_output']), 'nothing is asked of WordPress while no setting is on');
 
 $on = run_action(['enabled' => true]);
 check($on['status'] === 'applied' && (bool) get_option('getsafe360_h1_fallback'), 'main headings switched on');

@@ -2,6 +2,7 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // 1.23: author and date tags on posts and pages that lack them; login names never published; undo.
 
+require_once __DIR__ . '/helpers.php';
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
   echo ($ok ? 'ok: ' : 'FAIL: '), $label, "\n";
@@ -23,9 +24,7 @@ function head_for($id) {
   $GLOBALS['wp_query'] = new WP_Query();
   $GLOBALS['wp_query']->query(['p' => $id, 'post_type' => get_post_type($id)]);
   $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
-  ob_start();
-  do_action('wp_head');
-  return ob_get_clean();
+  return gs_wp_head();
 }
 
 $named = wp_insert_user(['user_login' => 'anaruiz', 'user_pass' => wp_generate_password(), 'display_name' => 'Ana Ruiz', 'role' => 'author']);

@@ -2,6 +2,7 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // 1.16: reviewed FAQ and local business blocks stored per page, printed in that page's head, with undo.
 
+require_once __DIR__ . '/helpers.php';
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
   echo ($ok ? 'ok: ' : 'FAIL: '), $label, "\n";
@@ -22,12 +23,10 @@ function head_for($post_id) {
   $GLOBALS['wp_query'] = new WP_Query(['p' => $post_id, 'post_type' => 'any']);
   $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
   $GLOBALS['wp_query']->the_post();
-  ob_start();
-  do_action('wp_head');
-  return ob_get_clean();
+  return gs_wp_head();
 }
 function blocks_in($head) {
-  preg_match_all('/<!-- GetSafe 360 AI: page structured data -->\s*<script type="application\/ld\+json">(.*?)<\/script>/s', $head, $m);
+  preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $head, $m);
   return array_map(function ($json) { return json_decode($json, true); }, $m[1]);
 }
 

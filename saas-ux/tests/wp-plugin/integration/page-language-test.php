@@ -52,8 +52,6 @@ $data = $page('<html data-lang="x">');
 check(strpos($plugin->add_page_language($data, $whole), '<html lang="de-DE" data-lang="x">') !== false, 'data-lang does not count');
 $fragment = '<div>no document</div>';
 check($plugin->add_page_language($fragment, $whole) === $fragment, 'a fragment without <html> is left alone');
-$chunk = $page('<html>');
-check($plugin->add_page_language($chunk, PHP_OUTPUT_HANDLER_START) === $chunk, 'a response sent in parts is left alone');
 remove_filter('locale', $de, 99);
 
 // --- Undo and refusals ---

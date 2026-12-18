@@ -57,7 +57,6 @@ check(strpos($fixed, '<') === false && strpos($fixed, '\u003C') !== false && jso
 $broken = '{"@type":"Organization","name":';
 check($c->repair_schema_blocks(page($broken), $whole) === page($broken), 'a block that cannot be repaired stays exactly as it was');
 check($c->repair_schema_blocks(page('not json at all'), $whole) === page('not json at all'), 'text that is not JSON stays as it was');
-check($c->repair_schema_blocks(page('{"a":1,}'), PHP_OUTPUT_HANDLER_START) === page('{"a":1,}'), 'a response sent in parts is left alone');
 check($c->repair_schema_blocks('<div>no data</div>', $whole) === '<div>no data</div>', 'a page without structured data is left alone');
 
 $two = '<script type="application/ld+json">{"a":1,}</script><p>mid</p><script type="application/ld+json">{"b":2}</script>';
@@ -66,8 +65,8 @@ check(substr_count($out, 'application/ld+json') === 2 && strpos($out, '<p>mid</p
 
 // Gating and undo.
 $level = ob_get_level();
-$c->start_schema_repair_buffer();
-check(ob_get_level() === $level, 'nothing is buffered while the setting is off');
+$c->maybe_enhance_output();
+check(ob_get_level() === $level && !has_filter('wp_template_enhancement_output_buffer', [$c, 'enhance_output']), 'nothing is asked of WordPress while no setting is on');
 $on = run_action(['enabled' => true]);
 check($on['status'] === 'applied' && (bool) get_option('getsafe360_schema_repair'), 'repair switched on');
 check($on['rollback']['payload'] === ['enabled' => false], 'the undo switches it off');
