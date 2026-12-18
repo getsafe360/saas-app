@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.31.0
+Stable tag: 1.32.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.32.0 =
+* Fallback meta description: a page with no description (and no SEO plugin) gets one made from its own words: the excerpt, else the first sentences, else the category, tag or author description, else the site tagline. 50 to 155 characters, cut at a sentence or word end. Descriptions you or the dashboard wrote are never replaced, and the page's content is not changed. Needs WordPress 6.9 or newer. Undo switches it off.
+
 = 1.31.0 =
 * Thin tag and category pages: a tag or category with only one or two posts repeats those posts on its own page, which search engines index as a near-duplicate. After you confirm, search engines are asked to skip those pages (their links are still followed) and the pages leave the XML sitemap. A page counts again as soon as it has three posts. Only when no SEO plugin decides it and search engines are allowed on the site. Undo switches it off.
 
@@ -204,6 +207,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.32.0 =
+Optional fallback description for pages that have none.
 
 = 1.31.0 =
 Optional reviewed switch for thin tag and category pages.

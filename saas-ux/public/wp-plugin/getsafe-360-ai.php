@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.31.0
+ * Version: 1.32.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.31.0';
+  const VERSION = '1.32.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1909,6 +1909,7 @@ class GetSafe360_AI {
   const SCHEMA_REPAIR_OPTION = 'getsafe360_schema_repair';
   /** Page language (1.27): on/off. A page whose <html> tag has no lang attribute gets the site's language. */
   const PAGE_LANGUAGE_OPTION = 'getsafe360_page_language';
+  const META_FALLBACK_OPTION = 'getsafe360_meta_fallback';
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -1946,7 +1947,7 @@ class GetSafe360_AI {
     $fix = $this->get_heading_fix();
     return (bool) (get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION)
       || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::H1_FALLBACK_OPTION) || get_option(self::SCHEMA_REPAIR_OPTION)
-      || get_option(self::PAGE_LANGUAGE_OPTION) || !empty($fix['enabled']));
+      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || !empty($fix['enabled']));
   }
 
   /** Asks WordPress for its output buffer (only when a feature needs it, and only for front-end HTML pages). */
@@ -1969,11 +1970,15 @@ class GetSafe360_AI {
 
   /** The tags the head lacks, added just before </head>: WordPress, the theme and other plugins always win. */
   private function add_missing_head_tags($html) {
-    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION))) return $html;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION))) return $html;
     $end = stripos($html, '</head>');
     if ($end === false) return $html;
     $head = substr($html, 0, $end);
     $add = '';
+    if (get_option(self::META_FALLBACK_OPTION) && $this->seo_plugin() === null && $this->head_meta($head, 'description') === null) {
+      $description = $this->fallback_description();
+      if ($description !== null) $add .= "<!-- GetSafe 360 AI: description -->\n" . sprintf("<meta name=\"description\" content=\"%s\">\n", esc_attr($description));
+    }
     $signals = get_option(self::ARTICLE_SIGNALS_OPTION) ? $this->missing_article_signals($head) : '';
     if ($signals) $add .= "<!-- GetSafe 360 AI: author and dates -->\n" . $signals;
     $canonical = get_option(self::CANONICAL_OPTION) ? $this->missing_canonical($head) : '';
@@ -2903,6 +2908,68 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  /**
+   * Fallback meta description (1.32): on/off. A page with no description (and no SEO plugin) gets one made
+   * from its own words: the excerpt, else the first sentences, else the term, author or site description.
+   * Descriptions you or the dashboard wrote are never replaced; the page's content is not changed.
+   */
+  private function fallback_description() {
+    $text = '';
+    if (is_singular()) {
+      $post = get_post(get_queried_object_id());
+      if (!$post || post_password_required($post)) return null;
+      $text = $post->post_excerpt !== '' ? $post->post_excerpt : strip_shortcodes($post->post_content);
+    } elseif (is_category() || is_tag() || is_tax()) {
+      $text = term_description();
+    } elseif (is_author()) {
+      $text = (string) get_the_author_meta('description', (int) get_queried_object_id());
+    } elseif (is_front_page() || is_home()) {
+      $text = (string) get_bloginfo('description');
+    }
+    return $this->shorten_description($text);
+  }
+
+  /** Plain text of 50 to 155 characters, cut at a sentence or word end; null when there are not enough words. */
+  private function shorten_description($text) {
+    $text = html_entity_decode(wp_strip_all_tags(str_replace('<', ' <', (string) $text)), ENT_QUOTES, 'UTF-8');
+    // Shortcodes of a builder that is switched off are still in the text: leave them out too.
+    $text = preg_replace('/\[\/?[A-Za-z][\w-]*(?:\s[^\]]*)?\]/u', ' ', $text);
+    $text = trim(preg_replace('/\s+/u', ' ', preg_replace('~https?://\S+~i', '', $text)));
+    if (mb_strlen($text) < 50) return null;
+    if (mb_strlen($text) <= 155) return $text;
+    $cut = mb_substr($text, 0, 155);
+    // Prefer to end on a sentence, if that leaves a useful description.
+    if (preg_match('/^(.{90,}[.!?])(?=\s|$)/us', $cut, $m)) return $m[1];
+    $space = mb_strrpos($cut, ' ');
+    return rtrim(mb_substr($cut, 0, $space !== false && $space > 90 ? $space : 154), " ,;:-") . '…';
+  }
+
+  private function apply_meta_fallback_action($action_id, $payload) {
+    $type = 'set_meta_fallback';
+    if (!empty($payload['enabled']) && ($gate = $this->without_output_enhancement($action_id, $type))) return $gate;
+    $previous = (bool) get_option(self::META_FALLBACK_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether pages without a description should get one. Nothing was changed.', ['metaFallback' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled && $this->seo_plugin() !== null) {
+      return $this->action_result($action_id, $type, 'failed', 'Your SEO plugin writes the descriptions. Set them there. Nothing was changed.', ['metaFallback' => $previous]);
+    }
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Pages without a description already get one. Nothing was changed.' : 'The fallback description is already off. Nothing was changed.', ['metaFallback' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::META_FALLBACK_OPTION, 1, true);
+    } else {
+      delete_option(self::META_FALLBACK_OPTION);
+    }
+    $message = $enabled
+      ? 'Pages without a meta description now get one made from their own words (excerpt or first sentences). Descriptions that exist are never replaced.'
+      : 'Pages without a description are left without one again.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['metaFallback' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -3728,6 +3795,7 @@ class GetSafe360_AI {
       'mediaCount'     => (int) array_sum(array_map('intval', (array) wp_count_attachments())),
       'archiveNoindex' => (bool) get_option(self::ARCHIVE_NOINDEX_OPTION),
       'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
+      'metaFallback'   => (bool) get_option(self::META_FALLBACK_OPTION),
       'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
       'thinTerms'      => $this->thin_terms_summary(),
       'pageCards'      => ['count' => $this->page_card_count(), 'candidates' => $this->page_card_candidates()],
@@ -4054,6 +4122,7 @@ class GetSafe360_AI {
     'set_page_language'    => 'apply_page_language_action',
     'set_archive_noindex'  => 'apply_archive_noindex_action',
     'set_conditional_get'  => 'apply_conditional_get_action',
+    'set_meta_fallback'    => 'apply_meta_fallback_action',
     'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
     'set_page_social_images' => 'apply_page_social_images_action',
     'set_article_signals'  => 'apply_article_signals_action',
@@ -4446,6 +4515,7 @@ class GetSafe360_AI {
         'attachmentPages'      => true,
         'archiveNoindex'       => true,
         'conditionalGet'       => !class_exists('WooCommerce'),
+        'metaFallback'         => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'thinTermNoindex'      => true,
         'pageSocialImages'     => $this->output_enhancement_supported(),
         'headingFix'           => $this->output_enhancement_supported(),

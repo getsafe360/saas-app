@@ -86,6 +86,8 @@
         "seo-page-schema": "Articoli, pagine e prodotti ora pubblicano dati strutturati, così i motori di ricerca e di risposta IA capiscono di cosa tratta ogni pagina.",
         "seo-og-missing": "I link al sito condivisi sui social e nelle app di messaggistica mostrano ora titolo, descrizione e immagine di ogni pagina.",
         "a11y-lang-missing": "Ogni pagina indica ora la propria lingua, così gli screen reader la pronunciano correttamente e i motori di ricerca e gli strumenti di traduzione sanno in che lingua è scritta.",
+        "seo-meta-desc-missing": "Ogni pagina senza meta description ne ha ora una ricavata dalle sue parole, così i risultati di ricerca mostrano un riassunto sensato invece di un testo qualsiasi scelto dal motore.",
+        "seo-page-descriptions": "Ogni pagina senza meta description ne ha ora una ricavata dalle sue parole, così i risultati di ricerca mostrano un riassunto sensato invece di un testo qualsiasi scelto dal motore.",
         "perf-no-cache-header": "I crawler dei motori di ricerca e dell’IA possono ora chiedere se una pagina è cambiata dall’ultima visita e ricevono una breve risposta «non modificata»: le loro visite vanno alle pagine che sono davvero cambiate. I visitatori ricevono sempre la pagina completa.",
         "seo-schema-invalid": "I dati strutturati che i motori di ricerca non riuscivano a leggere sono stati riparati, quindi la pagina può tornare a ottenere i risultati avanzati.",
         "seo-h1-missing": "Ogni pagina ha ora un titolo principale con il proprio titolo, che motori di ricerca e screen reader usano per capire di cosa tratta la pagina. È nascosto alla vista, quindi il design non cambia.",
