@@ -2,6 +2,7 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // 1.15: the designed share card is added to the Media Library, used for og:image, replaced and undone.
 
+require_once __DIR__ . '/helpers.php';
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
   echo ($ok ? 'ok: ' : 'FAIL: '), $label, "\n";
@@ -37,9 +38,7 @@ function head_for($post_id) {
   $GLOBALS['wp_query'] = new WP_Query(['page_id' => $post_id]);
   $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
   $GLOBALS['wp_query']->the_post();
-  ob_start();
-  do_action('wp_head');
-  return ob_get_clean();
+  return gs_wp_head();
 }
 
 $page = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Kontakt', 'post_name' => 'kontakt-card', 'post_content' => 'Schreiben Sie uns.', 'post_excerpt' => 'So erreichen Sie uns.']);

@@ -2,6 +2,7 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // 1.13: social sharing tags per page (only the missing ones) and a single H1 per page, each with undo.
 
+require_once __DIR__ . '/helpers.php';
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
   echo ($ok ? 'ok: ' : 'FAIL: '), $label, "\n";
@@ -36,9 +37,7 @@ function head_for($post_id) {
   $GLOBALS['wp_query'] = new WP_Query(['page_id' => $post_id]);
   $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
   $GLOBALS['wp_query']->the_post();
-  ob_start();
-  do_action('wp_head');
-  return ob_get_clean();
+  return gs_wp_head();
 }
 
 $page = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Zulassung', 'post_name' => 'zulassung-social', 'post_content' => 'Wir melden Ihr Auto in Berlin an. Schnell und zuverlässig.', 'post_excerpt' => 'Kfz-Zulassung in Steglitz.']);
@@ -84,7 +83,10 @@ $out = $plugin->demote_extra_h1($html);
 check(substr_count(strtolower($out), '<h1') === 3, 'one real H1 left; the script and the comment keep theirs');
 check(strpos($out, '<script>const t = "<h1>Dynamic</h1>";</script>') !== false && strpos($out, '<!-- <h1>old</h1> -->') !== false, 'script and comment contents untouched');
 check(strpos($out, '<h2 class="gs360-h1">KFZ-Zulassungsdienst</h2>') !== false && strpos($out, '<h2 id="a" class="gs360-h1">Fahrzeug-Ankauf</h2>') !== false, 'later H1s are H2s with the class');
-check(strpos($out, '<style id="gs360-h1">' . $css . '</style></head>') !== false, "the theme's H1 rules go into the head");
+wp_dequeue_style('getsafe360-heading-fix'); wp_deregister_style('getsafe360-heading-fix');
+$plugin->enqueue_heading_css();
+$inline = wp_styles()->get_data('getsafe360-heading-fix', 'after');
+check(wp_style_is('getsafe360-heading-fix', 'enqueued') && is_array($inline) && strpos(implode('', $inline), $css) !== false && strpos($out, '<style') === false, "the theme's H1 rules are enqueued as inline CSS, not printed by the plugin");
 check($plugin->demote_extra_h1('<h1>Only one</h1>') === '<h1>Only one</h1>', 'a single H1 is left alone');
 
 undo($h1);
