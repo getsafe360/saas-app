@@ -78,6 +78,24 @@ check(array_slice($crumbs, 1, 2) === ['News', 'Local'], 'a post is placed under 
 check(strpos($head, '</script><script>alert(1)') === false, 'a title cannot break out of the script tag');
 check(trim($nodes['BlogPosting']['headline'] ?? '') === 'Opening hours', 'markup in a title is stripped from the headline');
 
+// --- Article details: picture fallbacks, section, keywords, word count ---
+check(($nodes['BlogPosting']['articleSection'] ?? '') === 'Local' && ($nodes['BlogPosting']['wordCount'] ?? 0) === 7, 'section from the category and the word count of the text');
+check(!isset($nodes['BlogPosting']['image']) && !isset($nodes['BlogPosting']['keywords']), 'no picture and no tags: nothing invented');
+$rich_cat = wp_insert_term('Recipes ' . wp_generate_password(4, false), 'category');
+$rich = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Rich article', 'post_name' => 'rich-article', 'post_content' => '<p>One two three four five.</p><img src="/wp-content/uploads/pic.png" alt="">', 'post_category' => [$rich_cat['term_id']], 'tags_input' => ['gamma', 'alpha', 'beta']]);
+$article = schema_nodes(head_for($rich))['BlogPosting'] ?? [];
+check(($article['image'] ?? []) === [home_url('/wp-content/uploads/pic.png')], 'the first picture in the text is the fallback image');
+check(($article['keywords'] ?? '') === 'alpha, beta, gamma', 'tags become keywords');
+check(($article['wordCount'] ?? 0) === 5, 'the word count ignores markup');
+check(($article['articleSection'] ?? '') === get_term($rich_cat['term_id'])->name, 'the category is the section');
+$data = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Data picture', 'post_name' => 'data-picture', 'post_content' => '<img src="data:image/png;base64,AAAA"> Text here.']);
+check(!isset((schema_nodes(head_for($data))['BlogPosting'] ?? [])['image']), 'an inline data picture is never used');
+$att = wp_insert_attachment(['post_mime_type' => 'image/png', 'post_title' => 'x', 'post_status' => 'inherit'], false, $rich);
+update_post_meta($att, '_wp_attached_file', 'featured.png');
+set_post_thumbnail($rich, $att);
+$article = schema_nodes(head_for($rich))['BlogPosting'] ?? [];
+check(strpos($article['image'][0] ?? '', 'featured.png') !== false, 'the featured image comes first');
+
 // --- YouTube videos ---
 $video = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Herbal tea basics', 'post_name' => 'herbal-tea-video', 'post_excerpt' => 'How to brew herbal tea at home.',
   'post_content' => "<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\"providerNameSlug\":\"youtube\"} -->\n<figure class=\"wp-block-embed\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ\n</div></figure>\n<!-- /wp:embed -->\n<iframe src=\"https://www.youtube-nocookie.com/embed/9bZkp7q19f0\"></iframe> https://youtu.be/dQw4w9WgXcQ"]);

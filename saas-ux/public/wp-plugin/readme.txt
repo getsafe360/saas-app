@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.37.0
+Stable tag: 1.38.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.38.0 =
+* Fuller article markup: a post's structured data (`BlogPosting`) now also carries the category as `articleSection`, its tags as `keywords` and the `wordCount`, and the image falls back from the featured image to the page's own share image, then to the first picture in the text (never an inline data picture). Part of the page structured data switch: nothing new to turn on, and Undo removes it with the rest.
+
 = 1.37.0 =
 * IndexNow: after you confirm in the dashboard, the plugin tells search engines that support IndexNow (Bing, Yandex and others, which also feed AI search) the moment you publish or update a page, instead of waiting for them to come by. A key file is served at your site address (`/<key>.txt`) so they can check the site is yours. Only a live site sends anything (not local, development or staging copies), never while "Discourage search engines" is on, and never for password-protected pages. Undo switches it off and removes the key.
 
@@ -224,6 +227,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.38.0 =
+Article structured data gets a fallback image, section, keywords and word count.
 
 = 1.37.0 =
 Optional: tell Bing and other search engines the moment a page changes (IndexNow).
