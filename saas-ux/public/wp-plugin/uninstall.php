@@ -35,13 +35,22 @@ function getsafe360_uninstall_site() {
 
   delete_transient('getsafe360_audit_scans');
 
-  // Cached official checksums, one transient per WordPress version and locale.
+  // Cached official checksums, one site transient per WordPress version and locale.
   // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup of this plugin's own transients.
   $names = $wpdb->get_col($wpdb->prepare(
     "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
-    $wpdb->esc_like('_transient_getsafe360_core_sums_') . '%'
+    $wpdb->esc_like('_site_transient_getsafe360_core_sums_') . '%'
   ));
   foreach ($names as $name) {
+    delete_site_transient(substr($name, strlen('_site_transient_')));
+  }
+  // The same cache from versions that stored it as a regular transient.
+  // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup of this plugin's own transients.
+  $legacy = $wpdb->get_col($wpdb->prepare(
+    "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+    $wpdb->esc_like('_transient_getsafe360_core_sums_') . '%'
+  ));
+  foreach ($legacy as $name) {
     delete_transient(substr($name, strlen('_transient_')));
   }
 }
