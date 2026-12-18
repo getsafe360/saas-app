@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.34.0
+ * Version: 1.35.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.34.0';
+  const VERSION = '1.35.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2098,6 +2098,15 @@ class GetSafe360_AI {
     return $description !== '' ? mb_substr($description, 0, 300) : null;
   }
 
+  /** What the share image shows, in words (1.35): the featured image's alt text, else the page title. */
+  private function social_image_alt($title) {
+    if (is_singular() && has_post_thumbnail(get_queried_object_id())) {
+      $alt = trim(wp_strip_all_tags((string) get_post_meta(get_post_thumbnail_id(get_queried_object_id()), '_wp_attachment_image_alt', true)));
+      if ($alt !== '') return mb_substr($alt, 0, 200);
+    }
+    return $title !== '' ? mb_substr($title, 0, 200) : null;
+  }
+
   /** The Open Graph and Twitter tags this page lacks, each from this page's own data. */
   private function missing_social_tags($head) {
     $tags = [];
@@ -2118,7 +2127,19 @@ class GetSafe360_AI {
       $add('property', 'og:image:width', (string) self::SHARE_IMAGE_WIDTH);
       $add('property', 'og:image:height', (string) self::SHARE_IMAGE_HEIGHT);
     }
+    if ($image) $add('property', 'og:image:alt', $this->social_image_alt($title));
     $add('name', 'twitter:card', $image ? 'summary_large_image' : 'summary');
+    if (is_singular('post')) {
+      $post = get_post(get_queried_object_id());
+      if ($post && $post->post_status === 'publish' && !$post->post_password) {
+        $cats = get_the_category($post->ID);
+        if ($cats && $cats[0]->term_id !== (int) get_option('default_category')) $add('property', 'article:section', wp_strip_all_tags($cats[0]->name));
+        if ($this->head_meta($head, 'article:tag') === null) {
+          $names = wp_get_post_tags($post->ID, ['fields' => 'names']);
+          if (is_array($names)) foreach (array_slice($names, 0, 5) as $name) $tags[] = '<meta property="article:tag" content="' . esc_attr(wp_strip_all_tags($name)) . '">';
+        }
+      }
+    }
     return $tags ? implode("\n", $tags) . "\n" : '';
   }
 

@@ -52,6 +52,22 @@ check(strpos($head, '<meta property="og:description" content="Kfz-Zulassung in S
 check(strpos($head, '<meta property="og:url" content="' . esc_url(get_permalink($page)) . '">') !== false, 'og:url is this page');
 check(strpos($head, '<meta name="twitter:card" content="summary">') !== false, 'summary card without an image');
 
+// Posts: category and tags become article:section / article:tag; the image gets alt text.
+$cat = wp_insert_term('Recht ' . wp_generate_password(4, false), 'category');
+$art = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Ummeldung', 'post_content' => 'Text.', 'post_category' => [$cat['term_id']], 'tags_input' => ['eins', 'zwei', 'drei', 'vier', 'fuenf', 'sechs']]);
+$att = wp_insert_attachment(['post_mime_type' => 'image/png', 'post_title' => 'x', 'post_status' => 'inherit'], false, $art);
+update_post_meta($att, '_wp_attachment_image_alt', 'Ein rotes Auto');
+update_post_meta($att, '_wp_attached_file', 'x.png');
+set_post_thumbnail($art, $att);
+$GLOBALS['wp_query'] = new WP_Query(['p' => $art]);
+$GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
+$GLOBALS['wp_query']->the_post();
+$head = gs_wp_head();
+check(strpos($head, '<meta property="article:section"') !== false, 'article:section from the category');
+check(substr_count($head, 'property="article:tag"') === 5, 'article:tag for up to five tags');
+check(strpos($head, '<meta property="og:image:alt" content="Ein rotes Auto">') !== false, 'og:image:alt from the featured image alt text');
+check(strpos(head_for($page), 'article:section') === false && strpos(head_for($page), 'article:tag') === false, 'pages get no article tags');
+
 // Tags another plugin already prints are never duplicated.
 $other = function () { echo '<meta property="og:title" content="From another plugin">' . "\n"; };
 add_action('wp_head', $other, 5);

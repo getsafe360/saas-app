@@ -318,7 +318,7 @@
               "facts": [
                 {
                   "label": "Correzione",
-                  "value": "Automatica. Aggiunge titolo, descrizione, immagine e tipo di card alle pagine che ne sono prive."
+                  "value": "Automatica. Aggiunge titolo, descrizione, immagine e tipo di card alle pagine che ne sono prive. Le immagini ricevono una descrizione testuale e gli articoli la loro categoria e fino a cinque tag."
                 },
                 {
                   "label": "Annulla",
