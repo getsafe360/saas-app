@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.35.0
+Stable tag: 1.36.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.36.0 =
+* Crawl traps: robots.txt now asks crawlers to skip internal search results (`/?s=`, `/search/`) and comment-reply links (`?replytocom=`), endless addresses that repeat your pages, so crawlers spend their visits on real content. Added to the `*` group; your other rules stay. Left alone when a robots.txt file exists on the server, WordPress runs in a subfolder, or "Discourage search engines" is on. Undo removes the rules.
+
 = 1.35.0 =
 * Richer social previews: with social sharing tags on, the picture now gets alt text (`og:image:alt`, from the featured image's description, else the page title), and posts get `article:section` (their category) and up to five `article:tag` tags. Tags you or another plugin already print are never duplicated. Part of the social tags switch: nothing new to turn on, and Undo removes them with the rest.
 
@@ -216,6 +219,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.36.0 =
+robots.txt keeps crawlers out of internal search and reply links.
 
 = 1.35.0 =
 Shared links get image alt text, category and tags.

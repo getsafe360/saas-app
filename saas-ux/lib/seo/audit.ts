@@ -41,6 +41,7 @@ const FIX_TYPE: Record<string, AutomatedFix['type']> = {
   'seo-robots-txt': 'config',
   'seo-xml-sitemap': 'config',
   'seo-sitemap-in-robots': 'config',
+  'seo-crawl-traps': 'config',
   'geo-organization-schema': 'code',
   'geo-website-schema': 'code',
   'seo-schema-invalid': 'code',

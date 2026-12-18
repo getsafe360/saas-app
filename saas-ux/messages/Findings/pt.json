@@ -543,6 +543,13 @@
       "listed": "O robots.txt indica o sitemap.",
       "notListed": "O robots.txt não indica o sitemap, então os rastreadores precisam encontrá-lo sozinhos."
     },
+    "seo-crawl-traps": {
+      "title": "Pesquisa interna fora do caminho dos rastreadores",
+      "recommendation": "Adicione \"Disallow: /?s=\" e \"Disallow: /search/\" ao robots.txt para que os rastreadores ignorem os resultados da pesquisa interna.",
+      "noRobots": "Não há robots.txt para verificar.",
+      "open": "O robots.txt deixa os rastreadores ler os resultados da pesquisa interna, um conjunto infinito de páginas fracas que repetem o seu site.",
+      "skipped": "O robots.txt mantém os rastreadores fora da pesquisa interna."
+    },
     "seo-schema-invalid": {
       "title": "Dados estruturados com erro",
       "recommendation": "Corrija os blocos JSON-LD que não são JSON válido; verifique-os com o Teste de pesquisa aprimorada do Google.",

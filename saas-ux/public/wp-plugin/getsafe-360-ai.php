@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.35.0
+ * Version: 1.36.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.35.0';
+  const VERSION = '1.36.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1911,6 +1911,9 @@ class GetSafe360_AI {
   /** Page language (1.27): on/off. A page whose <html> tag has no lang attribute gets the site's language. */
   const PAGE_LANGUAGE_OPTION = 'getsafe360_page_language';
   const META_FALLBACK_OPTION = 'getsafe360_meta_fallback';
+  /** Crawl traps (1.36): on/off. robots.txt keeps crawlers out of internal search results and reply links. */
+  const CRAWL_TRAPS_OPTION = 'getsafe360_crawl_traps';
+  const CRAWL_TRAP_RULES = ['Disallow: /?s=', 'Disallow: /*?s=', 'Disallow: /search/', 'Disallow: /*?replytocom='];
   const SHARE_IMAGE_OPTION = 'getsafe360_share_image';
   const SHARE_IMAGE_META = '_getsafe360_share_card';
   const SHARE_IMAGE_WIDTH = 1200;
@@ -3600,10 +3603,57 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  /** Adds the crawl-trap rules to the `*` group (or a new one), skipping lines already there. */
+  private function with_crawl_trap_rules($output) {
+    if (!get_option(self::CRAWL_TRAPS_OPTION)) return $output;
+    $missing = [];
+    foreach (self::CRAWL_TRAP_RULES as $rule) {
+      if (!preg_match('/^\s*' . preg_quote($rule, '/') . '\s*$/mi', $output)) $missing[] = $rule;
+    }
+    if (!$missing) return $output;
+    if (preg_match('/^user-agent\s*:\s*\*\s*$/mi', $output, $m, PREG_OFFSET_CAPTURE)) {
+      $at = $m[0][1] + strlen($m[0][0]);
+      return substr($output, 0, $at) . "\n" . implode("\n", $missing) . substr($output, $at);
+    }
+    return rtrim($output) . "\n\nUser-agent: *\n" . implode("\n", $missing) . "\n";
+  }
+
+  private function apply_crawl_traps_action($action_id, $payload) {
+    $type = 'set_crawl_traps';
+    $previous = (bool) get_option(self::CRAWL_TRAPS_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether crawlers should skip internal search and reply links. Nothing was changed.', ['crawlTraps' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled) {
+      if (file_exists(ABSPATH . 'robots.txt')) {
+        return $this->action_result($action_id, $type, 'failed', 'A robots.txt file exists on the server, so WordPress does not write robots.txt. Add the rules to that file instead. Nothing was changed.', ['crawlTraps' => $previous]);
+      }
+      if (!$this->serves_domain_root()) {
+        return $this->action_result($action_id, $type, 'failed', 'WordPress runs in a subfolder, so its robots.txt is not the one crawlers read. Nothing was changed.', ['crawlTraps' => $previous]);
+      }
+      if (!get_option('blog_public')) {
+        return $this->action_result($action_id, $type, 'failed', '"Discourage search engines" is on in Settings > Reading, so robots.txt is left alone. Nothing was changed.', ['crawlTraps' => $previous]);
+      }
+    }
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Crawlers already skip internal search and reply links. Nothing was changed.' : 'robots.txt is already as before. Nothing was changed.', ['crawlTraps' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::CRAWL_TRAPS_OPTION, 1, true);
+    } else {
+      delete_option(self::CRAWL_TRAPS_OPTION);
+    }
+    $message = $enabled ? 'robots.txt now keeps crawlers out of internal search results and reply links, so they spend their visits on your real pages.' : 'robots.txt is back as it was.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['crawlTraps' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   /** Appends the connector's AI crawler groups to the virtual robots.txt. */
   public function filter_robots_txt($output, $public) {
     if (!$public) return $output; // "Discourage search engines" stays absolute (WordPress passes a bool).
     $output = $this->with_sitemap_line($output);
+    $output = $this->with_crawl_trap_rules($output);
     $rules = $this->get_ai_crawler_rules();
     if (empty($rules)) return $output;
     $existing = $this->robots_agents($output);
@@ -3860,6 +3910,7 @@ class GetSafe360_AI {
       'archiveNoindex' => (bool) get_option(self::ARCHIVE_NOINDEX_OPTION),
       'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
       'metaFallback'   => (bool) get_option(self::META_FALLBACK_OPTION),
+      'crawlTraps'     => (bool) get_option(self::CRAWL_TRAPS_OPTION),
       'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
       'thinTerms'      => $this->thin_terms_summary(),
       'pageCards'      => ['count' => $this->page_card_count(), 'candidates' => $this->page_card_candidates()],
@@ -4187,6 +4238,7 @@ class GetSafe360_AI {
     'set_archive_noindex'  => 'apply_archive_noindex_action',
     'set_conditional_get'  => 'apply_conditional_get_action',
     'set_meta_fallback'    => 'apply_meta_fallback_action',
+    'set_crawl_traps'      => 'apply_crawl_traps_action',
     'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
     'set_page_social_images' => 'apply_page_social_images_action',
     'set_article_signals'  => 'apply_article_signals_action',
@@ -4581,6 +4633,7 @@ class GetSafe360_AI {
         'conditionalGet'       => !class_exists('WooCommerce'),
         'metaFallback'         => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'thinTermNoindex'      => true,
+        'crawlTraps'           => !file_exists(ABSPATH . 'robots.txt') && $this->serves_domain_root(),
         'pageSocialImages'     => $this->output_enhancement_supported(),
         'headingFix'           => $this->output_enhancement_supported(),
       ],

@@ -543,6 +543,13 @@
       "listed": "robots.txt nennt die Sitemap.",
       "notListed": "robots.txt nennt die Sitemap nicht, Crawler müssen sie also selbst finden."
     },
+    "seo-crawl-traps": {
+      "title": "Interne Suche aus dem Weg der Crawler",
+      "recommendation": "Fügen Sie robots.txt „Disallow: /?s=“ und „Disallow: /search/“ hinzu, damit Crawler interne Suchergebnisse überspringen.",
+      "noRobots": "Es gibt keine robots.txt zu prüfen.",
+      "open": "robots.txt erlaubt Crawlern, interne Suchergebnisse abzurufen, eine endlose Menge dünner Seiten, die Ihre Website wiederholen.",
+      "skipped": "robots.txt hält Crawler von internen Suchergebnissen fern."
+    },
     "seo-schema-invalid": {
       "title": "Fehlerhafte strukturierte Daten",
       "recommendation": "Korrigieren Sie die JSON-LD-Blöcke, die kein gültiges JSON sind; prüfen Sie sie mit dem Test für Rich-Suchergebnisse von Google.",

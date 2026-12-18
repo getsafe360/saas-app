@@ -493,6 +493,18 @@
           "note": "Necesita WordPress 6.9 o superior y ningún plugin de SEO. Las descripciones revisadas que escriba más adelante la sustituyen. Deshacer lo desactiva. Una caché de páginas puede servir la página antigua durante un tiempo."
         },
         {
+          "heading": "Búsqueda interna y enlaces de respuesta",
+          "paragraphs": [
+            "Cada búsqueda en tu sitio (/?s=palabra) y cada enlace de respuesta a un comentario (?replytocom=) es una dirección distinta que no muestra nada nuevo. Los rastreadores pueden seguir miles y gastar sus visitas ahí en lugar de en tus páginas reales."
+          ],
+          "list": [
+            "**Solo cuando corresponde**: el hallazgo aparece cuando robots.txt aún no omite la búsqueda interna.",
+            "**Automático**: después robots.txt pide a los rastreadores que omitan /?s=, /search/ y ?replytocom=. Tus otras reglas se mantienen.",
+            "**Sin tocar si decide otra cosa**: un archivo robots.txt en el servidor, WordPress en una subcarpeta o la opción «Disuadir a los buscadores» activada."
+          ],
+          "note": "Deshacer, en Cambios aplicados, quita las reglas. Los rastreadores lo notan la próxima vez que lean robots.txt."
+        },
+        {
           "heading": "Seguridad y deshacer",
           "list": [
             "Cada corrección automática se comprueba en tu sitio real después de aplicarse.",
@@ -571,7 +583,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta"
               ],
               [
                 "Seguridad",

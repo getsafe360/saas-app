@@ -11,6 +11,7 @@ import type { WordPressCapabilitySummary, WordPressSeoEnvironment } from '@/lib/
 import { AUTOMATIC_FIXER_IDS, fixModeFor } from './catalog';
 import { AI_CRAWLERS } from '@/lib/engine/seo/robots';
 import { aiSearchAccessFixer, llmsTxtFixer, siteSchemaFixer } from './wordpress/geo';
+import { crawlTrapsFixer } from './wordpress/seo-page';
 
 const page = (html: string, url: string, inSitemap: boolean, isHome: boolean) => toCrawlPage(parseSeoPage(html, url), inSitemap, isHome);
 
@@ -111,16 +112,16 @@ test('the schema fix sends back the profile links the connector already stores',
 test('measured findings route to the GEO fixers and plan through the connector', () => {
   const site = crawl(BLOCKS_AI);
   const findings = evaluateSeoGeo(site).findings.filter((f) => f.fix && (f.status === 'fail' || f.status === 'warn'));
-  assert.deepEqual(findings.map((f) => f.fix!.fixerId).sort(), ['geo-ai-search-access', 'geo-llms-txt', 'geo-site-schema', 'geo-site-schema', 'seo-article-signals', 'seo-canonical', 'seo-h1-fallback', 'seo-meta-fallback', 'seo-page-schema', 'seo-social-tags']);
+  assert.deepEqual(findings.map((f) => f.fix!.fixerId).sort(), ['geo-ai-search-access', 'geo-llms-txt', 'geo-site-schema', 'geo-site-schema', 'seo-article-signals', 'seo-canonical', 'seo-crawl-traps', 'seo-h1-fallback', 'seo-meta-fallback', 'seo-page-schema', 'seo-social-tags']);
   assert.ok(findings.every((f) => fixModeFor(f.fix!.fixerId, f.fix!.automation) === 'automatic' && AUTOMATIC_FIXER_IDS.has(f.fix!.fixerId)));
 
   const plan = createWordPressActionPlan({
     siteId: 's',
     findings: findings.map((f) => ({ id: f.id, actionId: f.fix!.fixerId, title: f.title })),
-    capabilities: caps({ llmsTxt: true, aiCrawlerRules: true, schemaGaps: true, socialTags: true, pageSchema: true, canonical: true, articleSignals: true, h1Fallback: true, metaFallback: true }),
+    capabilities: caps({ llmsTxt: true, aiCrawlerRules: true, schemaGaps: true, socialTags: true, pageSchema: true, canonical: true, articleSignals: true, h1Fallback: true, metaFallback: true, crawlTraps: true }),
     context: { crawl: site, seo: seo() },
   });
-  assert.deepEqual(plan.actions.map((a) => a.type).sort(), ['set_ai_crawler_rules', 'set_article_signals', 'set_canonical', 'set_h1_fallback', 'set_llms_txt', 'set_meta_fallback', 'set_page_schema', 'set_schema', 'set_social_tags']);
+  assert.deepEqual(plan.actions.map((a) => a.type).sort(), ['set_ai_crawler_rules', 'set_article_signals', 'set_canonical', 'set_crawl_traps', 'set_h1_fallback', 'set_llms_txt', 'set_meta_fallback', 'set_page_schema', 'set_schema', 'set_social_tags']);
   assert.ok(plan.actions.every((a) => a.autoApplyEligible));
 
   // An older connector: planned, but blocked with a reason instead of a silent guided review.
@@ -158,4 +159,14 @@ test('verification reads the live site', async () => {
   const schema = await siteSchemaFixer.verify(ctx({ types: ['Organization', 'WebSite'] }));
   assert.equal(schema.success, false, 'WebSite missing');
   assert.deepEqual(schema.checks.map((c) => c.ok), [true, false]);
+});
+
+test('crawl traps: the fixer undoes cleanly and verifies robots.txt', async () => {
+  assert.deepEqual(parseRollbackRequest({ id: 'r', type: 'set_crawl_traps', payload: { enabled: false } })?.payload, { enabled: false });
+  assert.equal(parseRollbackRequest({ id: 'r', type: 'set_crawl_traps', payload: { enabled: 'yes' } }), null);
+  const ok = (async () => new Response('User-agent: *\nDisallow: /?s=\n', { status: 200 })) as unknown as typeof fetch;
+  const bad = (async () => new Response('User-agent: *\nDisallow: /wp-admin/\n', { status: 200 })) as unknown as typeof fetch;
+  const action = { id: 'x', type: 'verify_render' as const, title: '', description: '', risk: 'low' as const, autoApplyEligible: true, requiresApproval: false, requiredCapabilities: [], verification: { kind: 'api' as const, expectation: '' }, payload: {} };
+  assert.equal((await crawlTrapsFixer.verify({ siteUrl: 'https://bakery.example', tokenHash: 't', action, fetchImpl: ok })).success, true);
+  assert.equal((await crawlTrapsFixer.verify({ siteUrl: 'https://bakery.example', tokenHash: 't', action, fetchImpl: bad })).success, false);
 });
