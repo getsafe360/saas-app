@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.33.0
+Stable tag: 1.34.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.34.0 =
+* Comment feeds out of search results: with thin archives switched on (and no SEO plugin), comment feeds and search-result feeds now send an `X-Robots-Tag: noindex` header, so search engines stop listing them. Your main post feed is not touched. Nothing new to turn on; Undo switches it off with the archive setting.
+
 = 1.33.0 =
 * Video markup: a page that embeds a YouTube video (block editor embed, plain link, iframe or [embed]) now publishes `VideoObject` structured data with the page's title and description, the video's thumbnail and embed address, so search engines can show it as a video result. Up to three videos per page. No request to YouTube is made. Part of the page structured data switch: nothing new to turn on, and Undo removes it with the rest.
 
@@ -210,6 +213,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.34.0 =
+With thin archives on, comment feeds stay out of search results.
 
 = 1.33.0 =
 Pages with YouTube videos get video structured data.

@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.33.0
+ * Version: 1.34.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.33.0';
+  const VERSION = '1.34.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -78,6 +78,7 @@ class GetSafe360_AI {
     add_filter('wp_sitemaps_enabled', [$this, 'filter_sitemaps_enabled'], PHP_INT_MAX);
     add_filter('wp_robots', [$this, 'filter_archive_robots'], 99);
     add_filter('wp_headers', [$this, 'filter_conditional_headers'], 99);
+    add_filter('wp_headers', [$this, 'filter_feed_headers'], 98);
     add_filter('wp_robots', [$this, 'filter_thin_term_robots'], 99);
     add_filter('wp_sitemaps_taxonomies_query_args', [$this, 'filter_thin_term_sitemap'], 99, 2);
     add_action('before_delete_post', [$this, 'delete_page_card_with_post']);
@@ -2650,6 +2651,13 @@ class GetSafe360_AI {
     return $robots;
   }
 
+  /** Feeds nobody should find in search (1.34): comment feeds and search-result feeds get an X-Robots-Tag noindex header. The main post feed stays as it is. */
+  public function filter_feed_headers($headers) {
+    if (!get_option(self::ARCHIVE_NOINDEX_OPTION) || $this->seo_plugin() !== null || !is_array($headers) || !is_feed()) return $headers;
+    if (is_comment_feed() || is_search()) $headers['X-Robots-Tag'] = 'noindex';
+    return $headers;
+  }
+
   /** A single author's page is noindex, so it leaves the sitemap too (a noindex page in a sitemap sends mixed signals). */
   public function filter_archive_sitemap_provider($provider, $name) {
     if ($name === 'users' && get_option(self::ARCHIVE_NOINDEX_OPTION) && $this->seo_plugin() === null && $this->single_author_site()) return false;
@@ -2683,7 +2691,7 @@ class GetSafe360_AI {
       delete_option(self::ARCHIVE_NOINDEX_OPTION);
     }
     $message = $enabled
-      ? 'Date archives' . ($this->single_author_site() ? ' and the author page' : '') . ' now ask search engines not to index them. Links on them are still followed.'
+      ? 'Date archives' . ($this->single_author_site() ? ' and the author page' : '') . ' now ask search engines not to index them, and so do comment feeds. Links on them are still followed.'
       : 'Archives are indexed as before.';
     return $this->action_result($action_id, $type, 'applied', $message, ['archiveNoindex' => $enabled],
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);

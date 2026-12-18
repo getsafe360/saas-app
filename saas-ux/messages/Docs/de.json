@@ -437,7 +437,7 @@
           ],
           "list": [
             "**Nur sichtbar, wenn es zutrifft**: Die Karte erscheint, wenn Ihre Website Beiträge hat, kein SEO-Plugin dies bestimmt und Suchmaschinen auf der Website erlaubt sind.",
-            "**Sie bestätigen zuerst**: Danach werden Suchmaschinen gebeten, Datumsarchive und die Autorenseite einer Website mit einem Autor nicht zu indexieren. Die Links darauf werden weiterhin verfolgt.",
+            "**Sie bestätigen zuerst**: Danach werden Suchmaschinen gebeten, Datumsarchive und die Autorenseite einer Website mit einem Autor nicht zu indexieren. Die Links darauf werden weiterhin verfolgt. Auch Kommentar-Feeds bleiben aus den Suchergebnissen heraus.",
             "**Die Sitemap bleibt stimmig**: Die Seite eines einzigen Autors verschwindet auch aus der Sitemap, sodass die Sitemap keine Seite nennt, die Suchmaschinen überspringen sollen."
           ],
           "note": "Rückgängig machen unter Angewendete Änderungen hebt es auf. Suchmaschinen übernehmen es beim nächsten Besuch. Bei mehreren Autoren bleiben die Autorenseiten indexiert. Mit einem SEO-Plugin ändern Sie das dort."

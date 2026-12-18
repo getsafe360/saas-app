@@ -437,7 +437,7 @@
           ],
           "list": [
             "**Mostrata solo quando serve**: la scheda compare quando il sito ha articoli, nessun plugin SEO lo decide e i motori di ricerca sono ammessi sul sito.",
-            "**Confermi prima tu**: poi ai motori di ricerca viene chiesto di non indicizzare gli archivi per data e la pagina autore di un sito con un solo autore. I link al loro interno continuano a essere seguiti.",
+            "**Confermi prima tu**: poi ai motori di ricerca viene chiesto di non indicizzare gli archivi per data e la pagina autore di un sito con un solo autore. I link al loro interno continuano a essere seguiti. Anche i feed dei commenti restano fuori dai risultati di ricerca.",
             "**La sitemap resta coerente**: anche la pagina di un autore unico esce dalla sitemap, così la sitemap non elenca una pagina che chiede di ignorare."
           ],
           "note": "Annulla, in Modifiche applicate, lo revoca. I motori di ricerca lo recepiscono alla prossima visita. Con più autori, le pagine autore restano indicizzate. Con un plugin SEO, cambialo lì."
