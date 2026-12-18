@@ -46,6 +46,7 @@ $WP eval-file "$HERE/page-language-test.php"
 $WP eval-file "$HERE/archive-noindex-test.php"
 $WP eval-file "$HERE/conditional-get-test.php"
 $WP eval-file "$HERE/page-social-images-test.php"
+$WP eval-file "$HERE/thin-term-noindex-test.php"
 $WP eval-file "$HERE/output-enhancement-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 

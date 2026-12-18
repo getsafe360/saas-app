@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.30.0
+Stable tag: 1.31.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.31.0 =
+* Thin tag and category pages: a tag or category with only one or two posts repeats those posts on its own page, which search engines index as a near-duplicate. After you confirm, search engines are asked to skip those pages (their links are still followed) and the pages leave the XML sitemap. A page counts again as soon as it has three posts. Only when no SEO plugin decides it and search engines are allowed on the site. Undo switches it off.
+
 = 1.30.0 =
 * Social image per page: posts and pages without a featured image get their own 1200 x 630 card, drawn in the dashboard from the page's title and your site's name, colours and logo, and added to the Media Library. Shown on links to that page when social sharing tags are on. The featured image and the page's content are never touched, and a page you delete takes its card with it. Added only after you confirm; Undo removes the cards.
 
@@ -201,6 +204,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.31.0 =
+Optional reviewed switch for thin tag and category pages.
 
 = 1.30.0 =
 Optional own share image for pages without a featured image.

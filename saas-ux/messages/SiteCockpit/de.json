@@ -1396,6 +1396,28 @@
         "SOCIAL_TAGS_OFF": "Social-Sharing-Tags sind aus → Schalten Sie sie zuerst ein.",
         "NOTHING_TO_DO": "Nichts zu erstellen → Jede Seite hat bereits ein Bild."
       }
+    },
+    "thinTerms": {
+      "title": "Dünne Schlagwort- und Kategorieseiten",
+      "subtitle": "{count, plural, one {# Schlagwort oder Kategorie hat} other {# Schlagwörter und Kategorien haben}} weniger als {min} Beiträge. Jede wiederholt diese wenigen Beiträge auf einer eigenen Seite, die Suchmaschinen als Beinahe-Duplikat indexieren können. Suchmaschinen werden gebeten, sie zu überspringen, und sie verlassen die Sitemap. Die Links darauf werden weiterhin verfolgt, und eine Seite zählt wieder, sobald sie {min} Beiträge hat.",
+      "examples": "Zum Beispiel: {names}.",
+      "confirm": "Ich brauche diese Schlagwort- und Kategorieseiten nicht in den Suchergebnissen.",
+      "apply": "Aus den Suchergebnissen heraushalten",
+      "applying": "Wird angewendet…",
+      "done": "Dünne Schlagwort- und Kategorieseiten bleiben jetzt aus den Suchergebnissen.",
+      "notConfirmed": "Die Website meldet es noch nicht → Leeren Sie den Seiten-Cache und scannen Sie erneut.",
+      "rescan": "Suchmaschinen übernehmen das bei ihrem nächsten Besuch.",
+      "undoHint": "Machen Sie es unter „Angewendete Änderungen“ rückgängig.",
+      "needUpdate": "Aktualisieren Sie das Plugin GetSafe 360 AI, um dies von hier aus zu ändern.",
+      "notConnected": "Verbinden Sie Ihre WordPress-Website, um dies zu ändern.",
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress ist nicht verbunden → Verbinden Sie es neu und versuchen Sie es erneut.",
+        "CONNECTOR_FAILED": "Ihre Website hat es nicht angenommen → Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut.",
+        "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
+      }
     }
   }
 }

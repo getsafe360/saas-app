@@ -94,7 +94,7 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
   // The setting as the site reports it now.
   let on: boolean | null = null;
   try {
-    on = archiveNoindexState((await client.pull()).seo).on === false;
+    on = archiveNoindexState((await client.pull()).seo).on === true;
   } catch {
     on = null;
   }

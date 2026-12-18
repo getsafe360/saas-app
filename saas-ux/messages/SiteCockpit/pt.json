@@ -1396,6 +1396,28 @@
         "SOCIAL_TAGS_OFF": "As tags de compartilhamento social estão desativadas → Ative-as primeiro.",
         "NOTHING_TO_DO": "Nada a criar → Todas as páginas já têm imagem."
       }
+    },
+    "thinTerms": {
+      "title": "Páginas de tags e categorias com pouco conteúdo",
+      "subtitle": "{count, plural, one {# tag ou categoria tem} other {# tags e categorias têm}} menos de {min} posts. Cada uma repete esses poucos posts em uma página própria, que os buscadores podem indexar como quase duplicata. Os buscadores serão solicitados a ignorá-las, e elas saem do mapa do site. Os links nelas continuam sendo seguidos, e uma página volta a contar assim que tiver {min} posts.",
+      "examples": "Por exemplo: {names}.",
+      "confirm": "Não preciso que estas páginas de tags e categorias apareçam nos resultados de busca.",
+      "apply": "Manter fora dos resultados",
+      "applying": "Aplicando…",
+      "done": "As páginas de tags e categorias com pouco conteúdo agora ficam fora dos resultados de busca.",
+      "notConfirmed": "O site ainda não informa → Limpe o cache de páginas e analise novamente.",
+      "rescan": "Os buscadores percebem isso na próxima visita.",
+      "undoHint": "Desfaça em Alterações aplicadas.",
+      "needUpdate": "Atualize o plugin GetSafe 360 AI para alterar isto daqui.",
+      "notConnected": "Conecte o seu site WordPress para alterar isto.",
+      "errors": {
+        "RATE_LIMITED": "Muitas solicitações → Tente de novo mais tarde.",
+        "WORDPRESS_NOT_CONNECTED": "O WordPress não está conectado → Reconecte e tente de novo.",
+        "CONNECTOR_FAILED": "Seu site não aceitou → Verifique a conexão e tente de novo.",
+        "GENERIC": "Algo deu errado → Tente de novo.",
+        "CONNECTOR_UPDATE": "É preciso atualizar o plugin → Atualize o GetSafe 360 AI no WordPress.",
+        "CONNECTOR_UNREACHABLE": "A página não respondeu → Tente de novo."
+      }
     }
   }
 }

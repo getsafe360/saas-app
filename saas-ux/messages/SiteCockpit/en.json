@@ -1396,6 +1396,28 @@
         "SOCIAL_TAGS_OFF": "Social sharing tags are off → Switch them on first.",
         "NOTHING_TO_DO": "Nothing to create → Every page already has an image."
       }
+    },
+    "thinTerms": {
+      "title": "Thin tag and category pages",
+      "subtitle": "{count, plural, one {# tag or category has} other {# tags and categories have}} fewer than {min} posts. Each one repeats those few posts on its own page, which search engines can index as a near-duplicate. Search engines will be asked to skip them, and they leave the sitemap. The links on them are still followed, and a page counts again as soon as it has {min} posts.",
+      "examples": "For example: {names}.",
+      "confirm": "I do not need these tag and category pages to show up in search results.",
+      "apply": "Keep them out of search results",
+      "applying": "Applying…",
+      "done": "Thin tag and category pages are now kept out of search results.",
+      "notConfirmed": "The site does not report it yet → Clear your page cache, then scan again.",
+      "rescan": "Search engines pick this up the next time they visit.",
+      "undoHint": "Undo it under Applied changes.",
+      "needUpdate": "Update the GetSafe 360 AI plugin to change this from here.",
+      "notConnected": "Connect your WordPress site to change this.",
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
+      }
     }
   }
 }

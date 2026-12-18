@@ -113,6 +113,11 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_page_social_images', payload: { remove: payload.remove as number[] } };
   }
 
+  if (value.type === 'set_thin_term_noindex') {
+    if (typeof payload.enabled !== 'boolean') return null;
+    return { id: value.id, type: 'set_thin_term_noindex', payload: { enabled: payload.enabled } };
+  }
+
   if (value.type === 'set_conditional_get') {
     if (typeof payload.enabled !== 'boolean') return null;
     return { id: value.id, type: 'set_conditional_get', payload: { enabled: payload.enabled } };
