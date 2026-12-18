@@ -437,7 +437,7 @@
           ],
           "list": [
             "**Solo aparece si corresponde**: la tarjeta se muestra cuando su sitio tiene entradas, ningún plugin SEO lo decide y los buscadores tienen acceso al sitio.",
-            "**Usted confirma primero**: después se pide a los buscadores que no indexen los archivos por fecha ni la página de autor de un sitio con un solo autor. Los enlaces que contienen se siguen rastreando.",
+            "**Usted confirma primero**: después se pide a los buscadores que no indexen los archivos por fecha ni la página de autor de un sitio con un solo autor. Los enlaces que contienen se siguen rastreando. Los feeds de comentarios también quedan fuera de los resultados de búsqueda.",
             "**El sitemap sigue siendo coherente**: la página de un único autor también sale del sitemap, así que el sitemap no lista una página que pide omitir."
           ],
           "note": "Deshacer, en Cambios aplicados, lo revierte. Los buscadores lo recogen en su próxima visita. Con varios autores, las páginas de autor siguen indexadas. Con un plugin SEO, cámbielo allí."

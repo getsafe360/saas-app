@@ -437,7 +437,7 @@
           ],
           "list": [
             "**Shown only when it applies**: the card appears when your site has posts, no SEO plugin decides this, and search engines are allowed on the site.",
-            "**You confirm first**: search engines are then asked not to index date archives, and the author page of a single-author site. The links on them are still followed.",
+            "**You confirm first**: search engines are then asked not to index date archives, and the author page of a single-author site. The links on them are still followed. Comment feeds are kept out of search results too.",
             "**Sitemap stays consistent**: a single author's page also leaves the sitemap, so the sitemap never lists a page it asks search engines to skip."
           ],
           "note": "Undo, under Applied changes, lifts it. Search engines pick it up the next time they visit. With several authors, author pages stay indexed. With an SEO plugin, change this there."

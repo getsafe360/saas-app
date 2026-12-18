@@ -31,6 +31,15 @@ function robots_for($args) {
   return apply_filters('wp_robots', ['max-image-preview' => 'large']);
 }
 
+/** Runs the header filter as WordPress would on a query. */
+function feed_headers_for($args) {
+  $q = new WP_Query();
+  $q->query($args + ['feed' => 'rss2']);
+  $q->is_feed = true;
+  $GLOBALS['wp_query'] = $q;
+  return apply_filters('wp_headers', ['Content-Type' => 'application/rss+xml']);
+}
+
 // Earlier tests left other authors behind: say who the authors are, so this one does not depend on them.
 $GLOBALS['authors'] = [1];
 add_filter('users_pre_query', function ($users, $query) { return $query->query_vars['has_published_posts'] ? array_slice($GLOBALS['authors'], 0, $query->query_vars['number'] ?: 99) : $users; }, 10, 2);
@@ -56,6 +65,12 @@ check(($sr = robots_for(['s' => 'hello'])) && ($sr['max-image-preview'] ?? '') =
 check(empty(robots_for(['p' => 0, 'post_type' => 'post'])['noindex']), 'the blog index is not touched');
 check(apply_filters('wp_sitemaps_add_provider', new stdClass(), 'users') === false, 'the author page leaves the sitemap');
 check(apply_filters('wp_sitemaps_add_provider', 'keep', 'posts') === 'keep', 'other sitemaps stay');
+$ch = feed_headers_for(['p' => 0]);
+$ch2 = (function () { $q = new WP_Query(); $q->query(['s' => 'hello']); $q->is_feed = true; $GLOBALS['wp_query'] = $q; return apply_filters('wp_headers', []); })();
+check(($ch2['X-Robots-Tag'] ?? '') === 'noindex', 'a search feed is noindex');
+$cq = new WP_Query(); $cq->query(['p' => 0]); $cq->is_feed = true; $cq->is_comment_feed = true; $GLOBALS['wp_query'] = $cq;
+check((apply_filters('wp_headers', [])['X-Robots-Tag'] ?? '') === 'noindex', 'a comment feed is noindex');
+check(!isset(feed_headers_for(['post_type' => 'post'])['X-Robots-Tag']), 'the main post feed is not touched');
 
 // --- Several authors: author pages stay indexed ---
 $GLOBALS['authors'] = [1, 2];
@@ -69,6 +84,8 @@ check(run_action(['enabled' => true])['status'] === 'skipped', 'switching on twi
 $undo = run_action($r['rollback']['payload']);
 check($undo['status'] === 'applied' && !get_option('getsafe360_archive_noindex'), 'undo switches it off');
 check(empty(robots_for(['year' => (int) gmdate('Y')])['noindex']), 'and archives are indexable again');
+$cq->is_comment_feed = true; $GLOBALS['wp_query'] = $cq;
+check(!isset(apply_filters('wp_headers', [])['X-Robots-Tag']), 'and comment feeds are indexable again');
 check(run_action([])['status'] === 'failed', 'a request without a setting is refused');
 check(run_action(['enabled' => 'yes'])['status'] === 'failed', 'a setting that is not true or false is refused');
 

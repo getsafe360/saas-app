@@ -437,7 +437,7 @@
           ],
           "list": [
             "**Affichée seulement si cela s'applique** : la carte apparaît quand votre site a des articles, qu'aucune extension SEO ne décide cela et que les moteurs de recherche sont autorisés sur le site.",
-            "**Vous confirmez d'abord** : les moteurs de recherche sont ensuite invités à ne pas indexer les archives par date ni la page d'auteur d'un site à un seul auteur. Les liens qu'elles contiennent restent suivis.",
+            "**Vous confirmez d'abord** : les moteurs de recherche sont ensuite invités à ne pas indexer les archives par date ni la page d'auteur d'un site à un seul auteur. Les liens qu'elles contiennent restent suivis. Les flux de commentaires restent eux aussi hors des résultats de recherche.",
             "**Le sitemap reste cohérent** : la page d'un auteur unique quitte aussi le sitemap, qui ne liste ainsi jamais une page que les moteurs doivent ignorer."
           ],
           "note": "Annuler, sous Modifications appliquées, le lève. Les moteurs de recherche le prennent en compte à leur prochaine visite. Avec plusieurs auteurs, les pages d'auteur restent indexées. Avec une extension SEO, changez-le là-bas."

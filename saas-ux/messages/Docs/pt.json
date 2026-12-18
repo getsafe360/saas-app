@@ -437,7 +437,7 @@
           ],
           "list": [
             "**Só aparece quando se aplica**: o cartão surge quando o site tem publicações, nenhum plugin SEO decide isto e os motores de busca são permitidos no site.",
-            "**Você confirma primeiro**: depois é pedido aos motores de busca que não indexem os arquivos por data nem a página de autor de um site com um só autor. As ligações que contêm continuam a ser seguidas.",
+            "**Você confirma primeiro**: depois é pedido aos motores de busca que não indexem os arquivos por data nem a página de autor de um site com um só autor. As ligações que contêm continuam a ser seguidas. Os feeds de comentários também ficam fora dos resultados de pesquisa.",
             "**O sitemap mantém-se coerente**: a página de um autor único também sai do sitemap, para que o sitemap não liste uma página que pede para ignorar."
           ],
           "note": "Desfazer, em Alterações aplicadas, levanta-o. Os motores de busca recolhem-no na próxima visita. Com vários autores, as páginas de autor continuam indexadas. Com um plugin SEO, altere-o lá."
