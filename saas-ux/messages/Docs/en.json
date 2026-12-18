@@ -442,6 +442,18 @@
           "note": "Undo, under Applied changes, lifts it. Search engines pick it up the next time they visit. With several authors, author pages stay indexed. With an SEO plugin, change this there."
         },
         {
+          "heading": "Crawler revalidation",
+          "paragraphs": [
+            "Search engines and AI crawlers come back to your pages again and again. When a page has not changed, fetching it in full wastes their visit. With this switched on, every page says when it last changed, and a crawler that already has the current version gets a short “not modified” answer instead."
+          ],
+          "list": [
+            "**Crawlers only**: visitors always get the full page. Only known search and AI crawlers get the short answer.",
+            "**Always up to date**: any edit, comment, menu, widget or theme change moves the date for the whole site, so a crawler never keeps an outdated page.",
+            "**Left alone when something else decides**: pages that already send a change date, logged-in visitors, previews, password-protected pages and WooCommerce shops are skipped."
+          ],
+          "note": "Undo switches it off. A page cache or CDN in front of the site may send its own headers; then this does nothing extra."
+        },
+        {
           "heading": "Safety and undo",
           "list": [
             "Every automatic fix is checked on your live site after it is applied.",
@@ -520,7 +532,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers)"
               ],
               [
                 "Security",

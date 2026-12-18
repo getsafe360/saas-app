@@ -442,6 +442,18 @@
           "note": "Annulla, in Modifiche applicate, lo revoca. I motori di ricerca lo recepiscono alla prossima visita. Con più autori, le pagine autore restano indicizzate. Con un plugin SEO, cambialo lì."
         },
         {
+          "heading": "Rivalidazione per i crawler",
+          "paragraphs": [
+            "I motori di ricerca e i crawler di IA tornano sulle vostre pagine continuamente. Se una pagina non è cambiata, scaricarla per intero spreca la loro visita. Con questa opzione attiva, ogni pagina indica quando è cambiata l’ultima volta, e un crawler che ha già la versione attuale riceve invece una breve risposta «non modificata»."
+          ],
+          "list": [
+            "**Solo crawler**: i visitatori ricevono sempre la pagina completa. Solo i crawler noti dei motori di ricerca e dell’IA ricevono la risposta breve.",
+            "**Sempre aggiornato**: ogni modifica, commento o cambio di menu, widget o tema sposta la data per tutto il sito, così un crawler non conserva mai una pagina obsoleta.",
+            "**Ignorato se decide altro**: vengono saltate le pagine che inviano già una data di modifica, i visitatori connessi, le anteprime, le pagine protette da password e i negozi WooCommerce."
+          ],
+          "note": "Annulla lo disattiva. Una cache delle pagine o una CDN davanti al sito può inviare i propri header; in quel caso questo non aggiunge nulla."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -520,7 +532,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»)"
               ],
               [
                 "Sicurezza",

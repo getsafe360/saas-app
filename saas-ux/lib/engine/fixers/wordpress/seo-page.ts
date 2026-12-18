@@ -26,6 +26,7 @@ export const ARTICLE_SIGNALS_FIXER_ID = 'seo-article-signals';
 export const H1_FALLBACK_FIXER_ID = 'seo-h1-fallback';
 export const SCHEMA_REPAIR_FIXER_ID = 'seo-schema-repair';
 export const PAGE_LANGUAGE_FIXER_ID = 'seo-page-language';
+export const CONDITIONAL_GET_FIXER_ID = 'seo-conditional-get';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
 export const SOCIAL_TAG_FINDINGS = new Set(['seo-og-missing', 'seo-social-tags']);
@@ -647,6 +648,69 @@ export const pageLanguageFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('page-language', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Lets crawlers check for changes (connector 1.29): pages send Last-Modified and an explicit
+ * revalidation rule, and a search or AI crawler that already has the current version gets a short
+ * 304. Visitors always get the full page. Verified by reading the home page's headers.
+ */
+export const conditionalGetFixer: ConnectorFixer = {
+  id: CONDITIONAL_GET_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'perf-no-cache-header')) return null;
+    return {
+      type: 'set_conditional_get',
+      title: 'Let crawlers skip pages that did not change',
+      description:
+        'Pages send a Last-Modified date and a Cache-Control rule. A search or AI crawler that already has the current version gets a short "not modified" answer instead of the whole page, so its visits go to pages that changed. Visitors always get the full page. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['conditionalGet'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now sends Last-Modified and Cache-Control.',
+        assertions: ['last-modified', 'cache-control'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_conditional_get', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    const address = new URL('/', context.siteUrl);
+    address.searchParams.set('gs360_verify', String(Date.now()));
+    try {
+      const response = await (context.fetchImpl ?? fetch)(address.toString(), {
+        redirect: 'follow',
+        cache: 'no-store',
+        headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+      });
+      if (!response.ok) throw new Error(`The page answered ${response.status}.`);
+      const modified = response.headers.get('last-modified');
+      const cache = response.headers.get('cache-control');
+      return verificationResult([
+        {
+          name: 'last-modified',
+          ok: Boolean(modified),
+          detail: modified ? `The home page says when it last changed: ${modified}.` : 'The home page sends no Last-Modified. A cache in front of the site may be replacing the headers.',
+        },
+        {
+          name: 'cache-control',
+          ok: Boolean(cache),
+          detail: cache ? `Cache-Control: ${cache}.` : 'The home page sends no Cache-Control.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('conditional-get', error, 'Could not reach the page.')]);
     }
   },
 };

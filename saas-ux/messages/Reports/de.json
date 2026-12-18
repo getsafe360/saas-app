@@ -86,6 +86,7 @@
         "seo-page-schema": "Beiträge, Seiten und Produkte veröffentlichen jetzt strukturierte Daten, damit Suchmaschinen und KI-Antwortmaschinen erkennen, worum es auf jeder Seite geht.",
         "seo-og-missing": "Links zur Website in sozialen Netzwerken und Messengern zeigen jetzt Titel, Beschreibung und Bild der jeweiligen Seite.",
         "a11y-lang-missing": "Jede Seite nennt jetzt ihre Sprache. So sprechen Screenreader sie richtig aus, und Suchmaschinen und Übersetzungstools wissen, in welcher Sprache die Seite verfasst ist.",
+        "perf-no-cache-header": "Such- und KI-Crawler können jetzt fragen, ob sich eine Seite seit ihrem letzten Besuch geändert hat, und erhalten eine kurze Antwort „nicht geändert“. So gehen ihre Besuche an Seiten, die sich wirklich geändert haben. Besucher bekommen immer die vollständige Seite.",
         "seo-schema-invalid": "Strukturierte Daten, die Suchmaschinen nicht lesen konnten, wurden repariert, sodass die Seite wieder für Rich Results infrage kommt.",
         "seo-h1-missing": "Jede Seite hat jetzt eine Hauptüberschrift mit ihrem Titel, an der Suchmaschinen und Screenreader erkennen, worum es auf der Seite geht. Sie ist optisch ausgeblendet, das Design bleibt unverändert.",
         "seo-page-h1": "Jede Seite hat jetzt eine Hauptüberschrift mit ihrem Titel, an der Suchmaschinen und Screenreader erkennen, worum es auf der Seite geht. Sie ist optisch ausgeblendet, das Design bleibt unverändert.",
