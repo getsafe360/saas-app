@@ -38,6 +38,8 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'seo-schema-repair',
   // Connector 1.27
   'seo-page-language',
+  // Connector 1.29
+  'seo-conditional-get',
 ]);
 
 /**

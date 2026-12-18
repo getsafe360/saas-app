@@ -130,6 +130,7 @@ export type WordPressActionType =
   | 'set_schema_repair'
   | 'set_page_language'
   | 'set_archive_noindex'
+  | 'set_conditional_get'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -274,6 +275,11 @@ export interface WordPressPageLanguagePayload {
   enabled: boolean;
 }
 
+/** Connector 1.29: crawlers get a change date and a short "not modified" answer. */
+export interface WordPressConditionalGetPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.28: date archives and a single author's page ask search engines not to index them. */
 export interface WordPressArchiveNoindexPayload {
   enabled: boolean;
@@ -387,6 +393,8 @@ export interface WordPressSeoEnvironment {
   schemaRepair?: boolean;
   /** Pages without a lang attribute get the site language from the connector (1.27). */
   pageLanguage?: boolean;
+  /** Pages send Last-Modified and answer crawlers with 304 (1.29). */
+  conditionalGet?: boolean;
   /** Thin archives are kept out of search results by the connector (1.28). */
   archiveNoindex?: boolean;
   postCount?: number;
@@ -414,6 +422,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_schema_repair'; payload: WordPressSchemaRepairPayload }
   | { id: string; type: 'set_page_language'; payload: WordPressPageLanguagePayload }
   | { id: string; type: 'set_archive_noindex'; payload: WordPressArchiveNoindexPayload }
+  | { id: string; type: 'set_conditional_get'; payload: WordPressConditionalGetPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }

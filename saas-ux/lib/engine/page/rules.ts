@@ -315,6 +315,7 @@ export const PAGE_PERFORMANCE_RULES: ReadonlyArray<Rule<PageFacts>> = [
     category: 'performance',
     severity: 'low',
     source: 'external-probe',
+    fix: { fixerId: 'seo-conditional-get', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['conditionalGet'] },
     evaluate: ({ headers }) => {
       if (!headers) return unknown('common.headersNotCaptured');
       const cacheControl = headers['cache-control'] ?? '';

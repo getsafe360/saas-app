@@ -4,7 +4,7 @@ import test from 'node:test';
 import { parseRollbackRequest } from '@/lib/wordpress/rollback';
 import type { WordPressPlannedAction } from '@/lib/wordpress/types';
 import { AUTOMATIC_FIXER_IDS } from './catalog';
-import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, pageLanguageFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { conditionalGetFixer, articleSignalsFixer, canonicalFixer, h1FallbackFixer, pageLanguageFixer, schemaRepairFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const planned = (template: NonNullable<ReturnType<typeof socialTagsFixer.plan>>): WordPressPlannedAction =>
   ({ id: 'run-1', ...template } as unknown as WordPressPlannedAction);
@@ -208,4 +208,18 @@ test('page language: planned for the finding, verified by the home page lang att
   const doc = (tag: string) => ({ ok: true, status: 200, text: async () => `<!doctype html>${tag}<head><title>x</title></head><body></body></html>` }) as never;
   assert.equal((await pageLanguageFixer.verify(ctx((async () => doc('<html lang="de-DE">')) as never))).success, true);
   assert.equal((await pageLanguageFixer.verify(ctx((async () => doc('<html>')) as never))).success, false);
+});
+
+test('crawler revalidation: planned for the cache finding, verified by the home page headers', async () => {
+  assert.equal(conditionalGetFixer.plan([{ id: 'seo-h1-missing' }]), null);
+  const plan = conditionalGetFixer.plan([{ id: 'perf-no-cache-header' }])!;
+  assert.deepEqual(plan.requiredCapabilities, ['conditionalGet']);
+  assert.deepEqual(conditionalGetFixer.toConnectorRequest(planned(plan)), { id: 'run-1', type: 'set_conditional_get', payload: { enabled: true } });
+  assert.ok(AUTOMATIC_FIXER_IDS.has('seo-conditional-get'));
+
+  const ctx = (fetchImpl: never) => ({ siteUrl: 'https://a.de/', tokenHash: 'x', action: planned(plan), fetchImpl });
+  const page = (headers: Record<string, string>) => ({ ok: true, status: 200, headers: new Headers(headers), text: async () => '' }) as never;
+  const both = { 'last-modified': 'Mon, 14 Dec 2026 10:00:00 GMT', 'cache-control': 'max-age=0, must-revalidate' };
+  assert.equal((await conditionalGetFixer.verify(ctx((async () => page(both)) as never))).success, true);
+  assert.equal((await conditionalGetFixer.verify(ctx((async () => page({ 'cache-control': 'no-cache' })) as never))).success, false);
 });

@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.28.1
+ * Version: 1.29.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.28.1';
+  const VERSION = '1.29.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -77,6 +77,8 @@ class GetSafe360_AI {
     add_filter('robots_txt', [$this, 'filter_robots_txt'], 99, 2);
     add_filter('wp_sitemaps_enabled', [$this, 'filter_sitemaps_enabled'], PHP_INT_MAX);
     add_filter('wp_robots', [$this, 'filter_archive_robots'], 99);
+    add_filter('wp_headers', [$this, 'filter_conditional_headers'], 99);
+    $this->watch_content_changes();
     add_filter('wp_sitemaps_add_provider', [$this, 'filter_archive_sitemap_provider'], 99, 2);
     add_action('parse_request', [$this, 'serve_llms_txt'], 0);
     add_action('template_redirect', [$this, 'maybe_enhance_output'], 0);
@@ -2635,6 +2637,93 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  /**
+   * Crawler revalidation (1.29): on/off. Pages say when they last changed (Last-Modified) and answer a
+   * crawler that already has that version with a short 304, so search and AI crawlers spend their visits
+   * on pages that changed. Visitors always get the full page.
+   */
+  const CONDITIONAL_GET_OPTION = 'getsafe360_conditional_get';
+  const CHANGE_STAMP_OPTION = 'getsafe360_change_stamp';
+  const CRAWLER_AGENTS = '/(googlebot|bingbot|msnbot|applebot|duckduckbot|baiduspider|yandex(bot)?|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|perplexitybot|ccbot)/i';
+
+  /** Anything that can change what a page shows moves the stamp, so a 304 is never served for an out-of-date page. */
+  private function watch_content_changes() {
+    foreach (['save_post', 'deleted_post', 'wp_update_nav_menu', 'wp_update_nav_menu_item', 'customize_save_after', 'switch_theme',
+              'activated_plugin', 'deactivated_plugin', 'upgrader_process_complete', 'comment_post', 'edit_comment', 'deleted_comment',
+              'transition_comment_status', 'update_option_sidebars_widgets', 'update_option_blogname', 'update_option_blogdescription',
+              'update_option_show_on_front', 'update_option_page_on_front', 'update_option_page_for_posts', 'edited_term', 'delete_term'] as $hook) {
+      add_action($hook, [$this, 'touch_change_stamp']);
+    }
+    add_action('updated_option', function ($name) {
+      if (is_string($name) && (strpos($name, 'widget_') === 0 || strpos($name, 'theme_mods_') === 0)) $this->touch_change_stamp();
+    });
+  }
+
+  public function touch_change_stamp() {
+    if (!get_option(self::CONDITIONAL_GET_OPTION)) return;
+    $now = time();
+    if ((int) get_option(self::CHANGE_STAMP_OPTION, 0) >= $now) return;
+    update_option(self::CHANGE_STAMP_OPTION, $now, true);
+  }
+
+  /** True for a request whose page is the same for everyone: a public front-end page, no login, no cart, no password. */
+  private function conditional_get_applies() {
+    if (is_admin() || is_user_logged_in() || is_404() || is_search() || is_feed() || is_preview() || is_embed() || is_robots()) return false;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) return false;
+    if (is_singular() && post_password_required()) return false;
+    foreach (array_keys($_COOKIE) as $name) {
+      if (preg_match('/^(wp-postpass_|comment_author_|woocommerce_|wordpress_logged_in)/', (string) $name)) return false;
+    }
+    return true;
+  }
+
+  /** wp_headers filter: Last-Modified, a revalidation rule, and a 304 for crawlers that already have the page. */
+  public function filter_conditional_headers($headers) {
+    if (!get_option(self::CONDITIONAL_GET_OPTION) || !is_array($headers)) return $headers;
+    foreach (['Last-Modified', 'ETag'] as $name) if (isset($headers[$name])) return $headers; // a cache or another plugin already decides
+    if (!$this->conditional_get_applies()) return $headers;
+    $stamp = (int) get_option(self::CHANGE_STAMP_OPTION, 0);
+    if ($stamp <= 0) return $headers;
+    $headers['Last-Modified'] = gmdate('D, d M Y H:i:s', $stamp) . ' GMT';
+    if (!isset($headers['Cache-Control'])) $headers['Cache-Control'] = 'max-age=0, must-revalidate';
+    $agent = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+    $since = isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) ? strtotime(trim((string) $_SERVER['HTTP_IF_MODIFIED_SINCE'])) : false;
+    if ($since !== false && $since >= $stamp && !isset($_SERVER['HTTP_IF_NONE_MATCH']) && $agent !== '' && preg_match(self::CRAWLER_AGENTS, $agent)) {
+      status_header(304);
+      if (!headers_sent()) foreach ($headers as $name => $value) header($name . ': ' . $value);
+      // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the plugin's own hook, so tests can keep running.
+      if (apply_filters('getsafe360_exit_after_304', true)) exit;
+    }
+    return $headers;
+  }
+
+  private function apply_conditional_get_action($action_id, $payload) {
+    $type = 'set_conditional_get';
+    $previous = (bool) get_option(self::CONDITIONAL_GET_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether crawlers should be able to check for changes. Nothing was changed.', ['conditionalGet' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($enabled && class_exists('WooCommerce')) {
+      return $this->action_result($action_id, $type, 'failed', 'Shops change prices and stock without editing a page, so this stays off on WooCommerce sites. Nothing was changed.', ['conditionalGet' => $previous]);
+    }
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Crawlers can already check for changes. Nothing was changed.' : 'Crawler revalidation is already off. Nothing was changed.', ['conditionalGet' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::CONDITIONAL_GET_OPTION, 1, true);
+      update_option(self::CHANGE_STAMP_OPTION, time(), true);
+    } else {
+      delete_option(self::CONDITIONAL_GET_OPTION);
+      delete_option(self::CHANGE_STAMP_OPTION);
+    }
+    $message = $enabled
+      ? 'Pages now say when they last changed, and search and AI crawlers that already have the current version get a short "not modified" answer.'
+      : 'Pages no longer send a change date or answer "not modified".';
+    return $this->action_result($action_id, $type, 'applied', $message, ['conditionalGet' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -3459,6 +3548,7 @@ class GetSafe360_AI {
       'attachmentPages' => $this->attachment_pages_supported() ? (get_option('wp_attachment_pages_enabled') === '1' || get_option('wp_attachment_pages_enabled') === 1) : null,
       'mediaCount'     => (int) array_sum(array_map('intval', (array) wp_count_attachments())),
       'archiveNoindex' => (bool) get_option(self::ARCHIVE_NOINDEX_OPTION),
+      'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
       'postCount'      => (int) (wp_count_posts()->publish ?? 0),
       'singleAuthor'   => $this->single_author_site(),
       'staticHomePage' => get_option('show_on_front') === 'page' && (int) get_option('page_on_front') > 0,
@@ -3781,6 +3871,7 @@ class GetSafe360_AI {
     'set_schema_repair'    => 'apply_schema_repair_action',
     'set_page_language'    => 'apply_page_language_action',
     'set_archive_noindex'  => 'apply_archive_noindex_action',
+    'set_conditional_get'  => 'apply_conditional_get_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
@@ -4170,6 +4261,7 @@ class GetSafe360_AI {
         'searchVisibility'     => true,
         'attachmentPages'      => true,
         'archiveNoindex'       => true,
+        'conditionalGet'       => !class_exists('WooCommerce'),
         'headingFix'           => $this->output_enhancement_supported(),
       ],
       'seo'                => $this->seo_environment(),

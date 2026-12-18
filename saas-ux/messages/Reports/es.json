@@ -86,6 +86,7 @@
         "seo-page-schema": "Las entradas, páginas y productos ahora publican datos estructurados, para que los buscadores y los motores de respuesta con IA entiendan de qué trata cada página.",
         "seo-og-missing": "Los enlaces al sitio compartidos en redes sociales y mensajería muestran ahora el título, la descripción y la imagen de cada página.",
         "a11y-lang-missing": "Cada página indica ahora su idioma, de modo que los lectores de pantalla la pronuncian correctamente y los buscadores y las herramientas de traducción saben en qué idioma está.",
+        "perf-no-cache-header": "Los rastreadores de buscadores y de IA ahora pueden preguntar si una página cambió desde su última visita y reciben una respuesta corta de «no modificada», así que sus visitas van a las páginas que sí cambiaron. Los visitantes siempre reciben la página completa.",
         "seo-schema-invalid": "Se han reparado los datos estructurados que los buscadores no podían leer, de modo que la página puede volver a optar a resultados enriquecidos.",
         "seo-h1-missing": "Cada página tiene ahora un encabezado principal con su título, que los buscadores y los lectores de pantalla usan para saber de qué trata la página. Está oculto a la vista, así que el diseño no cambia.",
         "seo-page-h1": "Cada página tiene ahora un encabezado principal con su título, que los buscadores y los lectores de pantalla usan para saber de qué trata la página. Está oculto a la vista, así que el diseño no cambia.",

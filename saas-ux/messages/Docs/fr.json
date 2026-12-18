@@ -442,6 +442,18 @@
           "note": "Annuler, sous Modifications appliquées, le lève. Les moteurs de recherche le prennent en compte à leur prochaine visite. Avec plusieurs auteurs, les pages d'auteur restent indexées. Avec une extension SEO, changez-le là-bas."
         },
         {
+          "heading": "Revalidation pour les robots",
+          "paragraphs": [
+            "Les moteurs de recherche et les robots d’IA reviennent sans cesse sur vos pages. Si une page n’a pas changé, la télécharger en entier gaspille leur visite. Une fois activé, chaque page indique quand elle a changé pour la dernière fois, et un robot qui a déjà la version actuelle reçoit à la place une courte réponse « non modifiée »."
+          ],
+          "list": [
+            "**Robots uniquement** : les visiteurs reçoivent toujours la page complète. Seuls les robots connus des moteurs de recherche et de l’IA reçoivent la réponse courte.",
+            "**Toujours à jour** : toute modification, tout commentaire ou changement de menu, de widget ou de thème décale la date pour tout le site, si bien qu’un robot ne garde jamais une page périmée.",
+            "**Laissé de côté si autre chose décide** : les pages qui envoient déjà une date de modification, les visiteurs connectés, les aperçus, les pages protégées par mot de passe et les boutiques WooCommerce sont ignorés."
+          ],
+          "note": "Annuler le désactive. Un cache de pages ou un CDN devant le site peut envoyer ses propres en-têtes ; dans ce cas, cela n’apporte rien de plus."
+        },
+        {
           "heading": "Sécurité et annulation",
           "list": [
             "Chaque correctif automatique est vérifié sur votre site en ligne une fois appliqué.",
@@ -520,7 +532,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »)"
               ],
               [
                 "Sécurité",
