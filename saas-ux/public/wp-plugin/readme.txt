@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.29.0
+Stable tag: 1.30.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.30.0 =
+* Social image per page: posts and pages without a featured image get their own 1200 x 630 card, drawn in the dashboard from the page's title and your site's name, colours and logo, and added to the Media Library. Shown on links to that page when social sharing tags are on. The featured image and the page's content are never touched, and a page you delete takes its card with it. Added only after you confirm; Undo removes the cards.
+
 = 1.29.0 =
 * Crawler revalidation: pages send a Last-Modified date and a Cache-Control rule, and a search or AI crawler that already has the current version gets a short "not modified" answer, so its visits go to pages that changed. Visitors always get the full page. Any edit, comment, menu, widget or theme change moves the date, so a crawler never keeps an outdated page. Skipped for logged-in visitors, password-protected pages, pages that already send a change date, and WooCommerce shops. Undo switches it off.
 
@@ -198,6 +201,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.30.0 =
+Optional own share image for pages without a featured image.
 
 = 1.29.0 =
 Optional change dates and "not modified" answers for crawlers.

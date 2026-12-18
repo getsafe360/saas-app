@@ -131,6 +131,7 @@ export type WordPressActionType =
   | 'set_page_language'
   | 'set_archive_noindex'
   | 'set_conditional_get'
+  | 'set_page_social_images'
   | 'set_page_schema'
   | 'set_page_jsonld'
   | 'set_image_alt'
@@ -275,6 +276,12 @@ export interface WordPressPageLanguagePayload {
   enabled: boolean;
 }
 
+/** Connector 1.30: a card per page. `images` adds (at most 5 at a time); `remove` takes cards away, and is the undo. */
+export interface WordPressPageSocialImagesPayload {
+  images?: Array<{ postId: number; image: { data: string; mime: 'image/png' } }>;
+  remove?: number[];
+}
+
 /** Connector 1.29: crawlers get a change date and a short "not modified" answer. */
 export interface WordPressConditionalGetPayload {
   enabled: boolean;
@@ -393,6 +400,8 @@ export interface WordPressSeoEnvironment {
   schemaRepair?: boolean;
   /** Pages without a lang attribute get the site language from the connector (1.27). */
   pageLanguage?: boolean;
+  /** Pages without a featured image that could get their own share image, and how many already have one (1.30). */
+  pageCards?: { count: number; candidates: Array<{ id: number; title: string; url: string }> };
   /** Pages send Last-Modified and answer crawlers with 304 (1.29). */
   conditionalGet?: boolean;
   /** Thin archives are kept out of search results by the connector (1.28). */
@@ -423,6 +432,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_page_language'; payload: WordPressPageLanguagePayload }
   | { id: string; type: 'set_archive_noindex'; payload: WordPressArchiveNoindexPayload }
   | { id: string; type: 'set_conditional_get'; payload: WordPressConditionalGetPayload }
+  | { id: string; type: 'set_page_social_images'; payload: WordPressPageSocialImagesPayload }
   | { id: string; type: 'set_page_schema'; payload: WordPressPageSchemaPayload }
   | { id: string; type: 'set_page_jsonld'; payload: WordPressPageJsonldPayload }
   | { id: string; type: 'set_image_alt'; payload: WordPressImageAltPayload }

@@ -1370,6 +1370,32 @@
         "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "The page did not answer → Try again."
       }
+    },
+    "pageCards": {
+      "title": "Give your pages their own share image",
+      "subtitle": "These posts and pages have no featured image, so links to them share the same site-wide card. Each one can get its own card, drawn from its title with your site name, colours and logo. Your featured images and pages are not touched.",
+      "confirm": "Draw a share image for each of these pages and add it to my Media Library.",
+      "apply": "Create {count, plural, one {# image} other {# images}}",
+      "applying": "Creating…",
+      "done": "{count, plural, one {# page now shares} other {# pages now share}} with its own image.",
+      "someFailed": "Some pages were skipped → Run it again to finish.",
+      "rescan": "Social networks pick it up the next time the link is shared. Use their debugger to refresh a link you shared before.",
+      "undoHint": "Undo it under Applied changes.",
+      "more": "and {count, plural, one {# more} other {# more}}",
+      "previewAlt": "Share image for “{title}”",
+      "needTags": "Social sharing tags are off → Switch them on first, so the image is shown.",
+      "needUpdate": "Update the GetSafe 360 AI plugin to change this from here.",
+      "notConnected": "Connect your WordPress site to change this.",
+      "errors": {
+        "RATE_LIMITED": "Too many requests → Try again in a while.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress is not connected → Reconnect it and try again.",
+        "CONNECTOR_FAILED": "Your site did not accept it → Check the connection and try again.",
+        "GENERIC": "Something went wrong → Try again.",
+        "CONNECTOR_UPDATE": "Plugin update needed → Update GetSafe 360 AI in WordPress.",
+        "CONNECTOR_UNREACHABLE": "The page did not answer → Try again.",
+        "SOCIAL_TAGS_OFF": "Social sharing tags are off → Switch them on first.",
+        "NOTHING_TO_DO": "Nothing to create → Every page already has an image."
+      }
     }
   }
 }

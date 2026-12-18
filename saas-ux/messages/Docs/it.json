@@ -454,6 +454,18 @@
           "note": "Annulla lo disattiva. Una cache delle pagine o una CDN davanti al sito può inviare i propri header; in quel caso questo non aggiunge nulla."
         },
         {
+          "heading": "Immagine di condivisione per pagina",
+          "paragraphs": [
+            "Gli articoli e le pagine senza immagine in evidenza condividono la stessa scheda di tutto il sito, quindi molti link si assomigliano. Qui ognuna riceve la propria scheda 1200 × 630, disegnata con il titolo della pagina e con nome, colori e logo del vostro sito, e aggiunta alla vostra Libreria multimediale."
+          ],
+          "list": [
+            "**Solo dove manca**: le pagine con immagine in evidenza non vengono toccate.",
+            "**Prima la revisione**: vedete un esempio e l’elenco delle pagine, poi confermate. A ogni esecuzione vengono disegnate fino a dieci pagine.",
+            "**Nient’altro cambia**: l’immagine in evidenza e la pagina stessa non vengono toccate. Una pagina che eliminate porta via la propria scheda."
+          ],
+          "note": "Richiede che i tag di condivisione social siano attivi. Annulla, in Modifiche applicate, rimuove le schede. I social conservano per un po’ l’immagine di un link; i loro strumenti di debug aggiornano un link già condiviso."
+        },
+        {
           "heading": "Sicurezza e annullamento",
           "list": [
             "Ogni correzione automatica viene verificata sul tuo sito online dopo l’applicazione.",
@@ -532,7 +544,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»)"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»), un’immagine di condivisione per pagina per le pagine senza immagine in evidenza"
               ],
               [
                 "Sicurezza",

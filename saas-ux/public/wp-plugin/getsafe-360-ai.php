@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.29.0
+ * Version: 1.30.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.29.0';
+  const VERSION = '1.30.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -78,6 +78,7 @@ class GetSafe360_AI {
     add_filter('wp_sitemaps_enabled', [$this, 'filter_sitemaps_enabled'], PHP_INT_MAX);
     add_filter('wp_robots', [$this, 'filter_archive_robots'], 99);
     add_filter('wp_headers', [$this, 'filter_conditional_headers'], 99);
+    add_action('before_delete_post', [$this, 'delete_page_card_with_post']);
     $this->watch_content_changes();
     add_filter('wp_sitemaps_add_provider', [$this, 'filter_archive_sitemap_provider'], 99, 2);
     add_action('parse_request', [$this, 'serve_llms_txt'], 0);
@@ -1998,6 +1999,10 @@ class GetSafe360_AI {
       $url = get_the_post_thumbnail_url(get_queried_object_id(), 'large');
       if ($url) return $url;
     }
+    if (is_singular()) {
+      $own = $this->page_card_url(get_queried_object_id());
+      if ($own) return $own;
+    }
     $card = $this->share_image_url();
     if ($card) return $card;
     $logo = (int) get_theme_mod('custom_logo');
@@ -2030,6 +2035,11 @@ class GetSafe360_AI {
    * and under 600 KB before anything is written. Returns the attachment ID or an error message.
    */
   private function store_share_image($image) {
+    return $this->store_card_image($image, 'Share card', self::SHARE_IMAGE_META);
+  }
+
+  /** Stores a 1200 x 630 card in the Media Library, marked with `$meta` so only this plugin's cards are ever removed. */
+  private function store_card_image($image, $title, $meta) {
     if (!is_array($image) || empty($image['data']) || !is_string($image['data'])) return 'The share image is missing.';
     if (strlen($image['data']) > (int) (self::SHARE_IMAGE_MAX_BYTES * 1.4)) return 'The share image is larger than 600 KB.';
     $bytes = base64_decode($image['data'], true);
@@ -2044,7 +2054,7 @@ class GetSafe360_AI {
     if (!empty($upload['error'])) return 'The image could not be saved: ' . $upload['error'];
     $attachment = wp_insert_attachment([
       'post_mime_type' => $info['mime'],
-      'post_title'     => 'Share card',
+      'post_title'     => $title,
       'post_content'   => '',
       'post_status'    => 'inherit',
     ], $upload['file']);
@@ -2053,7 +2063,7 @@ class GetSafe360_AI {
       return 'The image could not be added to the Media Library.';
     }
     wp_update_attachment_metadata($attachment, wp_generate_attachment_metadata($attachment, $upload['file']));
-    update_post_meta($attachment, self::SHARE_IMAGE_META, 1);
+    update_post_meta($attachment, $meta, 1);
     return (int) $attachment;
   }
 
@@ -2096,7 +2106,7 @@ class GetSafe360_AI {
     $add('property', 'og:site_name', get_bloginfo('name'));
     $add('property', 'og:locale', get_locale());
     $add('property', 'og:image', $image, true);
-    if ($image && $image === $this->share_image_url()) {
+    if ($image && ($image === $this->share_image_url() || (is_singular() && $image === $this->page_card_url(get_queried_object_id())))) {
       $add('property', 'og:image:width', (string) self::SHARE_IMAGE_WIDTH);
       $add('property', 'og:image:height', (string) self::SHARE_IMAGE_HEIGHT);
     }
@@ -2686,8 +2696,8 @@ class GetSafe360_AI {
     if ($stamp <= 0) return $headers;
     $headers['Last-Modified'] = gmdate('D, d M Y H:i:s', $stamp) . ' GMT';
     if (!isset($headers['Cache-Control'])) $headers['Cache-Control'] = 'max-age=0, must-revalidate';
-    $agent = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
-    $since = isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) ? strtotime(trim((string) $_SERVER['HTTP_IF_MODIFIED_SINCE'])) : false;
+    $agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
+    $since = isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) ? strtotime(sanitize_text_field(wp_unslash($_SERVER['HTTP_IF_MODIFIED_SINCE']))) : false;
     if ($since !== false && $since >= $stamp && !isset($_SERVER['HTTP_IF_NONE_MATCH']) && $agent !== '' && preg_match(self::CRAWLER_AGENTS, $agent)) {
       status_header(304);
       if (!headers_sent()) foreach ($headers as $name => $value) header($name . ': ' . $value);
@@ -2722,6 +2732,95 @@ class GetSafe360_AI {
       : 'Pages no longer send a change date or answer "not modified".';
     return $this->action_result($action_id, $type, 'applied', $message, ['conditionalGet' => $enabled],
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
+  /**
+   * Social image per page (1.30): a card drawn from the page's own title, for posts and pages that have
+   * no featured image. Stored in the Media Library; the page records which one in post meta. The featured
+   * image and the page's content are never touched. Needs social tags to be on, which print the picture.
+   */
+  const PAGE_CARD_POST_META = '_getsafe360_social_image';
+  const PAGE_CARD_FILE_META = '_getsafe360_page_card';
+  const PAGE_CARD_BATCH_MAX = 5;
+
+  /** The page's own card, or null when it has none or the file was deleted. */
+  private function page_card_url($post_id) {
+    $id = (int) get_post_meta($post_id, self::PAGE_CARD_POST_META, true);
+    if (!$id || !get_post_meta($id, self::PAGE_CARD_FILE_META, true)) return null;
+    $url = wp_get_attachment_url($id);
+    return $url ? $url : null;
+  }
+
+  /** Removes a page's card: the post meta and the Media Library file this plugin added. */
+  private function remove_page_card($post_id) {
+    $id = (int) get_post_meta($post_id, self::PAGE_CARD_POST_META, true);
+    delete_post_meta($post_id, self::PAGE_CARD_POST_META);
+    if ($id && get_post_meta($id, self::PAGE_CARD_FILE_META, true)) wp_delete_attachment($id, true);
+  }
+
+  /** A deleted page takes its card with it. */
+  public function delete_page_card_with_post($post_id) {
+    if (get_post_meta($post_id, self::PAGE_CARD_POST_META, true)) $this->remove_page_card($post_id);
+  }
+
+  /** Newest published posts and pages with no featured image and no card yet: what the dashboard offers to draw cards for. */
+  private function page_card_candidates($limit = 20) {
+    $ids = get_posts(['post_type' => ['post', 'page'], 'post_status' => 'publish', 'has_password' => false, 'fields' => 'ids',
+      'posts_per_page' => 60, 'orderby' => 'modified', 'order' => 'DESC', 'no_found_rows' => true]);
+    $out = [];
+    foreach ($ids as $id) {
+      if (has_post_thumbnail($id) || $this->page_card_url($id)) continue;
+      $title = trim(wp_strip_all_tags(html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8')));
+      if ($title === '') continue;
+      $out[] = ['id' => (int) $id, 'title' => mb_substr($title, 0, 120), 'url' => get_permalink($id)];
+      if (count($out) >= $limit) break;
+    }
+    return $out;
+  }
+
+  private function apply_page_social_images_action($action_id, $payload) {
+    $type = 'set_page_social_images';
+    $fail = function ($message) use ($action_id, $type) {
+      return $this->action_result($action_id, $type, 'failed', $message . ' Nothing was changed.', ['pageCards' => $this->page_card_count()]);
+    };
+    // Removing (also the undo of a creation): only cards this plugin made.
+    if (isset($payload['remove'])) {
+      if (!is_array($payload['remove']) || count($payload['remove']) > 200) return $fail('The list of pages is not valid.');
+      $removed = 0;
+      foreach ($payload['remove'] as $post_id) {
+        $post_id = (int) $post_id;
+        if ($post_id > 0 && $this->page_card_url($post_id) !== null) { $this->remove_page_card($post_id); $removed++; }
+      }
+      if (!$removed) return $this->action_result($action_id, $type, 'skipped', 'None of these pages has a card. Nothing was changed.', ['pageCards' => $this->page_card_count()]);
+      return $this->action_result($action_id, $type, 'applied', $removed . ' social image' . ($removed === 1 ? '' : 's') . ' removed.', ['pageCards' => $this->page_card_count()]);
+    }
+    if (!isset($payload['images']) || !is_array($payload['images']) || !$payload['images'] || count($payload['images']) > self::PAGE_CARD_BATCH_MAX) {
+      return $fail('Send between 1 and ' . self::PAGE_CARD_BATCH_MAX . ' images at a time.');
+    }
+    if (!get_option(self::SOCIAL_TAGS_OPTION)) return $fail('Social sharing tags are off, so a page image would not be shown. Switch them on first.');
+    $created = [];
+    $skipped = 0;
+    foreach ($payload['images'] as $item) {
+      $post_id = is_array($item) ? (int) ($item['postId'] ?? 0) : 0;
+      $post = $post_id ? get_post($post_id) : null;
+      if (!$post || $post->post_status !== 'publish' || !in_array($post->post_type, ['post', 'page'], true) || post_password_required($post)
+        || has_post_thumbnail($post_id) || $this->page_card_url($post_id) !== null) { $skipped++; continue; }
+      $stored = $this->store_card_image($item['image'] ?? null, 'Social image: ' . mb_substr(wp_strip_all_tags($post->post_title), 0, 80), self::PAGE_CARD_FILE_META);
+      if (!is_int($stored)) { $skipped++; continue; }
+      update_post_meta($post_id, self::PAGE_CARD_POST_META, $stored);
+      $created[] = $post_id;
+    }
+    if (!$created) return $fail('None of the pages could get an image (they may have one already).');
+    $message = count($created) . ' page' . (count($created) === 1 ? ' now shares' : 's now share') . ' with its own image.' . ($skipped ? ' ' . $skipped . ' skipped.' : '');
+    return $this->action_result($action_id, $type, 'applied', $message, ['pageCards' => $this->page_card_count(), 'created' => $created],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['remove' => $created]]);
+  }
+
+  /** How many pages have a card from this plugin. */
+  private function page_card_count() {
+    $ids = get_posts(['post_type' => ['post', 'page'], 'post_status' => 'any', 'fields' => 'ids', 'posts_per_page' => 500, 'no_found_rows' => true,
+      'meta_key' => self::PAGE_CARD_POST_META]); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- capped at 500 posts.
+    return count($ids);
   }
 
   const REDIRECTS_OPTION = 'getsafe360_redirects';
@@ -3549,6 +3648,7 @@ class GetSafe360_AI {
       'mediaCount'     => (int) array_sum(array_map('intval', (array) wp_count_attachments())),
       'archiveNoindex' => (bool) get_option(self::ARCHIVE_NOINDEX_OPTION),
       'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
+      'pageCards'      => ['count' => $this->page_card_count(), 'candidates' => $this->page_card_candidates()],
       'postCount'      => (int) (wp_count_posts()->publish ?? 0),
       'singleAuthor'   => $this->single_author_site(),
       'staticHomePage' => get_option('show_on_front') === 'page' && (int) get_option('page_on_front') > 0,
@@ -3872,6 +3972,7 @@ class GetSafe360_AI {
     'set_page_language'    => 'apply_page_language_action',
     'set_archive_noindex'  => 'apply_archive_noindex_action',
     'set_conditional_get'  => 'apply_conditional_get_action',
+    'set_page_social_images' => 'apply_page_social_images_action',
     'set_article_signals'  => 'apply_article_signals_action',
     'set_page_schema'      => 'apply_page_schema_action',
     'set_page_jsonld'      => 'apply_page_jsonld_action',
@@ -4262,6 +4363,7 @@ class GetSafe360_AI {
         'attachmentPages'      => true,
         'archiveNoindex'       => true,
         'conditionalGet'       => !class_exists('WooCommerce'),
+        'pageSocialImages'     => $this->output_enhancement_supported(),
         'headingFix'           => $this->output_enhancement_supported(),
       ],
       'seo'                => $this->seo_environment(),

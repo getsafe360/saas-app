@@ -1370,6 +1370,32 @@
         "CONNECTOR_UPDATE": "Mise à jour du plugin nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
         "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez."
       }
+    },
+    "pageCards": {
+      "title": "Donnez à vos pages leur propre image de partage",
+      "subtitle": "Ces articles et pages n’ont pas d’image mise en avant : les liens qui y mènent partagent donc la même carte pour tout le site. Chacune peut avoir sa propre carte, dessinée à partir de son titre avec le nom, les couleurs et le logo de votre site. Vos images mises en avant et vos pages ne sont pas modifiées.",
+      "confirm": "Dessiner une image de partage pour chacune de ces pages et l’ajouter à ma médiathèque.",
+      "apply": "Créer {count, plural, one {# image} other {# images}}",
+      "applying": "Création…",
+      "done": "{count, plural, one {# page est partagée} other {# pages sont partagées}} désormais avec sa propre image.",
+      "someFailed": "Certaines pages ont été ignorées → Relancez pour terminer.",
+      "rescan": "Les réseaux sociaux la reprennent au prochain partage du lien. Utilisez leur outil de débogage pour actualiser un lien déjà partagé.",
+      "undoHint": "Annulez-le dans Modifications appliquées.",
+      "more": "et {count, plural, one {# autre} other {# autres}}",
+      "previewAlt": "Image de partage pour « {title} »",
+      "needTags": "Les balises de partage social sont désactivées → Activez-les d’abord pour que l’image s’affiche.",
+      "needUpdate": "Mettez à jour l’extension GetSafe 360 AI pour le modifier d’ici.",
+      "notConnected": "Connectez votre site WordPress pour le modifier.",
+      "errors": {
+        "RATE_LIMITED": "Trop de requêtes → Réessayez dans un moment.",
+        "WORDPRESS_NOT_CONNECTED": "WordPress n’est pas connecté → Reconnectez-le et réessayez.",
+        "CONNECTOR_FAILED": "Votre site ne l’a pas accepté → Vérifiez la connexion et réessayez.",
+        "GENERIC": "Une erreur est survenue → Réessayez.",
+        "CONNECTOR_UPDATE": "Mise à jour de l’extension nécessaire → Mettez à jour GetSafe 360 AI dans WordPress.",
+        "CONNECTOR_UNREACHABLE": "La page n’a pas répondu → Réessayez.",
+        "SOCIAL_TAGS_OFF": "Les balises de partage social sont désactivées → Activez-les d’abord.",
+        "NOTHING_TO_DO": "Rien à créer → Chaque page a déjà une image."
+      }
     }
   }
 }
