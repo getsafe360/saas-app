@@ -2696,8 +2696,8 @@ class GetSafe360_AI {
     if ($stamp <= 0) return $headers;
     $headers['Last-Modified'] = gmdate('D, d M Y H:i:s', $stamp) . ' GMT';
     if (!isset($headers['Cache-Control'])) $headers['Cache-Control'] = 'max-age=0, must-revalidate';
-    $agent = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
-    $since = isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) ? strtotime(trim((string) $_SERVER['HTTP_IF_MODIFIED_SINCE'])) : false;
+    $agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
+    $since = isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) ? strtotime(sanitize_text_field(wp_unslash($_SERVER['HTTP_IF_MODIFIED_SINCE']))) : false;
     if ($since !== false && $since >= $stamp && !isset($_SERVER['HTTP_IF_NONE_MATCH']) && $agent !== '' && preg_match(self::CRAWLER_AGENTS, $agent)) {
       status_header(304);
       if (!headers_sent()) foreach ($headers as $name => $value) header($name . ': ' . $value);
@@ -2766,7 +2766,7 @@ class GetSafe360_AI {
   /** Newest published posts and pages with no featured image and no card yet: what the dashboard offers to draw cards for. */
   private function page_card_candidates($limit = 20) {
     $ids = get_posts(['post_type' => ['post', 'page'], 'post_status' => 'publish', 'has_password' => false, 'fields' => 'ids',
-      'posts_per_page' => 60, 'orderby' => 'modified', 'order' => 'DESC', 'no_found_rows' => true, 'suppress_filters' => true]);
+      'posts_per_page' => 60, 'orderby' => 'modified', 'order' => 'DESC', 'no_found_rows' => true]);
     $out = [];
     foreach ($ids as $id) {
       if (has_post_thumbnail($id) || $this->page_card_url($id)) continue;
@@ -2819,7 +2819,7 @@ class GetSafe360_AI {
   /** How many pages have a card from this plugin. */
   private function page_card_count() {
     $ids = get_posts(['post_type' => ['post', 'page'], 'post_status' => 'any', 'fields' => 'ids', 'posts_per_page' => 500, 'no_found_rows' => true,
-      'suppress_filters' => true, 'meta_key' => self::PAGE_CARD_POST_META]); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- capped at 500 posts.
+      'meta_key' => self::PAGE_CARD_POST_META]); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- capped at 500 posts.
     return count($ids);
   }
 
