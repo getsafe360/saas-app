@@ -318,7 +318,7 @@
               "facts": [
                 {
                   "label": "Fix",
-                  "value": "Automatic. Adds title, description, image and card type to pages that miss them. Images get a text description, and posts get their category and up to five tags."
+                  "value": "Automatic. Adds title, description, image and card type to pages that miss them. Images get a text description, and posts get their category and up to five tags. Featured images also get their size, so the preview shows on the very first share."
                 },
                 {
                   "label": "Undo",

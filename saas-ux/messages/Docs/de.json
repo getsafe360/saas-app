@@ -318,7 +318,7 @@
               "facts": [
                 {
                   "label": "Korrektur",
-                  "value": "Automatisch. Fügt Titel, Beschreibung, Bild und Kartentyp bei Seiten hinzu, denen sie fehlen. Bilder erhalten eine Textbeschreibung, Beiträge ihre Kategorie und bis zu fünf Schlagwörter."
+                  "value": "Automatisch. Fügt Titel, Beschreibung, Bild und Kartentyp bei Seiten hinzu, denen sie fehlen. Bilder erhalten eine Textbeschreibung, Beiträge ihre Kategorie und bis zu fünf Schlagwörter. Beitragsbilder erhalten außerdem ihre Größe, damit die Vorschau schon beim ersten Teilen erscheint."
                 },
                 {
                   "label": "Rückgängig",

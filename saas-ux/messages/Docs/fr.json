@@ -318,7 +318,7 @@
               "facts": [
                 {
                   "label": "Correctif",
-                  "value": "Automatique. Ajoute titre, description, image et type de carte aux pages qui n’en ont pas. Les images reçoivent une description textuelle, et les articles leur catégorie et jusqu’à cinq étiquettes."
+                  "value": "Automatique. Ajoute titre, description, image et type de carte aux pages qui n’en ont pas. Les images reçoivent une description textuelle, et les articles leur catégorie et jusqu’à cinq étiquettes. Les images mises en avant reçoivent aussi leur taille, pour que l’aperçu s’affiche dès le premier partage."
                 },
                 {
                   "label": "Annuler",
