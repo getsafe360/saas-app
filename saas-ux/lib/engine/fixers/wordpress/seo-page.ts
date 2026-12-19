@@ -834,7 +834,7 @@ export const titleFallbackFixer: ConnectorFixer = {
   executor: 'wp-connector',
 
   plan(findings) {
-    if (!findings.some((finding) => finding.id === 'seo-title-missing')) return null;
+    if (!findings.some((finding) => finding.id === 'seo-title-missing' || finding.id === 'seo-page-titles')) return null;
     return {
       type: 'set_title_fallback',
       title: 'Give pages without a title tag one',

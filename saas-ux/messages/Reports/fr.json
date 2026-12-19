@@ -103,7 +103,8 @@
         "seo-title-missing": "Chaque page sans balise de titre en a désormais une, construite à partir du titre de la page et du nom du site : les résultats de recherche et les onglets affichent un vrai intitulé au lieu de l’adresse.",
         "seo-viewport-missing": "Chaque page déclare désormais le viewport mobile standard : les mobiles l’affichent à sa vraie largeur et les moteurs de recherche voient une page adaptée aux mobiles.",
         "seo-hreflang": "Les pages qui relient leurs versions linguistiques nomment désormais aussi une version par défaut, pour que les moteurs de recherche sachent où envoyer les visiteurs dont vous ne couvrez pas la langue.",
-        "seo-favicon-missing": "Chaque page lie désormais une icône créée à partir du logo de votre site : les onglets et les résultats de recherche affichent votre marque au lieu d’un espace vide."
+        "seo-favicon-missing": "Chaque page lie désormais une icône créée à partir du logo de votre site : les onglets et les résultats de recherche affichent votre marque au lieu d’un espace vide.",
+        "seo-page-titles": "Chaque page sans balise de titre en a désormais une, construite à partir du titre de la page et du nom du site : les résultats de recherche et les onglets affichent un vrai intitulé."
       },
       "aiSearch": {
         "heading": "Recherche IA et visibilité",

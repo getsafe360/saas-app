@@ -267,7 +267,8 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
       if (pages.length === 0) return unknown(NO_PAGES);
       const missing = pages.filter((page) => !page.title);
       const duplicate = sharing(pages, (page) => page.title);
-      if (missing.length > 0) return { status: 'fail', message: 'missing', values: { count: missing.length, total: pages.length }, observed: listPaths(missing) };
+      // The connector can give pages without a title tag one; duplicate titles need writing by hand.
+      if (missing.length > 0) return { status: 'fail', message: 'missing', fix: { fixerId: 'seo-title-fallback', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['titleFallback'] }, values: { count: missing.length, total: pages.length }, observed: listPaths(missing) };
       if (duplicate.length > 0) return { status: 'warn', message: 'duplicate', values: { count: duplicate.length, total: pages.length }, observed: listPaths(duplicate) };
       return { status: 'pass', message: 'ok', values: { total: pages.length } };
     },
