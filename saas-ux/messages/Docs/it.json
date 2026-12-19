@@ -518,6 +518,19 @@
           "note": "Richiede WordPress 6.9 o successivo. Annulla lo disattiva. Una cache di pagina può servire la vecchia pagina per un po’."
         },
         {
+          "heading": "Versione linguistica predefinita (x-default)",
+          "paragraphs": [
+            "Quando una pagina collega le sue versioni linguistiche con hreflang, i motori di ricerca vogliono sapere anche quale versione mostrare ai visitatori la cui lingua non è nell’elenco. Questo è l’x-default. Con questa opzione attiva, una pagina che collega versioni linguistiche senza x-default ne riceve uno."
+          ],
+          "list": [
+            "**La lingua del tuo sito**: x-default punta alla versione nella lingua impostata in Impostazioni → Generale.",
+            "**Non sostituisce mai il tuo**: un x-default del tuo tema, del tuo plugin multilingue o di un plugin SEO resta intatto.",
+            "**Onesto sulle lacune**: se nessuna versione corrisponde chiaramente alla lingua del sito, non viene aggiunto nulla.",
+            "**Verificato dopo**: la home page viene scaricata di nuovo e deve indicare un x-default."
+          ],
+          "note": "Richiede WordPress 6.9 o successivo. Annulla lo disattiva. Una cache di pagina può servire la vecchia pagina per un po’."
+        },
+        {
           "heading": "Ricerca interna e link di risposta",
           "paragraphs": [
             "Ogni ricerca sul tuo sito (/?s=parola) e ogni link di risposta a un commento (?replytocom=) è un indirizzo a sé che non mostra nulla di nuovo. I crawler possono seguirne migliaia e spendere lì le loro visite invece che sulle tue pagine vere."
@@ -621,7 +634,7 @@
             "rows": [
               [
                 "SEO e ricerca con IA",
-                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»), un’immagine di condivisione per pagina per le pagine senza immagine in evidenza, tenere fuori dai risultati le pagine di tag e categorie troppo scarne, una meta description di riserva per le pagine che non ne hanno, tenere i crawler lontani dalla ricerca interna e dai link di risposta, avvisare i motori di ricerca appena una pagina cambia (IndexNow), un tag title di riserva per le pagine che ne sono prive, il tag viewport mobile per le pagine che ne sono prive"
+                "`/llms.txt`, regole robots.txt per i crawler IA, dati strutturati di sito e pagine, FAQ e dati dell’attività rivisti per singole pagine, tag di condivisione social, card di condivisione, un solo H1 per pagina, descrizioni delle immagini riviste (testo alternativo), reindirizzamenti 301 per i link interni interrotti, visibilità nei motori di ricerca (l’impostazione «Scoraggia i motori di ricerca»), link ai profili del brand (`sameAs`), tag canonical per le pagine che non ne hanno, sitemap XML mantenuta attiva e indicata in robots.txt, autore e date su articoli e pagine, un titolo principale (H1) per le pagine che non ne hanno, riparazione dei dati strutturati danneggiati, disattivazione delle pagine dei media, lingua della pagina per quelle che non la indicano, tenere gli archivi per data e la pagina di un autore unico fuori dai risultati di ricerca, rivalidazione per i crawler (Last-Modified e risposte «non modificata»), un’immagine di condivisione per pagina per le pagine senza immagine in evidenza, tenere fuori dai risultati le pagine di tag e categorie troppo scarne, una meta description di riserva per le pagine che non ne hanno, tenere i crawler lontani dalla ricerca interna e dai link di risposta, avvisare i motori di ricerca appena una pagina cambia (IndexNow), un tag title di riserva per le pagine che ne sono prive, il tag viewport mobile per le pagine che ne sono prive, una versione linguistica predefinita (x-default) per le pagine che collegano versioni linguistiche senza"
               ],
               [
                 "Sicurezza",

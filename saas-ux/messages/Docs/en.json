@@ -518,6 +518,19 @@
           "note": "Needs WordPress 6.9 or newer. Undo switches it off. A page cache can serve the old page for a while."
         },
         {
+          "heading": "Default language version (x-default)",
+          "paragraphs": [
+            "When a page links its language versions with hreflang, search engines also want to know which version to show visitors whose language is not on the list. That is the x-default. With this switched on, a page that links language versions without one gets it."
+          ],
+          "list": [
+            "**Your site language**: x-default points at the version in the language set under Settings → General.",
+            "**Never replaces yours**: an x-default from your theme, your multilingual plugin or an SEO plugin is left alone.",
+            "**Honest about gaps**: when no version clearly matches your site language, nothing is added.",
+            "**Checked afterwards**: the home page is fetched again and must name an x-default."
+          ],
+          "note": "Needs WordPress 6.9 or newer. Undo switches it off. A page cache can serve the old page for a while."
+        },
+        {
           "heading": "Internal search and reply links",
           "paragraphs": [
             "Every search on your site (/?s=word) and every comment reply link (?replytocom=) is a separate address that shows nothing new. Crawlers can follow thousands of them and spend their visits there instead of on your real pages."
@@ -621,7 +634,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow), a fallback title tag for pages that have none, the mobile viewport tag for pages that have none"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow), a fallback title tag for pages that have none, the mobile viewport tag for pages that have none, a default language version (x-default) for pages that link language versions without one"
               ],
               [
                 "Security",

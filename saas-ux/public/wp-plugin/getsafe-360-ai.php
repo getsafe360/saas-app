@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.42.0
+ * Version: 1.43.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.42.0';
+  const VERSION = '1.43.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1916,6 +1916,7 @@ class GetSafe360_AI {
   const META_FALLBACK_OPTION = 'getsafe360_meta_fallback';
   const TITLE_FALLBACK_OPTION = 'getsafe360_title_fallback';
   const VIEWPORT_OPTION = 'getsafe360_viewport';
+  const HREFLANG_DEFAULT_OPTION = 'getsafe360_hreflang_default';
   /** Crawl traps (1.36): on/off. robots.txt keeps crawlers out of internal search results and reply links. */
   const CRAWL_TRAPS_OPTION = 'getsafe360_crawl_traps';
   /** IndexNow (1.37): on/off. Stores the key and a count; changed pages are announced to search engines that support IndexNow. */
@@ -1961,7 +1962,7 @@ class GetSafe360_AI {
     $fix = $this->get_heading_fix();
     return (bool) (get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION)
       || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::H1_FALLBACK_OPTION) || get_option(self::SCHEMA_REPAIR_OPTION)
-      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || !empty($fix['enabled']));
+      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || get_option(self::HREFLANG_DEFAULT_OPTION) || !empty($fix['enabled']));
   }
 
   /** Asks WordPress for its output buffer (only when a feature needs it, and only for front-end HTML pages). */
@@ -1984,11 +1985,15 @@ class GetSafe360_AI {
 
   /** The tags the head lacks, added just before </head>: WordPress, the theme and other plugins always win. */
   private function add_missing_head_tags($html) {
-    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION))) return $html;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || get_option(self::HREFLANG_DEFAULT_OPTION))) return $html;
     $end = stripos($html, '</head>');
     if ($end === false) return $html;
     $head = substr($html, 0, $end);
     $add = '';
+    if (get_option(self::HREFLANG_DEFAULT_OPTION)) {
+      $default = $this->hreflang_default_tag($head);
+      if ($default !== '') $add .= "<!-- GetSafe 360 AI: default language -->\n" . $default;
+    }
     if (get_option(self::VIEWPORT_OPTION) && $this->head_meta($head, 'viewport') === null) {
       $add .= "<!-- GetSafe 360 AI: viewport -->\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n";
     }
@@ -2009,6 +2014,36 @@ class GetSafe360_AI {
     $schema = get_option(self::PAGE_SCHEMA_OPTION) ? $this->page_schema_script($head) : '';
     if ($schema) $add .= $schema;
     return $add === '' ? $html : substr($html, 0, $end) . $add . substr($html, $end);
+  }
+
+  /**
+   * The x-default alternate for a head that links language versions without one: it points at the version in the
+   * site's own language (Settings → General). Empty when the head has no alternates, has x-default, or no
+   * alternate clearly matches the site language.
+   */
+  private function hreflang_default_tag($head) {
+    $alternates = [];
+    if (!preg_match_all('/<link\b[^>]*>/i', $head, $tags)) return '';
+    foreach ($tags[0] as $tag) {
+      if (!preg_match('/\brel\s*=\s*(["\'])[^"\']*\balternate\b[^"\']*\1/i', $tag)) continue;
+      if (!preg_match('/\bhreflang\s*=\s*(["\'])(.*?)\1/i', $tag, $lang) || !preg_match('/\bhref\s*=\s*(["\'])(.*?)\1/i', $tag, $href)) continue;
+      $code = strtolower(trim($lang[2]));
+      if ($code === 'x-default') return '';
+      if ($code !== '' && trim($href[2]) !== '') $alternates[$code] = html_entity_decode(trim($href[2]), ENT_QUOTES, 'UTF-8');
+    }
+    if (!$alternates) return '';
+    $site = strtolower(str_replace('_', '-', (string) get_option('WPLANG') ?: 'en_US'));
+    $base = explode('-', $site)[0];
+    $url = null;
+    if (isset($alternates[$site])) {
+      $url = $alternates[$site];
+    } elseif (isset($alternates[$base])) {
+      $url = $alternates[$base];
+    } else {
+      $regional = array_filter($alternates, function ($href, $code) use ($base) { return strpos($code, $base . '-') === 0; }, ARRAY_FILTER_USE_BOTH);
+      if (count($regional) === 1) $url = reset($regional);
+    }
+    return $url === null ? '' : sprintf("<link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\">\n", esc_url($url));
   }
 
   /** True when the head already holds a <title> with text in it. */
@@ -3236,6 +3271,29 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  private function apply_hreflang_default_action($action_id, $payload) {
+    $type = 'set_hreflang_default';
+    if (!empty($payload['enabled']) && ($gate = $this->without_output_enhancement($action_id, $type))) return $gate;
+    $previous = (bool) get_option(self::HREFLANG_DEFAULT_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether pages that link language versions should get an x-default. Nothing was changed.', ['hreflangDefault' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Language versions already get an x-default. Nothing was changed.' : 'The x-default is already off. Nothing was changed.', ['hreflangDefault' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::HREFLANG_DEFAULT_OPTION, 1, true);
+    } else {
+      delete_option(self::HREFLANG_DEFAULT_OPTION);
+    }
+    $message = $enabled
+      ? 'Pages that link their language versions now also name the version in your site language as the default (x-default) for visitors in other languages. An x-default that exists is never replaced.'
+      : 'Pages that link language versions are left without an added x-default again.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['hreflangDefault' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -4223,6 +4281,7 @@ class GetSafe360_AI {
       'metaFallback'   => (bool) get_option(self::META_FALLBACK_OPTION),
       'titleFallback'  => (bool) get_option(self::TITLE_FALLBACK_OPTION),
       'viewport'       => (bool) get_option(self::VIEWPORT_OPTION),
+      'hreflangDefault' => (bool) get_option(self::HREFLANG_DEFAULT_OPTION),
       'crawlTraps'     => (bool) get_option(self::CRAWL_TRAPS_OPTION),
       'indexNow'       => $this->indexnow_summary(),
       'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
@@ -4554,6 +4613,7 @@ class GetSafe360_AI {
     'set_meta_fallback'    => 'apply_meta_fallback_action',
     'set_title_fallback'   => 'apply_title_fallback_action',
     'set_viewport'         => 'apply_viewport_action',
+    'set_hreflang_default' => 'apply_hreflang_default_action',
     'set_crawl_traps'      => 'apply_crawl_traps_action',
     'set_indexnow'         => 'apply_indexnow_action',
     'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
@@ -4951,6 +5011,7 @@ class GetSafe360_AI {
         'metaFallback'         => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'titleFallback'        => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'viewport'             => $this->output_enhancement_supported(),
+        'hreflangDefault'      => $this->output_enhancement_supported(),
         'thinTermNoindex'      => true,
         'indexNow'             => true,
         'crawlTraps'           => !file_exists(ABSPATH . 'robots.txt') && $this->serves_domain_root(),
