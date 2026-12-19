@@ -101,7 +101,8 @@
         "seo-canonical-missing": "Chaque page indique désormais sa propre adresse comme adresse préférée : les moteurs de recherche la comptent une seule fois, quelle que soit la façon d'y accéder.",
         "seo-h1-multiple": "Chaque page indique désormais son sujet principal dans un seul H1, un signal plus clair pour les moteurs de recherche ; les titres gardent leur apparence.",
         "seo-title-missing": "Chaque page sans balise de titre en a désormais une, construite à partir du titre de la page et du nom du site : les résultats de recherche et les onglets affichent un vrai intitulé au lieu de l’adresse.",
-        "seo-viewport-missing": "Chaque page déclare désormais le viewport mobile standard : les mobiles l’affichent à sa vraie largeur et les moteurs de recherche voient une page adaptée aux mobiles."
+        "seo-viewport-missing": "Chaque page déclare désormais le viewport mobile standard : les mobiles l’affichent à sa vraie largeur et les moteurs de recherche voient une page adaptée aux mobiles.",
+        "seo-hreflang": "Les pages qui relient leurs versions linguistiques nomment désormais aussi une version par défaut, pour que les moteurs de recherche sachent où envoyer les visiteurs dont vous ne couvrez pas la langue."
       },
       "aiSearch": {
         "heading": "Recherche IA et visibilité",

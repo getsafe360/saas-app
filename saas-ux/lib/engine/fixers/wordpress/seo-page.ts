@@ -30,6 +30,7 @@ export const CONDITIONAL_GET_FIXER_ID = 'seo-conditional-get';
 export const META_FALLBACK_FIXER_ID = 'seo-meta-fallback';
 export const TITLE_FALLBACK_FIXER_ID = 'seo-title-fallback';
 export const VIEWPORT_FIXER_ID = 'seo-viewport';
+export const HREFLANG_DEFAULT_FIXER_ID = 'seo-hreflang-default';
 export const CRAWL_TRAPS_FIXER_ID = 'seo-crawl-traps';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
@@ -921,6 +922,59 @@ export const viewportFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('viewport', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Adds the missing x-default to pages that link their language versions (connector 1.43): it points at the
+ * version in the site's own language, so visitors in other languages land somewhere sensible. An x-default
+ * that exists is never replaced, and nothing is added when no version clearly matches the site language.
+ * Verified by reading the home page.
+ */
+export const hreflangDefaultFixer: ConnectorFixer = {
+  id: HREFLANG_DEFAULT_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'seo-hreflang')) return null;
+    return {
+      type: 'set_hreflang_default',
+      title: 'Name a default language version',
+      description:
+        'Pages that link their language versions but name no default get an x-default pointing at the version in your site language (Settings → General), so visitors in other languages land somewhere sensible. An x-default that exists is never replaced, and nothing is added when no version clearly matches your site language. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['hreflangDefault'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now names an x-default language version.',
+        assertions: ['hreflang="x-default"'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_hreflang_default', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    try {
+      const html = await homePage(context);
+      const found = /hreflang\s*=\s*["']x-default["']/i.test(html);
+      return verificationResult([
+        {
+          name: 'hreflang-default',
+          ok: found,
+          detail: found
+            ? 'The home page names a default language version.'
+            : 'The home page still has no x-default. No language version may match your site language (Settings → General), or a page cache may serve the old page.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('hreflang-default', error, 'Could not reach the page.')]);
     }
   },
 };

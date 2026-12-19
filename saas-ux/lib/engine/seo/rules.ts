@@ -366,6 +366,7 @@ export const SEO_GEO_RULES: ReadonlyArray<Rule<SeoCrawl>> = [
     category: 'seo',
     severity: 'low',
     source: 'external-probe',
+    fix: { fixerId: 'seo-hreflang-default', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['hreflangDefault'] },
     evaluate: ({ pages }) => {
       if (pages.length === 0) return unknown(NO_PAGES);
       const withAlternates = pages.filter((page) => page.hreflang.length > 0);

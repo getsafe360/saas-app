@@ -101,7 +101,8 @@
         "seo-canonical-missing": "Jede Seite nennt jetzt ihre eigene Adresse als bevorzugte, sodass Suchmaschinen sie nur einmal zählen, egal wie sie aufgerufen wird.",
         "seo-h1-multiple": "Jede Seite nennt ihr Hauptthema jetzt in einer einzigen H1, ein klareres Signal für Suchmaschinen; die Überschriften sehen gleich aus.",
         "seo-title-missing": "Jede Seite ohne Title-Tag hat jetzt eines aus Seitentitel und Websitename, sodass Suchergebnisse und Browser-Tabs eine echte Überschrift statt der Adresse zeigen.",
-        "seo-viewport-missing": "Jede Seite deklariert jetzt den Standard-Viewport, sodass Smartphones sie in ihrer echten Breite zeigen und Suchmaschinen eine mobilfreundliche Seite sehen."
+        "seo-viewport-missing": "Jede Seite deklariert jetzt den Standard-Viewport, sodass Smartphones sie in ihrer echten Breite zeigen und Suchmaschinen eine mobilfreundliche Seite sehen.",
+        "seo-hreflang": "Seiten, die ihre Sprachversionen verlinken, nennen jetzt auch eine Standardversion, damit Suchmaschinen wissen, wohin sie Besucher schicken, deren Sprache Sie nicht abdecken."
       },
       "aiSearch": {
         "heading": "KI-Suche & Sichtbarkeit",

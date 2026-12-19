@@ -134,6 +134,7 @@ export type WordPressActionType =
   | 'set_meta_fallback'
   | 'set_title_fallback'
   | 'set_viewport'
+  | 'set_hreflang_default'
   | 'set_crawl_traps'
   | 'set_indexnow'
   | 'set_thin_term_noindex'
@@ -292,6 +293,11 @@ export interface WordPressCrawlTrapsPayload {
   enabled: boolean;
 }
 
+/** Connector 1.43: pages that link language versions without an x-default get one. */
+export interface WordPressHreflangDefaultPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.42: pages without a viewport tag get the standard one. */
 export interface WordPressViewportPayload {
   enabled: boolean;
@@ -442,6 +448,7 @@ export interface WordPressSeoEnvironment {
   metaFallback?: boolean;
   titleFallback?: boolean;
   viewport?: boolean;
+  hreflangDefault?: boolean;
   /** robots.txt keeps crawlers out of internal search and reply links (1.36). */
   crawlTraps?: boolean;
   /** IndexNow (1.37): whether it is on, how many addresses were sent, when last, and whether this is a live site. */
@@ -482,6 +489,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_meta_fallback'; payload: WordPressMetaFallbackPayload }
   | { id: string; type: 'set_title_fallback'; payload: WordPressTitleFallbackPayload }
   | { id: string; type: 'set_viewport'; payload: WordPressViewportPayload }
+  | { id: string; type: 'set_hreflang_default'; payload: WordPressHreflangDefaultPayload }
   | { id: string; type: 'set_crawl_traps'; payload: WordPressCrawlTrapsPayload }
   | { id: string; type: 'set_indexnow'; payload: WordPressIndexNowPayload }
   | { id: string; type: 'set_thin_term_noindex'; payload: WordPressThinTermNoindexPayload }

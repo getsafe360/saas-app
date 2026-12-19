@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.42.0
+Stable tag: 1.43.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.43.0 =
+* Default language version: a page that links its language versions (`hreflang`) but names no default now gets an `x-default` pointing at the version in your site language (Settings → General), so visitors in other languages land somewhere sensible. An `x-default` that exists is never replaced, and nothing is added when no version clearly matches your site language. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
 
 = 1.42.0 =
 * Mobile viewport tag: a page whose head has no `<meta name="viewport">` now gets the standard one (`width=device-width, initial-scale=1`), so phones show it at its real width and Google's mobile-first indexing sees a mobile-friendly page. A viewport tag that exists is never replaced. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
@@ -239,6 +242,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.43.0 =
+Multilingual pages can get an x-default language version.
 
 = 1.42.0 =
 Pages without a mobile viewport tag can get one.
