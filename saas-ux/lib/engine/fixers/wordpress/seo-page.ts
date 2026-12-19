@@ -28,6 +28,7 @@ export const SCHEMA_REPAIR_FIXER_ID = 'seo-schema-repair';
 export const PAGE_LANGUAGE_FIXER_ID = 'seo-page-language';
 export const CONDITIONAL_GET_FIXER_ID = 'seo-conditional-get';
 export const META_FALLBACK_FIXER_ID = 'seo-meta-fallback';
+export const TITLE_FALLBACK_FIXER_ID = 'seo-title-fallback';
 export const CRAWL_TRAPS_FIXER_ID = 'seo-crawl-traps';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
@@ -817,6 +818,58 @@ export const metaFallbackFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('meta-description', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Gives pages whose head has no <title> one built the WordPress way (connector 1.41): page title and site
+ * name. Titles that exist are never replaced. Verified by reading the home page, which must now have a title.
+ */
+export const titleFallbackFixer: ConnectorFixer = {
+  id: TITLE_FALLBACK_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'seo-title-missing')) return null;
+    return {
+      type: 'set_title_fallback',
+      title: 'Give pages without a title tag one',
+      description:
+        'A page with no title tag gets one built the way WordPress builds titles: the page title and the site name. Titles that exist are never replaced, and the page itself is not changed. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['titleFallback'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now has a title tag.',
+        assertions: ['<title'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_title_fallback', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    try {
+      const html = await homePage(context);
+      const page = parseSeoPage(html, context.siteUrl);
+      const found = Boolean(page.title);
+      return verificationResult([
+        {
+          name: 'title',
+          ok: found,
+          detail: found
+            ? `The home page has a title (${page.title!.length} characters).`
+            : 'The home page still has no title. A page cache may serve the old page.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('title', error, 'Could not reach the page.')]);
     }
   },
 };

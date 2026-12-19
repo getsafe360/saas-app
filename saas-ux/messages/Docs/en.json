@@ -494,6 +494,18 @@
           "note": "Needs WordPress 6.9 or newer and no SEO plugin. Reviewed descriptions you write later take its place. Undo switches it off. A page cache can serve the old page for a while."
         },
         {
+          "heading": "Fallback page title",
+          "paragraphs": [
+            "The title tag is the headline search results and browser tabs show for a page. A page without one shows its address instead. With this switched on, each page without a title tag gets one."
+          ],
+          "list": [
+            "**The WordPress way**: the page title and the site name, built by WordPress itself, so it matches what your theme would show.",
+            "**Never replaces yours**: a title from your theme or an SEO plugin is left alone, and an empty title tag does not count.",
+            "**Checked afterwards**: the home page is fetched again and must carry a title."
+          ],
+          "note": "Needs WordPress 6.9 or newer and no SEO plugin. Undo switches it off. A page cache can serve the old page for a while."
+        },
+        {
           "heading": "Internal search and reply links",
           "paragraphs": [
             "Every search on your site (/?s=word) and every comment reply link (?replytocom=) is a separate address that shows nothing new. Crawlers can follow thousands of them and spend their visits there instead of on your real pages."
@@ -597,7 +609,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow)"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow), a fallback title tag for pages that have none"
               ],
               [
                 "Security",

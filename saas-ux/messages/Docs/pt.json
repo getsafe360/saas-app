@@ -494,6 +494,18 @@
           "note": "Precisa do WordPress 6.9 ou mais recente e de nenhum plugin de SEO. As descrições revisadas que você escrever depois a substituem. Desfazer desativa. Um cache de páginas pode servir a página antiga por um tempo."
         },
         {
+          "heading": "Título de página de reserva",
+          "paragraphs": [
+            "A etiqueta de título é o cabeçalho que os resultados de pesquisa e os separadores do navegador mostram para uma página. Uma página sem ela mostra o seu endereço. Com esta opção ativada, cada página sem etiqueta de título recebe uma."
+          ],
+          "list": [
+            "**À maneira do WordPress**: o título da página e o nome do site, montados pelo próprio WordPress, tal como o seu tema os mostraria.",
+            "**Nunca substitui o seu**: um título do seu tema ou de um plugin de SEO fica intacto, e uma etiqueta de título vazia não conta.",
+            "**Verificado depois**: a página inicial é carregada de novo e tem de ter um título."
+          ],
+          "note": "Requer WordPress 6.9 ou superior e nenhum plugin de SEO. Anular desativa-o. Uma cache de páginas pode servir a página antiga durante algum tempo."
+        },
+        {
           "heading": "Pesquisa interna e ligações de resposta",
           "paragraphs": [
             "Cada pesquisa no seu site (/?s=palavra) e cada ligação de resposta a um comentário (?replytocom=) é um endereço próprio que não mostra nada de novo. Os rastreadores podem seguir milhares e gastar aí as visitas em vez de nas suas páginas reais."
@@ -597,7 +609,7 @@
             "rows": [
               [
                 "SEO e busca com IA",
-                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa, revalidação para rastreadores (Last-Modified e respostas «não modificada»), uma imagem de compartilhamento por página nas páginas sem imagem destacada, manter fora dos resultados as páginas de tags e categorias com pouco conteúdo, uma meta descrição de reserva para as páginas que não têm nenhuma, manter os rastreadores fora da pesquisa interna e das ligações de resposta, avisar os motores de pesquisa assim que uma página muda (IndexNow)"
+                "`/llms.txt`, regras do robots.txt para rastreadores de IA, dados estruturados do site e das páginas, FAQ e dados da empresa revisados para páginas individuais, tags de compartilhamento social, card de compartilhamento, um único H1 por página, descrições de imagens revisadas (texto alternativo), redirecionamentos 301 para links internos quebrados, visibilidade nos buscadores (a configuração “Desencorajar os mecanismos de busca”), links para perfis da marca (`sameAs`), etiquetas canonical para páginas que não as têm, mapa do site XML mantido ativo e indicado no robots.txt, autor e datas em artigos e páginas, um título principal (H1) para páginas que não têm, reparação de dados estruturados quebrados, desativação das páginas de multimédia, idioma da página para as que não o indicam, manter os arquivos por data e a página de um autor único fora dos resultados de pesquisa, revalidação para rastreadores (Last-Modified e respostas «não modificada»), uma imagem de compartilhamento por página nas páginas sem imagem destacada, manter fora dos resultados as páginas de tags e categorias com pouco conteúdo, uma meta descrição de reserva para as páginas que não têm nenhuma, manter os rastreadores fora da pesquisa interna e das ligações de resposta, avisar os motores de pesquisa assim que uma página muda (IndexNow), uma etiqueta de título de reserva para as páginas que não têm"
               ],
               [
                 "Segurança",

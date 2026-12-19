@@ -42,6 +42,7 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'seo-conditional-get',
   // Connector 1.32
   'seo-meta-fallback',
+  'seo-title-fallback',
   // Connector 1.36
   'seo-crawl-traps',
 ]);

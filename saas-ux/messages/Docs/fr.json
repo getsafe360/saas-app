@@ -494,6 +494,18 @@
           "note": "Nécessite WordPress 6.9 ou plus récent et aucune extension SEO. Les descriptions vérifiées que vous écrivez ensuite la remplacent. Annuler la désactive. Un cache de pages peut servir l’ancienne page un moment."
         },
         {
+          "heading": "Titre de page de secours",
+          "paragraphs": [
+            "La balise de titre est l’intitulé que les résultats de recherche et les onglets du navigateur affichent pour une page. Une page qui n’en a pas affiche son adresse. Une fois cette option activée, chaque page sans balise de titre en reçoit une."
+          ],
+          "list": [
+            "**À la manière de WordPress** : le titre de la page et le nom du site, construits par WordPress lui-même, comme l’afficherait votre thème.",
+            "**Ne remplace jamais le vôtre** : un titre de votre thème ou d’une extension SEO est laissé tel quel, et une balise de titre vide ne compte pas.",
+            "**Vérifié ensuite** : la page d’accueil est rechargée et doit porter un titre."
+          ],
+          "note": "Nécessite WordPress 6.9 ou plus récent et aucune extension SEO. Annuler la désactive. Un cache de pages peut servir l’ancienne page pendant un moment."
+        },
+        {
           "heading": "Recherche interne et liens de réponse",
           "paragraphs": [
             "Chaque recherche sur votre site (/?s=mot) et chaque lien de réponse à un commentaire (?replytocom=) est une adresse distincte qui ne montre rien de nouveau. Les robots peuvent en suivre des milliers et y dépenser leurs visites au lieu de visiter vos vraies pages."
@@ -597,7 +609,7 @@
             "rows": [
               [
                 "SEO et recherche IA",
-                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant, garder hors des résultats les pages d’étiquettes et de catégories trop minces, une méta-description de secours pour les pages qui n’en ont pas, tenir les robots à l’écart de la recherche interne et des liens de réponse, prévenir les moteurs de recherche dès qu’une page change (IndexNow)"
+                "`/llms.txt`, règles robots.txt pour les robots IA, données structurées du site et des pages, FAQ et informations d’entreprise relues pour des pages précises, balises de partage social, carte de partage, un seul H1 par page, descriptions d’images relues (texte alternatif), redirections 301 pour les liens internes cassés, visibilité dans les moteurs de recherche (le réglage « Demander aux moteurs de recherche de ne pas indexer »), liens vers les profils de la marque (`sameAs`), balises canoniques pour les pages qui n'en ont pas, plan du site XML maintenu actif et cité dans robots.txt, auteur et dates sur les articles et pages, un titre principal (H1) pour les pages qui n'en ont pas, réparation des données structurées cassées, désactivation des pages de médias, langue de page pour celles qui n'en indiquent pas, écarter des résultats de recherche les archives par date et la page d'un auteur unique, revalidation pour les robots (Last-Modified et réponses « non modifiée »), une image de partage par page pour les pages sans image mise en avant, garder hors des résultats les pages d’étiquettes et de catégories trop minces, une méta-description de secours pour les pages qui n’en ont pas, tenir les robots à l’écart de la recherche interne et des liens de réponse, prévenir les moteurs de recherche dès qu’une page change (IndexNow), une balise de titre de secours pour les pages qui n’en ont pas"
               ],
               [
                 "Sécurité",

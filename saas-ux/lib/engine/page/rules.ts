@@ -26,6 +26,7 @@ export const PAGE_SEO_RULES: ReadonlyArray<Rule<PageFacts>> = [
     category: 'seo',
     severity: 'high',
     source: 'external-probe',
+    fix: { fixerId: 'seo-title-fallback', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['titleFallback'] },
     evaluate: ({ meta }) => {
       if (!meta) return unknown('common.pageNotRead');
       return meta.title ? { status: 'pass', message: 'present', observed: meta.title } : { status: 'fail', message: 'missing' };
