@@ -108,7 +108,7 @@
               "facts": [
                 {
                   "label": "Correção",
-                  "value": "Automática. Publica `/llms.txt` com o nome do site, um resumo e as páginas verificadas."
+                  "value": "Automática. Publica `/llms.txt` com o nome do site, um resumo e as páginas verificadas. O ficheiro servido termina também com uma lista dos seus artigos e páginas mais recentes, criada quando é pedido, para se manter atualizado."
                 },
                 {
                   "label": "Desfazer",

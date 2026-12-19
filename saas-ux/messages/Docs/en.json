@@ -108,7 +108,7 @@
               "facts": [
                 {
                   "label": "Fix",
-                  "value": "Automatic. Publishes `/llms.txt` with your site name, a summary and the pages we checked."
+                  "value": "Automatic. Publishes `/llms.txt` with your site name, a summary and the pages we checked. The served file also ends with a list of your newest posts and pages, made when it is requested, so it stays fresh."
                 },
                 {
                   "label": "Undo",

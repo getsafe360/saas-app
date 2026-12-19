@@ -108,7 +108,7 @@
               "facts": [
                 {
                   "label": "Correctif",
-                  "value": "Automatique. Publie `/llms.txt` avec le nom de votre site, un résumé et les pages contrôlées."
+                  "value": "Automatique. Publie `/llms.txt` avec le nom de votre site, un résumé et les pages contrôlées. Le fichier servi se termine aussi par une liste de vos articles et pages les plus récents, créée à chaque requête, pour rester à jour."
                 },
                 {
                   "label": "Annuler",

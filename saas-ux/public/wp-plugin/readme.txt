@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.44.0
+Stable tag: 1.45.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.45.0 =
+* Fresher llms.txt: the file served at `/llms.txt` now ends with a "Latest" list of your newest published posts and pages that it does not link yet, made when the file is requested, so AI assistants see new content without you republishing the file. Password-protected posts and drafts are never listed, and the stored file is not changed. Nothing new to turn on: it rides on the existing llms.txt switch.
 
 = 1.44.0 =
 * Site icon from your logo: a page that links no icon now gets your site logo (Appearance → Customize) as its icon, so browser tabs and search results show your brand instead of a blank globe. A site icon you set, or any icon your theme prints, always wins, and nothing is added when your site has no logo. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
@@ -245,6 +248,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.45.0 =
+llms.txt now lists your newest posts and pages automatically.
 
 = 1.44.0 =
 Sites without a site icon can use their logo as the icon.
