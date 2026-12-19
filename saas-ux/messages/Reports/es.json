@@ -99,7 +99,8 @@
         "seo-crawl-traps": "Los resultados de la búsqueda interna y los enlaces de respuesta a comentarios son direcciones infinitas que repiten tus páginas. robots.txt pide ahora a los rastreadores que las omitan, así que sus visitas van a tu contenido real.",
         "seo-page-canonicals": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",
         "seo-canonical-missing": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",
-        "seo-h1-multiple": "Cada página indica ahora su tema principal en un único H1, una señal más clara para los buscadores; los títulos se ven igual."
+        "seo-h1-multiple": "Cada página indica ahora su tema principal en un único H1, una señal más clara para los buscadores; los títulos se ven igual.",
+        "seo-title-missing": "Todas las páginas sin etiqueta de título tienen ahora una creada con el título de la página y el nombre del sitio, así que los resultados de búsqueda y las pestañas muestran un encabezado real en lugar de la dirección."
       },
       "aiSearch": {
         "heading": "Búsqueda con IA y visibilidad",

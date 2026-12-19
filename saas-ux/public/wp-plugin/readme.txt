@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.40.0
+Stable tag: 1.41.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.41.0 =
+* Page title fallback: a page whose head has no `<title>` now gets one, built the way WordPress builds titles (page title and site name), so search results and browser tabs are no longer blank. Titles that exist are never replaced, and nothing is added when an SEO plugin is active. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
+
 = 1.40.0 =
 * List page markup: category, tag and other term pages, author pages and the blog page now get breadcrumbs and structured data (`CollectionPage`, or `ProfilePage` with the author as a `Person`), so search engines understand what each list is. First page of a list only. Never added to pages search engines are asked to skip, never for an author known only by a login name, and types your theme or another plugin already declares are left alone. Part of the page structured data switch: nothing new to turn on, and Undo removes it with the rest.
 
@@ -233,6 +236,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.41.0 =
+Pages without a title tag can get one.
 
 = 1.40.0 =
 Category, tag, author and blog pages get structured data and breadcrumbs.

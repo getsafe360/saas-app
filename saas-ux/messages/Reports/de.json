@@ -99,7 +99,8 @@
         "seo-crawl-traps": "Interne Suchergebnisse und Antwort-Links bei Kommentaren sind endlose Adressen, die Ihre Seiten wiederholen. Die robots.txt bittet Crawler nun, sie zu überspringen, damit ihre Besuche Ihren echten Inhalten gelten.",
         "seo-page-canonicals": "Jede Seite nennt jetzt ihre eigene Adresse als bevorzugte, sodass Suchmaschinen sie nur einmal zählen, egal wie sie aufgerufen wird.",
         "seo-canonical-missing": "Jede Seite nennt jetzt ihre eigene Adresse als bevorzugte, sodass Suchmaschinen sie nur einmal zählen, egal wie sie aufgerufen wird.",
-        "seo-h1-multiple": "Jede Seite nennt ihr Hauptthema jetzt in einer einzigen H1, ein klareres Signal für Suchmaschinen; die Überschriften sehen gleich aus."
+        "seo-h1-multiple": "Jede Seite nennt ihr Hauptthema jetzt in einer einzigen H1, ein klareres Signal für Suchmaschinen; die Überschriften sehen gleich aus.",
+        "seo-title-missing": "Jede Seite ohne Title-Tag hat jetzt eines aus Seitentitel und Websitename, sodass Suchergebnisse und Browser-Tabs eine echte Überschrift statt der Adresse zeigen."
       },
       "aiSearch": {
         "heading": "KI-Suche & Sichtbarkeit",
