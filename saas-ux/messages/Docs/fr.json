@@ -258,7 +258,8 @@
             "**Articles** (`BlogPosting`) sur les articles, avec titre, dates, auteur et image (l’image mise en avant, sinon l’image de partage propre à la page, sinon la première image du texte), plus la catégorie comme rubrique, les étiquettes comme mots-clés et le nombre de mots.",
             "**Pages** (`WebPage`) sur les pages.",
             "**Produits** (`Product`) sur les produits WooCommerce, avec prix et disponibilité ; les produits variables utilisent la fourchette de prix.",
-            "**Vidéos** (`VideoObject`) pour les vidéos YouTube intégrées à la page (jusqu’à trois), avec le titre et la description de la page, la vignette de la vidéo et son adresse d’intégration. La date de la page sert de date de mise en ligne. Rien n’est demandé à YouTube."
+            "**Vidéos** (`VideoObject`) pour les vidéos YouTube intégrées à la page (jusqu’à trois), avec le titre et la description de la page, la vignette de la vidéo et son adresse d’intégration. La date de la page sert de date de mise en ligne. Rien n’est demandé à YouTube.",
+            "**Pages de liste** (`CollectionPage`, ou `ProfilePage` pour un auteur) sur les pages de catégorie, d’étiquette et d’auteur et sur la page du blog, avec fil d’Ariane. Première page d’une liste seulement, et jamais sur les pages que les moteurs doivent ignorer."
           ],
           "note": "Annuler désactive le balisage. Rien n’est écrit dans vos articles."
         },

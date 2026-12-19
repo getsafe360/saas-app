@@ -258,7 +258,8 @@
             "**Articoli** (`BlogPosting`) sugli articoli, con titolo, date, autore e immagine (l’immagine in evidenza, altrimenti l’immagine di condivisione della pagina, altrimenti la prima immagine nel testo), più la categoria come sezione, i tag come parole chiave e il numero di parole.",
             "**Pagine** (`WebPage`) sulle pagine.",
             "**Prodotti** (`Product`) sui prodotti WooCommerce, con prezzo e disponibilità; i prodotti variabili usano la fascia di prezzo.",
-            "**Video** (`VideoObject`) per i video YouTube incorporati nella pagina (fino a tre), con titolo e descrizione della pagina, miniatura del video e indirizzo di incorporamento. Come data di caricamento si usa la data della pagina. Non viene richiesto nulla a YouTube."
+            "**Video** (`VideoObject`) per i video YouTube incorporati nella pagina (fino a tre), con titolo e descrizione della pagina, miniatura del video e indirizzo di incorporamento. Come data di caricamento si usa la data della pagina. Non viene richiesto nulla a YouTube.",
+            "**Pagine di elenco** (`CollectionPage`, o `ProfilePage` per un autore) sulle pagine di categoria, tag e autore e sulla pagina del blog, con breadcrumb. Solo la prima pagina di un elenco, e mai sulle pagine che chiedono ai motori di saltarle."
           ],
           "note": "Annulla disattiva il markup. Nei tuoi articoli non viene scritto nulla."
         },

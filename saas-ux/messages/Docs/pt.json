@@ -258,7 +258,8 @@
             "**Artigos** (`BlogPosting`) nos posts, com título, datas, autor e imagem (a imagem de destaque, senão a imagem de partilha da própria página, senão a primeira imagem do texto), mais a categoria como secção, as etiquetas como palavras-chave e a contagem de palavras.",
             "**Páginas** (`WebPage`) nas páginas.",
             "**Produtos** (`Product`) nos produtos do WooCommerce, com preço e disponibilidade; produtos variáveis usam a faixa de preço.",
-            "**Vídeos** (`VideoObject`) para os vídeos do YouTube incorporados na página (até três), com o título e a descrição da página, a miniatura do vídeo e o endereço de incorporação. A data da página é usada como data de envio. Nada é solicitado ao YouTube."
+            "**Vídeos** (`VideoObject`) para os vídeos do YouTube incorporados na página (até três), com o título e a descrição da página, a miniatura do vídeo e o endereço de incorporação. A data da página é usada como data de envio. Nada é solicitado ao YouTube.",
+            "**Páginas de lista** (`CollectionPage`, ou `ProfilePage` para um autor) nas páginas de categoria, etiqueta e autor e na página do blog, com navegação estrutural. Só a primeira página de uma lista, e nunca em páginas que pedem aos motores que as ignorem."
           ],
           "note": "Desfazer desativa a marcação. Nada é gravado nos seus posts."
         },

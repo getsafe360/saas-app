@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.39.0
+ * Version: 1.40.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.39.0';
+  const VERSION = '1.40.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2231,8 +2231,12 @@ class GetSafe360_AI {
 
   /** The author's public name for a post, or null when only a login name or an address is available (those are never published). */
   private function public_author_name($post) {
-    $user = get_userdata((int) $post->post_author);
-    if (!$user) return null;
+    return $this->public_user_name(get_userdata((int) $post->post_author));
+  }
+
+  /** The same rule for a user: a public name, never a login name or an address. */
+  private function public_user_name($user) {
+    if (!($user instanceof WP_User)) return null;
     $name = trim(wp_strip_all_tags((string) $user->display_name));
     if ($name === '' || strcasecmp($name, (string) $user->user_login) === 0 || strcasecmp($name, (string) $user->user_nicename) === 0 || strpos($name, '@') !== false) return null;
     return $name;
@@ -2450,7 +2454,9 @@ class GetSafe360_AI {
   }
 
   private function page_schema_script($head) {
-    if (!is_singular() || is_front_page() || $this->seo_plugin() !== null) return '';
+    if ($this->seo_plugin() !== null) return '';
+    if (!is_singular()) return $this->archive_schema_script($head);
+    if (is_front_page()) return '';
     $id = get_queried_object_id();
     $post = $id ? get_post($id) : null;
     if (!$post || post_password_required($post)) return '';
@@ -2505,6 +2511,79 @@ class GetSafe360_AI {
       foreach ($this->video_nodes($post, $url, $title) as $video) $nodes[] = $video;
     }
 
+    if (!$nodes) return '';
+    $json = wp_json_encode(['@context' => 'https://schema.org', '@graph' => $nodes], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    return $json ? "<!-- GetSafe 360 AI: page schema -->\n<script type=\"application/ld+json\">" . $json . "</script>\n" : '';
+  }
+
+  /** Breadcrumbs for a list page: the site, then the given trail, the last item being this page. */
+  private function trail_breadcrumb($trail, $url) {
+    array_unshift($trail, ['name' => get_bloginfo('name'), 'url' => home_url('/')]);
+    $items = [];
+    foreach ($trail as $crumb) {
+      if ($crumb['name'] === '' || !$crumb['url']) continue;
+      $items[] = ['@type' => 'ListItem', 'position' => count($items) + 1, 'name' => wp_strip_all_tags($crumb['name']), 'item' => $crumb['url']];
+    }
+    return count($items) >= 2 ? ['@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => $items] : null;
+  }
+
+  /**
+   * Structured data for list pages (1.40): a category, tag or other term page, an author page and the blog
+   * page get breadcrumbs and a CollectionPage (a ProfilePage for authors). Only the first page of a list,
+   * never a page search engines are asked to skip, and never a login name. Types the head declares stay.
+   */
+  private function archive_schema_script($head) {
+    if (is_paged() || is_404() || is_search() || is_feed() || is_embed() || is_front_page() || is_date() || is_post_type_archive()) return '';
+    $robots = apply_filters('wp_robots', ['max-image-preview' => 'large']);
+    if (is_array($robots) && !empty($robots['noindex'])) return '';
+    $have = $this->head_schema_types($head);
+    $has = function (array $names) use ($have) { return (bool) array_intersect($names, $have); };
+    $home = home_url('/');
+    $site = ['@type' => 'WebSite', '@id' => $home . '#website', 'name' => wp_strip_all_tags(get_bloginfo('name')), 'url' => $home];
+    $object = get_queried_object();
+    $trail = [];
+    $page = null;
+
+    if ($object instanceof WP_Term && is_taxonomy_viewable($object->taxonomy)) {
+      $url = get_term_link($object);
+      if (is_wp_error($url) || !$url) return '';
+      if (is_taxonomy_hierarchical($object->taxonomy)) {
+        foreach (array_reverse(get_ancestors($object->term_id, $object->taxonomy)) as $parent_id) {
+          $parent = get_term($parent_id, $object->taxonomy);
+          $link = $parent && !is_wp_error($parent) ? get_term_link($parent) : null;
+          if ($link && !is_wp_error($link)) $trail[] = ['name' => $parent->name, 'url' => $link];
+        }
+      }
+      $trail[] = ['name' => $object->name, 'url' => $url];
+      $page = ['@type' => 'CollectionPage', '@id' => $url . '#webpage', 'url' => $url, 'name' => wp_strip_all_tags($object->name), 'isPartOf' => $site, 'inLanguage' => get_bloginfo('language')];
+      $about = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string) $object->description)));
+      if ($about !== '') $page['description'] = mb_substr($about, 0, 300);
+    } elseif ($object instanceof WP_User) {
+      $name = $this->public_user_name($object);
+      if ($name === null || !count_user_posts($object->ID, 'post', true)) return '';
+      $url = get_author_posts_url($object->ID);
+      $trail[] = ['name' => $name, 'url' => $url];
+      $person = ['@type' => 'Person', 'name' => $name, 'url' => $url];
+      $bio = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string) get_the_author_meta('description', $object->ID))));
+      if ($bio !== '') $person['description'] = mb_substr($bio, 0, 300);
+      $page = ['@type' => 'ProfilePage', '@id' => $url . '#webpage', 'url' => $url, 'name' => $name, 'isPartOf' => $site, 'mainEntity' => $person, 'inLanguage' => get_bloginfo('language')];
+    } elseif (is_home()) {
+      $posts_page = (int) get_option('page_for_posts');
+      $url = $posts_page ? get_permalink($posts_page) : null;
+      if (!$url) return '';
+      $title = wp_strip_all_tags(get_the_title($posts_page));
+      $trail[] = ['name' => $title, 'url' => $url];
+      $page = ['@type' => 'CollectionPage', '@id' => $url . '#webpage', 'url' => $url, 'name' => $title, 'isPartOf' => $site, 'inLanguage' => get_bloginfo('language')];
+    } else {
+      return '';
+    }
+
+    $nodes = [];
+    if (!$has(['BreadcrumbList'])) {
+      $crumbs = $this->trail_breadcrumb($trail, $page['url']);
+      if ($crumbs) $nodes[] = $crumbs;
+    }
+    if (!$has(['CollectionPage', 'ProfilePage', 'WebPage'])) $nodes[] = $page;
     if (!$nodes) return '';
     $json = wp_json_encode(['@context' => 'https://schema.org', '@graph' => $nodes], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     return $json ? "<!-- GetSafe 360 AI: page schema -->\n<script type=\"application/ld+json\">" . $json . "</script>\n" : '';
