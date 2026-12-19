@@ -17,6 +17,7 @@ const site = {
     robotsMeta: 'index,follow',
     hasCanonical: true,
     hasViewport: true,
+    hasIconLink: true,
     hasJsonLd: true,
     hasOgTitle: true,
     hasOgImage: false,

@@ -19,6 +19,8 @@ export interface PageFacts {
     hasCanonical: boolean;
     /** null when the scan predates this check. */
     hasViewport: boolean | null;
+    /** null when the scan predates this check. */
+    hasIconLink: boolean | null;
     hasJsonLd: boolean;
     hasOgTitle: boolean;
     hasOgImage: boolean;
@@ -67,6 +69,7 @@ export function buildPageFacts(data: Loose | null | undefined): PageFacts {
             robotsMeta: str(meta.robotsMeta),
             hasCanonical: meta.hasCanonical === true,
             hasViewport: typeof meta.hasViewport === 'boolean' ? meta.hasViewport : null,
+            hasIconLink: typeof meta.hasIconLink === 'boolean' ? meta.hasIconLink : null,
             hasJsonLd: meta.hasJsonLd === true,
             hasOgTitle: meta.hasOgTitle === true,
             hasOgImage: meta.hasOgImage === true,

@@ -34,6 +34,7 @@ function getsafe360_uninstall_site() {
     'getsafe360_title_fallback',
     'getsafe360_viewport',
     'getsafe360_hreflang_default',
+    'getsafe360_favicon',
     'getsafe360_crawl_traps',
     'getsafe360_indexnow',
     'getsafe360_thin_terms',

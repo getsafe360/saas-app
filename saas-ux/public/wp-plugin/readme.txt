@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.43.0
+Stable tag: 1.44.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.44.0 =
+* Site icon from your logo: a page that links no icon now gets your site logo (Appearance → Customize) as its icon, so browser tabs and search results show your brand instead of a blank globe. A site icon you set, or any icon your theme prints, always wins, and nothing is added when your site has no logo. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
 
 = 1.43.0 =
 * Default language version: a page that links its language versions (`hreflang`) but names no default now gets an `x-default` pointing at the version in your site language (Settings → General), so visitors in other languages land somewhere sensible. An `x-default` that exists is never replaced, and nothing is added when no version clearly matches your site language. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
@@ -242,6 +245,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.44.0 =
+Sites without a site icon can use their logo as the icon.
 
 = 1.43.0 =
 Multilingual pages can get an x-default language version.

@@ -102,7 +102,8 @@
         "seo-h1-multiple": "Each page now states its main topic in a single H1, a clearer signal for search engines; the headings look the same.",
         "seo-title-missing": "Every page without a title tag now has one built from its page title and site name, so search results and browser tabs show a real headline instead of the address.",
         "seo-viewport-missing": "Every page now declares the standard mobile viewport, so phones show it at their real width and search engines see a mobile-friendly page.",
-        "seo-hreflang": "Pages that link their language versions now also name a default, so search engines know where to send visitors whose language you do not cover."
+        "seo-hreflang": "Pages that link their language versions now also name a default, so search engines know where to send visitors whose language you do not cover.",
+        "seo-favicon-missing": "Every page now links an icon made from your site logo, so browser tabs and search results show your brand instead of a blank placeholder."
       },
       "aiSearch": {
         "heading": "AI search & visibility",

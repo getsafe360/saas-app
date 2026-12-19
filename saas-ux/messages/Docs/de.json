@@ -531,6 +531,19 @@
           "note": "Benötigt WordPress 6.9 oder neuer. „Rückgängig“ schaltet es wieder aus. Ein Seiten-Cache kann die alte Seite noch eine Weile ausliefern."
         },
         {
+          "heading": "Website-Icon aus Ihrem Logo",
+          "paragraphs": [
+            "Das Website-Icon (Favicon) ist das kleine Bild in Browser-Tabs, Lesezeichen und auf Smartphones in den Google-Suchergebnissen neben Ihrem Websitenamen. Eine Website ohne eines zeigt einen leeren Platzhalter. Ist dies eingeschaltet, verwendet eine Seite ohne verlinktes Icon Ihr Website-Logo als Icon."
+          ],
+          "list": [
+            "**Ihr Logo**: das Logo, das unter Design → Customizer → Website-Informationen festgelegt ist.",
+            "**Ersetzt nie Ihr eigenes**: ein von Ihnen gesetztes Website-Icon oder jedes Icon, das Ihr Theme oder ein anderes Plugin ausgibt, hat immer Vorrang.",
+            "**Ehrlich bei Lücken**: Hat die Website kein Logo, wird nichts hinzugefügt. Für das beste Ergebnis laden Sie unter Website-Informationen ein quadratisches Website-Icon hoch.",
+            "**Danach geprüft**: Die Startseite wird erneut abgerufen und muss ein Icon verlinken."
+          ],
+          "note": "Benötigt WordPress 6.9 oder neuer. „Rückgängig“ schaltet es wieder aus. Ein Seiten-Cache kann die alte Seite noch eine Weile ausliefern."
+        },
+        {
           "heading": "Interne Suche und Antwort-Links",
           "paragraphs": [
             "Jede Suche auf Ihrer Website (/?s=wort) und jeder Antwort-Link bei Kommentaren (?replytocom=) ist eine eigene Adresse, die nichts Neues zeigt. Crawler können Tausenden davon folgen und ihre Besuche dort statt auf Ihren echten Seiten verbrauchen."
@@ -634,7 +647,7 @@
             "rows": [
               [
                 "SEO und KI-Suche",
-                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten, Abschalten der Medienseiten, Seitensprache für Seiten ohne Angabe, Datumsarchive und die Seite eines einzigen Autors aus den Suchergebnissen heraushalten, Änderungsprüfung für Crawler (Last-Modified und „nicht geändert“-Antworten), Vorschaubild pro Seite für Seiten ohne Beitragsbild, dünne Schlagwort- und Kategorieseiten aus den Suchergebnissen heraushalten, eine Ersatz-Meta-Beschreibung für Seiten ohne eine, Crawler von interner Suche und Antwort-Links fernhalten, Suchmaschinen sofort über Änderungen informieren (IndexNow), ein Ersatz-Title-Tag für Seiten ohne eines, der mobile Viewport-Tag für Seiten ohne einen, eine Standard-Sprachversion (x-default) für Seiten, die Sprachversionen ohne x-default verlinken"
+                "`/llms.txt`, robots.txt-Regeln für KI-Crawler, strukturierte Daten für Website und Seiten, geprüfte FAQ- und Unternehmensdaten für einzelne Seiten, Social-Sharing-Tags, Share-Karte, eine H1 pro Seite, geprüfte Bildbeschreibungen (Alt-Text), 301-Weiterleitungen für defekte interne Links, Sichtbarkeit in Suchmaschinen (die Einstellung „Suchmaschinen abhalten“), Links zu Markenprofilen (`sameAs`), Canonical-Tags für Seiten ohne, XML-Sitemap aktiv gehalten und in der robots.txt genannt, Autor und Datum bei Beiträgen und Seiten, eine Hauptüberschrift (H1) für Seiten ohne, Reparatur defekter strukturierter Daten, Abschalten der Medienseiten, Seitensprache für Seiten ohne Angabe, Datumsarchive und die Seite eines einzigen Autors aus den Suchergebnissen heraushalten, Änderungsprüfung für Crawler (Last-Modified und „nicht geändert“-Antworten), Vorschaubild pro Seite für Seiten ohne Beitragsbild, dünne Schlagwort- und Kategorieseiten aus den Suchergebnissen heraushalten, eine Ersatz-Meta-Beschreibung für Seiten ohne eine, Crawler von interner Suche und Antwort-Links fernhalten, Suchmaschinen sofort über Änderungen informieren (IndexNow), ein Ersatz-Title-Tag für Seiten ohne eines, der mobile Viewport-Tag für Seiten ohne einen, eine Standard-Sprachversion (x-default) für Seiten, die Sprachversionen ohne x-default verlinken, Ihr Logo als Website-Icon für Seiten ohne verlinktes Icon"
               ],
               [
                 "Sicherheit",

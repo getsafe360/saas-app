@@ -45,6 +45,7 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'seo-title-fallback',
   'seo-viewport',
   'seo-hreflang-default',
+  'seo-favicon',
   // Connector 1.36
   'seo-crawl-traps',
 ]);

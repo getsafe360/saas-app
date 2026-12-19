@@ -614,6 +614,12 @@
       "recommendation": "Ajoutez à l’en-tête de la page une balise meta viewport avec width=device-width, initial-scale=1.",
       "present": "La page déclare un viewport mobile.",
       "missing": "La page ne déclare aucun viewport : les mobiles l’affichent en largeur de bureau et l’indexation mobile d’abord de Google peut la juger non adaptée aux mobiles."
+    },
+    "seo-favicon-missing": {
+      "title": "Aucune icône de site (favicon)",
+      "recommendation": "Définissez une icône de site sous Apparence → Personnaliser → Identité du site, ou laissez GetSafe 360 AI utiliser votre logo.",
+      "present": "La page lie une icône de site.",
+      "missing": "La page ne lie aucune icône de site : les onglets du navigateur et les résultats de recherche affichent un espace vide au lieu de votre marque."
     }
   }
 }

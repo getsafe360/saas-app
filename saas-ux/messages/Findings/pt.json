@@ -614,6 +614,12 @@
       "recommendation": "Adicione ao cabeçalho da página uma etiqueta meta viewport com width=device-width, initial-scale=1.",
       "present": "A página declara um viewport móvel.",
       "missing": "A página não declara viewport, por isso os telemóveis desenham-na com a largura de um computador e a indexação mobile-first do Google pode considerá-la não adaptada a dispositivos móveis."
+    },
+    "seo-favicon-missing": {
+      "title": "Sem ícone do site (favicon)",
+      "recommendation": "Defina um ícone do site em Aspeto → Personalizar → Identidade do site, ou deixe o GetSafe 360 AI usar o seu logótipo.",
+      "present": "A página liga um ícone do site.",
+      "missing": "A página não liga nenhum ícone do site, por isso os separadores do navegador e os resultados de pesquisa mostram um espaço vazio em vez da sua marca."
     }
   }
 }

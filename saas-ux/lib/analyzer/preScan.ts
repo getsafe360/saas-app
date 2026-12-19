@@ -82,6 +82,7 @@ export async function preScan(inputUrl: string, opts: { validate?: UrlValidator 
   const metaDesc = decodeHtmlEntities(restoreLt((html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["'][^>]*>/i)?.[1] || "").trim()));
   const robotsMeta = restoreLt((html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']*)["'][^>]*>/i)?.[1] || "").trim());
   const hasViewport = /<meta[^>]+name=["']viewport["']/i.test(html);
+  const hasIconLink = /<link[^>]+rel=["'][^"']*\bicon\b/i.test(html);
   const hasCanonical = /<link[^>]+rel=["']canonical["']/i.test(html);
   // Signals the SEO fix planner needs. All three are things the WordPress
   // connector can inject into <head>, so detecting them is what makes a
@@ -164,6 +165,7 @@ export async function preScan(inputUrl: string, opts: { validate?: UrlValidator 
       robotsMeta,
       hasCanonical,
       hasViewport,
+      hasIconLink,
       hasJsonLd,
       hasOgTitle,
       hasOgImage,
