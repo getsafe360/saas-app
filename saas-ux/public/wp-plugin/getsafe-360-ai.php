@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.44.0
+ * Version: 1.45.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.44.0';
+  const VERSION = '1.45.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -3752,6 +3752,7 @@ class GetSafe360_AI {
     if ($path !== '/llms.txt' || !$this->serves_domain_root()) return;
     $content = get_option(self::LLMS_TXT_OPTION, '');
     if (!is_string($content) || $content === '') return;
+    $content = $this->llms_txt_with_latest($content);
     status_header(200);
     header('Content-Type: text/plain; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
@@ -3759,6 +3760,35 @@ class GetSafe360_AI {
     // Plain text with nosniff: nothing in it is interpreted as markup.
     echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- served as text/plain.
     exit;
+  }
+
+  /**
+   * The stored llms.txt plus a "Latest" list of the newest published posts and pages that it does not link yet, made
+   * when the file is served so it never goes stale. The stored text is never changed.
+   */
+  public function llms_txt_with_latest($content) {
+    if (!is_string($content) || $content === '' || preg_match('/^##\s+Latest\s*$/mi', $content)) return $content;
+    $stamp = (string) get_lastpostmodified('gmt');
+    $key = md5($stamp . '|' . $content);
+    $cached = get_transient('getsafe360_llms_latest');
+    $block = is_array($cached) && isset($cached['k'], $cached['b']) && $cached['k'] === $key && is_string($cached['b']) ? $cached['b'] : null;
+    if ($block === null) {
+      $lines = [];
+      $posts = get_posts(['post_type' => ['post', 'page'], 'post_status' => 'publish', 'has_password' => false, 'numberposts' => 20, 'orderby' => 'date', 'order' => 'DESC']);
+      foreach ($posts as $post) {
+        $url = get_permalink($post);
+        if (!$url || strpos($content, $url) !== false || (int) $post->ID === (int) get_option('page_on_front')) continue;
+        $title = trim(preg_replace('/[\[\]\s]+/u', ' ', wp_strip_all_tags(get_the_title($post))));
+        if ($title === '') continue;
+        $excerpt = $post->post_excerpt !== '' ? trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($post->post_excerpt))) : '';
+        if (mb_strlen($excerpt) > 160) $excerpt = rtrim(mb_substr($excerpt, 0, 157)) . '…';
+        $lines[] = sprintf('- [%s](%s)%s', $title, $url, $excerpt !== '' ? ': ' . $excerpt : '');
+        if (count($lines) >= 10) break;
+      }
+      $block = $lines ? "\n## Latest\n\n" . implode("\n", $lines) . "\n" : '';
+      set_transient('getsafe360_llms_latest', ['k' => $key, 'b' => $block], 12 * HOUR_IN_SECONDS);
+    }
+    return $block === '' ? $content : rtrim($content) . "\n" . $block;
   }
 
   /** Markdown text safe to store: valid UTF-8, no control characters but tabs and newlines. */

@@ -2,6 +2,8 @@
 // Runs inside WordPress via `wp eval-file`. Exits non-zero if any check fails.
 // GEO fixes (1.12): llms.txt, AI crawler rules, home-page schema and SEO meta, each with undo.
 
+require_once __DIR__ . '/helpers.php';
+
 // eval-file runs this file inside a function, so the counter must live in $GLOBALS.
 $GLOBALS['fails'] = 0;
 function check($ok, $label) {
@@ -41,6 +43,20 @@ check($bad['status'] === 'failed' && get_option('getsafe360_llms_txt', '') === '
 $llms = run_action('set_llms_txt', ['content' => "# Test\r\n\r\n> A bakery.\x07\n\n- [About](https://example.test/about/)"]);
 check($llms['status'] === 'applied', 'llms.txt stored');
 check(get_option('getsafe360_llms_txt') === "# Test\n\n> A bakery.\n\n- [About](https://example.test/about/)\n", 'llms.txt normalised: line endings, control characters');
+// The served file lists the newest posts and pages it does not link yet, without changing the stored text.
+$old = wp_insert_post(['post_title' => 'Linked page', 'post_status' => 'publish', 'post_type' => 'page', 'post_excerpt' => 'Already in the file.']);
+$new = wp_insert_post(['post_title' => 'Fresh [post] title', 'post_status' => 'publish', 'post_type' => 'post', 'post_excerpt' => 'A fresh excerpt.']);
+$secret = wp_insert_post(['post_title' => 'Secret post', 'post_status' => 'publish', 'post_type' => 'post', 'post_password' => 'pw']);
+$draft = wp_insert_post(['post_title' => 'Draft post', 'post_status' => 'draft', 'post_type' => 'post']);
+$stored = get_option('getsafe360_llms_txt') . '- [Linked page](' . get_permalink($old) . ")\n";
+$served = gs_connector()->llms_txt_with_latest($stored);
+check(strpos($served, "\n## Latest\n") !== false && strpos($served, '- [Fresh post title](' . get_permalink($new) . '): A fresh excerpt.') !== false, 'served llms.txt lists the newest post with its excerpt');
+check(strpos($served, '[Linked page]') === strrpos($served, '[Linked page]'), 'a page the file already links is not listed twice');
+check(strpos($served, 'Secret post') === false && strpos($served, 'Draft post') === false, 'password-protected posts and drafts are never listed');
+check(strpos(gs_connector()->llms_txt_with_latest($stored . "\n## Latest\n\n- [Mine](https://example.test/mine/)\n"), 'Fresh post') === false, 'a Latest section the file already has is left alone');
+check(strpos($stored, '## Latest') === false, 'the stored text is not changed');
+foreach ([$old, $new, $secret, $draft] as $pid) wp_delete_post($pid, true);
+
 $undo = undo($llms);
 check($undo['status'] === 'applied' && get_option('getsafe360_llms_txt', '') === '', 'undo removes llms.txt');
 

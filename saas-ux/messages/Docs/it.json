@@ -108,7 +108,7 @@
               "facts": [
                 {
                   "label": "Correzione",
-                  "value": "Automatica. Pubblica `/llms.txt` con il nome del sito, un riepilogo e le pagine controllate."
+                  "value": "Automatica. Pubblica `/llms.txt` con il nome del sito, un riepilogo e le pagine controllate. Il file servito termina inoltre con un elenco dei tuoi articoli e pagine più recenti, creato alla richiesta, così resta aggiornato."
                 },
                 {
                   "label": "Annulla",
