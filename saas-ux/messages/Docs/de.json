@@ -108,7 +108,7 @@
               "facts": [
                 {
                   "label": "Korrektur",
-                  "value": "Automatisch. Veröffentlicht `/llms.txt` mit Ihrem Websitenamen, einer Zusammenfassung und den geprüften Seiten."
+                  "value": "Automatisch. Veröffentlicht `/llms.txt` mit Ihrem Websitenamen, einer Zusammenfassung und den geprüften Seiten. Die ausgelieferte Datei endet außerdem mit einer Liste Ihrer neuesten Beiträge und Seiten, die beim Abruf erstellt wird, damit sie aktuell bleibt."
                 },
                 {
                   "label": "Rückgängig",

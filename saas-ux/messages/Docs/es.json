@@ -108,7 +108,7 @@
               "facts": [
                 {
                   "label": "Corrección",
-                  "value": "Automática. Publica `/llms.txt` con el nombre de tu sitio, un resumen y las páginas que comprobamos."
+                  "value": "Automática. Publica `/llms.txt` con el nombre de tu sitio, un resumen y las páginas que comprobamos. El archivo servido termina además con una lista de tus entradas y páginas más recientes, creada al solicitarlo, para que se mantenga al día."
                 },
                 {
                   "label": "Deshacer",

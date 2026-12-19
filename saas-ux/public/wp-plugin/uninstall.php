@@ -69,6 +69,7 @@ function getsafe360_uninstall_site() {
   delete_post_meta_by_key('_getsafe360_page_jsonld');
 
   delete_transient('getsafe360_audit_scans');
+  delete_transient('getsafe360_llms_latest');
 
   // Cached official checksums, one site transient per WordPress version and locale.
   // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup of this plugin's own transients.
