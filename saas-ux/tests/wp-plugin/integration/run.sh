@@ -50,6 +50,7 @@ $WP eval-file "$HERE/thin-term-noindex-test.php"
 $WP eval-file "$HERE/meta-fallback-test.php"
 $WP eval-file "$HERE/crawl-traps-test.php"
 $WP eval-file "$HERE/indexnow-test.php"
+$WP eval-file "$HERE/archive-schema-test.php"
 $WP eval-file "$HERE/output-enhancement-test.php"
 $WP eval-file "$HERE/connection-status-test.php"
 

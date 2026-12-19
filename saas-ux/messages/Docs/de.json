@@ -258,7 +258,8 @@
             "**Artikel** (`BlogPosting`) bei Beiträgen, mit Überschrift, Datum, Autor und Bild (das Beitragsbild, sonst das eigene Vorschaubild der Seite, sonst das erste Bild im Text) sowie Kategorie als Rubrik, Schlagwörtern als Stichwörtern und Wortanzahl.",
             "**Seiten** (`WebPage`) bei Seiten.",
             "**Produkte** (`Product`) bei WooCommerce-Produkten, mit Preis und Verfügbarkeit; variable Produkte nutzen die Preisspanne.",
-            "**Videos** (`VideoObject`) für in die Seite eingebettete YouTube-Videos (bis zu drei), mit Titel und Beschreibung der Seite sowie Vorschaubild und Einbettungsadresse des Videos. Als Upload-Datum dient das Datum der Seite. Es wird nichts bei YouTube angefragt."
+            "**Videos** (`VideoObject`) für in die Seite eingebettete YouTube-Videos (bis zu drei), mit Titel und Beschreibung der Seite sowie Vorschaubild und Einbettungsadresse des Videos. Als Upload-Datum dient das Datum der Seite. Es wird nichts bei YouTube angefragt.",
+            "**Listenseiten** (`CollectionPage`, bei Autoren `ProfilePage`) bei Kategorie-, Schlagwort- und Autorenseiten sowie der Blogseite, mit Brotkrumen-Navigation. Nur die erste Seite einer Liste, und nie bei Seiten, die Suchmaschinen überspringen sollen."
           ],
           "note": "Rückgängig schaltet das Markup ab. In Ihre Beiträge wird nichts geschrieben."
         },

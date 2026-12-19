@@ -258,7 +258,8 @@
             "**Articles** (`BlogPosting`) on posts, with headline, dates, author and image (the featured image, else the page's own share image, else the first picture in the text), plus the category as section, the tags as keywords and the word count.",
             "**Pages** (`WebPage`) on pages.",
             "**Products** (`Product`) on WooCommerce products, with price and availability; variable products use the price range.",
-            "**Videos** (`VideoObject`) for YouTube videos embedded in the page (up to three), with the page's title and description, the video's thumbnail and embed address. The page's date is used as the upload date. Nothing is requested from YouTube."
+            "**Videos** (`VideoObject`) for YouTube videos embedded in the page (up to three), with the page's title and description, the video's thumbnail and embed address. The page's date is used as the upload date. Nothing is requested from YouTube.",
+            "**List pages** (`CollectionPage`, or `ProfilePage` for an author) on category, tag and author pages and on the blog page, with breadcrumbs. First page of a list only, and never on pages that ask search engines to skip them."
           ],
           "note": "Undo turns the markup off. Nothing is written to your posts."
         },
