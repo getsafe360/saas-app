@@ -133,6 +133,7 @@ export type WordPressActionType =
   | 'set_conditional_get'
   | 'set_meta_fallback'
   | 'set_title_fallback'
+  | 'set_viewport'
   | 'set_crawl_traps'
   | 'set_indexnow'
   | 'set_thin_term_noindex'
@@ -291,6 +292,11 @@ export interface WordPressCrawlTrapsPayload {
   enabled: boolean;
 }
 
+/** Connector 1.42: pages without a viewport tag get the standard one. */
+export interface WordPressViewportPayload {
+  enabled: boolean;
+}
+
 /** Connector 1.41: pages without a title tag get one built the WordPress way. */
 export interface WordPressTitleFallbackPayload {
   enabled: boolean;
@@ -435,6 +441,7 @@ export interface WordPressSeoEnvironment {
   /** Pages without a meta description get a fallback from the connector (1.32). */
   metaFallback?: boolean;
   titleFallback?: boolean;
+  viewport?: boolean;
   /** robots.txt keeps crawlers out of internal search and reply links (1.36). */
   crawlTraps?: boolean;
   /** IndexNow (1.37): whether it is on, how many addresses were sent, when last, and whether this is a live site. */
@@ -474,6 +481,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_conditional_get'; payload: WordPressConditionalGetPayload }
   | { id: string; type: 'set_meta_fallback'; payload: WordPressMetaFallbackPayload }
   | { id: string; type: 'set_title_fallback'; payload: WordPressTitleFallbackPayload }
+  | { id: string; type: 'set_viewport'; payload: WordPressViewportPayload }
   | { id: string; type: 'set_crawl_traps'; payload: WordPressCrawlTrapsPayload }
   | { id: string; type: 'set_indexnow'; payload: WordPressIndexNowPayload }
   | { id: string; type: 'set_thin_term_noindex'; payload: WordPressThinTermNoindexPayload }

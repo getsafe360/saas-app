@@ -608,6 +608,12 @@
       "singleLanguage": "Keine Seite verknüpft Sprachversionen.",
       "noDefault": "{count, plural, one {# Seite verknüpft} other {# Seiten verknüpfen}} Sprachversionen ohne x-default.",
       "ok": "{count, plural, one {# Seite verknüpft} other {# Seiten verknüpfen}} ihre Sprachversionen einschließlich x-default."
+    },
+    "seo-viewport-missing": {
+      "title": "Kein mobiler Viewport-Tag",
+      "recommendation": "Fügen Sie dem Seitenkopf einen Viewport-Meta-Tag mit width=device-width, initial-scale=1 hinzu.",
+      "present": "Die Seite deklariert einen mobilen Viewport.",
+      "missing": "Die Seite deklariert keinen Viewport, daher zeichnen Smartphones sie in Desktop-Breite und Googles Mobile-First-Indexierung kann sie als nicht mobilfreundlich einstufen."
     }
   }
 }

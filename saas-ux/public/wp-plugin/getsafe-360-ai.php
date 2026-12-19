@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.41.0
+ * Version: 1.42.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.41.0';
+  const VERSION = '1.42.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1915,6 +1915,7 @@ class GetSafe360_AI {
   const PAGE_LANGUAGE_OPTION = 'getsafe360_page_language';
   const META_FALLBACK_OPTION = 'getsafe360_meta_fallback';
   const TITLE_FALLBACK_OPTION = 'getsafe360_title_fallback';
+  const VIEWPORT_OPTION = 'getsafe360_viewport';
   /** Crawl traps (1.36): on/off. robots.txt keeps crawlers out of internal search results and reply links. */
   const CRAWL_TRAPS_OPTION = 'getsafe360_crawl_traps';
   /** IndexNow (1.37): on/off. Stores the key and a count; changed pages are announced to search engines that support IndexNow. */
@@ -1960,7 +1961,7 @@ class GetSafe360_AI {
     $fix = $this->get_heading_fix();
     return (bool) (get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION)
       || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::H1_FALLBACK_OPTION) || get_option(self::SCHEMA_REPAIR_OPTION)
-      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || !empty($fix['enabled']));
+      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || !empty($fix['enabled']));
   }
 
   /** Asks WordPress for its output buffer (only when a feature needs it, and only for front-end HTML pages). */
@@ -1983,11 +1984,14 @@ class GetSafe360_AI {
 
   /** The tags the head lacks, added just before </head>: WordPress, the theme and other plugins always win. */
   private function add_missing_head_tags($html) {
-    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION))) return $html;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION))) return $html;
     $end = stripos($html, '</head>');
     if ($end === false) return $html;
     $head = substr($html, 0, $end);
     $add = '';
+    if (get_option(self::VIEWPORT_OPTION) && $this->head_meta($head, 'viewport') === null) {
+      $add .= "<!-- GetSafe 360 AI: viewport -->\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n";
+    }
     if (get_option(self::TITLE_FALLBACK_OPTION) && $this->seo_plugin() === null && !$this->head_has_title($head)) {
       $title = trim(wp_strip_all_tags((string) wp_get_document_title()));
       if ($title !== '') $add .= "<!-- GetSafe 360 AI: title -->\n" . sprintf("<title>%s</title>\n", esc_html($title));
@@ -3209,6 +3213,29 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  private function apply_viewport_action($action_id, $payload) {
+    $type = 'set_viewport';
+    if (!empty($payload['enabled']) && ($gate = $this->without_output_enhancement($action_id, $type))) return $gate;
+    $previous = (bool) get_option(self::VIEWPORT_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether pages without a viewport tag should get one. Nothing was changed.', ['viewport' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Pages without a viewport tag already get one. Nothing was changed.' : 'The viewport tag is already off. Nothing was changed.', ['viewport' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::VIEWPORT_OPTION, 1, true);
+    } else {
+      delete_option(self::VIEWPORT_OPTION);
+    }
+    $message = $enabled
+      ? 'Pages without a viewport tag now get the standard one (width=device-width, initial-scale=1), so phones show them at their real width. A viewport tag that exists is never replaced.'
+      : 'Pages without a viewport tag are left without one again.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['viewport' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -4195,6 +4222,7 @@ class GetSafe360_AI {
       'conditionalGet' => (bool) get_option(self::CONDITIONAL_GET_OPTION),
       'metaFallback'   => (bool) get_option(self::META_FALLBACK_OPTION),
       'titleFallback'  => (bool) get_option(self::TITLE_FALLBACK_OPTION),
+      'viewport'       => (bool) get_option(self::VIEWPORT_OPTION),
       'crawlTraps'     => (bool) get_option(self::CRAWL_TRAPS_OPTION),
       'indexNow'       => $this->indexnow_summary(),
       'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
@@ -4525,6 +4553,7 @@ class GetSafe360_AI {
     'set_conditional_get'  => 'apply_conditional_get_action',
     'set_meta_fallback'    => 'apply_meta_fallback_action',
     'set_title_fallback'   => 'apply_title_fallback_action',
+    'set_viewport'         => 'apply_viewport_action',
     'set_crawl_traps'      => 'apply_crawl_traps_action',
     'set_indexnow'         => 'apply_indexnow_action',
     'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
@@ -4921,6 +4950,7 @@ class GetSafe360_AI {
         'conditionalGet'       => !class_exists('WooCommerce'),
         'metaFallback'         => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'titleFallback'        => $this->output_enhancement_supported() && $this->seo_plugin() === null,
+        'viewport'             => $this->output_enhancement_supported(),
         'thinTermNoindex'      => true,
         'indexNow'             => true,
         'crawlTraps'           => !file_exists(ABSPATH . 'robots.txt') && $this->serves_domain_root(),

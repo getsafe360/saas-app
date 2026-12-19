@@ -123,6 +123,11 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_meta_fallback', payload: { enabled: payload.enabled } };
   }
 
+  if (value.type === 'set_viewport') {
+    if (typeof payload.enabled !== 'boolean') return null;
+    return { id: value.id, type: 'set_viewport', payload: { enabled: payload.enabled } };
+  }
+
   if (value.type === 'set_title_fallback') {
     if (typeof payload.enabled !== 'boolean') return null;
     return { id: value.id, type: 'set_title_fallback', payload: { enabled: payload.enabled } };

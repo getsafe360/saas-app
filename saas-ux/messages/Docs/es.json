@@ -506,6 +506,18 @@
           "note": "Requiere WordPress 6.9 o posterior y ningún plugin SEO. Deshacer lo desactiva. Una caché de páginas puede servir la página antigua durante un tiempo."
         },
         {
+          "heading": "Etiqueta viewport móvil",
+          "paragraphs": [
+            "La etiqueta viewport indica a los móviles que muestren una página al ancho de su pantalla. Sin ella, los móviles dibujan una página de tamaño escritorio y la reducen, y Google, que indexa primero la versión móvil, puede considerarla no apta para móviles. Con esta opción activada, cada página sin ella recibe la etiqueta estándar."
+          ],
+          "list": [
+            "**La etiqueta estándar**: `width=device-width, initial-scale=1`, el valor que usan casi todos los temas.",
+            "**Nunca reemplaza la tuya**: una etiqueta viewport de tu tema o de otro plugin se deja intacta.",
+            "**Comprobado después**: la página de inicio se vuelve a descargar y debe llevar una etiqueta viewport."
+          ],
+          "note": "Requiere WordPress 6.9 o posterior. Deshacer la desactiva. Una caché de páginas puede servir la página antigua durante un tiempo."
+        },
+        {
           "heading": "Búsqueda interna y enlaces de respuesta",
           "paragraphs": [
             "Cada búsqueda en tu sitio (/?s=palabra) y cada enlace de respuesta a un comentario (?replytocom=) es una dirección distinta que no muestra nada nuevo. Los rastreadores pueden seguir miles y gastar sus visitas ahí en lugar de en tus páginas reales."
@@ -609,7 +621,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta, avisar a los buscadores en cuanto cambia una página (IndexNow), una etiqueta de título de respaldo para las páginas que no la tienen"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta, avisar a los buscadores en cuanto cambia una página (IndexNow), una etiqueta de título de respaldo para las páginas que no la tienen, la etiqueta viewport móvil para las páginas que no la tienen"
               ],
               [
                 "Seguridad",

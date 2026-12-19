@@ -608,6 +608,12 @@
       "singleLanguage": "Nessuna pagina collega versioni linguistiche.",
       "noDefault": "{count, plural, one {# pagina collega} other {# pagine collegano}} versioni linguistiche senza x-default.",
       "ok": "{count, plural, one {# pagina collega} other {# pagine collegano}} le proprie versioni linguistiche, incluso x-default."
+    },
+    "seo-viewport-missing": {
+      "title": "Nessun tag viewport mobile",
+      "recommendation": "Aggiungi all’head della pagina un tag meta viewport con width=device-width, initial-scale=1.",
+      "present": "La pagina dichiara un viewport mobile.",
+      "missing": "La pagina non dichiara alcun viewport, quindi gli smartphone la disegnano alla larghezza del desktop e l’indicizzazione mobile-first di Google può giudicarla non adatta ai dispositivi mobili."
     }
   }
 }

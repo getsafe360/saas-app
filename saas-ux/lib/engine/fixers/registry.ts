@@ -18,7 +18,7 @@ import {
   revisionsFixer,
 } from './wordpress/site-maintenance';
 import { aiSearchAccessFixer, llmsTxtFixer, siteSchemaFixer } from './wordpress/geo';
-import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, conditionalGetFixer, crawlTrapsFixer, metaFallbackFixer, titleFallbackFixer, pageLanguageFixer, schemaRepairFixer, pageSchemaFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
+import { articleSignalsFixer, canonicalFixer, h1FallbackFixer, conditionalGetFixer, crawlTrapsFixer, metaFallbackFixer, titleFallbackFixer, viewportFixer, pageLanguageFixer, schemaRepairFixer, pageSchemaFixer, singleH1Fixer, sitemapFixer, socialTagsFixer } from './wordpress/seo-page';
 
 const FIXERS: ReadonlyArray<ConnectorFixer> = [
   blockUserEnumerationFixer,
@@ -55,6 +55,7 @@ const FIXERS: ReadonlyArray<ConnectorFixer> = [
   // Connector 1.32
   metaFallbackFixer,
   titleFallbackFixer,
+  viewportFixer,
   crawlTrapsFixer,
 ];
 

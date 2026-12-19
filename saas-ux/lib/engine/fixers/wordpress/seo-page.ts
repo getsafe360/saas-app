@@ -29,6 +29,7 @@ export const PAGE_LANGUAGE_FIXER_ID = 'seo-page-language';
 export const CONDITIONAL_GET_FIXER_ID = 'seo-conditional-get';
 export const META_FALLBACK_FIXER_ID = 'seo-meta-fallback';
 export const TITLE_FALLBACK_FIXER_ID = 'seo-title-fallback';
+export const VIEWPORT_FIXER_ID = 'seo-viewport';
 export const CRAWL_TRAPS_FIXER_ID = 'seo-crawl-traps';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
@@ -870,6 +871,56 @@ export const titleFallbackFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('title', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Adds the standard mobile viewport tag to pages that have none (connector 1.42). Without it phones draw the
+ * page at desktop width and Google's mobile-first indexing sees a page that is not mobile-friendly. A tag
+ * that exists is never replaced. Verified by reading the home page.
+ */
+export const viewportFixer: ConnectorFixer = {
+  id: VIEWPORT_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'seo-viewport-missing')) return null;
+    return {
+      type: 'set_viewport',
+      title: 'Add the mobile viewport tag',
+      description:
+        'A page with no viewport tag gets the standard one (width=device-width, initial-scale=1), so phones show it at their real width. A viewport tag that exists is never replaced, and the page itself is not changed. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['viewport'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now has a viewport tag.',
+        assertions: ['meta name="viewport"'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_viewport', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    try {
+      const html = await homePage(context);
+      const found = /<meta[^>]+name=["']viewport["']/i.test(html);
+      return verificationResult([
+        {
+          name: 'viewport',
+          ok: found,
+          detail: found ? 'The home page has a viewport tag.' : 'The home page still has no viewport tag. A page cache may serve the old page.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('viewport', error, 'Could not reach the page.')]);
     }
   },
 };
