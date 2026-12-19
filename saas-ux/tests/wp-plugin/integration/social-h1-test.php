@@ -58,6 +58,8 @@ $art = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_
 $att = wp_insert_attachment(['post_mime_type' => 'image/png', 'post_title' => 'x', 'post_status' => 'inherit'], false, $art);
 update_post_meta($att, '_wp_attachment_image_alt', 'Ein rotes Auto');
 update_post_meta($att, '_wp_attached_file', 'x.png');
+update_post_meta($att, '_wp_attached_file', '2026/12/car.png');
+wp_update_attachment_metadata($att, ['width' => 2000, 'height' => 1000, 'file' => '2026/12/car.png', 'sizes' => ['large' => ['file' => 'car-1024x512.png', 'width' => 1024, 'height' => 512, 'mime-type' => 'image/png']]]);
 set_post_thumbnail($art, $att);
 $GLOBALS['wp_query'] = new WP_Query(['p' => $art]);
 $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
@@ -66,6 +68,9 @@ $head = gs_wp_head();
 check(strpos($head, '<meta property="article:section"') !== false, 'article:section from the category');
 check(substr_count($head, 'property="article:tag"') === 5, 'article:tag for up to five tags');
 check(strpos($head, '<meta property="og:image:alt" content="Ein rotes Auto">') !== false, 'og:image:alt from the featured image alt text');
+check(strpos($head, '<meta property="og:image:width" content="1024">') !== false && strpos($head, '<meta property="og:image:height" content="512">') !== false, 'the featured image size is given');
+check(strpos($head, '<meta property="og:image:type" content="image/png">') !== false, 'and its type');
+check(strpos($head, '<meta name="twitter:image:alt" content="Ein rotes Auto">') !== false, 'twitter:image:alt matches');
 check(strpos(head_for($page), 'article:section') === false && strpos(head_for($page), 'article:tag') === false, 'pages get no article tags');
 
 // Tags another plugin already prints are never duplicated.

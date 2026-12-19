@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.38.0
+Stable tag: 1.39.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.39.0 =
+* Sharper link previews: with social sharing tags on, a post's featured image now also gets its real size (`og:image:width`, `og:image:height`) and type (`og:image:type`), so Facebook, LinkedIn and others can draw the preview on the very first share. The image description is also given to X (`twitter:image:alt`). Tags you or another plugin already print are never duplicated. Part of the social tags switch: nothing new to turn on, and Undo removes them with the rest.
+
 = 1.38.0 =
 * Fuller article markup: a post's structured data (`BlogPosting`) now also carries the category as `articleSection`, its tags as `keywords` and the `wordCount`, and the image falls back from the featured image to the page's own share image, then to the first picture in the text (never an inline data picture). Part of the page structured data switch: nothing new to turn on, and Undo removes it with the rest.
 
@@ -227,6 +230,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.39.0 =
+Shared links show their image on the very first share.
 
 = 1.38.0 =
 Article structured data gets a fallback image, section, keywords and word count.

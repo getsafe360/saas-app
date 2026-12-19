@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.38.0
+ * Version: 1.39.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.38.0';
+  const VERSION = '1.39.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -2166,8 +2166,22 @@ class GetSafe360_AI {
     if ($image && ($image === $this->share_image_url() || (is_singular() && $image === $this->page_card_url(get_queried_object_id())))) {
       $add('property', 'og:image:width', (string) self::SHARE_IMAGE_WIDTH);
       $add('property', 'og:image:height', (string) self::SHARE_IMAGE_HEIGHT);
+    } elseif ($image && is_singular() && has_post_thumbnail(get_queried_object_id())) {
+      // A featured image: its real size and type let networks draw the preview on the first share (1.39).
+      $thumb = get_post_thumbnail_id(get_queried_object_id());
+      $src = wp_get_attachment_image_src($thumb, 'large');
+      if (is_array($src) && $src[0] === $image && (int) $src[1] > 0 && (int) $src[2] > 0) {
+        $add('property', 'og:image:width', (string) (int) $src[1]);
+        $add('property', 'og:image:height', (string) (int) $src[2]);
+        $mime = get_post_mime_type($thumb);
+        if (is_string($mime) && strpos($mime, 'image/') === 0) $add('property', 'og:image:type', $mime);
+      }
     }
-    if ($image) $add('property', 'og:image:alt', $this->social_image_alt($title));
+    if ($image) {
+      $alt = $this->social_image_alt($title);
+      $add('property', 'og:image:alt', $alt);
+      $add('name', 'twitter:image:alt', $alt);
+    }
     $add('name', 'twitter:card', $image ? 'summary_large_image' : 'summary');
     if (is_singular('post')) {
       $post = get_post(get_queried_object_id());
