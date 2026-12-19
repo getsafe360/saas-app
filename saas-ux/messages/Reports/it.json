@@ -103,7 +103,8 @@
         "seo-title-missing": "Ogni pagina senza tag title ora ne ha uno composto dal titolo della pagina e dal nome del sito, così risultati di ricerca e schede mostrano un’intestazione vera invece dell’indirizzo.",
         "seo-viewport-missing": "Ogni pagina dichiara ora il viewport mobile standard, così gli smartphone la mostrano alla larghezza reale e i motori di ricerca vedono una pagina adatta ai dispositivi mobili.",
         "seo-hreflang": "Le pagine che collegano le loro versioni linguistiche ora indicano anche una versione predefinita, così i motori di ricerca sanno dove mandare i visitatori la cui lingua non copri.",
-        "seo-favicon-missing": "Ogni pagina collega ora un’icona ricavata dal logo del sito, così schede del browser e risultati di ricerca mostrano il tuo marchio invece di un segnaposto vuoto."
+        "seo-favicon-missing": "Ogni pagina collega ora un’icona ricavata dal logo del sito, così schede del browser e risultati di ricerca mostrano il tuo marchio invece di un segnaposto vuoto.",
+        "seo-page-titles": "Ogni pagina senza tag title ora ne ha uno composto dal titolo della pagina e dal nome del sito, così risultati di ricerca e schede mostrano un’intestazione vera."
       },
       "aiSearch": {
         "heading": "Ricerca IA e visibilità",

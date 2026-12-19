@@ -127,9 +127,15 @@ test('SEO rules: sitemap, noindex conflicts, duplicates, broken schema, hreflang
   assert.equal(f.get('seo-noindex-in-sitemap')!.status, 'fail');
   assert.equal(f.get('seo-noindex-in-sitemap')!.evidence?.observed, '/old/');
   assert.equal(f.get('seo-page-titles')!.status, 'warn', 'the two pages share a title');
+  assert.equal(f.get('seo-page-titles')!.fix, undefined, 'shared titles need writing by hand, not a fallback');
   assert.equal(f.get('seo-page-h1')!.status, 'warn');
   assert.equal(f.get('seo-schema-invalid')!.status, 'fail');
   assert.equal(f.get('seo-hreflang')!.status, 'warn', 'no x-default');
+
+  const noTitle = toCrawlPage(parseSeoPage('<html><head></head><body><h1>Hi</h1></body></html>', 'https://example.com/untitled/'), false, true);
+  const untitled = byId(crawl({ pages: [noTitle] })).get('seo-page-titles')!;
+  assert.equal(untitled.status, 'fail');
+  assert.equal(untitled.fix?.fixerId, 'seo-title-fallback', 'a page without a title tag can be given one');
 
   const blocked = byId(crawl({ robots: { status: 'ok', text: 'User-agent: *\nDisallow: /', contentType: 'text/plain' } }));
   assert.equal(blocked.get('seo-robots-txt')!.status, 'fail');

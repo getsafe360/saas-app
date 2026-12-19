@@ -103,7 +103,8 @@
         "seo-title-missing": "Todas as páginas sem etiqueta de título têm agora uma criada com o título da página e o nome do site, para que os resultados de pesquisa e os separadores mostrem um cabeçalho real em vez do endereço.",
         "seo-viewport-missing": "Todas as páginas declaram agora o viewport móvel padrão, para que os telemóveis as mostrem na largura real e os motores de pesquisa vejam uma página adaptada a dispositivos móveis.",
         "seo-hreflang": "As páginas que ligam as suas versões de idioma indicam agora também uma versão predefinida, para que os motores de pesquisa saibam para onde enviar os visitantes cujo idioma não cobre.",
-        "seo-favicon-missing": "Todas as páginas ligam agora um ícone criado a partir do logótipo do seu site, para que os separadores e os resultados de pesquisa mostrem a sua marca em vez de um espaço vazio."
+        "seo-favicon-missing": "Todas as páginas ligam agora um ícone criado a partir do logótipo do seu site, para que os separadores e os resultados de pesquisa mostrem a sua marca em vez de um espaço vazio.",
+        "seo-page-titles": "Todas as páginas sem etiqueta de título têm agora uma criada com o título da página e o nome do site, para que os resultados de pesquisa e os separadores mostrem um cabeçalho real."
       },
       "aiSearch": {
         "heading": "Pesquisa com IA e visibilidade",
