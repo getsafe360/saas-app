@@ -608,6 +608,12 @@
       "singleLanguage": "Nenhuma página vincula versões de idioma.",
       "noDefault": "{count, plural, one {# página vincula} other {# páginas vinculam}} versões de idioma sem x-default.",
       "ok": "{count, plural, one {# página vincula} other {# páginas vinculam}} suas versões de idioma, incluindo x-default."
+    },
+    "seo-viewport-missing": {
+      "title": "Sem etiqueta viewport móvel",
+      "recommendation": "Adicione ao cabeçalho da página uma etiqueta meta viewport com width=device-width, initial-scale=1.",
+      "present": "A página declara um viewport móvel.",
+      "missing": "A página não declara viewport, por isso os telemóveis desenham-na com a largura de um computador e a indexação mobile-first do Google pode considerá-la não adaptada a dispositivos móveis."
     }
   }
 }

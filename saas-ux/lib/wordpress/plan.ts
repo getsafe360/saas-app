@@ -32,6 +32,7 @@ const CAPABILITY_LABELS: Record<string, string> = {
   seoMeta: 'write page titles and descriptions (connector 1.12 or newer)',
   socialTags: 'add social sharing tags per page (connector 1.13 or newer)',
   crawlTraps: 'keep crawlers out of internal search and reply links (connector 1.36 or newer)',
+  viewport: 'add the mobile viewport tag to pages without one (connector 1.42 or newer, WordPress 6.9 or newer)',
   titleFallback: 'give pages without a title tag one (connector 1.41 or newer, WordPress 6.9 or newer)',
   metaFallback: 'give pages without a description one (connector 1.32 or newer, WordPress 6.9 or newer)',
   conditionalGet: 'let crawlers check for changes (connector 1.29 or newer)',

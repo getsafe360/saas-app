@@ -17,6 +17,8 @@ export interface PageFacts {
     descriptionLen: number;
     robotsMeta: string;
     hasCanonical: boolean;
+    /** null when the scan predates this check. */
+    hasViewport: boolean | null;
     hasJsonLd: boolean;
     hasOgTitle: boolean;
     hasOgImage: boolean;
@@ -64,6 +66,7 @@ export function buildPageFacts(data: Loose | null | undefined): PageFacts {
             descriptionLen: num(meta.descriptionLen) || str(meta.description).length,
             robotsMeta: str(meta.robotsMeta),
             hasCanonical: meta.hasCanonical === true,
+            hasViewport: typeof meta.hasViewport === 'boolean' ? meta.hasViewport : null,
             hasJsonLd: meta.hasJsonLd === true,
             hasOgTitle: meta.hasOgTitle === true,
             hasOgImage: meta.hasOgImage === true,

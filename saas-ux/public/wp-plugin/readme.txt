@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.41.0
+Stable tag: 1.42.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 
 == Changelog ==
 
+= 1.42.0 =
+* Mobile viewport tag: a page whose head has no `<meta name="viewport">` now gets the standard one (`width=device-width, initial-scale=1`), so phones show it at its real width and Google's mobile-first indexing sees a mobile-friendly page. A viewport tag that exists is never replaced. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
+
 = 1.41.0 =
 * Page title fallback: a page whose head has no `<title>` now gets one, built the way WordPress builds titles (page title and site name), so search results and browser tabs are no longer blank. Titles that exist are never replaced, and nothing is added when an SEO plugin is active. Needs WordPress 6.9 or newer. Switch it on from your dashboard; Undo removes it.
 
@@ -236,6 +239,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.42.0 =
+Pages without a mobile viewport tag can get one.
 
 = 1.41.0 =
 Pages without a title tag can get one.

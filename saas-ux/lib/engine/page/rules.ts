@@ -94,6 +94,17 @@ export const PAGE_SEO_RULES: ReadonlyArray<Rule<PageFacts>> = [
     },
   },
   {
+    id: 'seo-viewport-missing',
+    category: 'seo',
+    severity: 'high',
+    source: 'external-probe',
+    fix: { fixerId: 'seo-viewport', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['viewport'] },
+    evaluate: ({ meta }) => {
+      if (!meta || meta.hasViewport === null) return unknown('common.pageNotRead');
+      return meta.hasViewport ? { status: 'pass', message: 'present' } : { status: 'fail', message: 'missing' };
+    },
+  },
+  {
     id: 'seo-noindex',
     category: 'seo',
     severity: 'high',

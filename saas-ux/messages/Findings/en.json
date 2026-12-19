@@ -608,6 +608,12 @@
       "singleLanguage": "No page links language versions.",
       "noDefault": "{count, plural, one {# page links} other {# pages link}} language versions without an x-default.",
       "ok": "{count, plural, one {# page links} other {# pages link}} its language versions, including x-default."
+    },
+    "seo-viewport-missing": {
+      "title": "No mobile viewport tag",
+      "recommendation": "Add a viewport meta tag with width=device-width, initial-scale=1 to the page head.",
+      "present": "The page declares a mobile viewport.",
+      "missing": "The page declares no viewport, so phones draw it at desktop width and Google's mobile-first indexing may judge it not mobile-friendly."
     }
   }
 }

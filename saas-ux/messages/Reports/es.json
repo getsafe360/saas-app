@@ -100,7 +100,8 @@
         "seo-page-canonicals": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",
         "seo-canonical-missing": "Cada página indica ahora su propia dirección como la preferida, así que los buscadores la cuentan una sola vez, sin importar cómo se llegue a ella.",
         "seo-h1-multiple": "Cada página indica ahora su tema principal en un único H1, una señal más clara para los buscadores; los títulos se ven igual.",
-        "seo-title-missing": "Todas las páginas sin etiqueta de título tienen ahora una creada con el título de la página y el nombre del sitio, así que los resultados de búsqueda y las pestañas muestran un encabezado real en lugar de la dirección."
+        "seo-title-missing": "Todas las páginas sin etiqueta de título tienen ahora una creada con el título de la página y el nombre del sitio, así que los resultados de búsqueda y las pestañas muestran un encabezado real en lugar de la dirección.",
+        "seo-viewport-missing": "Todas las páginas declaran ahora el viewport móvil estándar, así que los móviles las muestran a su ancho real y los buscadores ven una página apta para móviles."
       },
       "aiSearch": {
         "heading": "Búsqueda con IA y visibilidad",

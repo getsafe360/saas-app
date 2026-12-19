@@ -608,6 +608,12 @@
       "singleLanguage": "Aucune page ne relie de versions linguistiques.",
       "noDefault": "{count, plural, one {# page relie} other {# pages relient}} des versions linguistiques sans x-default.",
       "ok": "{count, plural, one {# page relie} other {# pages relient}} ses versions linguistiques, y compris x-default."
+    },
+    "seo-viewport-missing": {
+      "title": "Aucune balise viewport mobile",
+      "recommendation": "Ajoutez à l’en-tête de la page une balise meta viewport avec width=device-width, initial-scale=1.",
+      "present": "La page déclare un viewport mobile.",
+      "missing": "La page ne déclare aucun viewport : les mobiles l’affichent en largeur de bureau et l’indexation mobile d’abord de Google peut la juger non adaptée aux mobiles."
     }
   }
 }

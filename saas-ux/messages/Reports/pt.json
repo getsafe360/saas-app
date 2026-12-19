@@ -100,7 +100,8 @@
         "seo-page-canonicals": "Cada página passa a indicar o seu próprio endereço como o preferido, para que os motores de busca a contem uma só vez, seja qual for o caminho de acesso.",
         "seo-canonical-missing": "Cada página passa a indicar o seu próprio endereço como o preferido, para que os motores de busca a contem uma só vez, seja qual for o caminho de acesso.",
         "seo-h1-multiple": "Cada página indica agora o seu tema principal num único H1, um sinal mais claro para os motores de pesquisa; os títulos mantêm o aspeto.",
-        "seo-title-missing": "Todas as páginas sem etiqueta de título têm agora uma criada com o título da página e o nome do site, para que os resultados de pesquisa e os separadores mostrem um cabeçalho real em vez do endereço."
+        "seo-title-missing": "Todas as páginas sem etiqueta de título têm agora uma criada com o título da página e o nome do site, para que os resultados de pesquisa e os separadores mostrem um cabeçalho real em vez do endereço.",
+        "seo-viewport-missing": "Todas as páginas declaram agora o viewport móvel padrão, para que os telemóveis as mostrem na largura real e os motores de pesquisa vejam uma página adaptada a dispositivos móveis."
       },
       "aiSearch": {
         "heading": "Pesquisa com IA e visibilidade",
