@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.43.0
+ * Version: 1.44.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.43.0';
+  const VERSION = '1.44.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
@@ -1917,6 +1917,7 @@ class GetSafe360_AI {
   const TITLE_FALLBACK_OPTION = 'getsafe360_title_fallback';
   const VIEWPORT_OPTION = 'getsafe360_viewport';
   const HREFLANG_DEFAULT_OPTION = 'getsafe360_hreflang_default';
+  const FAVICON_OPTION = 'getsafe360_favicon';
   /** Crawl traps (1.36): on/off. robots.txt keeps crawlers out of internal search results and reply links. */
   const CRAWL_TRAPS_OPTION = 'getsafe360_crawl_traps';
   /** IndexNow (1.37): on/off. Stores the key and a count; changed pages are announced to search engines that support IndexNow. */
@@ -1962,7 +1963,7 @@ class GetSafe360_AI {
     $fix = $this->get_heading_fix();
     return (bool) (get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION)
       || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::H1_FALLBACK_OPTION) || get_option(self::SCHEMA_REPAIR_OPTION)
-      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || get_option(self::HREFLANG_DEFAULT_OPTION) || !empty($fix['enabled']));
+      || get_option(self::PAGE_LANGUAGE_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || get_option(self::HREFLANG_DEFAULT_OPTION) || get_option(self::FAVICON_OPTION) || !empty($fix['enabled']));
   }
 
   /** Asks WordPress for its output buffer (only when a feature needs it, and only for front-end HTML pages). */
@@ -1985,11 +1986,15 @@ class GetSafe360_AI {
 
   /** The tags the head lacks, added just before </head>: WordPress, the theme and other plugins always win. */
   private function add_missing_head_tags($html) {
-    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || get_option(self::HREFLANG_DEFAULT_OPTION))) return $html;
+    if (!(get_option(self::SOCIAL_TAGS_OPTION) || get_option(self::PAGE_SCHEMA_OPTION) || get_option(self::CANONICAL_OPTION) || get_option(self::ARTICLE_SIGNALS_OPTION) || get_option(self::META_FALLBACK_OPTION) || get_option(self::TITLE_FALLBACK_OPTION) || get_option(self::VIEWPORT_OPTION) || get_option(self::HREFLANG_DEFAULT_OPTION) || get_option(self::FAVICON_OPTION))) return $html;
     $end = stripos($html, '</head>');
     if ($end === false) return $html;
     $head = substr($html, 0, $end);
     $add = '';
+    if (get_option(self::FAVICON_OPTION) && !$this->head_has_icon($head)) {
+      $icon = $this->logo_icon_tag();
+      if ($icon !== '') $add .= "<!-- GetSafe 360 AI: site icon -->\n" . $icon;
+    }
     if (get_option(self::HREFLANG_DEFAULT_OPTION)) {
       $default = $this->hreflang_default_tag($head);
       if ($default !== '') $add .= "<!-- GetSafe 360 AI: default language -->\n" . $default;
@@ -2044,6 +2049,23 @@ class GetSafe360_AI {
       if (count($regional) === 1) $url = reset($regional);
     }
     return $url === null ? '' : sprintf("<link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\">\n", esc_url($url));
+  }
+
+  /** True when the head already links an icon (favicon, shortcut icon or touch icon). */
+  private function head_has_icon($head) {
+    return (bool) preg_match('/<link\b[^>]*\brel\s*=\s*(["\'])[^"\']*\bicon\b[^"\']*\1/i', $head);
+  }
+
+  /** An icon link made from the site logo (Appearance → Customize), for sites without a site icon. Empty when there is no logo. */
+  private function logo_icon_tag() {
+    if (function_exists('has_site_icon') && has_site_icon()) return '';
+    $logo = (int) get_theme_mod('custom_logo');
+    if ($logo <= 0) return '';
+    $url = wp_get_attachment_url($logo);
+    if (!$url || !preg_match('#^https?://#i', $url)) return '';
+    $mime = (string) get_post_mime_type($logo);
+    $type = in_array($mime, ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml', 'image/x-icon'], true) ? sprintf(' type="%s"', esc_attr($mime)) : '';
+    return sprintf("<link rel=\"icon\" href=\"%s\"%s>\n", esc_url($url), $type);
   }
 
   /** True when the head already holds a <title> with text in it. */
@@ -3294,6 +3316,29 @@ class GetSafe360_AI {
       ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
   }
 
+  private function apply_favicon_action($action_id, $payload) {
+    $type = 'set_favicon';
+    if (!empty($payload['enabled']) && ($gate = $this->without_output_enhancement($action_id, $type))) return $gate;
+    $previous = (bool) get_option(self::FAVICON_OPTION);
+    if (!isset($payload['enabled']) || !is_bool($payload['enabled'])) {
+      return $this->action_result($action_id, $type, 'failed', 'Say whether pages without an icon should use the site logo. Nothing was changed.', ['favicon' => $previous]);
+    }
+    $enabled = $payload['enabled'];
+    if ($previous === $enabled) {
+      return $this->action_result($action_id, $type, 'skipped', $enabled ? 'Pages without an icon already use the site logo. Nothing was changed.' : 'The logo icon is already off. Nothing was changed.', ['favicon' => $enabled]);
+    }
+    if ($enabled) {
+      update_option(self::FAVICON_OPTION, 1, true);
+    } else {
+      delete_option(self::FAVICON_OPTION);
+    }
+    $message = $enabled
+      ? 'Sites without a site icon now use their logo (Appearance → Customize) as the icon in browser tabs and search results. A site icon you set later, or any icon link a theme prints, always wins.'
+      : 'The logo is no longer used as the site icon.';
+    return $this->action_result($action_id, $type, 'applied', $message, ['favicon' => $enabled],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['enabled' => $previous]]);
+  }
+
   const REDIRECTS_OPTION = 'getsafe360_redirects';
   const REDIRECTS_MAX = 200;
 
@@ -4282,6 +4327,7 @@ class GetSafe360_AI {
       'titleFallback'  => (bool) get_option(self::TITLE_FALLBACK_OPTION),
       'viewport'       => (bool) get_option(self::VIEWPORT_OPTION),
       'hreflangDefault' => (bool) get_option(self::HREFLANG_DEFAULT_OPTION),
+      'favicon'        => (bool) get_option(self::FAVICON_OPTION),
       'crawlTraps'     => (bool) get_option(self::CRAWL_TRAPS_OPTION),
       'indexNow'       => $this->indexnow_summary(),
       'thinTermNoindex' => (bool) get_option(self::THIN_TERMS_OPTION),
@@ -4614,6 +4660,7 @@ class GetSafe360_AI {
     'set_title_fallback'   => 'apply_title_fallback_action',
     'set_viewport'         => 'apply_viewport_action',
     'set_hreflang_default' => 'apply_hreflang_default_action',
+    'set_favicon'          => 'apply_favicon_action',
     'set_crawl_traps'      => 'apply_crawl_traps_action',
     'set_indexnow'         => 'apply_indexnow_action',
     'set_thin_term_noindex' => 'apply_thin_term_noindex_action',
@@ -5012,6 +5059,7 @@ class GetSafe360_AI {
         'titleFallback'        => $this->output_enhancement_supported() && $this->seo_plugin() === null,
         'viewport'             => $this->output_enhancement_supported(),
         'hreflangDefault'      => $this->output_enhancement_supported(),
+        'favicon'              => $this->output_enhancement_supported(),
         'thinTermNoindex'      => true,
         'indexNow'             => true,
         'crawlTraps'           => !file_exists(ABSPATH . 'robots.txt') && $this->serves_domain_root(),

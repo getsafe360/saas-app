@@ -531,6 +531,19 @@
           "note": "Requiere WordPress 6.9 o posterior. Deshacer lo desactiva. Una caché de páginas puede servir la página antigua durante un tiempo."
         },
         {
+          "heading": "Icono del sitio a partir de tu logotipo",
+          "paragraphs": [
+            "El icono del sitio (favicon) es la pequeña imagen de las pestañas del navegador, los marcadores y, en el móvil, de los resultados de Google junto al nombre de tu sitio. Un sitio sin él muestra un marcador vacío. Con esta opción activada, una página que no enlaza ningún icono usa el logotipo de tu sitio como icono."
+          ],
+          "list": [
+            "**Tu logotipo**: el definido en Apariencia → Personalizar → Identidad del sitio.",
+            "**Nunca reemplaza el tuyo**: un icono del sitio que hayas definido, o cualquier icono que imprima tu tema u otro plugin, siempre tiene prioridad.",
+            "**Honesto con los huecos**: un sitio sin logotipo no recibe nada. Para el mejor resultado, sube un icono del sitio cuadrado en Identidad del sitio.",
+            "**Comprobado después**: la página de inicio se vuelve a descargar y debe enlazar un icono."
+          ],
+          "note": "Requiere WordPress 6.9 o posterior. Deshacer lo desactiva. Una caché de páginas puede servir la página antigua durante un tiempo."
+        },
+        {
           "heading": "Búsqueda interna y enlaces de respuesta",
           "paragraphs": [
             "Cada búsqueda en tu sitio (/?s=palabra) y cada enlace de respuesta a un comentario (?replytocom=) es una dirección distinta que no muestra nada nuevo. Los rastreadores pueden seguir miles y gastar sus visitas ahí en lugar de en tus páginas reales."
@@ -634,7 +647,7 @@
             "rows": [
               [
                 "SEO y búsqueda con IA",
-                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta, avisar a los buscadores en cuanto cambia una página (IndexNow), una etiqueta de título de respaldo para las páginas que no la tienen, la etiqueta viewport móvil para las páginas que no la tienen, una versión de idioma predeterminada (x-default) para las páginas que enlazan versiones de idioma sin ella"
+                "`/llms.txt`, reglas de robots.txt para rastreadores de IA, datos estructurados del sitio y de las páginas, FAQ y datos del negocio revisados para páginas concretas, etiquetas para compartir en redes, tarjeta para compartir, un solo H1 por página, descripciones de imágenes revisadas (texto alternativo), redirecciones 301 para enlaces internos rotos, visibilidad en buscadores (el ajuste «Disuadir a los motores de búsqueda»), enlaces a perfiles de marca (`sameAs`), etiquetas canónicas para páginas que no las tienen, mapa del sitio XML activo y citado en robots.txt, autor y fechas en entradas y páginas, un encabezado principal (H1) para las páginas que no lo tienen, reparación de datos estructurados rotos, desactivación de las páginas de medios, idioma de página para las que no lo indican, mantener los archivos por fecha y la página de un único autor fuera de los resultados de búsqueda, revalidación para rastreadores (Last-Modified y respuestas «no modificada»), una imagen para compartir por página en las páginas sin imagen destacada, mantener fuera de los resultados las páginas de etiquetas y categorías con poco contenido, una meta descripción de reserva para las páginas que no tienen ninguna, mantener a los rastreadores fuera de la búsqueda interna y los enlaces de respuesta, avisar a los buscadores en cuanto cambia una página (IndexNow), una etiqueta de título de respaldo para las páginas que no la tienen, la etiqueta viewport móvil para las páginas que no la tienen, una versión de idioma predeterminada (x-default) para las páginas que enlazan versiones de idioma sin ella, tu logotipo como icono del sitio para las páginas que no enlazan ninguno"
               ],
               [
                 "Seguridad",

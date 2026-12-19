@@ -31,6 +31,7 @@ export const META_FALLBACK_FIXER_ID = 'seo-meta-fallback';
 export const TITLE_FALLBACK_FIXER_ID = 'seo-title-fallback';
 export const VIEWPORT_FIXER_ID = 'seo-viewport';
 export const HREFLANG_DEFAULT_FIXER_ID = 'seo-hreflang-default';
+export const FAVICON_FIXER_ID = 'seo-favicon';
 export const CRAWL_TRAPS_FIXER_ID = 'seo-crawl-traps';
 
 /** Findings the social tags fix resolves: the page scan's and the measured crawl's. */
@@ -975,6 +976,58 @@ export const hreflangDefaultFixer: ConnectorFixer = {
       ]);
     } catch (error) {
       return verificationResult([failed('hreflang-default', error, 'Could not reach the page.')]);
+    }
+  },
+};
+
+/**
+ * Links the site logo as the icon on pages that link no icon (connector 1.44), so browser tabs and search
+ * results show something other than a blank globe. A site icon, or any icon a theme prints, always wins, and
+ * nothing is added when the site has no logo. Verified by reading the home page.
+ */
+export const faviconFixer: ConnectorFixer = {
+  id: FAVICON_FIXER_ID,
+  executor: 'wp-connector',
+
+  plan(findings) {
+    if (!findings.some((finding) => finding.id === 'seo-favicon-missing')) return null;
+    return {
+      type: 'set_favicon',
+      title: 'Use the site logo as the site icon',
+      description:
+        'A page that links no icon gets your site logo (Appearance → Customize) as its icon, so browser tabs and search results show your brand. A site icon you set, or any icon a theme prints, always wins, and nothing is added when your site has no logo. Undo switches it off.',
+      risk: 'low',
+      autoApplyEligible: true,
+      requiresApproval: false,
+      requiredCapabilities: ['favicon'],
+      verification: {
+        kind: 'api',
+        expectation: 'The home page now links an icon.',
+        assertions: ['rel="icon"'],
+      },
+      payload: { enabled: true },
+    };
+  },
+
+  toConnectorRequest(action) {
+    return { id: action.id, type: 'set_favicon', payload: { enabled: action.payload.enabled !== false } };
+  },
+
+  async verify(context) {
+    try {
+      const html = await homePage(context);
+      const found = /<link[^>]+rel=["'][^"']*\bicon\b/i.test(html);
+      return verificationResult([
+        {
+          name: 'favicon',
+          ok: found,
+          detail: found
+            ? 'The home page links an icon.'
+            : 'The home page still links no icon. Your site may have no logo yet (Appearance → Customize → Site Identity), or a page cache may serve the old page.',
+        },
+      ]);
+    } catch (error) {
+      return verificationResult([failed('favicon', error, 'Could not reach the page.')]);
     }
   },
 };

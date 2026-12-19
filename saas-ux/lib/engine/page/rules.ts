@@ -105,6 +105,17 @@ export const PAGE_SEO_RULES: ReadonlyArray<Rule<PageFacts>> = [
     },
   },
   {
+    id: 'seo-favicon-missing',
+    category: 'seo',
+    severity: 'low',
+    source: 'external-probe',
+    fix: { fixerId: 'seo-favicon', automation: 'auto', risk: 'low', reversible: true, requiresCapabilities: ['favicon'] },
+    evaluate: ({ meta }) => {
+      if (!meta || meta.hasIconLink === null) return unknown('common.pageNotRead');
+      return meta.hasIconLink ? { status: 'pass', message: 'present' } : { status: 'fail', message: 'missing' };
+    },
+  },
+  {
     id: 'seo-noindex',
     category: 'seo',
     severity: 'high',

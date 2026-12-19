@@ -531,6 +531,19 @@
           "note": "Needs WordPress 6.9 or newer. Undo switches it off. A page cache can serve the old page for a while."
         },
         {
+          "heading": "Site icon from your logo",
+          "paragraphs": [
+            "The site icon (favicon) is the small image in browser tabs, bookmarks and, on phones, in Google search results next to your site name. A site without one shows a blank placeholder. With this switched on, a page that links no icon uses your site logo as its icon."
+          ],
+          "list": [
+            "**Your logo**: the logo set under Appearance → Customize → Site Identity.",
+            "**Never replaces yours**: a site icon you set, or any icon your theme or another plugin prints, always wins.",
+            "**Honest about gaps**: a site without a logo gets nothing added. Upload a square site icon under Site Identity for the best result.",
+            "**Checked afterwards**: the home page is fetched again and must link an icon."
+          ],
+          "note": "Needs WordPress 6.9 or newer. Undo switches it off. A page cache can serve the old page for a while."
+        },
+        {
           "heading": "Internal search and reply links",
           "paragraphs": [
             "Every search on your site (/?s=word) and every comment reply link (?replytocom=) is a separate address that shows nothing new. Crawlers can follow thousands of them and spend their visits there instead of on your real pages."
@@ -634,7 +647,7 @@
             "rows": [
               [
                 "SEO and AI search",
-                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow), a fallback title tag for pages that have none, the mobile viewport tag for pages that have none, a default language version (x-default) for pages that link language versions without one"
+                "`/llms.txt`, robots.txt rules for AI crawlers, site and page structured data, reviewed FAQ and business details for single pages, social sharing tags, share card, a single H1 per page, reviewed image descriptions (alt text), 301 redirects for broken internal links, search visibility (the “Discourage search engines” setting), brand profile links (`sameAs`), canonical tags for pages without one, XML sitemap kept on and named in robots.txt, author and dates on posts and pages, a main heading (H1) for pages without one, repair of broken structured data, switching off media file pages, page language for pages that name none, keeping date archives and a single author's page out of search results, crawler revalidation (Last-Modified and “not modified” answers), a social image per page for pages without a featured image, keeping thin tag and category pages out of search results, a fallback meta description for pages that have none, keeping crawlers out of internal search and reply links, telling search engines the moment a page changes (IndexNow), a fallback title tag for pages that have none, the mobile viewport tag for pages that have none, a default language version (x-default) for pages that link language versions without one, your logo as the site icon for pages that link none"
               ],
               [
                 "Security",

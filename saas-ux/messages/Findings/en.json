@@ -614,6 +614,12 @@
       "recommendation": "Add a viewport meta tag with width=device-width, initial-scale=1 to the page head.",
       "present": "The page declares a mobile viewport.",
       "missing": "The page declares no viewport, so phones draw it at desktop width and Google's mobile-first indexing may judge it not mobile-friendly."
+    },
+    "seo-favicon-missing": {
+      "title": "No site icon (favicon)",
+      "recommendation": "Set a site icon under Appearance → Customize → Site Identity, or let GetSafe 360 AI use your logo.",
+      "present": "The page links a site icon.",
+      "missing": "The page links no site icon, so browser tabs and search results show a blank placeholder instead of your brand."
     }
   }
 }
