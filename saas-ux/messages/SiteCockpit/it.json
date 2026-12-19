@@ -1440,6 +1440,25 @@
         "CONNECTOR_UPDATE": "Serve aggiornare il plugin → Aggiorna GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "La pagina non ha risposto → Riprova."
       }
+    },
+    "orphanPages": {
+      "title": "Pagine orfane",
+      "subtitle": "Trova le pagine del tuo sitemap a cui nessun’altra pagina rimanda. I motori di ricerca danno loro poco peso e i visitatori non le raggiungono. Non viene modificato nulla.",
+      "check": "Trova pagine orfane",
+      "checkAgain": "Controlla di nuovo",
+      "checking": "Controllo…",
+      "summary": "{checked} pagine lette.",
+      "clean": "Ogni pagina è collegata da un’altra pagina.",
+      "linkFrom": "Collegala da {pages}.",
+      "noSuggestion": "Nessuna pagina correlata trovata → Collegala da una pagina adatta.",
+      "tooLarge": "Il tuo sitemap elenca {total} pagine → Questo controllo copre siti fino a {max} pagine, così ogni link può essere letto.",
+      "incomplete": "Solo {checked} pagine su {total} sono state lette → Riprova più tardi. Una lettura parziale segnalerebbe come orfane pagine che hanno link.",
+      "errors": {
+        "RATE_LIMITED": "Troppe richieste → Riprova tra un po’.",
+        "SITE_UNREACHABLE": "Il sito non ha risposto → Riprova.",
+        "NO_SITEMAP": "Nessun sitemap XML trovato → Pubblica prima un sitemap.",
+        "GENERIC": "Qualcosa è andato storto → Riprova."
+      }
     }
   }
 }

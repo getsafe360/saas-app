@@ -212,6 +212,17 @@ export async function crawlMore(
   return { pages, remaining: Math.max(0, candidates.length - picked.length), errors };
 }
 
+/**
+ * Every page address the sitemap lists (same site, no files, not the home page), and whether the list is
+ * complete. Used by checks that need the whole site, such as orphan pages.
+ */
+export async function listSitemapPages(siteUrl: string, opts: { validate?: UrlValidator } = {}): Promise<{ status: 'ok' | 'missing' | 'error'; urls: string[] }> {
+  const deadline = Date.now() + BUDGET_MS;
+  const origin = new URL(siteUrl).origin;
+  const sitemap = await loadSitemap(origin, opts.validate, deadline);
+  return { status: sitemap.status, urls: pageCandidates(origin, sitemap.urls) };
+}
+
 export async function crawlSite(siteUrl: string, opts: { validate?: UrlValidator; maxPages?: number } = {}): Promise<SeoCrawl> {
   const { validate } = opts;
   const maxPages = Math.max(1, Math.min(opts.maxPages ?? MAX_PAGES, MAX_PAGES));

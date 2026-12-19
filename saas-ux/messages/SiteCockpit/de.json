@@ -1440,6 +1440,25 @@
         "CONNECTOR_UPDATE": "Plugin-Update nötig → Aktualisieren Sie GetSafe 360 AI in WordPress.",
         "CONNECTOR_UNREACHABLE": "Die Seite antwortet nicht → Versuchen Sie es erneut."
       }
+    },
+    "orphanPages": {
+      "title": "Verwaiste Seiten",
+      "subtitle": "Findet Seiten aus Ihrer Sitemap, auf die keine andere Seite verlinkt. Suchmaschinen geben ihnen wenig Gewicht, und Besucher erreichen sie nicht. Es wird nichts geändert.",
+      "check": "Verwaiste Seiten finden",
+      "checkAgain": "Erneut prüfen",
+      "checking": "Wird geprüft…",
+      "summary": "{checked} Seiten gelesen.",
+      "clean": "Jede Seite wird von einer anderen Seite verlinkt.",
+      "linkFrom": "Verlinken Sie sie von {pages}.",
+      "noSuggestion": "Keine verwandte Seite gefunden → Verlinken Sie sie von einer passenden Seite.",
+      "tooLarge": "Ihre Sitemap listet {total} Seiten → Diese Prüfung deckt Websites bis {max} Seiten ab, damit jeder Link gelesen werden kann.",
+      "incomplete": "Nur {checked} von {total} Seiten konnten gelesen werden → Versuchen Sie es später erneut. Ein Teilergebnis würde verlinkte Seiten als verwaist melden.",
+      "errors": {
+        "RATE_LIMITED": "Zu viele Anfragen → Versuchen Sie es später erneut.",
+        "SITE_UNREACHABLE": "Die Website hat nicht geantwortet → Versuchen Sie es erneut.",
+        "NO_SITEMAP": "Keine XML-Sitemap gefunden → Veröffentlichen Sie zuerst eine Sitemap.",
+        "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
+      }
     }
   }
 }

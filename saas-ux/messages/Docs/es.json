@@ -311,6 +311,18 @@
           "note": "Los enlaces que no se pudieron revisar (un tiempo de espera o un error del servidor) nunca se consideran rotos. Una dirección con parámetros (`?id=3`) aparece en la lista pero no se redirige: edita el enlace en la página. Una cadena de redirecciones se muestra para que enlaces directamente a la página final. Hasta 200 redirecciones por sitio; Deshacer quita una y al eliminar el plugin se quitan todas. Si un plugin de SEO ya gestiona las redirecciones, sigue usándolo."
         },
         {
+          "heading": "Páginas huérfanas",
+          "paragraphs": [
+            "Una página huérfana está en tu sitemap, pero ninguna otra página enlaza a ella. Los buscadores la encuentran, pero una página a la que nadie enlaza recibe poco peso y los visitantes no llegan a ella con un clic. La tarjeta lee todas las páginas que lista tu sitemap y muestra las que no tienen ningún enlace apuntando a ellas."
+          ],
+          "list": [
+            "**Exacto, no una estimación**: lee todas las páginas, así que solo funciona en sitios de hasta 60 páginas. A un sitio mayor se le dice, en lugar de mostrarle una muestra que daría por huérfanas páginas enlazadas.",
+            "**Páginas relacionadas**: para cada huérfana, la tarjeta sugiere páginas que comparten palabras con ella, como lugares donde añadir un enlace.",
+            "**El enlace lo pones tú**: añadir un enlace significa editar una página, y eso queda contigo. La tarjeta no cambia nada."
+          ],
+          "note": "La página de inicio y las páginas que se mantienen fuera de la búsqueda (noindex) nunca se listan. Una página que no se pudo leer detiene la comprobación, porque sus enlaces podrían ser los que faltan."
+        },
+        {
           "heading": "Compartir en redes",
           "entries": [
             {

@@ -16,6 +16,7 @@ import { CoverageAudit } from "./CoverageAudit";
 import { PageJsonldCard } from "./PageJsonldCard";
 import { ImageAltCard } from "./ImageAltCard";
 import { LinkCheckCard } from "./LinkCheckCard";
+import { OrphanPagesCard } from "./OrphanPagesCard";
 import { SearchVisibilityCard } from "./SearchVisibilityCard";
 import { AttachmentPagesCard } from "./AttachmentPagesCard";
 import { ArchiveNoindexCard } from "./ArchiveNoindexCard";
@@ -747,6 +748,7 @@ export function SEOAnalysisPage({
         <PageJsonldCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ImageAltCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <LinkCheckCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
+        <OrphanPagesCard siteId={siteId} />
         <AttachmentPagesCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <ArchiveNoindexCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
         <IndexNowCard siteId={siteId} canApply={connectionStatus === "connected" && cmsType?.toLowerCase() === "wordpress"} />
