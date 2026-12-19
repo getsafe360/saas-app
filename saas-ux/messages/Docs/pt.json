@@ -311,6 +311,18 @@
           "note": "Links que não puderam ser verificados (tempo esgotado ou erro do servidor) nunca são considerados quebrados. Um endereço com parâmetros (`?id=3`) aparece na lista, mas não é redirecionado: edite o link na própria página. Uma cadeia de redirecionamentos é mostrada para você apontar direto para a página final. Até 200 redirecionamentos por site; Desfazer remove um e excluir o plugin remove todos. Se um plugin de SEO já gerencia os redirecionamentos, continue usando-o."
         },
         {
+          "heading": "Páginas órfãs",
+          "paragraphs": [
+            "Uma página órfã está no seu sitemap, mas nenhuma outra página liga a ela. Os motores de pesquisa encontram-na, mas uma página para a qual ninguém liga recebe pouco peso e os visitantes não chegam a ela com um clique. O cartão lê todas as páginas que o seu sitemap lista e mostra as que não têm nenhuma ligação a apontar para elas."
+          ],
+          "list": [
+            "**Exato, não uma estimativa**: lê todas as páginas, por isso só funciona em sites até 60 páginas. Um site maior é informado disso, em vez de ver uma amostra que daria como órfãs páginas com ligações.",
+            "**Páginas relacionadas**: para cada órfã, o cartão sugere páginas que partilham palavras com ela, como locais onde acrescentar uma ligação.",
+            "**A ligação é consigo**: acrescentar uma ligação é editar uma página, e isso fica consigo. O cartão não altera nada."
+          ],
+          "note": "A página inicial e as páginas mantidas fora da pesquisa (noindex) nunca são listadas. Uma página que não foi possível ler pára a verificação, porque as suas ligações podem ser as que faltam."
+        },
+        {
           "heading": "Compartilhamento social",
           "entries": [
             {

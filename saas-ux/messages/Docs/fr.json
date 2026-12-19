@@ -311,6 +311,18 @@
           "note": "Les liens qui n’ont pas pu être vérifiés (délai dépassé ou erreur du serveur) ne sont jamais déclarés cassés. Une adresse avec paramètres (`?id=3`) est listée mais pas redirigée : modifiez le lien sur la page. Une chaîne de redirections est affichée pour que vous fassiez un lien direct vers la page finale. Jusqu’à 200 redirections par site ; Annuler en retire une, et la suppression du plugin les retire toutes. Si un plugin SEO gère déjà les redirections, continuez à l’utiliser."
         },
         {
+          "heading": "Pages orphelines",
+          "paragraphs": [
+            "Une page orpheline figure dans votre sitemap, mais aucune autre page n’y renvoie. Les moteurs de recherche la trouvent, mais une page vers laquelle personne ne pointe reçoit peu de poids, et les visiteurs ne peuvent pas y arriver en cliquant. La carte lit chaque page que votre sitemap liste et montre celles vers lesquelles aucun lien ne pointe."
+          ],
+          "list": [
+            "**Exact, pas estimé** : elle lit chaque page, donc elle ne s’exécute que sur des sites jusqu’à 60 pages. Un site plus grand en est informé, au lieu de voir un échantillon qui jugerait orphelines des pages liées.",
+            "**Pages liées par le sujet** : pour chaque orpheline, la carte propose des pages qui partagent des mots avec elle, comme endroits où ajouter un lien.",
+            "**Le lien, c’est vous qui l’ajoutez** : ajouter un lien revient à modifier une page, ce qui reste de votre ressort. La carte ne change rien."
+          ],
+          "note": "La page d’accueil et les pages gardées hors de la recherche (noindex) ne sont jamais listées. Une page qui n’a pas pu être lue arrête la vérification, car ses liens pourraient être ceux qui manquent."
+        },
+        {
           "heading": "Partage sur les réseaux sociaux",
           "entries": [
             {

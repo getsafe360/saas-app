@@ -311,6 +311,18 @@
           "note": "I link che non è stato possibile controllare (timeout o errore del server) non vengono mai considerati interrotti. Un indirizzo con parametri (`?id=3`) è elencato ma non reindirizzato: modifica il link nella pagina. Una catena di reindirizzamenti viene mostrata così da collegare direttamente la pagina finale. Fino a 200 reindirizzamenti per sito; Annulla ne rimuove uno e l’eliminazione del plugin li rimuove tutti. Se un plugin SEO gestisce già i reindirizzamenti, continua a usare quello."
         },
         {
+          "heading": "Pagine orfane",
+          "paragraphs": [
+            "Una pagina orfana è nel tuo sitemap, ma nessun’altra pagina rimanda a lei. I motori di ricerca la trovano, ma una pagina a cui nessuno rimanda riceve poco peso e i visitatori non la raggiungono con un clic. La scheda legge ogni pagina elencata nel sitemap e mostra quelle senza alcun link che le punti."
+          ],
+          "list": [
+            "**Esatto, non una stima**: legge ogni pagina, quindi funziona solo su siti fino a 60 pagine. Un sito più grande lo scopre, invece di vedere un campione che segnalerebbe come orfane pagine collegate.",
+            "**Pagine correlate**: per ogni orfana la scheda suggerisce pagine che condividono parole con essa, come posti dove aggiungere un link.",
+            "**Il link lo aggiungi tu**: aggiungere un link significa modificare una pagina, e questo resta a te. La scheda non cambia nulla."
+          ],
+          "note": "La home page e le pagine tenute fuori dalla ricerca (noindex) non vengono mai elencate. Una pagina che non è stata possibile leggere ferma il controllo, perché i suoi link potrebbero essere quelli mancanti."
+        },
+        {
           "heading": "Condivisione social",
           "entries": [
             {

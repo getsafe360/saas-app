@@ -311,6 +311,18 @@
           "note": "Links that could not be checked (a timeout or a server error) are never called broken. An address with a query string (`?id=3`) is listed but not redirected: edit the link on the page. A chain of redirects is shown so you can link straight to the final page. Up to 200 redirects per site; Undo removes one, and deleting the plugin removes all of them. If an SEO plugin already manages redirects, keep using it."
         },
         {
+          "heading": "Orphan pages",
+          "paragraphs": [
+            "An orphan page is a page in your sitemap that no other page links to. Search engines find it, but a page nobody links to gets little weight, and visitors cannot reach it by clicking. The card reads every page your sitemap lists and shows the ones with no link pointing at them."
+          ],
+          "list": [
+            "**Exact, not a guess**: it reads every page, so it only runs on sites of up to 60 pages. A bigger site is told so, rather than shown a sample that would call linked pages orphans.",
+            "**Related pages**: for each orphan the card suggests pages that share words with it, as places to add a link.",
+            "**You make the link**: adding a link means editing a page, so that stays with you. The card changes nothing."
+          ],
+          "note": "The home page and pages kept out of search (noindex) are never listed. A page that could not be read stops the check, because its links might be the missing ones."
+        },
+        {
           "heading": "Social sharing",
           "entries": [
             {

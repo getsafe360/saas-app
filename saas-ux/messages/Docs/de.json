@@ -311,6 +311,18 @@
           "note": "Links, die nicht geprüft werden konnten (Zeitüberschreitung oder Serverfehler), gelten nie als defekt. Eine Adresse mit Query-String (`?id=3`) wird aufgelistet, aber nicht weitergeleitet: Ändern Sie den Link auf der Seite. Eine Weiterleitungskette wird angezeigt, damit Sie direkt auf die Zielseite verlinken. Bis zu 200 Weiterleitungen pro Website; Rückgängig entfernt eine, und das Löschen des Plugins entfernt alle. Verwaltet bereits ein SEO-Plugin Ihre Weiterleitungen, nutzen Sie weiter dieses."
         },
         {
+          "heading": "Verwaiste Seiten",
+          "paragraphs": [
+            "Eine verwaiste Seite steht in Ihrer Sitemap, aber keine andere Seite verlinkt auf sie. Suchmaschinen finden sie, doch eine Seite, auf die niemand verlinkt, bekommt wenig Gewicht, und Besucher erreichen sie nicht per Klick. Die Karte liest jede Seite Ihrer Sitemap und zeigt die, auf die kein Link zeigt."
+          ],
+          "list": [
+            "**Genau, nicht geschätzt**: Sie liest jede Seite und läuft deshalb nur bei Websites bis 60 Seiten. Eine größere Website erfährt das, statt eine Stichprobe zu sehen, die verlinkte Seiten als verwaist melden würde.",
+            "**Verwandte Seiten**: Für jede verwaiste Seite schlägt die Karte Seiten mit gemeinsamen Wörtern vor, auf denen ein Link passen würde.",
+            "**Den Link setzen Sie**: Einen Link hinzuzufügen heißt, eine Seite zu bearbeiten, und das bleibt bei Ihnen. Die Karte ändert nichts."
+          ],
+          "note": "Die Startseite und Seiten, die bewusst aus der Suche bleiben (noindex), werden nie aufgelistet. Eine Seite, die nicht gelesen werden konnte, stoppt die Prüfung, weil ihre Links die fehlenden sein könnten."
+        },
+        {
           "heading": "Social Sharing",
           "entries": [
             {
