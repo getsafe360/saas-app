@@ -369,7 +369,9 @@ export function CockpitCard({
                       {t("common.loading")}
                     </span>
                   ) : (
-                    t("actions.optimize")
+                    (stats?.scanFixable ?? 0) > 0
+                      ? t("card.fixCount", { count: stats?.scanFixable ?? 0 })
+                      : t("actions.optimize")
                   )}
                 </button>
               </div>
