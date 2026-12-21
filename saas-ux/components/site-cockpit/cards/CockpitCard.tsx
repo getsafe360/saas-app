@@ -38,6 +38,9 @@ interface CockpitCardProps {
     topIssues?: string[];
     /** Same problems as topIssues, with message keys for translation. */
     topFindings?: CategoryTopFinding[];
+    /** The full scan's count for this category; when set it replaces the passed/warnings/critical line. */
+    scanIssues?: number;
+    scanFixable?: number;
   };
   onOptimize?: () => void;
   optimizing?: boolean;
@@ -264,9 +267,21 @@ export function CockpitCard({
                 className="px-6 pb-3 text-xs"
                 style={{ color: "var(--text-subtle)" }}
               >
-                {t("summary.passed")}: {stats.passed} ·{" "}
-                {t("summary.warnings")}: {stats.warnings} ·{" "}
-                {t("summary.criticalIssues")}: {stats.criticalIssues}
+                {stats.scanIssues !== undefined ? (
+                  stats.scanIssues === 0 ? (
+                    t("focus.allClear")
+                  ) : (
+                    <>
+                      {t("focus.issues", { count: stats.scanIssues })}
+                      {(stats.scanFixable ?? 0) > 0 && <> · {t("focus.fixable", { count: stats.scanFixable ?? 0 })}</>}
+                    </>
+                  )
+                ) : (
+                  <>
+                    {t("summary.passed")}: {stats.passed} · {t("summary.warnings")}: {stats.warnings} ·{" "}
+                    {t("summary.criticalIssues")}: {stats.criticalIssues}
+                  </>
+                )}
               </div>
             )}
 
