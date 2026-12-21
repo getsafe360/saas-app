@@ -3,9 +3,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import type { ScanStage } from "./scanProgress";
+
 export type SiteScanState =
   | { phase: "idle" }
-  | { phase: "running" }
+  | { phase: "running"; stage: ScanStage | null; startedAt: number }
   | { phase: "error"; message: string };
 
 const POLL_MS = 2500;
@@ -38,7 +40,8 @@ export function useSiteScan(siteId: string, locale: string, onDone: (jobId: stri
 
   const start = useCallback(async () => {
     if (state.phase === "running") return;
-    setState({ phase: "running" });
+    const startedAt = Date.now();
+    setState({ phase: "running", stage: null, startedAt });
 
     let jobId: string;
     try {
@@ -60,7 +63,6 @@ export function useSiteScan(siteId: string, locale: string, onDone: (jobId: stri
       return fail("Connection failed → check your internet and try again.");
     }
 
-    const startedAt = Date.now();
     const poll = async () => {
       if (!alive.current) return;
       if (Date.now() - startedAt > GIVE_UP_MS) {
@@ -76,6 +78,11 @@ export function useSiteScan(siteId: string, locale: string, onDone: (jobId: stri
         }
         if (body?.status === "error") {
           return fail(body.errorMessage || "The scan could not be completed → try again.");
+        }
+        if (alive.current && typeof body?.stage === "string") {
+          setState((prev) =>
+            prev.phase === "running" && prev.stage !== body.stage ? { ...prev, stage: body.stage } : prev,
+          );
         }
       } catch {
         /* retry on the next tick */

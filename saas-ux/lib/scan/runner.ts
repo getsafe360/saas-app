@@ -22,6 +22,7 @@ import { isPublicUrl } from '@/lib/net/isPublicUrl';
 import { blendCategoryScores, evaluatePageScan } from '@/lib/engine/page/scan';
 import type { CategoryScores, ScanCategory, ScanIssue, ScanReport } from '@/lib/scan/types';
 import { logger } from '@/lib/logger';
+import type { ScanStage } from '@/lib/cockpit/scanProgress';
 import { generateText } from 'ai';
 import { openai } from '@ai-sdk/openai';
 
@@ -134,18 +135,31 @@ export type RunScanOptions = {
   siteUrl: string;
   categories?: ScanCategory[];
   locale?: string;
+  /** Called as each real stage of the scan begins, so the cockpit can show where it is. */
+  onProgress?: (stage: ScanStage) => void | Promise<void>;
 };
 
 export async function runScan({
   siteUrl,
   categories,
   locale = 'en',
+  onProgress,
 }: RunScanOptions): Promise<ScanReport> {
+  // Progress is a courtesy for the screen; it must never be the reason a scan fails.
+  const reportStage = async (stage: ScanStage) => {
+    try {
+      await onProgress?.(stage);
+    } catch (err) {
+      log.warn('progress update failed', { stage, reason: String(err) });
+    }
+  };
+
   if (!isPublicUrl(siteUrl)) {
     throw new ScanError('Site URL is not a public http(s) address', 'invalid_url');
   }
 
   const started = Date.now();
+  await reportStage('page');
 
   let pre: Awaited<ReturnType<typeof preScan>>;
   try {
@@ -165,6 +179,7 @@ export async function runScan({
     );
   }
 
+  await reportStage('speed');
   // PageSpeed is a 10–20s call; it must never be the reason a scan fails.
   const pageSpeed = await getPageSpeedSummary(pre.finalUrl, { timeoutMs: 25_000 }).catch(
     (err) => {
@@ -173,6 +188,7 @@ export async function runScan({
     }
   );
 
+  await reportStage('checks');
   const requested = categories?.length ? new Set(categories) : new Set(CATEGORIES);
   // Same checks as the cockpit cards (lib/engine/page), so scores, issue lists
   // and the "Next step" box always agree.
@@ -186,6 +202,7 @@ export async function runScan({
     requestedList.reduce((sum, c) => sum + categoryScores[c], 0) / requestedList.length
   );
 
+  await reportStage('summary');
   const { prose, usedModel } = await generateProse(
     pre.finalUrl,
     issues,
