@@ -179,7 +179,7 @@ function ScoreGauge({
       </svg>
 
       {isNew && (
-        <p className="text-[11px] leading-snug text-[var(--text-subtle)] text-center mt-1 px-3">
+        <p className="ai-shimmer-text text-xs font-semibold leading-snug text-center mt-1 px-3">
           {newSitePrompt}
         </p>
       )}
@@ -419,7 +419,9 @@ export function SiteCard({ site, onRemove, isNew = false }: SiteCardProps) {
           disabled={isLoading}
           variant="site-action"
           size="sm"
-          className="w-full max-w-full flex items-center justify-center"
+          className={`w-full max-w-full flex items-center justify-center${
+            isAnalyzed ? "" : " ai-cta-pulse"
+          }`}
         >
           {isLoading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
