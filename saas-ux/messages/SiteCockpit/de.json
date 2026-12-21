@@ -817,6 +817,27 @@
         }
       }
     },
+    "fixPanel": {
+      "title": "Ihre Website wird repariert",
+      "note": "{count, plural, one {# Korrektur} other {# Korrekturen}} bereit. Jede wird auf Ihrer Live-Website geprüft und lässt sich rückgängig machen.",
+      "doneTitle": "Alle Korrekturen angewendet",
+      "doneDetail": "Scannen Sie erneut, um Ihren neuen Score zu sehen.",
+      "rescan": "Erneut scannen",
+      "working": "Wird behoben…",
+      "fixAll": "{count, plural, one {# Problem} other {# Probleme}} beheben",
+      "progress": "{done} von {total} behoben",
+      "fixCategory": "{category} beheben ({count})",
+      "undo": "Rückgängig",
+      "notConfirmed": "Angewendet, aber noch nicht bestätigt.",
+      "errors": {
+        "connectorUpdate": "Plugin veraltet → Aktualisieren Sie GetSafe 360 AI auf 1.13 oder neuer und versuchen Sie es erneut.",
+        "awaitingApproval": "Warten auf Freigabe → Öffnen Sie in WordPress GetSafe 360 AI und genehmigen Sie diese Änderung.",
+        "generic": "Die Korrektur ist fehlgeschlagen → Versuchen Sie es gleich noch einmal.",
+        "network": "Verbindung fehlgeschlagen → Prüfen Sie Ihr Internet und versuchen Sie es erneut.",
+        "undo": "Rückgängig fehlgeschlagen → Versuchen Sie es gleich noch einmal.",
+        "load": "Korrekturen konnten nicht geladen werden → Laden Sie die Seite neu und versuchen Sie es erneut."
+      }
+    },
     "nextStep": {
       "eyebrow": "Nächster Schritt",
       "scanning": {
@@ -848,6 +869,7 @@
         "detail": "Ihre Website ist verbunden und der letzte Scan hat keine Probleme gefunden."
       },
       "cta": {
+        "fix": "{count, plural, one {# Problem} other {# Probleme}} automatisch beheben",
         "connect": "Jetzt verbinden",
         "tryAgain": "Erneut versuchen",
         "runScan": "Scan starten",

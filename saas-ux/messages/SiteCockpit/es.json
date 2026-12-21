@@ -817,6 +817,27 @@
         }
       }
     },
+    "fixPanel": {
+      "title": "Corrigiendo tu sitio",
+      "note": "{count, plural, one {# corrección lista} other {# correcciones listas}}. Cada una se comprueba en tu sitio en vivo y se puede deshacer.",
+      "doneTitle": "Todas las correcciones aplicadas",
+      "doneDetail": "Vuelve a analizar para ver tu nueva puntuación.",
+      "rescan": "Analizar de nuevo",
+      "working": "Corrigiendo…",
+      "fixAll": "Corregir {count, plural, one {# problema} other {# problemas}}",
+      "progress": "{done} de {total} corregidos",
+      "fixCategory": "Corregir {category} ({count})",
+      "undo": "Deshacer",
+      "notConfirmed": "Aplicado, pero aún no pudimos confirmarlo.",
+      "errors": {
+        "connectorUpdate": "Plugin desactualizado → Actualiza GetSafe 360 AI a la versión 1.13 o superior e inténtalo de nuevo.",
+        "awaitingApproval": "Esperando aprobación → En WordPress, abre GetSafe 360 AI y aprueba este cambio.",
+        "generic": "La corrección falló → Inténtalo de nuevo en un momento.",
+        "network": "Falló la conexión → Revisa tu internet e inténtalo de nuevo.",
+        "undo": "No se pudo deshacer → Inténtalo de nuevo en un momento.",
+        "load": "No se pudieron cargar las correcciones → Recarga la página e inténtalo de nuevo."
+      }
+    },
     "nextStep": {
       "eyebrow": "Siguiente paso",
       "scanning": {
@@ -848,6 +869,7 @@
         "detail": "Tu sitio está conectado y el último análisis no encontró problemas."
       },
       "cta": {
+        "fix": "Corregir {count, plural, one {# problema} other {# problemas}} automáticamente",
         "connect": "Conectar ahora",
         "tryAgain": "Reintentar",
         "runScan": "Analizar",

@@ -817,6 +817,27 @@
         }
       }
     },
+    "fixPanel": {
+      "title": "Fixing your site",
+      "note": "{count, plural, one {# fix} other {# fixes}} ready. Each one is checked on your live site and can be undone.",
+      "doneTitle": "All fixes applied",
+      "doneDetail": "Scan again to see your new score.",
+      "rescan": "Scan again",
+      "working": "Fixing…",
+      "fixAll": "Fix {count, plural, one {# issue} other {# issues}}",
+      "progress": "{done} of {total} fixed",
+      "fixCategory": "Fix {category} ({count})",
+      "undo": "Undo",
+      "notConfirmed": "Applied, but we could not confirm it yet.",
+      "errors": {
+        "connectorUpdate": "Plugin out of date → Update GetSafe 360 AI to 1.13 or newer, then try again.",
+        "awaitingApproval": "Waiting for approval → In WordPress, open GetSafe 360 AI and approve this change.",
+        "generic": "The fix failed → Try again in a moment.",
+        "network": "Connection failed → Check your internet and try again.",
+        "undo": "Undo failed → Try again in a moment.",
+        "load": "Fixes could not be loaded → Refresh the page and try again."
+      }
+    },
     "nextStep": {
       "eyebrow": "Next step",
       "scanning": {
@@ -848,6 +869,7 @@
         "detail": "Your site is connected and the last scan found no issues."
       },
       "cta": {
+        "fix": "Fix {count, plural, one {# issue} other {# issues}} automatically",
         "connect": "Connect now",
         "tryAgain": "Try again",
         "runScan": "Run scan",

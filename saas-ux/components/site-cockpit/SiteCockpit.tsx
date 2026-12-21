@@ -37,6 +37,7 @@ import { ConnectionCard } from "./cards/ConnectionCard";
 import { ReportCard } from "./cards/ReportCard";
 import { OverallScoreHero } from "./OverallScoreHero";
 import { NextStepBanner } from "./NextStepBanner";
+import { FixPanel } from "./FixPanel";
 import { CategoryFocusTabs, type FocusTab } from "./CategoryFocusTabs";
 import {
   FOCUS_CATEGORIES,
@@ -312,6 +313,12 @@ export function SiteCockpit({
   const isConnected = wordpressConnectionStatus === "connected";
   // Automatic fixes need a paired WordPress connector; everything else is advice for now.
   const canFix = isConnected && isWordPress;
+  const showFixPanel = !!siteId && !wordpressOnly && canFix && !!scan && scan.fixableCount > 0;
+  const [fixRun, setFixRun] = useState(0);
+  const startFixing = useCallback(() => {
+    setFixRun((n) => n + 1);
+    document.getElementById("fix-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
   // Links such as the sidebar's "Connect now" land on #connection-card, which only
   // exists once the analysis has loaded, so the browser cannot scroll there itself.
   useEffect(() => {
@@ -464,7 +471,14 @@ export function SiteCockpit({
               scan={scan}
               scanState={scanState}
               onScan={onScan}
+              onFix={showFixPanel ? startFixing : undefined}
             />
+          </div>
+        )}
+
+        {showFixPanel && siteId && scan && (
+          <div className="mb-6">
+            <FixPanel siteId={siteId} locale={locale} scan={scan} runRequest={fixRun} onRescan={onScan} />
           </div>
         )}
 

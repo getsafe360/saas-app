@@ -13,6 +13,7 @@ import {
   ListChecks,
   Loader2,
   ScanSearch,
+  Wrench,
 } from "lucide-react";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { StoredScan } from "@/lib/cockpit/stored";
@@ -27,6 +28,8 @@ interface NextStepBannerProps {
   scan: StoredScan | null;
   scanState: SiteScanState;
   onScan: () => void;
+  /** Applies every automatic fix (connected WordPress sites). */
+  onFix?: () => void;
 }
 
 /** `localized` hrefs are app paths without a locale prefix; the others are complete. */
@@ -66,6 +69,7 @@ export function NextStepBanner({
   scan,
   scanState,
   onScan,
+  onFix,
 }: NextStepBannerProps) {
   const t = useTranslations("SiteCockpit.nextStep");
   const tWp = useTranslations("SiteCockpit.wordpress.teaser");
@@ -127,6 +131,14 @@ export function NextStepBanner({
           ? t("found.fixable", { count: scan.fixableCount, target: wp ? "wordpress" : "site" })
           : t("found.advice"),
       cta: connectCta,
+    };
+  } else if (scan.issueCount > 0 && onFix && scan.fixableCount > 0) {
+    step = {
+      tone: "action",
+      icon: Wrench,
+      title: t("review.title", { count: scan.issueCount }),
+      detail: t("review.detail"),
+      cta: { label: t("cta.fix", { count: scan.fixableCount }), onClick: onFix },
     };
   } else if (scan.issueCount > 0) {
     step = {
