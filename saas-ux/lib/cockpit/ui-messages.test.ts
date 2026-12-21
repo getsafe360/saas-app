@@ -30,6 +30,9 @@ const COMPONENTS: Array<[file: string, namespace: string]> = [
   ['components/site-cockpit/SiteCockpit.tsx', ''],
   ['components/site-cockpit/cards/CockpitCard.tsx', ''],
   ['components/site-cockpit/cards/SecurityCard.tsx', 'securityCard.'],
+  ['components/site-cockpit/cards/ContentCard.tsx', 'cardText.'],
+  ['components/site-cockpit/cards/AccessibilityCard.tsx', 'cardText.'],
+  ['components/site-cockpit/cards/PerformanceCard.tsx', 'cardText.'],
   ['components/site-cockpit/cards/wordpress/WordPressCard.tsx', ''],
   ['components/site-cockpit/cards/wordpress/components/Analysis/SecurityOverview.tsx', ''],
   ['components/site-cockpit/cards/wordpress/components/Analysis/HealthFindingsPanel.tsx', 'wordpress.findings.'],
@@ -62,6 +65,7 @@ test('keys built from known lists exist, and every message parses', () => {
   const dynamic = [
     ...FOCUS_CATEGORIES.map((c) => `focus.labels.${c}`),
     ...['high', 'medium', 'low'].map((s) => `nextStep.severity.${s}`),
+    ...['excellent', 'good', 'fair', 'poor'].map((k) => `cardText.${k}`),
     ...['csp', 'hsts', 'frame', 'mime'].flatMap((k) => [`securityCard.${k}.name`, `securityCard.${k}.detail`]),
     // The next-step banner's WordPress connect button reuses the teaser texts (its own translator).
     ...['cta', 'brokenTitle', 'brokenDetail', 'brokenCta'].map((k) => `wordpress.teaser.${k}`),

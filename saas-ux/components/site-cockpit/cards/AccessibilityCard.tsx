@@ -1,6 +1,7 @@
 // components/site-cockpit/cards/AccessibilityCard.tsx
 import { CockpitCard } from "./CockpitCard";
 import { AlertCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { Accessibility } from "@/types/site-cockpit";
 
 interface AccessibilityCardProps {
@@ -25,11 +26,12 @@ export function AccessibilityCard({
   advisory,
   onUnlock,
 }: AccessibilityCardProps) {
+  const t = useTranslations("SiteCockpit.cardText");
   return (
     <CockpitCard
       id="accessibility"
       category="accessibility"
-      title="Accessibility"
+      title={t("a11yTitle")}
       score={data.score}
       grade={data.grade}
       stats={stats}
@@ -42,7 +44,7 @@ export function AccessibilityCard({
         {data.wcagLevel && (
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-600 dark:text-slate-400">
-              WCAG Level
+              {t("wcagLevel")}
             </span>
             <span className="text-sm font-medium">{data.wcagLevel}</span>
           </div>
@@ -51,11 +53,11 @@ export function AccessibilityCard({
         {(data as any).issues !== undefined && (
           <div>
             <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-              Issues Found
+              {t("issuesFound")}
             </h4>
             <div className="flex items-center justify-between">
               <span className="text-sm text-slate-600 dark:text-slate-400">
-                Total Issues
+                {t("totalIssues")}
               </span>
               <span
                 className={`text-sm font-medium ${
@@ -73,7 +75,7 @@ export function AccessibilityCard({
         {(data as any).passedChecks !== undefined && (
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-600 dark:text-slate-400">
-              Passed Checks
+              {t("passedChecks")}
             </span>
             <span className="text-sm font-medium text-green-600 dark:text-green-400">
               {(data as any).passedChecks}
@@ -85,7 +87,7 @@ export function AccessibilityCard({
           Object.keys((data as any).categories).length > 0 && (
             <div>
               <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                By Category
+                {t("byCategory")}
               </h4>
               <div className="space-y-2">
                 {Object.entries((data as any).categories).map(
@@ -110,7 +112,7 @@ export function AccessibilityCard({
         {(data as any).issues && (data as any).issues.length > 0 && (
           <div className="pt-3 border-t border-slate-200 dark:border-slate-700">
             <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-              Top Issues
+              {t("topIssues")}
             </h4>
             <ul className="space-y-1">
               {(data as any).issues
