@@ -801,7 +801,7 @@
       },
       "firstScan": {
         "title": "Avvia la prima scansione",
-        "detail": "Un controllo completo di SEO, prestazioni, accessibilità e sicurezza, con l’elenco di cosa correggere. Funziona senza collegare il sito."
+        "detail": "I punteggi qui sopra sono una prima occhiata. La scansione completa controlla SEO, prestazioni, accessibilità e sicurezza, con l’elenco di cosa correggere. Funziona senza collegare il sito."
       },
       "found": {
         "title": "{count, plural, one {# problema trovato} other {# problemi trovati}}",

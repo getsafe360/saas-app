@@ -801,7 +801,7 @@
       },
       "firstScan": {
         "title": "Haz tu primer análisis",
-        "detail": "Una revisión completa de SEO, rendimiento, accesibilidad y seguridad, con una lista de lo que hay que corregir. Funciona sin conectar tu sitio."
+        "detail": "Las puntuaciones de arriba son un primer vistazo. El análisis completo revisa SEO, rendimiento, accesibilidad y seguridad, con una lista de lo que hay que corregir. Funciona sin conectar tu sitio."
       },
       "found": {
         "title": "{count, plural, one {# problema encontrado} other {# problemas encontrados}}",

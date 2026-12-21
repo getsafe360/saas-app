@@ -801,7 +801,7 @@
       },
       "firstScan": {
         "title": "Lancez votre première analyse",
-        "detail": "Un contrôle complet du SEO, de la performance, de l’accessibilité et de la sécurité, avec la liste de ce qu’il faut corriger. Fonctionne sans connecter votre site."
+        "detail": "Les scores ci-dessus sont un premier aperçu. L’analyse complète contrôle le SEO, de la performance, de l’accessibilité et de la sécurité, avec la liste de ce qu’il faut corriger. Fonctionne sans connecter votre site."
       },
       "found": {
         "title": "{count, plural, one {# problème trouvé} other {# problèmes trouvés}}",
