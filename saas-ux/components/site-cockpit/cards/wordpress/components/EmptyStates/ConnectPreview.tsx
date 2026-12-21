@@ -1,7 +1,7 @@
 // components/site-cockpit/cards/wordpress/components/EmptyStates/ConnectPreview.tsx
 "use client";
 
-import { AlertTriangle, ArrowUp, Check, Download, FlaskConical, Search, Wand2 } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, Download, FlaskConical, Search, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { connectPreview } from "@/lib/wordpress/connect-preview";
 import { CURRENT_PLUGIN_VERSION, PLUGIN_ZIP_PATH, isPluginOutdated } from "@/lib/wordpress/plugin-version";
@@ -15,13 +15,10 @@ interface ConnectPreviewProps {
 
 const INSIDE_CHECKS = ["updates", "core", "settings", "database"] as const;
 
-function scrollToConnection() {
-  document.getElementById("connection-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 /**
  * Before pairing: what connecting would fix on this site, taken from its own
- * public findings, plus what we can only check from inside WordPress.
+ * public findings, plus what we can only check from inside WordPress. Closed by default:
+ * the connect step above it is the one thing to do, this is there for the curious.
  */
 export function ConnectPreview({ domain, problemIds, pluginVersion }: ConnectPreviewProps) {
   const t = useTranslations("SiteCockpit.wordpress.preview");
@@ -31,10 +28,15 @@ export function ConnectPreview({ domain, problemIds, pluginVersion }: ConnectPre
   const outdated = !!pluginVersion && isPluginOutdated(pluginVersion);
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+    <details className="group">
+      <summary
+        className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold [&::-webkit-details-marker]:hidden"
+        style={{ color: "var(--text-primary)" }}
+      >
         {t("title", { domain })}
-      </p>
+        <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" style={{ color: "var(--text-subtle)" }} />
+      </summary>
+      <div className="mt-4 space-y-4">
 
       {automatic.length === 0 && lasting.length === 0 && tested.length === 0 && (
         <p className="text-xs" style={{ color: "var(--text-subtle)" }}>
@@ -140,15 +142,7 @@ export function ConnectPreview({ domain, problemIds, pluginVersion }: ConnectPre
       <p className="text-[11px]" style={{ color: "var(--text-subtle)" }}>
         {t("privacy")}
       </p>
-
-      <button
-        type="button"
-        onClick={scrollToConnection}
-        className="inline-flex items-center gap-1.5 rounded-lg gs-btn gs-btn-primary px-3 py-1.5 text-xs font-semibold text-white "
-      >
-        <ArrowUp className="h-3.5 w-3.5" />
-        {t("cta")}
-      </button>
-    </div>
+      </div>
+    </details>
   );
 }

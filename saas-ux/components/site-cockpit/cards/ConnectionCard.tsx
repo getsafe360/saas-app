@@ -1,7 +1,7 @@
 // components/site-cockpit/cards/ConnectionCard.tsx
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -27,6 +27,7 @@ import {
   Activity,
 } from "lucide-react";
 import { useWordPressPairing } from "./wordpress/hooks/useWordPressPairing";
+import { usePluginStatus } from "./wordpress/hooks/usePluginStatus";
 import type { ConnectionStatus } from "./wordpress/types";
 import { PLUGIN_ZIP_PATH } from "@/lib/wordpress/plugin-version";
 
@@ -362,10 +363,13 @@ export function ConnectionCard({
 
   const isConnected = liveStatus === "connected" && !forceWizard;
 
-  const [step, setStep] = useState<WizardStep>("detect");
+  // A WordPress site goes straight to the plugin step: the platform is already known and the plugin
+  // is the recommended way, so the first two steps would only be clicks to get through.
+  const [step, setStep] = useState<WizardStep>(platform.id === "wordpress" ? "setup" : "detect");
   const [selectedMethod, setSelectedMethod] = useState<ConnectionMethod>(
     platform.recommendedMethod,
   );
+  const wordpressDirect = platform.id === "wordpress" && step === "setup" && selectedMethod === "wordpress";
   const [provision, setProvision] = useState<ProvisionData | null>(null);
   const [isLoadingProvision, setIsLoadingProvision] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -570,7 +574,7 @@ export function ConnectionCard({
         </div>
 
         {/* Step indicator */}
-        <div className="hidden sm:flex items-center gap-1 text-xs" style={{ color: "var(--text-subtle)" }}>
+        <div className={`${wordpressDirect ? "hidden" : "hidden sm:flex"} items-center gap-1 text-xs`} style={{ color: "var(--text-subtle)" }}>
           {(["detect", "method", "setup"] as WizardStep[]).map((s, i) => (
             <div key={s} className="flex items-center gap-1">
               {i > 0 && <ChevronRight className="h-3 w-3 opacity-40" />}
@@ -780,7 +784,7 @@ export function ConnectionCard({
         <div className="p-5 space-y-4">
           {/* WordPress pairing flow */}
           {selectedMethod === "wordpress" && (
-            <WordPressSetup pairing={pairing} />
+            <WordPressSetup pairing={pairing} siteId={siteId} />
           )}
 
           {/* JS Snippet */}
@@ -810,7 +814,7 @@ export function ConnectionCard({
             className="text-xs underline opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
             style={{ color: "var(--text-subtle)" }}
           >
-            ← {t("back")}
+            {wordpressDirect ? t("pairing.otherWays") : `← ${t("back")}`}
           </button>
         </div>
       )}
@@ -846,140 +850,169 @@ function PluginDetectedBadge({ detected, version }: { detected: boolean | null; 
   );
 }
 
-function WordPressSetup({ pairing }: { pairing: ReturnType<typeof useWordPressPairing> }) {
+function WordPressSetup({ pairing, siteId }: { pairing: ReturnType<typeof useWordPressPairing>; siteId?: string }) {
   const t = useTranslations("SiteCockpit.connection");
+  const plugin = usePluginStatus(siteId);
+  // The plugin cannot always be seen from outside (a firewall may block its address), so the
+  // person can ask for a code without it being detected.
+  const [codeAnyway, setCodeAnyway] = useState(false);
+  const found = plugin.state === "found" || pairing.pluginDetected === true;
+  const showCode = found || codeAnyway || !siteId;
   const isGenerating = pairing.pairingStatus === "generating";
   const hasCode = !!pairing.pairCode;
   const isWaiting = pairing.pairingStatus === "waiting";
   const isError = pairing.pairingStatus === "error";
   const isConnected = pairing.pairingStatus === "connected";
 
-  return (
-    <div className="space-y-4">
-      <div className="text-xs font-medium" style={{ color: "var(--text-subtle)" }}>
-        {t("pairing.title")}
-      </div>
+  // The code is ready as soon as the plugin is, so there is no "generate" button to find.
+  const asked = useRef(false);
+  useEffect(() => {
+    if (showCode && !asked.current && pairing.pairingStatus === "idle") {
+      asked.current = true;
+      void pairing.startPairing();
+    }
+  }, [showCode, pairing]);
 
-      {/* Steps */}
-      <ol className="space-y-3 text-sm">
-        {[
-          {
-            n: 1,
-            title: t("pairing.step1"),
-            action: (
-              <a
-                href={PLUGIN_ZIP_PATH}
-                download
-                className={`${SECONDARY_BTN} text-xs px-3 py-1.5`}
-              >
+  const notice = (text: React.ReactNode, tone: "info" | "ok" | "error") => {
+    const color = tone === "ok" ? "var(--category-performance)" : tone === "error" ? "#fca5a5" : "var(--color-primary-400, #60a5fa)";
+    const base = tone === "ok" ? "var(--category-performance)" : tone === "error" ? "#ef4444" : "var(--color-primary-500, #3b82f6)";
+    return (
+      <div
+        className="flex items-center gap-2 rounded-lg p-3 text-xs"
+        style={{ background: `oklch(from ${base} l c h / 0.1)`, border: `1px solid oklch(from ${base} l c h / 0.25)`, color }}
+      >
+        {text}
+      </div>
+    );
+  };
+
+  // 1. Looking for the plugin
+  if (!showCode && plugin.state === "checking") {
+    return notice(
+      <>
+        <Loader2 className="h-4 w-4 shrink-0 animate-spin motion-reduce:animate-none" />
+        {t("pairing.checking")}
+      </>,
+      "info",
+    );
+  }
+
+  // 2. Plugin missing: install it, and carry on by itself once it is active
+  if (!showCode) {
+    return (
+      <div className="space-y-4">
+        <div className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+          {t("pairing.installTitle")}
+        </div>
+        <ol className="space-y-3 text-sm">
+          <li className="flex gap-3">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold" style={{ background: "var(--border-default)", color: "var(--text-subtle)" }}>1</span>
+            <div className="flex-1 space-y-1.5">
+              <div style={{ color: "var(--text-primary)" }}>{t("pairing.step1")}</div>
+              <a href={PLUGIN_ZIP_PATH} download className="gs-btn gs-btn-primary inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white">
                 <ExternalLink className="h-3 w-3" />
                 {t("pairing.download")}
               </a>
-            ),
-          },
-          {
-            n: 2,
-            title: t("pairing.step2"),
-            action: !hasCode ? (
-              <button
-                onClick={() => pairing.startPairing()}
-                disabled={isGenerating}
-                className={`${SECONDARY_BTN} text-xs px-3 py-1.5`}
-              >
-                {isGenerating ? (
-                  <><Loader2 className="h-3 w-3 animate-spin" />{t("pairing.generating")}</>
-                ) : (
-                  <><LinkIcon className="h-3 w-3" />{t("pairing.generate")}</>
-                )}
-              </button>
-            ) : (
-              <div className="space-y-2">
-                <div
-                  className="flex items-center justify-between rounded-lg px-4 py-3"
-                  style={{ background: "var(--background-default)", border: "1px solid var(--border-default)" }}
-                >
-                  <span
-                    className="text-3xl font-mono tracking-[0.4em] font-bold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {pairing.pairCode}
-                  </span>
-                  <button
-                    onClick={pairing.copyToClipboard}
-                    className={`${SECONDARY_BTN} px-2 py-1 text-xs`}
-                  >
-                    {pairing.copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
-                    {pairing.copied ? t("copied") : t("copy")}
-                  </button>
-                </div>
-                <div className="text-xs" style={{ color: "var(--text-subtle)" }}>
-                  {t("pairing.expires")}
-                </div>
-              </div>
-            ),
-          },
-          {
-            n: 3,
-            title: t("pairing.step3"),
-            action: null,
-          },
-        ].map(({ n, title, action }) => (
-          <li key={n} className="flex gap-3">
-            <span
-              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold mt-0.5"
-              style={{ background: "var(--border-default)", color: "var(--text-subtle)" }}
-            >
-              {n}
-            </span>
-            <div className="flex-1 space-y-1.5">
-              <div style={{ color: "var(--text-primary)" }}>{title}</div>
-              {action}
             </div>
           </li>
-        ))}
-      </ol>
-
-      {/* Plugin detection badge — once connected treat plugin as detected; hide warning when connected */}
-      {hasCode && !isConnected && <PluginDetectedBadge detected={isConnected ? true : pairing.pluginDetected} version={pairing.pluginVersion} />}
-
-      {/* Status messages */}
-      {isWaiting && (
-        <div
-          className="flex items-center gap-2 rounded-lg p-3 text-xs"
-          style={{ background: "oklch(from var(--color-primary-500, #3b82f6) l c h / 0.1)", border: "1px solid oklch(from var(--color-primary-500, #3b82f6) l c h / 0.25)", color: "var(--color-primary-400, #60a5fa)" }}
-        >
-          <div className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: "currentColor" }} />
-          {t("pairing.messages.waiting")}
+          <li className="flex gap-3">
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold" style={{ background: "var(--border-default)", color: "var(--text-subtle)" }}>2</span>
+            <div className="flex-1" style={{ color: "var(--text-primary)" }}>{t("pairing.installStep2")}</div>
+          </li>
+        </ol>
+        {notice(
+          <>
+            <div className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full motion-reduce:animate-none" style={{ background: "currentColor" }} />
+            {t("pairing.waitingForPlugin")}
+          </>,
+          "info",
+        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <button type="button" onClick={plugin.recheck} className="cursor-pointer underline underline-offset-2 hover:opacity-80" style={{ color: "var(--text-subtle)" }}>
+            {t("pairing.checkAgain")}
+          </button>
+          <button type="button" onClick={() => setCodeAnyway(true)} className="cursor-pointer underline underline-offset-2 hover:opacity-80" style={{ color: "var(--text-subtle)" }}>
+            {t("pairing.codeAnyway")}
+          </button>
         </div>
+      </div>
+    );
+  }
+
+  // 3. Plugin found (or the person says it is installed): enter the code in WordPress
+  return (
+    <div className="space-y-4">
+      {found && !isConnected && <PluginDetectedBadge detected version={plugin.version ?? pairing.pluginVersion} />}
+
+      {!isConnected && (
+        <div>
+          <div className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+            {t("pairing.enterTitle")}
+          </div>
+          <p className="mt-0.5 text-xs" style={{ color: "var(--text-subtle)" }}>
+            {t("pairing.enterHint")}
+          </p>
+        </div>
+      )}
+
+      {!hasCode && isGenerating && notice(
+        <>
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin motion-reduce:animate-none" />
+          {t("pairing.creatingCode")}
+        </>,
+        "info",
+      )}
+
+      {hasCode && !isConnected && (
+        <div className="space-y-2">
+          <div
+            className="flex items-center justify-between rounded-lg px-4 py-3"
+            style={{ background: "var(--background-default)", border: "1px solid var(--border-default)" }}
+          >
+            <span className="text-3xl font-mono font-bold tracking-[0.4em]" style={{ color: "var(--text-primary)" }}>
+              {pairing.pairCode}
+            </span>
+            <button onClick={pairing.copyToClipboard} className={`${SECONDARY_BTN} px-2 py-1 text-xs`}>
+              {pairing.copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+              {pairing.copied ? t("copied") : t("copy")}
+            </button>
+          </div>
+          <div className="text-xs" style={{ color: "var(--text-subtle)" }}>
+            {t("pairing.expires")}
+          </div>
+        </div>
+      )}
+
+      {isWaiting && notice(
+        <>
+          <div className="h-1.5 w-1.5 animate-pulse rounded-full motion-reduce:animate-none" style={{ background: "currentColor" }} />
+          {t("pairing.messages.waiting")}
+        </>,
+        "info",
       )}
 
       {isError && (
         <div className="space-y-2">
-          <div
-            className="flex items-center gap-2 rounded-lg p-3 text-xs"
-            style={{ background: "oklch(from #ef4444 l c h / 0.1)", border: "1px solid oklch(from #ef4444 l c h / 0.25)", color: "#fca5a5" }}
-          >
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            {t(`pairing.messages.${pairing.pairingMessageKey ?? "generic"}`)}
-          </div>
-          <button
-            onClick={() => pairing.startPairing()}
-            className={`${SECONDARY_BTN} text-xs px-3 py-1.5`}
-          >
+          {notice(
+            <>
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              {t(`pairing.messages.${pairing.pairingMessageKey ?? "generic"}`)}
+            </>,
+            "error",
+          )}
+          <button onClick={() => pairing.startPairing()} className={`${SECONDARY_BTN} px-3 py-1.5 text-xs`}>
             <RefreshCw className="h-3 w-3" />
             {t("pairing.newCode")}
           </button>
         </div>
       )}
 
-      {isConnected && (
-        <div
-          className="flex items-center gap-2 rounded-lg p-3 text-xs"
-          style={{ background: "oklch(from var(--category-performance) l c h / 0.1)", border: "1px solid oklch(from var(--category-performance) l c h / 0.25)", color: "var(--category-performance)" }}
-        >
+      {isConnected && notice(
+        <>
           <CheckCircle className="h-4 w-4 shrink-0" />
           {t("pairing.messages.connected")}
-        </div>
+        </>,
+        "ok",
       )}
     </div>
   );
