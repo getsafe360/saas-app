@@ -2,6 +2,8 @@
 "use client";
 
 import Link from "next/link";
+import { Link as LocaleLink } from "@/navigation";
+import { wordpressPagePath } from "@/lib/wordpress/connection-status";
 import { useTranslations } from "next-intl";
 import {
   AlertTriangle,
@@ -27,7 +29,8 @@ interface NextStepBannerProps {
   onScan: () => void;
 }
 
-type Cta = { label: string } & ({ href: string } | { onClick: () => void });
+/** `localized` hrefs are app paths without a locale prefix; the others are complete. */
+type Cta = { label: string } & ({ href: string; localized?: boolean } | { onClick: () => void });
 
 type Step = {
   tone: "action" | "ok" | "warn" | "busy";
@@ -65,6 +68,7 @@ export function NextStepBanner({
   onScan,
 }: NextStepBannerProps) {
   const t = useTranslations("SiteCockpit.nextStep");
+  const tWp = useTranslations("SiteCockpit.wordpress.teaser");
   const tFindings = useTranslations("Findings");
   // Stored scan issues carry English titles; show them in the user's language by check id.
   const issueTitle = (issue: { id: string; title: string }) =>
@@ -73,7 +77,12 @@ export function NextStepBanner({
   const reportHref = scan
     ? `/${locale}/dashboard/sites/${siteId}/analyze?job=${encodeURIComponent(scan.jobId)}`
     : `/${locale}/dashboard/sites/${siteId}/analyze`;
-  const connectCta: Cta = { label: t("cta.connect"), onClick: scrollToConnection };
+  // A WordPress site connects on the WordPress page, so the one button goes straight there.
+  const wpDisconnected = cmsType === "wordpress" && !connected;
+  const wpBroken = wpDisconnected && (connectionStatus === "error" || connectionStatus === "reconnecting");
+  const connectCta: Cta = wpDisconnected
+    ? { label: wpBroken ? tWp("brokenCta") : tWp("cta"), href: wordpressPagePath(siteId, true), localized: true }
+    : { label: t("cta.connect"), onClick: scrollToConnection };
 
   let step: Step;
   if (scanState.phase === "running") {
@@ -90,6 +99,14 @@ export function NextStepBanner({
       title: t("failed.title"),
       detail: scanState.message,
       cta: { label: t("cta.tryAgain"), onClick: onScan },
+    };
+  } else if (wpBroken) {
+    step = {
+      tone: "warn",
+      icon: AlertTriangle,
+      title: tWp("brokenTitle"),
+      detail: tWp("brokenDetail"),
+      cta: connectCta,
     };
   } else if (!scan) {
     step = {
@@ -145,8 +162,10 @@ export function NextStepBanner({
         ? "var(--status-warning, #f59e0b)"
         : "var(--color-primary-500)";
 
+  // The same solid button as every other primary action in the cockpit.
   const ctaClass =
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/5";
+    "gs-btn gs-btn-primary inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white";
+  const stale = !!scan && Date.now() - new Date(scan.at).getTime() > 24 * 60 * 60 * 1000;
 
   return (
     <div
@@ -204,38 +223,47 @@ export function NextStepBanner({
                 </li>
               ))}
             </ol>
+            {scan && scan.issueCount > top.length && (
+              <Link
+                href={reportHref}
+                className="mt-2 inline-block text-xs underline underline-offset-2 hover:opacity-80"
+                style={{ color: "var(--text-subtle)" }}
+              >
+                {t("seeAll", { count: scan.issueCount })}
+              </Link>
+            )}
           </div>
         )}
       </div>
       <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
         {step.cta &&
           ("href" in step.cta ? (
-            <Link href={step.cta.href} className={ctaClass} style={{ borderColor: accent, color: accent }}>
-              {step.cta.label}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            step.cta.localized ? (
+              <LocaleLink href={step.cta.href} className={ctaClass}>
+                {step.cta.label}
+                <ArrowRight className="h-4 w-4" />
+              </LocaleLink>
+            ) : (
+              <Link href={step.cta.href} className={ctaClass}>
+                {step.cta.label}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            )
           ) : (
-            <button
-              type="button"
-              onClick={step.cta.onClick}
-              className={ctaClass}
-              style={{ borderColor: accent, color: accent }}
-            >
+            <button type="button" onClick={step.cta.onClick} className={ctaClass}>
               {step.cta.label}
               <ArrowRight className="h-4 w-4" />
             </button>
           ))}
-        {scan && scanState.phase === "idle" && (
-          <div className="flex items-center gap-3 text-xs" style={{ color: "var(--text-subtle)" }}>
-            {scan.issueCount > 0 && !connected && (
-              <Link href={reportHref} className="underline underline-offset-2 hover:opacity-80">
-                View report
-              </Link>
-            )}
-            <button type="button" onClick={onScan} className="cursor-pointer underline underline-offset-2 hover:opacity-80">
-              Scan again
-            </button>
-          </div>
+        {stale && scanState.phase === "idle" && (
+          <button
+            type="button"
+            onClick={onScan}
+            className="cursor-pointer text-xs underline underline-offset-2 hover:opacity-80"
+            style={{ color: "var(--text-subtle)" }}
+          >
+            {t("scanAgain")}
+          </button>
         )}
       </div>
     </div>

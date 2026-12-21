@@ -39,7 +39,6 @@ const COMPONENTS: Array<[file: string, namespace: string]> = [
   ['components/site-cockpit/cards/wordpress/components/ConnectionStatus/ReconnectionModal.tsx', 'wordpress.connection.modal.'],
   ['components/site-cockpit/cards/wordpress/components/Analysis/CoreFilesReview.tsx', 'wordpress.coreReview.'],
   ['components/site-cockpit/cards/wordpress/components/EmptyStates/ConnectPreview.tsx', 'wordpress.preview.'],
-  ['components/site-cockpit/WordPressTeaser.tsx', 'wordpress.teaser.'],
   ['components/site-cockpit/cards/wordpress/components/Analysis/CspPanel.tsx', 'wordpress.csp.'],
   ['components/site-cockpit/cards/wordpress/components/Analysis/CspSwitchOn.tsx', 'wordpress.csp.switch.'],
 ];
@@ -61,6 +60,8 @@ test('keys built from known lists exist, and every message parses', () => {
   const dynamic = [
     ...FOCUS_CATEGORIES.map((c) => `focus.labels.${c}`),
     ...['high', 'medium', 'low'].map((s) => `nextStep.severity.${s}`),
+    // The next-step banner's WordPress connect button reuses the teaser texts (its own translator).
+    ...['cta', 'brokenTitle', 'brokenDetail', 'brokenCta'].map((k) => `wordpress.teaser.${k}`),
     ...['loginPage', 'userEnum', 'xmlrpc', 'debugMode', 'protected', 'exposed', 'blocked', 'vulnerable', 'enabled', 'disabled', 'on', 'off'].map(
       (k) => `wordpress.security.${k}`,
     ),

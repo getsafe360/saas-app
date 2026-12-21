@@ -193,6 +193,7 @@ function StoredPreview({
         metaTitle={stored.pageTitle ?? undefined}
         cms={storedCms && storedCms !== "unknown" ? { type: storedCms } : undefined}
         showCounts={!!stored.counts}
+        scanCounts={stored.scan ? { issues: stored.scan.issueCount, fixable: stored.scan.fixableCount } : undefined}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-12">
         <NextStepBanner

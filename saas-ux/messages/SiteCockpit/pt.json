@@ -12,7 +12,9 @@
       "strengths": "Pontos Fortes",
       "criticalIssues": "Problemas Críticos",
       "warnings": "Avisos",
-      "passed": "Verificações Aprovadas"
+      "passed": "Verificações Aprovadas",
+      "issuesFound": "Problemas encontrados",
+      "autoFixable": "Corrigíveis automaticamente"
     },
     "quickWins": {
       "title": "Vitórias Rápidas",
@@ -851,6 +853,8 @@
         "runScan": "Analisar",
         "review": "Revisar problemas"
       },
+      "seeAll": "Ver {count, plural, one {# problema} other {# problemas}}",
+      "scanAgain": "Analisar novamente",
       "topThings": "{count, plural, one {O principal a corrigir} other {As # principais coisas a corrigir}}",
       "autoFix": "automático",
       "severity": {

@@ -25,8 +25,6 @@ import {
   rectSortingStrategy,
 } from "@dnd-kit/sortable";
 import { WordPressCard } from "./cards/wordpress/WordPressCard";
-import { WordPressTeaser } from "./WordPressTeaser";
-import { problemIdsFrom } from "@/lib/wordpress/connect-preview";
 import { OptimizationCard } from "./cards/optimization";
 import { LoopProgressPanel } from "@/components/optimization/LoopProgressPanel";
 import { PerformanceCard } from "./cards/PerformanceCard";
@@ -447,12 +445,17 @@ export function SiteCockpit({
         cms={data.cms}
         onSelectCategory={wordpressOnly ? undefined : selectFromHero}
         hideCategoryScores={!wordpressOnly && focusTabs.length > 1}
+        scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount } : undefined}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* The one thing to do next (the WordPress page has its own flow) */}
         {siteId && !wordpressOnly && (
-          <div className="mb-6">
+          <div
+            // The sidebar's "Connect now" link lands here for a WordPress site that is not connected.
+            id={isWordPress && !isConnected ? "connection-card" : undefined}
+            className="mb-6 scroll-mt-4"
+          >
             <NextStepBanner
               siteId={siteId}
               locale={locale}
@@ -496,18 +499,6 @@ export function SiteCockpit({
             <p className="mt-2 text-sm" style={{ color: "var(--text-subtle)" }}>
               {t("wordpress.agentDescription")}
             </p>
-          </div>
-        )}
-
-        {/* WordPress sites connect on the WordPress page; the cockpit links there. Shown only once
-            there is a scan, so a first-time visitor sees one next step, not two. */}
-        {siteId && isWordPress && !isConnected && !wordpressOnly && scan && (
-          <div id="connection-card" className="mb-6 scroll-mt-4">
-            <WordPressTeaser
-              siteId={siteId}
-              connectionStatus={wordpressConnectionStatus}
-              problemIds={problemIdsFrom(data.summary.categoryInsights)}
-            />
           </div>
         )}
 

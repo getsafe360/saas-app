@@ -12,7 +12,9 @@
       "strengths": "Stärken",
       "criticalIssues": "Kritische Probleme",
       "warnings": "Warnungen",
-      "passed": "Bestandene Prüfungen"
+      "passed": "Bestandene Prüfungen",
+      "issuesFound": "Gefundene Probleme",
+      "autoFixable": "Automatisch behebbar"
     },
     "quickWins": {
       "title": "Schnelle Verbesserungen",
@@ -851,6 +853,8 @@
         "runScan": "Scan starten",
         "review": "Probleme prüfen"
       },
+      "seeAll": "Alle {count, plural, one {# Problem} other {# Probleme}} ansehen",
+      "scanAgain": "Erneut scannen",
       "topThings": "{count, plural, one {Das Wichtigste zum Beheben} other {Die # wichtigsten Punkte zum Beheben}}",
       "autoFix": "automatisch",
       "severity": {
