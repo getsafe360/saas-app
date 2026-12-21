@@ -800,8 +800,8 @@
         "title": "La scansione non è stata completata"
       },
       "firstScan": {
-        "title": "Avvia la prima scansione",
-        "detail": "I punteggi qui sopra sono una prima occhiata. La scansione completa controlla SEO, prestazioni, accessibilità e sicurezza, con l’elenco di cosa correggere. Funziona senza collegare il sito."
+        "title": "Scopri cosa correggere",
+        "detail": "Avvia la scansione completa per vedere ogni problema del tuo sito, i più importanti per primi."
       },
       "found": {
         "title": "{count, plural, one {# problema trovato} other {# problemi trovati}}",

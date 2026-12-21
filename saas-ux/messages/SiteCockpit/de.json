@@ -800,8 +800,8 @@
         "title": "Der Scan wurde nicht abgeschlossen"
       },
       "firstScan": {
-        "title": "Ersten Scan starten",
-        "detail": "Die Werte oben sind ein erster Eindruck. Der vollständige Scan prüft SEO, Leistung, Barrierefreiheit und Sicherheit mit einer Liste, was zu beheben ist. Funktioniert ohne Verbindung zu Ihrer Website."
+        "title": "Sehen, was zu beheben ist",
+        "detail": "Starte den vollständigen Scan und erhalte jedes Problem deiner Website, das Wichtigste zuerst."
       },
       "found": {
         "title": "{count, plural, one {# Problem gefunden} other {# Probleme gefunden}}",
