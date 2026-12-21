@@ -26,6 +26,7 @@ const COMPONENTS: Array<[file: string, namespace: string]> = [
   ['components/site-cockpit/CategoryFocusTabs.tsx', ''],
   ['components/site-cockpit/OverallScoreHero.tsx', ''],
   ['components/site-cockpit/NextStepBanner.tsx', 'nextStep.'],
+  ['components/site-cockpit/FixPanel.tsx', 'fixPanel.'],
   ['components/site-cockpit/SiteCockpit.tsx', ''],
   ['components/site-cockpit/cards/CockpitCard.tsx', ''],
   ['components/site-cockpit/cards/wordpress/WordPressCard.tsx', ''],
