@@ -412,7 +412,7 @@ export function SiteCard({ site, onRemove, isNew = false }: SiteCardProps) {
             )}
           </div>
           {site.connectionStatus !== "connected" &&
-            (!isAnalyzed || site.cms?.toLowerCase() === "wordpress") && (
+            site.cms?.toLowerCase() === "wordpress" && (
               <button
                 type="button"
                 onClick={handleAction}
