@@ -266,3 +266,46 @@ nav,
     border-color: rgba(255, 255, 255, 0.16);
   }
 }
+
+/* First-run guidance on new site cards: AI colour shimmer on the prompt, soft pulse on the CTA */
+@keyframes ai-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes ai-cta-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(139, 92, 246, 0);
+  }
+}
+
+.ai-shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    #38bdf8,
+    #a78bfa,
+    #2dd4bf,
+    #38bdf8
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ai-shimmer 4s linear infinite;
+}
+
+.ai-cta-pulse {
+  animation: ai-cta-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-shimmer-text,
+  .ai-cta-pulse {
+    animation: none;
+  }
+}
