@@ -801,7 +801,7 @@
       },
       "firstScan": {
         "title": "Run your first scan",
-        "detail": "A full check of SEO, performance, accessibility and security, with a list of what to fix. It works without connecting your site."
+        "detail": "The scores above are a first look. The full scan checks SEO, performance, accessibility and security, with a list of what to fix. It works without connecting your site."
       },
       "found": {
         "title": "{count, plural, one {# issue found} other {# issues found}}",

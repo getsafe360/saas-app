@@ -498,8 +498,9 @@ export function SiteCockpit({
           </div>
         )}
 
-        {/* WordPress sites connect on the WordPress page; the cockpit links there. */}
-        {siteId && isWordPress && !isConnected && !wordpressOnly && (
+        {/* WordPress sites connect on the WordPress page; the cockpit links there. Shown only once
+            there is a scan, so a first-time visitor sees one next step, not two. */}
+        {siteId && isWordPress && !isConnected && !wordpressOnly && scan && (
           <div id="connection-card" className="mb-6 scroll-mt-4">
             <WordPressTeaser
               siteId={siteId}
@@ -701,8 +702,8 @@ export function SiteCockpit({
               })}
             </div>
 
-            {/* Reports sit below the findings, not above them */}
-            {siteId && (
+            {/* Reports sit below the findings, not above them; offered once there is a scan to report on */}
+            {siteId && scan && (
               <div className="mb-6">
                 <ReportCard
                   siteId={siteId}

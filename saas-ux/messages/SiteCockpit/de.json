@@ -801,7 +801,7 @@
       },
       "firstScan": {
         "title": "Ersten Scan starten",
-        "detail": "Eine vollständige Prüfung von SEO, Leistung, Barrierefreiheit und Sicherheit mit einer Liste, was zu beheben ist. Funktioniert ohne Verbindung zu Ihrer Website."
+        "detail": "Die Werte oben sind ein erster Eindruck. Der vollständige Scan prüft SEO, Leistung, Barrierefreiheit und Sicherheit mit einer Liste, was zu beheben ist. Funktioniert ohne Verbindung zu Ihrer Website."
       },
       "found": {
         "title": "{count, plural, one {# Problem gefunden} other {# Probleme gefunden}}",
