@@ -12,7 +12,9 @@
       "strengths": "Strengths",
       "criticalIssues": "Critical Issues",
       "warnings": "Warnings",
-      "passed": "Checks Passed"
+      "passed": "Checks Passed",
+      "issuesFound": "Issues found",
+      "autoFixable": "Fixable automatically"
     },
     "quickWins": {
       "title": "Quick Wins",
@@ -851,6 +853,8 @@
         "runScan": "Run scan",
         "review": "Review issues"
       },
+      "seeAll": "See all {count, plural, one {# issue} other {# issues}}",
+      "scanAgain": "Scan again",
       "topThings": "{count, plural, one {Top thing to fix} other {Top # things to fix}}",
       "autoFix": "auto-fix",
       "severity": {

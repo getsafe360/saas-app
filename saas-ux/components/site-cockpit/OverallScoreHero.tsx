@@ -12,6 +12,7 @@ import {
   Search,
   Accessibility,
   FileText,
+  Wrench,
 } from "lucide-react";
 import { getCMSInfo } from "@/components/analyzer/cms/cms-signatures";
 import { WordPressAIIcon } from "@/components/icons/WordPressAI";
@@ -30,6 +31,8 @@ interface OverallScoreHeroProps {
   hideCategoryScores?: boolean;
   /** False while only saved scores are known (no passed/warning/critical counts yet). */
   showCounts?: boolean;
+  /** From the latest scan: when given, the counts are the scan's, in one unit (issues). */
+  scanCounts?: { issues: number; fixable: number };
   cms?: {
     type: string;
     name?: string;
@@ -129,6 +132,7 @@ export function OverallScoreHero({
   wordpressScore,
   cms,
   showCounts = true,
+  scanCounts,
   onSelectCategory,
   hideCategoryScores,
 }: OverallScoreHeroProps) {
@@ -362,14 +366,31 @@ export function OverallScoreHero({
                   <CheckCircle className="h-4 w-4 text-green-500" />
                   {t("summary.passed")}: {summary.passed}
                 </div>
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4 text-yellow-500" />
-                  {t("summary.warnings")}: {summary.warnings}
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-red-500" />
-                  {t("summary.criticalIssues")}: {summary.criticalIssues}
-                </div>
+                {scanCounts ? (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <AlertCircle className="h-4 w-4 text-yellow-500" />
+                      {t("summary.issuesFound")}: {scanCounts.issues}
+                    </div>
+                    {scanCounts.fixable > 0 && (
+                      <div className="flex items-center gap-2">
+                        <Wrench className="h-4 w-4 text-sky-400" />
+                        {t("summary.autoFixable")}: {scanCounts.fixable}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <AlertCircle className="h-4 w-4 text-yellow-500" />
+                      {t("summary.warnings")}: {summary.warnings}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <ShieldAlert className="h-4 w-4 text-red-500" />
+                      {t("summary.criticalIssues")}: {summary.criticalIssues}
+                    </div>
+                  </>
+                )}
               </div>
               )}
             </div>
