@@ -21,6 +21,17 @@ import { logger } from '@/lib/logger';
 
 const log = logger('scan/start');
 
+/** Issues and automatic fixes per category, so the cockpit's category tiles can show them. */
+function categoryCounts(issues: ReadonlyArray<{ category: string; fixAvailable?: boolean }>) {
+  const counts: Record<string, { issues: number; fixable: number }> = {};
+  for (const issue of issues) {
+    const entry = (counts[issue.category] ??= { issues: 0, fixable: 0 });
+    entry.issues += 1;
+    if (issue.fixAvailable) entry.fixable += 1;
+  }
+  return counts;
+}
+
 const ALL_CATEGORIES: ScanCategory[] = ['seo', 'performance', 'accessibility', 'security'];
 
 const SEVERITY_RANK: Record<string, number> = { high: 0, medium: 1, low: 2 };
@@ -134,6 +145,7 @@ async function executeScan(params: {
         top: topIssues(report.issues),
         issueCount: report.issues.length,
         fixableCount: report.issues.filter((issue) => issue.fixAvailable).length,
+        categoryCounts: categoryCounts(report.issues),
       },
     };
     await db

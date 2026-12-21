@@ -777,8 +777,8 @@
     },
     "focus": {
       "heading": "Categorias",
-      "showAll": "Mostrar tudo",
-      "showOne": "Uma por vez",
+      "issues": "{count, plural, one {# problema} other {# problemas}}",
+      "fixable": "{count} corrigíveis",
       "allClear": "Tudo certo",
       "critical": "{count} críticos",
       "warnings": "{count, plural, one {# aviso} other {# avisos}}",
@@ -816,6 +816,16 @@
           "detail": "Os problemas mais importantes primeiro, em linguagem simples."
         }
       }
+    },
+    "securityCard": {
+      "title": "Segurança",
+      "https": "HTTPS ativado",
+      "headers": "Cabeçalhos de segurança",
+      "vulnerabilities": "Vulnerabilidades",
+        "csp": { "name": "Content-Security-Policy", "detail": "Impede que scripts injetados sejam executados em suas páginas." },
+        "hsts": { "name": "HSTS", "detail": "Faz os navegadores usarem sempre a versão segura do seu site." },
+        "frame": { "name": "Proteção contra clickjacking", "detail": "Impede que outros sites incorporem o seu para enganar visitantes." },
+        "mime": { "name": "Proteção de tipo MIME", "detail": "Impede que navegadores interpretem arquivos como algo prejudicial." }
     },
     "fixPanel": {
       "title": "Corrigindo seu site",
