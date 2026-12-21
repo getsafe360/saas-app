@@ -12,7 +12,7 @@ interface FixPanelProps {
   locale: string;
   scan: StoredScan;
   /** Counts up each time the user asks (for example from the banner) to fix everything. */
-  runRequest: number;
+  runRequest: { id: number; category?: string };
   onRescan: () => void;
   /** Called once after any fix has been applied. */
   onFixed?: () => void;
@@ -144,12 +144,13 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }
     [issues, running, applyFixer],
   );
 
-  // "Fix all" asked for elsewhere on the page (the banner).
+  // "Fix all" (the banner) or one category's fixes (its card) asked for elsewhere on the page.
   const lastRequest = useRef(0);
   useEffect(() => {
-    if (runRequest > lastRequest.current && issues) {
-      lastRequest.current = runRequest;
-      void run();
+    if (runRequest.id > lastRequest.current && issues) {
+      lastRequest.current = runRequest.id;
+      const category = runRequest.category;
+      void run(category ? groupFixes(issues.filter((issue) => issue.category === category)).map((g) => g.fixerId) : undefined);
     }
   }, [runRequest, issues, run]);
 

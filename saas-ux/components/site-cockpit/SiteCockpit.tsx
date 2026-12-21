@@ -6,10 +6,9 @@ import {
   useCallback,
   useTransition,
   useEffect,
-  useRef,
   type ComponentType,
 } from "react";
-import { useRouter, useParams, useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   DndContext,
@@ -26,7 +25,6 @@ import {
 } from "@dnd-kit/sortable";
 import { WordPressCard } from "./cards/wordpress/WordPressCard";
 import { OptimizationCard } from "./cards/optimization";
-import { LoopProgressPanel } from "@/components/optimization/LoopProgressPanel";
 import { PerformanceCard } from "./cards/PerformanceCard";
 import { SecurityCard } from "./cards/SecurityCard";
 import { SEOCard } from "./cards/SEOCard";
@@ -56,14 +54,6 @@ import type {
   CockpitLayoutData,
   CockpitCardLayout,
 } from "@/lib/db/schema/features/cockpit-layouts";
-
-type OptimizeCategory =
-  | "performance"
-  | "security"
-  | "seo"
-  | "accessibility"
-  | "content"
-  | "wordpress";
 
 interface SiteCockpitProps {
   data: SiteCockpitResponse;
@@ -159,7 +149,6 @@ export function SiteCockpit({
   onScan = () => {},
 }: SiteCockpitProps) {
   const t = useTranslations("SiteCockpit");
-  const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
   const locale = (params.locale as string) || "en";
@@ -167,19 +156,13 @@ export function SiteCockpit({
   const [cards, setCards] = useState<CardConfig[]>(() =>
     layoutToCards(initialLayout || DEFAULT_LAYOUT),
   );
-  const [optimizingCategory, setOptimizingCategory] =
-    useState<OptimizeCategory | null>(null);
 
   // Autonomous loop state
-  const [activeLoopId, setActiveLoopId] = useState<string | null>(null);
-  const [activeLoopCategory, setActiveLoopCategory] = useState<string | null>(null);
 
   const [, startTransition] = useTransition();
   const [saveStatus, setSaveStatus] = useState<
     "idle" | "saving" | "saved" | "error"
   >("idle");
-
-  const autoOptimizeTriggered = useRef<string | null>(null);
 
   const saveLayout = useCallback(
     async (newCards: CardConfig[]) => {
@@ -254,63 +237,6 @@ export function SiteCockpit({
     }
   }, [siteId]);
 
-  const handleOptimizeCategory = useCallback(
-    async (category: OptimizeCategory) => {
-      if (!siteId) return;
-
-      // Start autonomous optimization loop for all categories
-      setOptimizingCategory(category);
-      setActiveLoopId(null);
-      setActiveLoopCategory(category);
-
-      try {
-        const res = await fetch(`/api/sites/${siteId}/optimization-loops`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ category }),
-        });
-
-        if (res.ok) {
-          const { loopId } = await res.json();
-          setActiveLoopId(loopId);
-        } else {
-          const err = await res.json().catch(() => ({}));
-          // Connector unavailable — fall back for SEO to the analysis page
-          if (err?.code === "connector_unavailable" && category === "seo") {
-            setOptimizingCategory(null);
-            setActiveLoopCategory(null);
-            router.push(`/${locale}/dashboard/sites/${siteId}/seo-analysis`);
-          } else if (err?.code === "no_scan_data" && category === "seo") {
-            setOptimizingCategory(null);
-            setActiveLoopCategory(null);
-            router.push(`/${locale}/dashboard/sites/${siteId}/seo-analysis`);
-          } else {
-            console.error("[SiteCockpit] Loop start error:", err);
-            setOptimizingCategory(null);
-            setActiveLoopCategory(null);
-          }
-        }
-      } catch (err) {
-        console.error("[SiteCockpit] Failed to start optimization loop", err);
-        setOptimizingCategory(null);
-        setActiveLoopCategory(null);
-      }
-    },
-    [siteId, locale, router],
-  );
-
-  // Auto-start optimization when ?category= is present in URL (e.g. from sidebar links).
-  // Track last processed key so re-clicking a different category on the same mounted page works.
-  useEffect(() => {
-    const category = searchParams.get("category") as OptimizeCategory | null;
-    const validCategories: OptimizeCategory[] = ["performance", "security", "seo", "accessibility", "content", "wordpress"];
-    if (!category || !validCategories.includes(category) || !siteId) return;
-    const key = `${siteId}:${category}`;
-    if (autoOptimizeTriggered.current === key) return;
-    autoOptimizeTriggered.current = key;
-    void handleOptimizeCategory(category);
-  }, [searchParams, siteId, handleOptimizeCategory]);
-
   const isWordPress = data.cms.type === "wordpress";
   const isConnected = wordpressConnectionStatus === "connected";
   // Automatic fixes need a paired WordPress connector; everything else is advice for now.
@@ -319,10 +245,13 @@ export function SiteCockpit({
   // site gets advice it applies itself, so it is never told to "connect to fix".
   const wordpressLocked = isWordPress && !isConnected;
   const showFixPanel = !!siteId && !wordpressOnly && canFix && !!scan && scan.fixableCount > 0;
-  const [fixRun, setFixRun] = useState(0);
+  const [fixRun, setFixRun] = useState<{ id: number; category?: string }>({ id: 0 });
+  // A card's button fixes that category's automatic issues; with none, the card only advises.
+  const fixHandler = (category: string) =>
+    showFixPanel && (scan?.categoryCounts?.[category]?.fixable ?? 0) > 0 ? () => startFixing(category) : undefined;
   const [fixedNow, setFixedNow] = useState(false);
-  const startFixing = useCallback(() => {
-    setFixRun((n) => n + 1);
+  const startFixing = useCallback((category?: string) => {
+    setFixRun((prev) => ({ id: prev.id + 1, category }));
     document.getElementById("fix-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
   // Links such as the sidebar's "Connect now" land on #connection-card, which only
@@ -345,9 +274,7 @@ export function SiteCockpit({
     if (!card.visible) return false;
 
     if (wordpressOnly) {
-      if (card.id === "optimization") {
-        return !!optimizingCategory;
-      }
+      if (card.id === "optimization") return false;
 
       return card.id === "wordpress" && isWordPress;
     }
@@ -358,10 +285,8 @@ export function SiteCockpit({
       return isWordPress && isConnected;
     }
 
-    // Optimization card: only when any category optimization is active
-    if (card.id === "optimization") {
-      return !!optimizingCategory;
-    }
+    // The old optimization card is gone: fixes run in the fix panel below the next step.
+    if (card.id === "optimization") return false;
 
     return true;
   });
@@ -497,7 +422,7 @@ export function SiteCockpit({
               scan={scan}
               scanState={scanState}
               onScan={onScan}
-              onFix={showFixPanel ? startFixing : undefined}
+              onFix={showFixPanel ? () => startFixing() : undefined}
             />
           </div>
         )}
@@ -594,24 +519,6 @@ export function SiteCockpit({
           strategy={rectSortingStrategy}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-            {/* Autonomous loop progress panel */}
-            {activeLoopId && activeLoopCategory && (
-              <div className="mb-6">
-                <LoopProgressPanel
-                  loopId={activeLoopId}
-                  category={activeLoopCategory}
-                  onClose={() => {
-                    setActiveLoopId(null);
-                    setActiveLoopCategory(null);
-                    setOptimizingCategory(null);
-                  }}
-                  onComplete={() => {
-                    setOptimizingCategory(null);
-                  }}
-                />
-              </div>
-            )}
-
             <div
               className={
                 focus === "all" && !wordpressOnly
@@ -637,10 +544,9 @@ export function SiteCockpit({
                       key={card.id}
                       data={data.security}
                       stats={statsFor("security", data.summary.categoryInsights?.security)}
-                      onOptimize={canFix ? () => handleOptimizeCategory("security") : undefined}
-                      optimizing={optimizingCategory === "security"}
+                      onOptimize={fixHandler("security")}
                       onUnlock={wordpressLocked ? scrollToConnection : undefined}
-                      advisory={!canFix && !wordpressLocked}
+                      advisory={!wordpressLocked}
                     />
                   );
                 }
@@ -650,11 +556,10 @@ export function SiteCockpit({
                       key={card.id}
                       data={data.seo}
                       stats={statsFor("seo", data.summary.categoryInsights?.seo)}
-                      onOptimize={canFix ? () => handleOptimizeCategory("seo") : undefined}
-                      optimizing={optimizingCategory === "seo"}
+                      onOptimize={fixHandler("seo")}
                       analysisHref={siteId ? `/dashboard/sites/${siteId}/seo-analysis` : undefined}
                       onUnlock={wordpressLocked ? scrollToConnection : undefined}
-                      advisory={!canFix && !wordpressLocked}
+                      advisory={!wordpressLocked}
                     />
                   );
                 }

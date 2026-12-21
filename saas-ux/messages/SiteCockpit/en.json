@@ -773,6 +773,7 @@
     },
     "card": {
       "adviceOnly": "Advice only → you make these changes on your site.",
+      "fixCount": "Fix {count, plural, one {# issue} other {# issues}}",
       "connectToFix": "Connect to fix"
     },
     "focus": {
