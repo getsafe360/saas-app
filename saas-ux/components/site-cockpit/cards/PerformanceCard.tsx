@@ -1,5 +1,6 @@
 // components/site-cockpit/cards/PerformanceCard.tsx
 import { CockpitCard } from "./CockpitCard";
+import { useTranslations } from "next-intl";
 import type { Performance } from "@/types/site-cockpit";
 
 interface PerformanceCardProps {
@@ -24,13 +25,14 @@ export function PerformanceCard({
   advisory,
   onUnlock,
 }: PerformanceCardProps) {
+  const t = useTranslations("SiteCockpit.cardText");
   const recommendations = (data as any).recommendations as string[] | undefined;
 
   return (
     <CockpitCard
       id="performance"
       category="performance"
-      title="Performance"
+      title={t("perfTitle")}
       score={data.score}
       grade={data.grade}
       stats={stats}
@@ -44,24 +46,24 @@ export function PerformanceCard({
           {data.facts ? (
             <>
               <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                Page makeup
+                {t("pageMakeup")}
               </h4>
               <div className="grid grid-cols-3 gap-3 text-sm">
                 <div className="rounded-lg border border-slate-700/40 p-2">
-                  <div className="text-slate-400 text-xs mb-0.5">Scripts</div>
+                  <div className="text-slate-400 text-xs mb-0.5">{t("scripts")}</div>
                   <div className={`font-medium ${data.facts.heavyScripts ? "text-yellow-400" : ""}`}>
                     {data.facts.scripts}
                   </div>
                 </div>
                 <div className="rounded-lg border border-slate-700/40 p-2">
-                  <div className="text-slate-400 text-xs mb-0.5">Images</div>
+                  <div className="text-slate-400 text-xs mb-0.5">{t("images")}</div>
                   <div className={`font-medium ${data.facts.heavyImages ? "text-yellow-400" : ""}`}>
                     {data.facts.images}
                   </div>
                 </div>
                 {data.facts.htmlKb !== null && (
                   <div className="rounded-lg border border-slate-700/40 p-2">
-                    <div className="text-slate-400 text-xs mb-0.5">HTML size</div>
+                    <div className="text-slate-400 text-xs mb-0.5">{t("htmlSize")}</div>
                     <div className="font-medium">{data.facts.htmlKb} KB</div>
                   </div>
                 )}
@@ -72,7 +74,7 @@ export function PerformanceCard({
           {recommendations && recommendations.length > 0 && (
             <div className="pt-3 border-t border-slate-200 dark:border-slate-700 mt-3">
               <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                Recommendations
+                {t("recommendations")}
               </h4>
               <ul className="space-y-1">
                 {recommendations.slice(0, 3).map((rec, idx) => (

@@ -24,6 +24,7 @@ interface SEOCardProps {
 
 export function SEOCard({ data, stats, onOptimize, optimizing, advisory, onUnlock, analysisHref }: SEOCardProps) {
   const t = useTranslations("SiteCockpit.seoCard");
+  const tc = useTranslations("SiteCockpit.cardText");
   const title = data.meta?.title;
   const description = data.meta?.description;
 
@@ -44,7 +45,7 @@ export function SEOCard({ data, stats, onOptimize, optimizing, advisory, onUnloc
         {title && (
           <div>
             <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Title Tag
+              {tc("titleTag")}
             </h4>
             <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
               {title}
@@ -55,7 +56,7 @@ export function SEOCard({ data, stats, onOptimize, optimizing, advisory, onUnloc
         {description && (
           <div>
             <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-              Meta Description
+              {tc("metaDescription")}
             </h4>
             <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
               {description}
@@ -66,12 +67,12 @@ export function SEOCard({ data, stats, onOptimize, optimizing, advisory, onUnloc
         <div className="grid grid-cols-2 gap-3 text-sm">
           {data.content.wordCount > 0 && (
             <div className="rounded-lg border border-slate-700/40 p-2">
-              <div className="text-slate-400">Word Count</div>
+              <div className="text-slate-400">{tc("wordCount")}</div>
               <div className="font-medium">{data.content.wordCount}</div>
             </div>
           )}
           <div className="rounded-lg border border-slate-700/40 p-2">
-            <div className="text-slate-400">Missing Alt</div>
+            <div className="text-slate-400">{tc("missingAlt")}</div>
             <div className="font-medium">{data.images.missingAlt}</div>
           </div>
         </div>
@@ -79,7 +80,7 @@ export function SEOCard({ data, stats, onOptimize, optimizing, advisory, onUnloc
         <div className="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-600 dark:text-slate-400">
-              Canonical
+              {tc("canonical")}
             </span>
             {data.meta.hasCanonical ? (
               <CheckCircle className="h-4 w-4 text-green-500" />
@@ -89,7 +90,7 @@ export function SEOCard({ data, stats, onOptimize, optimizing, advisory, onUnloc
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-600 dark:text-slate-400">
-              Structured data
+              {tc("structuredData")}
             </span>
             {data.structuredData.present ? (
               <CheckCircle className="h-4 w-4 text-green-500" />
