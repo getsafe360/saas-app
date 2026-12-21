@@ -12,6 +12,8 @@ import { getDb } from '@/lib/db/drizzle';
 import { sites } from '@/lib/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { ensureAppUserId } from '@/lib/auth/ensure-app-user';
+import { detectWordPress } from '@/lib/sites/detect-cms';
+import { isPublicUrlResolved } from '@/lib/net/isPublicUrlResolved';
 
 type CreateSiteRequest = {
   url?: string;
@@ -168,13 +170,21 @@ export async function POST(request: NextRequest) {
       ? body?.initialAnalysis?.findings
       : [];
 
+    // A site added before its first analysis has no platform yet: look once, so the dashboard
+    // can offer the WordPress connection only where it applies.
+    const rawPlatform = body?.platform?.trim().toLowerCase();
+    const platform =
+      rawPlatform && rawPlatform !== 'unknown'
+        ? rawPlatform
+        : await detectWordPress(siteUrl, { validate: isPublicUrlResolved });
+
     const commonValues = {
       siteUrl,
       canonicalHost,
       canonicalRoot,
       status: 'pending' as const,
-      cms: body?.platform || null,
-      lastCms: body?.platform || null,
+      cms: platform,
+      lastCms: platform,
       lastScores: scores
         ? {
             overall: scores.overall ?? null,
