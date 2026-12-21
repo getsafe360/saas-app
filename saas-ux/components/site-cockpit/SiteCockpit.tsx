@@ -76,6 +76,7 @@ interface SiteCockpitProps {
   wordpressOnly?: boolean;
   wpVersion?: string;
   pluginVersion?: string;
+  hasAppliedFixes?: boolean;
   planName?: PlanName;
   scan?: StoredScan | null;
   scanState?: SiteScanState;
@@ -151,6 +152,7 @@ export function SiteCockpit({
   wordpressOnly = false,
   wpVersion,
   pluginVersion,
+  hasAppliedFixes,
   planName = "free",
   scan = null,
   scanState = { phase: "idle" },
@@ -318,6 +320,7 @@ export function SiteCockpit({
   const wordpressLocked = isWordPress && !isConnected;
   const showFixPanel = !!siteId && !wordpressOnly && canFix && !!scan && scan.fixableCount > 0;
   const [fixRun, setFixRun] = useState(0);
+  const [fixedNow, setFixedNow] = useState(false);
   const startFixing = useCallback(() => {
     setFixRun((n) => n + 1);
     document.getElementById("fix-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -501,7 +504,7 @@ export function SiteCockpit({
 
         {showFixPanel && siteId && scan && (
           <div className="mb-6">
-            <FixPanel siteId={siteId} locale={locale} scan={scan} runRequest={fixRun} onRescan={onScan} />
+            <FixPanel siteId={siteId} locale={locale} scan={scan} runRequest={fixRun} onRescan={onScan} onFixed={() => setFixedNow(true)} />
           </div>
         )}
 
@@ -730,8 +733,8 @@ export function SiteCockpit({
               })}
             </div>
 
-            {/* Reports sit below the findings, not above them; offered once there is a scan to report on */}
-            {siteId && scan && (
+            {/* Reports sit below the findings, not above them; offered once a fix has been applied (reports describe work that was done) */}
+            {siteId && scan && (hasAppliedFixes || fixedNow) && (
               <div className="mb-6">
                 <ReportCard
                   siteId={siteId}

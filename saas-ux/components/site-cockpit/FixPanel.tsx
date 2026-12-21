@@ -14,6 +14,8 @@ interface FixPanelProps {
   /** Counts up each time the user asks (for example from the banner) to fix everything. */
   runRequest: number;
   onRescan: () => void;
+  /** Called once after any fix has been applied. */
+  onFixed?: () => void;
 }
 
 type RunInfo = { runId: string | null; verified: boolean };
@@ -22,7 +24,7 @@ type RunInfo = { runId: string | null; verified: boolean };
  * The scan's automatic fixes for a connected WordPress site, applied one after another.
  * Every item shows where it is (waiting, working, fixed, failed) and can be undone.
  */
-export function FixPanel({ siteId, locale, scan, runRequest, onRescan }: FixPanelProps) {
+export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }: FixPanelProps) {
   const t = useTranslations("SiteCockpit.fixPanel");
   const tLabels = useTranslations("SiteCockpit.focus.labels");
   const tFindings = useTranslations("Findings");
@@ -110,6 +112,7 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan }: FixPane
         }
         setMany(setRuns, ids, { runId: item.runId ?? null, verified: item.reason === "verified" });
         setMany(setStates, ids, "fixed");
+        onFixed?.();
         return true;
       } catch {
         if (!alive.current) return false;
@@ -118,7 +121,7 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan }: FixPane
         return false;
       }
     },
-    [siteId, locale, t],
+    [siteId, locale, t, onFixed],
   );
 
   /** Runs the given fixers in order; the others wait their turn. */
