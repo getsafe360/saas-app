@@ -446,6 +446,7 @@ export function SiteCockpit({
         wordpressScore={isConnected ? (data.wordpress?.score ?? undefined) : undefined}
         cms={data.cms}
         onSelectCategory={wordpressOnly ? undefined : selectFromHero}
+        hideCategoryScores={!wordpressOnly && focusTabs.length > 1}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

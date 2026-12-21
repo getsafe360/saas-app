@@ -26,6 +26,8 @@ interface OverallScoreHeroProps {
   wordpressScore?: number;
   /** Opens a category in the cockpit; without it the arcs scroll to the card. */
   onSelectCategory?: (category: FocusCategory) => void;
+  /** The category tabs below already show every score; skip the second row of arcs. */
+  hideCategoryScores?: boolean;
   /** False while only saved scores are known (no passed/warning/critical counts yet). */
   showCounts?: boolean;
   cms?: {
@@ -128,6 +130,7 @@ export function OverallScoreHero({
   cms,
   showCounts = true,
   onSelectCategory,
+  hideCategoryScores,
 }: OverallScoreHeroProps) {
   const t = useTranslations("SiteCockpit");
   const [imageError, setImageError] = useState(false);
@@ -374,6 +377,7 @@ export function OverallScoreHero({
         </div>
 
         {/* ── Row 2: Category score arcs ── */}
+        {!hideCategoryScores && (
         <div
           className="rounded-2xl border p-5"
           style={{
@@ -393,6 +397,7 @@ export function OverallScoreHero({
             ))}
           </div>
         </div>
+        )}
       </div>
     </div>
   );

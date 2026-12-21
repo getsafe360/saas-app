@@ -58,6 +58,8 @@ export function SecurityCard({
           )}
         </div>
 
+        {/* The top issues above already name the missing headers; list them again only when none are shown. */}
+        {!stats?.topIssues?.length && (
         <div>
           <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Security Headers
@@ -77,6 +79,7 @@ export function SecurityCard({
             ))}
           </div>
         </div>
+        )}
 
         <div className="pt-3 border-t border-slate-200 dark:border-slate-700">
           <div className="flex items-center justify-between">
