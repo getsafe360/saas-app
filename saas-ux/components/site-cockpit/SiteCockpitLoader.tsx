@@ -26,6 +26,8 @@ interface SiteCockpitLoaderProps {
   wordpressOnly?: boolean;
   wpVersion?: string;
   pluginVersion?: string;
+  /** A fix was applied on this site before; the reports card is offered once that is true. */
+  hasAppliedFixes?: boolean;
   planName?: PlanName;
   /** What earlier visits and scans saved; lets the page show numbers before the live check ends. */
   stored?: StoredSiteState;
@@ -228,6 +230,7 @@ export function SiteCockpitLoader({
   wordpressOnly = false,
   wpVersion,
   pluginVersion,
+  hasAppliedFixes,
   planName,
   stored,
   storedCms,
@@ -359,6 +362,7 @@ export function SiteCockpitLoader({
       wordpressOnly={wordpressOnly}
       wpVersion={wpVersion}
       pluginVersion={pluginVersion}
+      hasAppliedFixes={hasAppliedFixes}
       planName={planName}
       scan={stored?.scan ?? null}
       scanState={scanState}

@@ -1,5 +1,7 @@
 // saas-ux/app/[locale]/(dashboard)/dashboard/sites/[id]/cockpit/page.tsx
-import { sites } from "@/lib/db/schema/sites";
+import { and, eq } from "drizzle-orm";
+import { getDb } from "@/lib/db/drizzle";
+import { wordpressActionRuns } from "@/lib/db/schema/wordpress/agent";
 import { getOwnerPlan } from "@/lib/plans/owner-plan";
 import { getOwnedSite } from "@/lib/auth/site-access";
 import { parseStoredSite } from "@/lib/cockpit/stored";
@@ -90,11 +92,25 @@ export default async function SiteCockpitPage({
 
   const planName = await getOwnerPlan(site.userId ?? null);
 
+  // Reports describe work that was done, so the cockpit offers them once a fix has been applied.
+  let hasAppliedFixes = false;
+  try {
+    const [applied] = await getDb()
+      .select({ id: wordpressActionRuns.id })
+      .from(wordpressActionRuns)
+      .where(and(eq(wordpressActionRuns.siteId, id), eq(wordpressActionRuns.status, "applied")))
+      .limit(1);
+    hasAppliedFixes = !!applied;
+  } catch {
+    // Not knowing only hides the reports card; the Reports page stays in the site menu.
+  }
+
   return (
     <SiteCockpitLoader
       siteId={id}
       planName={planName}
       siteUrl={site.siteUrl}
+      hasAppliedFixes={hasAppliedFixes}
       stored={parseStoredSite(site.lastScores)}
       storedCms={site.cms ?? site.lastCms}
       siteSummary={site.lastSummary ?? undefined}
