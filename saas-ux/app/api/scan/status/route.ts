@@ -9,6 +9,7 @@ import { sites } from '@/lib/db/schema/sites';
 import { eq } from 'drizzle-orm';
 import { getDbUserFromClerk } from '@/lib/auth/current';
 import { publishEvent } from '@/lib/cockpit/event-bus';
+import { parseStage } from '@/lib/cockpit/scanProgress';
 
 // This route used to *perform* the scan on every GET — generating a hardcoded
 // sample report, writing it to Blob and flipping the job to done. It is now
@@ -28,7 +29,7 @@ export async function GET(req: NextRequest) {
   if (!id) return NextResponse.json({ ok: false, error: 'id required' }, { status: 400 });
 
   const [row] = await db
-    .select({ job: scanJobs, ownerId: sites.userId })
+    .select({ job: scanJobs, ownerId: sites.userId, lastScores: sites.lastScores })
     .from(scanJobs)
     .innerJoin(sites, eq(sites.id, scanJobs.siteId))
     .where(eq(scanJobs.id, id))
@@ -78,5 +79,12 @@ export async function GET(req: NextRequest) {
     reportBlobKey: job.reportBlobKey ?? null,
     errorMessage: job.errorMessage ?? null,
     updatedAt: job.updatedAt,
+    // Where a running scan is, when it has said so for this very job.
+    stage: job.status === 'running' ? progressStage(row.lastScores, job.id) : null,
   });
+}
+
+function progressStage(lastScores: unknown, jobId: string) {
+  const progress = (lastScores as { scanProgress?: { jobId?: unknown; stage?: unknown } } | null)?.scanProgress;
+  return progress?.jobId === jobId ? parseStage(progress.stage) : null;
 }

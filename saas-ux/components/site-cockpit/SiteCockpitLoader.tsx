@@ -1,12 +1,13 @@
 // components/site-cockpit/SiteCockpitLoader.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { SiteCockpit } from "./SiteCockpit";
 import { OverallScoreHero } from "./OverallScoreHero";
 import { NextStepBanner } from "./NextStepBanner";
+import { ScanProgress } from "./ScanProgress";
 import { useSiteScan } from "@/lib/cockpit/useSiteScan";
 import type { StoredSiteState } from "@/lib/cockpit/stored";
 import { getScoreGrade } from "@/lib/cockpit/transform-api-data";
@@ -237,6 +238,23 @@ export function SiteCockpitLoader({
   const [data, setData] = useState<SiteCockpitResponse | null>(null);
   const [failed, setFailed] = useState(false);
 
+  // A site that has never been scanned is scanned as soon as its cockpit opens, so the first
+  // numbers the visitor sees are the scan's. Once per browser session and site: if it fails,
+  // the "Try again" button takes over instead of a retry loop.
+  const autoScanned = useRef(false);
+  useEffect(() => {
+    if (wordpressOnly || stored?.scan || autoScanned.current) return;
+    const key = `getsafe360:auto-scan:${siteId}`;
+    try {
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage unavailable: the ref below still keeps it to one start per page load.
+    }
+    autoScanned.current = true;
+    startScan();
+  }, [siteId, stored?.scan, wordpressOnly, startScan]);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -287,6 +305,13 @@ export function SiteCockpitLoader({
     load();
     return () => { cancelled = true; };
   }, [siteId, siteUrl]);
+
+  // The first scan has the page to itself, so there is only ever one set of numbers.
+  if (scanState.phase === "running" && !stored?.scan) {
+    let domain = siteUrl;
+    try { domain = new URL(siteUrl).hostname; } catch {}
+    return <ScanProgress domain={domain} stage={scanState.stage} startedAt={scanState.startedAt} />;
+  }
 
   if (failed) {
     return (

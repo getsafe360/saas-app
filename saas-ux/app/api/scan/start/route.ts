@@ -74,7 +74,21 @@ async function executeScan(params: {
 
     publishEvent(siteId, { type: 'progress', state: 'in_progress', progress: 25 });
 
-    const report = await runScan({ siteUrl, categories, locale });
+    // The stage being worked on is kept beside the job id, so /api/scan/status can tell the
+    // cockpit where the scan is. Older rows without it simply show no stage.
+    const report = await runScan({
+      siteUrl,
+      categories,
+      locale,
+      onProgress: async (stage) => {
+        await db
+          .update(sites)
+          .set({
+            lastScores: sql`coalesce(${sites.lastScores}, '{}'::jsonb) || ${JSON.stringify({ scanProgress: { jobId, stage } })}::jsonb`,
+          })
+          .where(eq(sites.id, siteId));
+      },
+    });
 
     const key = `scan-results/${jobId}.json`;
     await put(key, JSON.stringify({ report }, null, 2), {

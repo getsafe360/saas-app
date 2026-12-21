@@ -790,6 +790,31 @@
         "wordpress": "WordPress"
       }
     },
+    "scanProgress": {
+      "title": "Scanning {domain}",
+      "subtitle": "This takes about 30 seconds. Keep this page open, your results appear here.",
+      "secondsLeft": "About {seconds, plural, one {# second} other {# seconds}} left",
+      "almostThere": "Almost there…",
+      "done": "Done",
+      "stages": {
+        "page": {
+          "title": "Reading your page",
+          "detail": "Title, headings, links, images, security headers and WordPress signals."
+        },
+        "speed": {
+          "title": "Measuring speed",
+          "detail": "Google Lighthouse loads your page and scores performance, SEO and accessibility."
+        },
+        "checks": {
+          "title": "Running the checks",
+          "detail": "Security, SEO, performance and accessibility rules, each one scored."
+        },
+        "summary": {
+          "title": "Writing your summary",
+          "detail": "The most important problems first, in plain language."
+        }
+      }
+    },
     "nextStep": {
       "eyebrow": "Next step",
       "scanning": {

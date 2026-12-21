@@ -790,6 +790,31 @@
         "wordpress": "WordPress"
       }
     },
+    "scanProgress": {
+      "title": "{domain} wird gescannt",
+      "subtitle": "Das dauert etwa 30 Sekunden. Lass diese Seite geöffnet, deine Ergebnisse erscheinen hier.",
+      "secondsLeft": "Noch etwa {seconds, plural, one {# Sekunde} other {# Sekunden}}",
+      "almostThere": "Gleich geschafft…",
+      "done": "Fertig",
+      "stages": {
+        "page": {
+          "title": "Seite wird gelesen",
+          "detail": "Titel, Überschriften, Links, Bilder, Sicherheits-Header und WordPress-Merkmale."
+        },
+        "speed": {
+          "title": "Geschwindigkeit wird gemessen",
+          "detail": "Google Lighthouse lädt deine Seite und bewertet Leistung, SEO und Barrierefreiheit."
+        },
+        "checks": {
+          "title": "Prüfungen laufen",
+          "detail": "Regeln für Sicherheit, SEO, Leistung und Barrierefreiheit, jede einzeln bewertet."
+        },
+        "summary": {
+          "title": "Zusammenfassung wird geschrieben",
+          "detail": "Die wichtigsten Probleme zuerst, in verständlicher Sprache."
+        }
+      }
+    },
     "nextStep": {
       "eyebrow": "Nächster Schritt",
       "scanning": {
