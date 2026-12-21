@@ -313,6 +313,9 @@ export function SiteCockpit({
   const isConnected = wordpressConnectionStatus === "connected";
   // Automatic fixes need a paired WordPress connector; everything else is advice for now.
   const canFix = isConnected && isWordPress;
+  // Only a WordPress site that is not connected yet can unlock fixes by connecting; any other
+  // site gets advice it applies itself, so it is never told to "connect to fix".
+  const wordpressLocked = isWordPress && !isConnected;
   const showFixPanel = !!siteId && !wordpressOnly && canFix && !!scan && scan.fixableCount > 0;
   const [fixRun, setFixRun] = useState(0);
   const startFixing = useCallback(() => {
@@ -396,6 +399,18 @@ export function SiteCockpit({
         warnings: insights?.warnings ?? 0,
       };
     });
+  // The scan's issue count replaces the quick check's passed/warnings/critical line in each card,
+  // so the card agrees with its tile and the banner.
+  const statsFor = <T extends object>(category: string, insights: T | undefined) => {
+    if (!insights) return insights;
+    const counted = scan?.categoryCounts?.[category];
+    const scanned = !!scan?.categoryCounts && scan.categoryScores?.[category as "seo"] !== undefined;
+    return counted
+      ? { ...insights, scanIssues: counted.issues, scanFixable: counted.fixable }
+      : scanned
+        ? { ...insights, scanIssues: 0, scanFixable: 0 }
+        : insights;
+  };
   const defaultFocus = pickDefaultFocus(focusTabs);
   const focusIds = focusTabs.map((tab) => tab.id);
   // null until the viewer picks; the default is computed the same way on server and client.
@@ -608,7 +623,7 @@ export function SiteCockpit({
                     <PerformanceCard
                       key={card.id}
                       data={data.performance}
-                      stats={data.summary.categoryInsights?.performance}
+                      stats={statsFor("performance", data.summary.categoryInsights?.performance)}
                       advisory
                     />
                   );
@@ -618,11 +633,11 @@ export function SiteCockpit({
                     <SecurityCard
                       key={card.id}
                       data={data.security}
-                      stats={data.summary.categoryInsights?.security}
+                      stats={statsFor("security", data.summary.categoryInsights?.security)}
                       onOptimize={canFix ? () => handleOptimizeCategory("security") : undefined}
                       optimizing={optimizingCategory === "security"}
-                      onUnlock={isConnected ? undefined : scrollToConnection}
-                      advisory={isConnected && !canFix}
+                      onUnlock={wordpressLocked ? scrollToConnection : undefined}
+                      advisory={!canFix && !wordpressLocked}
                     />
                   );
                 }
@@ -631,12 +646,12 @@ export function SiteCockpit({
                     <SEOCard
                       key={card.id}
                       data={data.seo}
-                      stats={data.summary.categoryInsights?.seo}
+                      stats={statsFor("seo", data.summary.categoryInsights?.seo)}
                       onOptimize={canFix ? () => handleOptimizeCategory("seo") : undefined}
                       optimizing={optimizingCategory === "seo"}
                       analysisHref={siteId ? `/dashboard/sites/${siteId}/seo-analysis` : undefined}
-                      onUnlock={isConnected ? undefined : scrollToConnection}
-                      advisory={isConnected && !canFix}
+                      onUnlock={wordpressLocked ? scrollToConnection : undefined}
+                      advisory={!canFix && !wordpressLocked}
                     />
                   );
                 }
@@ -645,7 +660,7 @@ export function SiteCockpit({
                     <AccessibilityCard
                       key={card.id}
                       data={data.accessibility}
-                      stats={data.summary.categoryInsights?.accessibility}
+                      stats={statsFor("accessibility", data.summary.categoryInsights?.accessibility)}
                       advisory
                     />
                   );
@@ -656,7 +671,7 @@ export function SiteCockpit({
                     <ContentCard
                       key={card.id}
                       data={data.content}
-                      stats={data.summary.categoryInsights?.content}
+                      stats={statsFor("content", data.summary.categoryInsights?.content)}
                       advisory
                     />
                   );
