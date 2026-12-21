@@ -65,6 +65,7 @@ test('keys built from known lists exist, and every message parses', () => {
   const dynamic = [
     ...FOCUS_CATEGORIES.map((c) => `focus.labels.${c}`),
     ...['high', 'medium', 'low'].map((s) => `nextStep.severity.${s}`),
+    ...['titleAdd', 'titleShort', 'titleLong', 'descAdd', 'descShort', 'descLong', 'h1Add', 'h1Many', 'lang'].map((k) => `cardText.advice.${k}`),
     ...['excellent', 'good', 'fair', 'poor'].map((k) => `cardText.${k}`),
     ...['csp', 'hsts', 'frame', 'mime'].flatMap((k) => [`securityCard.${k}.name`, `securityCard.${k}.detail`]),
     // The next-step banner's WordPress connect button reuses the teaser texts (its own translator).

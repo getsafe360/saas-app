@@ -679,41 +679,51 @@ function transformContentData(apiData: any, contentScore: number): ContentData {
 
   const issues: string[] = [];
   const recommendations: string[] = [];
+  const recommendationKeys: string[] = [];
 
   if (!apiData.meta?.title || titleLen === 0) {
     issues.push("Missing page title");
     recommendations.push("Add a descriptive title between 30–60 characters");
+    recommendationKeys.push("titleAdd");
   } else if (titleLen < 30) {
     issues.push("Page title is too short");
     recommendations.push("Extend your title to at least 30 characters");
+    recommendationKeys.push("titleShort");
   } else if (titleLen > 60) {
     issues.push("Page title is too long");
     recommendations.push("Trim your title to under 60 characters");
+    recommendationKeys.push("titleLong");
   }
 
   if (!apiData.meta?.description || descLen === 0) {
     issues.push("Missing meta description");
     recommendations.push("Write a compelling description between 120–160 characters");
+    recommendationKeys.push("descAdd");
   } else if (descLen < 120) {
     issues.push("Meta description is too short");
     recommendations.push("Expand description to at least 120 characters");
+    recommendationKeys.push("descShort");
   } else if (descLen > 160) {
     issues.push("Meta description is too long");
     recommendations.push("Shorten description to under 160 characters");
+    recommendationKeys.push("descLong");
   }
 
   const h1Count = apiData.dom?.h1Count || 0;
   if (h1Count === 0) {
     issues.push("No H1 heading found");
     recommendations.push("Add a single H1 heading describing the page");
+    recommendationKeys.push("h1Add");
   } else if (h1Count > 1) {
     issues.push("Multiple H1 headings detected");
     recommendations.push("Use exactly one H1 heading per page");
+    recommendationKeys.push("h1Many");
   }
 
   if (!apiData.siteLang) {
     issues.push("Missing language declaration");
     recommendations.push("Add a lang attribute to the <html> element");
+    recommendationKeys.push("lang");
   }
 
   const quality =
@@ -749,6 +759,7 @@ function transformContentData(apiData: any, contentScore: number): ContentData {
     },
     issues,
     recommendations,
+    recommendationKeys,
   };
 }
 

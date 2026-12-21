@@ -558,6 +558,8 @@ export interface ContentData {
   };
   issues: string[];
   recommendations: string[];
+  /** Same advice as `recommendations`, as message keys (`cardText.advice.<key>`) so the card can show it in the user's language. */
+  recommendationKeys?: string[];
 }
 
 // ===== ACCESSIBILITY =====

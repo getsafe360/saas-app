@@ -130,7 +130,11 @@ export function ContentCard({
             {data.recommendations.slice(0, 3).map((rec, i) => (
               <div key={i} className="flex items-start gap-2 text-xs text-slate-400">
                 <TrendingUp className="h-3 w-3 mt-0.5 shrink-0 text-orange-400" />
-                <span>{rec}</span>
+                <span>
+                  {data.recommendationKeys?.[i] && t.has(`advice.${data.recommendationKeys[i]}`)
+                    ? t(`advice.${data.recommendationKeys[i]}`)
+                    : rec}
+                </span>
               </div>
             ))}
           </div>
