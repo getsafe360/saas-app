@@ -37,6 +37,8 @@ export interface StoredScan {
   top?: StoredTopIssue[];
   issueCount: number;
   fixableCount: number;
+  /** Issues and automatic fixes per category; absent on scans saved before this was recorded. */
+  categoryCounts?: Partial<Record<string, { issues: number; fixable: number }>>;
 }
 
 export interface StoredSiteState {
@@ -89,6 +91,14 @@ export function parseStoredSite(lastScores: unknown): StoredSiteState {
           },
           issueCount: s.issueCount,
           fixableCount: num(s.fixableCount) ?? 0,
+          categoryCounts:
+            s.categoryCounts && typeof s.categoryCounts === "object"
+              ? Object.fromEntries(
+                  Object.entries(s.categoryCounts as Record<string, any>)
+                    .filter(([, v]) => num(v?.issues) !== undefined)
+                    .map(([k, v]) => [k, { issues: v.issues as number, fixable: num(v.fixable) ?? 0 }]),
+                )
+              : undefined,
           top: Array.isArray(s.top)
             ? s.top
                 .filter(

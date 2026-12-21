@@ -29,6 +29,7 @@ const COMPONENTS: Array<[file: string, namespace: string]> = [
   ['components/site-cockpit/FixPanel.tsx', 'fixPanel.'],
   ['components/site-cockpit/SiteCockpit.tsx', ''],
   ['components/site-cockpit/cards/CockpitCard.tsx', ''],
+  ['components/site-cockpit/cards/SecurityCard.tsx', 'securityCard.'],
   ['components/site-cockpit/cards/wordpress/WordPressCard.tsx', ''],
   ['components/site-cockpit/cards/wordpress/components/Analysis/SecurityOverview.tsx', ''],
   ['components/site-cockpit/cards/wordpress/components/Analysis/HealthFindingsPanel.tsx', 'wordpress.findings.'],
@@ -61,6 +62,7 @@ test('keys built from known lists exist, and every message parses', () => {
   const dynamic = [
     ...FOCUS_CATEGORIES.map((c) => `focus.labels.${c}`),
     ...['high', 'medium', 'low'].map((s) => `nextStep.severity.${s}`),
+    ...['csp', 'hsts', 'frame', 'mime'].flatMap((k) => [`securityCard.${k}.name`, `securityCard.${k}.detail`]),
     // The next-step banner's WordPress connect button reuses the teaser texts (its own translator).
     ...['cta', 'brokenTitle', 'brokenDetail', 'brokenCta'].map((k) => `wordpress.teaser.${k}`),
     ...['loginPage', 'userEnum', 'xmlrpc', 'debugMode', 'protected', 'exposed', 'blocked', 'vulnerable', 'enabled', 'disabled', 'on', 'off'].map(

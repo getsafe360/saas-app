@@ -381,8 +381,16 @@ export function SiteCockpit({
         };
       }
       const insights = data.summary.categoryInsights?.[card.id];
+      const counted = scan?.categoryCounts?.[card.id];
+      // A scanned category with no issues is absent from the counts: that means all clear.
+      const scanned = !!scan?.categoryCounts && scan.categoryScores?.[card.id as "seo"] !== undefined;
       return {
         id: card.id,
+        ...(counted
+          ? { scanIssues: counted.issues, scanFixable: counted.fixable }
+          : scanned
+            ? { scanIssues: 0, scanFixable: 0 }
+            : {}),
         score: data.summary.categoryScores[card.id] ?? null,
         critical: insights?.criticalIssues ?? 0,
         warnings: insights?.warnings ?? 0,
@@ -396,7 +404,7 @@ export function SiteCockpit({
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(focusStorageKey(siteId));
-      if (stored) setFocusChoice(stored as FocusSelection);
+      if (stored && stored !== "all") setFocusChoice(stored as FocusSelection);
     } catch {
       // Storage unavailable (private mode, blocked): keep the default.
     }
@@ -553,7 +561,6 @@ export function SiteCockpit({
           <CategoryFocusTabs
             tabs={focusTabs}
             selected={focus}
-            defaultFocus={defaultFocus}
             onSelect={selectFocus}
           />
         </div>

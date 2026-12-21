@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LayoutGrid } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { FocusCategory, FocusSelection } from "@/lib/cockpit/focus";
 
@@ -11,13 +10,14 @@ export interface FocusTab {
   score: number | null;
   critical: number;
   warnings: number;
+  /** The full scan's count for this category; when set it replaces the quick-check counts. */
+  scanIssues?: number;
+  scanFixable?: number;
 }
 
 interface CategoryFocusTabsProps {
   tabs: FocusTab[];
   selected: FocusSelection;
-  /** Category to return to when leaving "Show all". */
-  defaultFocus: FocusCategory | null;
   onSelect: (selection: FocusSelection) => void;
 }
 
@@ -31,10 +31,10 @@ const COLOR: Record<FocusCategory, string> = {
 };
 
 /**
- * One row per category with its score and open issues. Picking one shows only
+ * One row per category with its score and open issues (the scan's count, once there is a scan). Picking one shows only
  * that category's card below, so the page stays short and focused.
  */
-export function CategoryFocusTabs({ tabs, selected, defaultFocus, onSelect }: CategoryFocusTabsProps) {
+export function CategoryFocusTabs({ tabs, selected, onSelect }: CategoryFocusTabsProps) {
   const t = useTranslations("SiteCockpit");
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -57,23 +57,13 @@ export function CategoryFocusTabs({ tabs, selected, defaultFocus, onSelect }: Ca
         <h2 className="text-[10px] font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--text-subtle)" }}>
           {t("focus.heading")}
         </h2>
-        <button
-          type="button"
-          onClick={() => onSelect(selected === "all" ? (defaultFocus ?? tabs[0]?.id ?? "all") : "all")}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs transition-colors hover:bg-white/5"
-          style={{ color: "var(--text-subtle)" }}
-          aria-pressed={selected === "all"}
-        >
-          <LayoutGrid className="h-3.5 w-3.5" />
-          {selected === "all" ? t("focus.showOne") : t("focus.showAll")}
-        </button>
       </div>
 
       <div ref={listRef} role="tablist" aria-label={t("focus.heading")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
         {tabs.map((tab) => {
           const active = selected === tab.id;
           const color = COLOR[tab.id];
-          const issues = tab.critical + tab.warnings;
+          const issues = tab.scanIssues ?? tab.critical + tab.warnings;
           return (
             <button
               key={tab.id}
@@ -99,6 +89,14 @@ export function CategoryFocusTabs({ tabs, selected, defaultFocus, onSelect }: Ca
               <div className="mt-1 flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-subtle)" }}>
                 {issues === 0 ? (
                   <span>{t("focus.allClear")}</span>
+                ) : tab.scanIssues !== undefined ? (
+                  <>
+                    <span className="inline-flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                      {t("focus.issues", { count: tab.scanIssues })}
+                    </span>
+                    {(tab.scanFixable ?? 0) > 0 && <span>· {t("focus.fixable", { count: tab.scanFixable ?? 0 })}</span>}
+                  </>
                 ) : (
                   <>
                     {tab.critical > 0 && (
