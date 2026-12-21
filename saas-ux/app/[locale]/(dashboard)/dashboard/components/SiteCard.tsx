@@ -411,6 +411,17 @@ export function SiteCard({ site, onRemove, isNew = false }: SiteCardProps) {
               </span>
             )}
           </div>
+          {site.connectionStatus !== "connected" &&
+            (!isAnalyzed || site.cms?.toLowerCase() === "wordpress") && (
+              <button
+                type="button"
+                onClick={handleAction}
+                className="flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+              >
+                {t("connect_wordpress")}
+                <span aria-hidden="true">→</span>
+              </button>
+            )}
         </div>
 
         {/* ── Primary CTA: Site-Cockpit ── */}
