@@ -800,8 +800,8 @@
         "title": "The scan didn't finish"
       },
       "firstScan": {
-        "title": "Run your first scan",
-        "detail": "The scores above are a first look. The full scan checks SEO, performance, accessibility and security, with a list of what to fix. It works without connecting your site."
+        "title": "See what to fix",
+        "detail": "Run the full scan for every issue on your site, most important first."
       },
       "found": {
         "title": "{count, plural, one {# issue found} other {# issues found}}",

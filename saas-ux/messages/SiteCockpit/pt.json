@@ -800,8 +800,8 @@
         "title": "A análise não terminou"
       },
       "firstScan": {
-        "title": "Faça sua primeira análise",
-        "detail": "As pontuações acima são uma primeira olhada. A análise completa verifica SEO, desempenho, acessibilidade e segurança, com uma lista do que corrigir. Funciona sem conectar seu site."
+        "title": "Veja o que corrigir",
+        "detail": "Execute a análise completa e veja cada problema do seu site, os mais importantes primeiro."
       },
       "found": {
         "title": "{count, plural, one {# problema encontrado} other {# problemas encontrados}}",
