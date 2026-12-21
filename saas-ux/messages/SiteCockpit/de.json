@@ -857,6 +857,17 @@
       "titleOptimal": "Titellänge passt (30–60 Zeichen)",
       "descOptimal": "Beschreibungslänge passt (120–160 Zeichen)",
       "singleH1": "Genau eine H1-Überschrift",
+      "advice": {
+        "titleAdd": "Fügen Sie einen aussagekräftigen Titel mit 30–60 Zeichen hinzu",
+        "titleShort": "Verlängern Sie Ihren Titel auf mindestens 30 Zeichen",
+        "titleLong": "Kürzen Sie Ihren Titel auf unter 60 Zeichen",
+        "descAdd": "Schreiben Sie eine ansprechende Beschreibung mit 120–160 Zeichen",
+        "descShort": "Verlängern Sie Ihre Beschreibung auf mindestens 120 Zeichen",
+        "descLong": "Kürzen Sie Ihre Beschreibung auf unter 160 Zeichen",
+        "h1Add": "Fügen Sie eine einzelne H1-Überschrift hinzu, die die Seite beschreibt",
+        "h1Many": "Verwenden Sie genau eine H1-Überschrift pro Seite",
+        "lang": "Fügen Sie dem html-Element ein lang-Attribut hinzu"
+      },
       "excellent": "Ausgezeichnet",
       "good": "Gut",
       "fair": "Mittel",

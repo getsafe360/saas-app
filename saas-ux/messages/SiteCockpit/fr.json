@@ -857,6 +857,17 @@
       "titleOptimal": "La longueur du titre est correcte (30–60 caractères)",
       "descOptimal": "La longueur de la description est correcte (120–160 caractères)",
       "singleH1": "Un seul titre H1",
+      "advice": {
+        "titleAdd": "Ajoutez un titre descriptif de 30 à 60 caractères",
+        "titleShort": "Allongez votre titre à au moins 30 caractères",
+        "titleLong": "Raccourcissez votre titre à moins de 60 caractères",
+        "descAdd": "Rédigez une description attrayante de 120 à 160 caractères",
+        "descShort": "Allongez votre description à au moins 120 caractères",
+        "descLong": "Raccourcissez votre description à moins de 160 caractères",
+        "h1Add": "Ajoutez un seul titre H1 qui décrit la page",
+        "h1Many": "Utilisez exactement un titre H1 par page",
+        "lang": "Ajoutez un attribut lang à l'élément html"
+      },
       "excellent": "Excellente",
       "good": "Bonne",
       "fair": "Moyenne",

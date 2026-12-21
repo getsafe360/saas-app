@@ -857,6 +857,17 @@
       "titleOptimal": "La lunghezza del titolo è corretta (30–60 caratteri)",
       "descOptimal": "La lunghezza della descrizione è corretta (120–160 caratteri)",
       "singleH1": "Un solo titolo H1",
+      "advice": {
+        "titleAdd": "Aggiungi un titolo descrittivo di 30–60 caratteri",
+        "titleShort": "Allunga il titolo ad almeno 30 caratteri",
+        "titleLong": "Accorcia il titolo a meno di 60 caratteri",
+        "descAdd": "Scrivi una descrizione efficace di 120–160 caratteri",
+        "descShort": "Allunga la descrizione ad almeno 120 caratteri",
+        "descLong": "Accorcia la descrizione a meno di 160 caratteri",
+        "h1Add": "Aggiungi un unico titolo H1 che descriva la pagina",
+        "h1Many": "Usa esattamente un titolo H1 per pagina",
+        "lang": "Aggiungi un attributo lang all'elemento html"
+      },
       "excellent": "Eccellente",
       "good": "Buona",
       "fair": "Discreta",

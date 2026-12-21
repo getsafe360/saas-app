@@ -857,6 +857,17 @@
       "titleOptimal": "Title length is right (30–60 characters)",
       "descOptimal": "Description length is right (120–160 characters)",
       "singleH1": "Exactly one H1 heading",
+      "advice": {
+        "titleAdd": "Add a descriptive title between 30–60 characters",
+        "titleShort": "Extend your title to at least 30 characters",
+        "titleLong": "Trim your title to under 60 characters",
+        "descAdd": "Write a compelling description between 120–160 characters",
+        "descShort": "Expand your description to at least 120 characters",
+        "descLong": "Shorten your description to under 160 characters",
+        "h1Add": "Add a single H1 heading that describes the page",
+        "h1Many": "Use exactly one H1 heading per page",
+        "lang": "Add a lang attribute to the html element"
+      },
       "excellent": "Excellent",
       "good": "Good",
       "fair": "Fair",
