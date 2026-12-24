@@ -55,11 +55,10 @@ test('real 1.7 audit: security releases on, plugin auto-updates off', () => {
   const plugins = byId.get('wp-plugin-auto-updates');
   assert.equal(plugins?.status, 'warn');
   assert.equal(plugins?.summary, 'None of the 2 plugins update automatically.');
-  // Plugin updates can break a site: offered, never ticked in advance.
-  assert.equal(plugins?.selectedByDefault, false);
-  // Plugin 1.14 no longer changes update settings: guided steps, no automatic fix.
-  assert.equal(fixModeFor(plugins?.fix?.fixerId, plugins?.fix?.automation), 'guided');
-  assert.equal(getFixer(plugins?.fix?.fixerId), undefined);
+  // Connector 1.46 turns plugin auto-updates on, with Undo restoring the old list: automatic and ticked in advance.
+  assert.equal(plugins?.selectedByDefault, true);
+  assert.equal(fixModeFor(plugins?.fix?.fixerId, plugins?.fix?.automation), 'automatic');
+  assert.ok(getFixer(plugins?.fix?.fixerId));
 });
 
 test('older connectors leave the auto-update checks unknown', () => {

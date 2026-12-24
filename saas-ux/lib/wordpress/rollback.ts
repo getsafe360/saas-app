@@ -69,6 +69,14 @@ export function parseRollbackRequest(raw: unknown): WordPressConnectorActionRequ
     return { id: value.id, type: 'set_default_role', payload: { role: payload.role } };
   }
 
+  if (value.type === 'set_plugin_auto_updates') {
+    // Restores the plugin list that was set before: plain plugin file names only.
+    const files = payload.restore;
+    if (!Array.isArray(files) || files.length > 500) return null;
+    if (!files.every((file) => typeof file === 'string' && /^[A-Za-z0-9._/-]+\.php$/.test(file) && !file.includes('..'))) return null;
+    return { id: value.id, type: 'set_plugin_auto_updates', payload: { restore: files as string[] } };
+  }
+
   if (value.type === 'set_llms_txt') {
     if (!optionalText(payload.content, LLMS_TXT_MAX)) return null;
     return { id: value.id, type: 'set_llms_txt', payload: { content: payload.content } };

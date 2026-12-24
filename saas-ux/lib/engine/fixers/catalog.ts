@@ -17,6 +17,8 @@ export const AUTOMATIC_FIXER_IDS: ReadonlySet<string> = new Set([
   'wordpress-tighten-config-permissions',
   'wordpress-clean-transients',
   'wordpress-limit-revisions',
+  // Connector 1.46
+  'wordpress-enable-plugin-auto-updates',
   // Connector 1.12
   'geo-llms-txt',
   'geo-ai-search-access',

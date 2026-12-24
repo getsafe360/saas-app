@@ -15,6 +15,7 @@ import {
   cleanTransientsFixer,
   configPermissionsFixer,
   defaultRoleFixer,
+  pluginAutoUpdatesFixer,
   revisionsFixer,
 } from './wordpress/site-maintenance';
 import { aiSearchAccessFixer, llmsTxtFixer, siteSchemaFixer } from './wordpress/geo';
@@ -30,6 +31,8 @@ const FIXERS: ReadonlyArray<ConnectorFixer> = [
   configPermissionsFixer,
   cleanTransientsFixer,
   revisionsFixer,
+  // Connector 1.46
+  pluginAutoUpdatesFixer,
   // Connector 1.12
   llmsTxtFixer,
   aiSearchAccessFixer,

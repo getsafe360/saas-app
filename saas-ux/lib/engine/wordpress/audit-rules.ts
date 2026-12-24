@@ -279,8 +279,8 @@ export const WORDPRESS_AUDIT_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
     category: 'stability',
     severity: 'medium',
     source: 'connector',
-    // Plugin 1.14 no longer changes update settings: the site owner does it under Dashboard > Updates.
-    fix: { fixerId: 'wordpress-enable-plugin-auto-updates', automation: 'guided', risk: 'medium', reversible: false },
+    // Connector 1.46 turns it on (with Undo); older connectors fall back to guided steps in the planner.
+    fix: { fixerId: 'wordpress-enable-plugin-auto-updates', automation: 'auto', risk: 'low', reversible: true },
     evaluate: ({ autoUpdates }) => {
       const { pluginsEnabled: enabled, pluginsTotal: total } = autoUpdates;
       if (autoUpdates.pluginsAllowed === false) {
