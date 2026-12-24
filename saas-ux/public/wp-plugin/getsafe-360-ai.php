@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.46.0
+ * Version: 1.47.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.46.0';
+  const VERSION = '1.47.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   /** Set by the site administrator in wp-admin: security changes from GetSafe 360 AI then apply without waiting for approval. */
@@ -473,7 +473,7 @@ class GetSafe360_AI {
               <p>
                 <label>
                   <input type="checkbox" name="gs360_auto_apply" value="1" />
-                  <?php esc_html_e('Let GetSafe 360 AI apply security fixes without waiting for my approval. I can switch this off here at any time, and every change can be undone.', 'getsafe-360-ai'); ?>
+                  <?php esc_html_e('Let GetSafe 360 AI apply security fixes and clean-ups I choose in my dashboard (such as removing unused plugins and themes) without waiting for my approval here. I can switch this off at any time. Security fixes can be undone; deleted plugins and themes cannot.', 'getsafe-360-ai'); ?>
                 </label>
               </p>
               <p>
@@ -594,10 +594,10 @@ class GetSafe360_AI {
               <p>
                 <label>
                   <input type="checkbox" name="gs360_auto_apply" value="1" <?php checked($this->auto_apply_enabled()); ?> />
-                  <?php esc_html_e('Apply security fixes from GetSafe 360 AI automatically', 'getsafe-360-ai'); ?>
+                  <?php esc_html_e('Apply security fixes and clean-ups from GetSafe 360 AI automatically', 'getsafe-360-ai'); ?>
                 </label>
               </p>
-              <p class="description"><?php esc_html_e('When this is off, each security change waits here for your approval. When it is on, they are applied straight away and you can undo any of them under Applied changes.', 'getsafe-360-ai'); ?></p>
+              <p class="description"><?php esc_html_e('When this is off, each change waits here for your approval. When it is on, they are applied straight away. Security fixes can be undone under Applied changes; deleted plugins and themes cannot be restored.', 'getsafe-360-ai'); ?></p>
               <p><button type="submit" class="button"><?php esc_html_e('Save', 'getsafe-360-ai'); ?></button></p>
             </form>
           </div>
@@ -1666,6 +1666,8 @@ class GetSafe360_AI {
     foreach ($all as $file => $data) {
       $items[] = [
         'slug'            => strpos($file, '/') !== false ? strstr($file, '/', true) : basename($file, '.php'),
+        'file'            => $file,
+        'name'            => isset($data['Name']) ? wp_strip_all_tags((string) $data['Name']) : '',
         'version'         => isset($data['Version']) ? (string) $data['Version'] : '',
         'active'          => in_array($file, $active, true) || (is_multisite() && is_plugin_active_for_network($file)),
         'updateAvailable' => $pending === null ? null : isset($pending[$file]),
@@ -1701,7 +1703,19 @@ class GetSafe360_AI {
 
     $in_use = [$current->get_stylesheet() => true, $current->get_template() => true];
 
+    $items = [];
+    foreach ($themes as $slug => $theme) {
+      $items[] = [
+        'slug'     => (string) $slug,
+        'name'     => wp_strip_all_tags((string) $theme->get('Name')),
+        'version'  => (string) $theme->get('Version'),
+        'inUse'    => isset($in_use[$slug]),
+        'fallback' => (bool) preg_match('/^twenty/', (string) $slug),
+      ];
+    }
+
     return [
+      'items'                 => $items,
       'total'                 => count($themes),
       'inactive'              => count(array_diff_key($themes, $in_use)),
       'childTheme'            => $current->get_stylesheet() !== $current->get_template(),
@@ -4749,6 +4763,8 @@ class GetSafe360_AI {
     'set_default_role'         => 'apply_default_role_action',
     'update_connector_setting' => 'apply_connector_setting_action',
     'set_plugin_auto_updates'  => 'apply_plugin_auto_updates_action',
+    'delete_plugins'           => 'apply_delete_plugins_action',
+    'delete_themes'            => 'apply_delete_themes_action',
   ];
 
   const PENDING_OPTION = 'getsafe360_pending_actions';
@@ -4854,6 +4870,10 @@ class GetSafe360_AI {
         return isset(self::SETTING_LABELS[$key]) ? null : 'Unsupported connector setting.';
       case 'set_plugin_auto_updates':
         return (isset($payload['enabled']) || isset($payload['restore'])) ? null : 'No auto-update setting was given.';
+      case 'delete_plugins':
+        return $this->clean_name_list(isset($payload['plugins']) ? $payload['plugins'] : null, true) ? null : 'No plugins were named.';
+      case 'delete_themes':
+        return $this->clean_name_list(isset($payload['themes']) ? $payload['themes'] : null, false) ? null : 'No themes were named.';
     }
     return 'Unsupported action type.';
   }
@@ -4926,6 +4946,15 @@ class GetSafe360_AI {
           'disableFileEditor'    => [__('Lock the theme and plugin file editor', 'getsafe-360-ai'), __('Unlock the theme and plugin file editor', 'getsafe-360-ai')],
         ];
         return ['title' => $labels[$key][$on ? 0 : 1], 'details' => []];
+      case 'delete_plugins':
+      case 'delete_themes':
+        $names = $this->clean_name_list(isset($payload[$type === 'delete_plugins' ? 'plugins' : 'themes']) ? $payload[$type === 'delete_plugins' ? 'plugins' : 'themes'] : null, $type === 'delete_plugins');
+        return [
+          'title'   => $type === 'delete_plugins'
+            ? __('Delete plugins you do not use', 'getsafe-360-ai')
+            : __('Delete themes you do not use', 'getsafe-360-ai'),
+          'details' => $names ? $names : [],
+        ];
       case 'set_plugin_auto_updates':
         return [
           'title'   => isset($payload['restore'])
@@ -4992,6 +5021,31 @@ class GetSafe360_AI {
     update_option(self::CHANGES_OPTION, $changes, false);
   }
 
+  /** A short list of plain plugin file names (or theme folder names), or [] when anything looks wrong. */
+  private function clean_name_list($values, $plugins) {
+    if (!is_array($values) || count($values) === 0 || count($values) > 50) {
+      return [];
+    }
+    $clean = [];
+    foreach ($values as $value) {
+      $ok = is_string($value) && strpos($value, '..') === false
+        && preg_match($plugins ? '#^[A-Za-z0-9._/-]+\.php$#' : '#^[A-Za-z0-9._-]+$#', $value);
+      if (!$ok) {
+        return [];
+      }
+      $clean[] = $value;
+    }
+    return array_values(array_unique($clean));
+  }
+
+  /** Deleting files needs direct file access; anything that would ask for FTP details is refused. */
+  private function can_delete_files() {
+    if (!function_exists('get_filesystem_method')) {
+      require_once ABSPATH . 'wp-admin/includes/file.php';
+    }
+    return !defined('DISALLOW_FILE_MODS') || !DISALLOW_FILE_MODS ? get_filesystem_method() === 'direct' : false;
+  }
+
   private function auto_apply_enabled() {
     return (bool) get_option(self::AUTO_APPLY_OPTION, false);
   }
@@ -5015,6 +5069,106 @@ class GetSafe360_AI {
       $this->record_local_change($action_id, $type, $payload, $result);
     }
     return $result;
+  }
+
+  /**
+   * delete_plugins: removes plugins that are installed but not active. The list
+   * is checked again here; an active plugin, a network-active one and this
+   * plugin itself are never deleted. Deleted files cannot be restored.
+   */
+  private function apply_delete_plugins_action($action_id, $payload) {
+    $type = 'delete_plugins';
+    if (!$this->can_delete_files()) {
+      return $this->action_result($action_id, $type, 'failed', 'WordPress cannot delete files on this site without FTP details, or file changes are switched off. Nothing was changed.');
+    }
+    if (!function_exists('get_plugins')) {
+      require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    $requested = $this->clean_name_list(isset($payload['plugins']) ? $payload['plugins'] : null, true);
+    $installed = get_plugins();
+    $self = plugin_basename(GETSAFE360_PLUGIN_FILE);
+    $todo = [];
+    $kept = 0;
+    foreach ($requested as $file) {
+      if (!isset($installed[$file]) || $file === $self || is_plugin_active($file) || (is_multisite() && is_plugin_active_for_network($file))) {
+        $kept++;
+        continue;
+      }
+      $todo[] = $file;
+    }
+    if (empty($todo)) {
+      return $this->action_result($action_id, $type, 'skipped', 'None of these plugins can be deleted: they are active, missing or part of GetSafe 360 AI. Nothing was changed.');
+    }
+    WP_Filesystem();
+    ob_start();
+    $result = delete_plugins($todo);
+    ob_end_clean();
+    if (is_wp_error($result) || $result !== true) {
+      return $this->action_result($action_id, $type, 'failed', 'WordPress could not delete the plugins. Nothing more was changed.');
+    }
+    $message = sprintf('%d plugin(s) deleted.', count($todo));
+    if ($kept > 0) {
+      $message .= sprintf(' %d kept because they are active or not installed.', $kept);
+    }
+    return $this->action_result($action_id, $type, 'applied', $message, ['deleted' => count($todo)]);
+  }
+
+  /**
+   * delete_themes: removes themes that are not in use. The active theme and
+   * its parent stay, and one default theme is always kept as a fallback.
+   */
+  private function apply_delete_themes_action($action_id, $payload) {
+    $type = 'delete_themes';
+    if (!$this->can_delete_files()) {
+      return $this->action_result($action_id, $type, 'failed', 'WordPress cannot delete files on this site without FTP details, or file changes are switched off. Nothing was changed.');
+    }
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/theme.php';
+    $requested = $this->clean_name_list(isset($payload['themes']) ? $payload['themes'] : null, false);
+    $themes = wp_get_themes();
+    $current = wp_get_theme();
+    $in_use = [$current->get_stylesheet() => true, $current->get_template() => true];
+
+    // Default themes (Twenty Twenty-Five …): keep the newest one when the site has no other fallback.
+    $order = ['twentyten', 'twentyeleven', 'twentytwelve', 'twentythirteen', 'twentyfourteen', 'twentyfifteen', 'twentysixteen', 'twentyseventeen', 'twentynineteen', 'twentytwenty', 'twentytwentyone', 'twentytwentytwo', 'twentytwentythree', 'twentytwentyfour', 'twentytwentyfive', 'twentytwentysix'];
+    $defaults = array_values(array_filter(array_keys($themes), function ($slug) { return preg_match('/^twenty/', $slug) === 1; }));
+    usort($defaults, function ($a, $b) use ($order) { return array_search($b, $order, true) <=> array_search($a, $order, true); });
+    $keep_default = null;
+    $uses_default = false;
+    foreach (array_keys($in_use) as $slug) {
+      if (preg_match('/^twenty/', $slug)) {
+        $uses_default = true;
+      }
+    }
+    if (!$uses_default && !empty($defaults)) {
+      $keep_default = $defaults[0];
+    }
+
+    $todo = [];
+    foreach ($requested as $slug) {
+      if (!isset($themes[$slug]) || isset($in_use[$slug]) || $slug === $keep_default) {
+        continue;
+      }
+      $todo[] = $slug;
+    }
+    if (empty($todo)) {
+      return $this->action_result($action_id, $type, 'skipped', 'None of these themes can be deleted: they are in use, missing, or the default theme kept as a fallback. Nothing was changed.');
+    }
+    WP_Filesystem();
+    $deleted = 0;
+    foreach ($todo as $slug) {
+      ob_start();
+      $result = delete_theme($slug);
+      ob_end_clean();
+      if ($result === true) {
+        $deleted++;
+      }
+    }
+    if ($deleted === 0) {
+      return $this->action_result($action_id, $type, 'failed', 'WordPress could not delete the themes. Nothing was changed.');
+    }
+    return $this->action_result($action_id, $type, 'applied', sprintf('%d theme(s) deleted; a default theme stays as the fallback.', $deleted), ['deleted' => $deleted]);
   }
 
   /**
@@ -5167,6 +5321,8 @@ class GetSafe360_AI {
         'ownerApproval'        => true,
         // 1.46: the administrator can let security changes apply without waiting for approval.
         'autoApply'            => $this->auto_apply_enabled(),
+        // 1.47: delete plugins and themes that are not in use (named by the person in the dashboard).
+        'deleteUnused'         => $this->can_delete_files(),
         'ownerApprovalTypes'   => array_keys(self::APPROVAL_HANDLERS),
         'securityCsp'          => true,
         'llmsTxt'              => true,

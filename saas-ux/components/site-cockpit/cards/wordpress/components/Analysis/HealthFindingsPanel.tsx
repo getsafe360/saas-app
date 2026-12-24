@@ -47,6 +47,9 @@ const CATEGORY_LABEL: Record<WordPressHealthFinding["category"], string> = {
   "red-flags": "redFlags",
 };
 
+/** Unused plugins and themes have their own yes/no list (CleanupPanel) instead of a "ask your developer" row. */
+const HANDLED_ELSEWHERE: ReadonlySet<string> = new Set(["wp-inactive-plugins", "wp-unused-themes"]);
+
 const MODES: FixMode[] = ["automatic", "guided", "manual"];
 
 export function findingFixMode(finding: WordPressHealthFinding): FixMode {
@@ -73,7 +76,7 @@ export function HealthFindingsPanel({
   const text = useFindingText();
 
   const actionable = useMemo(
-    () => findings.filter((f) => f.status === "fail" || f.status === "warning"),
+    () => findings.filter((f) => (f.status === "fail" || f.status === "warning") && !HANDLED_ELSEWHERE.has(f.id)),
     [findings],
   );
 

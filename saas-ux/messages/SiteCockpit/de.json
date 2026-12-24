@@ -460,6 +460,31 @@
       "trend": "Verlauf",
       "categoryScores": "Kategorie-Bewertungen",
       "topRedFlags": "Wichtigste Warnsignale",
+      "cleanup": {
+        "title": "Ungenutzte Plugins und Themes aufräumen",
+        "intro": "Ungenutzter Code kann trotzdem angegriffen werden und verlangsamt Ihre Updates. Wählen Sie, was entfernt werden soll.",
+        "pluginsTitle": "Ungenutzte Plugins",
+        "themesTitle": "Ungenutzte Themes",
+        "sameJob": "Erfüllt dieselbe Aufgabe wie ein aktives Plugin für {kind}",
+        "kinds": {
+          "seo": "SEO",
+          "cache": "Caching",
+          "security": "Sicherheit",
+          "backup": "Backups",
+          "forms": "Formulare"
+        },
+        "fallbackNote": "{theme} bleibt als Ausweich-Theme erhalten.",
+        "remove": "{count, plural, one {# Element entfernen} other {# Elemente entfernen}}",
+        "confirmTitle": "{count, plural, one {# Element endgültig entfernen?} other {# Elemente endgültig entfernen?}}",
+        "confirmBody": "Gelöschte Plugins und Themes lassen sich nicht wiederherstellen. Ihre aktiven Plugins und Ihr aktives Theme bleiben erhalten.",
+        "confirmYes": "Ja, entfernen",
+        "cancel": "Abbrechen",
+        "removing": "Wird entfernt…",
+        "removed": "Entfernt. Ihre Website ist schlanker.",
+        "pending": "Wartet auf Ihre Freigabe in WordPress unter GetSafe 360 AI. Aktivieren Sie dort automatische Korrekturen, um diesen Schritt zu überspringen.",
+        "failed": "Es wurde nichts entfernt → Löschen Sie sie in WordPress unter Plugins oder Design oder prüfen Sie die Dateirechte.",
+        "error": "Ihre Website ist nicht erreichbar → Versuchen Sie es erneut."
+      },
       "findings": {
         "title": "WP-Checkliste für Zustand & Sicherheit",
         "modeSummary": "{automatic} automatisch · {guided} angeleitet · {manual} manuell",

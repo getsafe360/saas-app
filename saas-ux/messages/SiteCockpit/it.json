@@ -460,6 +460,31 @@
       "trend": "Andamento",
       "categoryScores": "Punteggi per categoria",
       "topRedFlags": "Principali segnali d’allarme",
+      "cleanup": {
+        "title": "Pulisci plugin e temi inutilizzati",
+        "intro": "Il codice inutilizzato può comunque essere attaccato e rallenta gli aggiornamenti. Scegli cosa rimuovere.",
+        "pluginsTitle": "Plugin inutilizzati",
+        "themesTitle": "Temi inutilizzati",
+        "sameJob": "Fa lo stesso lavoro di un plugin attivo per {kind}",
+        "kinds": {
+          "seo": "SEO",
+          "cache": "cache",
+          "security": "sicurezza",
+          "backup": "backup",
+          "forms": "moduli"
+        },
+        "fallbackNote": "{theme} resta come tema di riserva.",
+        "remove": "{count, plural, one {Rimuovi # elemento} other {Rimuovi # elementi}}",
+        "confirmTitle": "{count, plural, one {Rimuovere # elemento per sempre?} other {Rimuovere # elementi per sempre?}}",
+        "confirmBody": "I plugin e i temi eliminati non possono essere ripristinati. I tuoi plugin attivi e il tema attivo restano.",
+        "confirmYes": "Sì, rimuovi",
+        "cancel": "Annulla",
+        "removing": "Rimozione…",
+        "removed": "Rimosso. Il tuo sito è più leggero.",
+        "pending": "In attesa della tua approvazione in WordPress, sotto GetSafe 360 AI. Attiva lì le correzioni automatiche per saltare questo passaggio.",
+        "failed": "Non è stato rimosso nulla → Eliminali in WordPress sotto Plugin o Aspetto, oppure controlla i permessi dei file.",
+        "error": "Impossibile raggiungere il tuo sito → Riprova."
+      },
       "findings": {
         "title": "Checklist salute e sicurezza WP",
         "modeSummary": "{automatic} automatiche · {guided} guidate · {manual} manuali",

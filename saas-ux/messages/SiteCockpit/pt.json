@@ -460,6 +460,31 @@
       "trend": "Tendência",
       "categoryScores": "Pontuação por categoria",
       "topRedFlags": "Principais sinais de alerta",
+      "cleanup": {
+        "title": "Limpe plugins e temas sem uso",
+        "intro": "Código sem uso ainda pode ser atacado e deixa suas atualizações mais lentas. Escolha o que remover.",
+        "pluginsTitle": "Plugins sem uso",
+        "themesTitle": "Temas sem uso",
+        "sameJob": "Faz o mesmo trabalho que um plugin ativo de {kind}",
+        "kinds": {
+          "seo": "SEO",
+          "cache": "cache",
+          "security": "segurança",
+          "backup": "backup",
+          "forms": "formulários"
+        },
+        "fallbackNote": "{theme} fica como tema reserva.",
+        "remove": "{count, plural, one {Remover # item} other {Remover # itens}}",
+        "confirmTitle": "{count, plural, one {Remover # item para sempre?} other {Remover # itens para sempre?}}",
+        "confirmBody": "Plugins e temas excluídos não podem ser restaurados. Seus plugins ativos e seu tema ativo permanecem.",
+        "confirmYes": "Sim, remover",
+        "cancel": "Cancelar",
+        "removing": "Removendo…",
+        "removed": "Removido. Seu site está mais leve.",
+        "pending": "Aguardando sua aprovação no WordPress, em GetSafe 360 AI. Ative lá as correções automáticas para pular esta etapa.",
+        "failed": "Nada foi removido → Exclua-os no WordPress em Plugins ou Aparência, ou verifique as permissões de arquivos.",
+        "error": "Não foi possível acessar seu site → Tente novamente."
+      },
       "findings": {
         "title": "Checklist de saúde e segurança WP",
         "modeSummary": "{automatic} automáticas · {guided} guiadas · {manual} manuais",

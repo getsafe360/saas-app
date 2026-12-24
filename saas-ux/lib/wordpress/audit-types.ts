@@ -41,6 +41,9 @@ export interface WordPressAuditResponse {
     updatesWithoutPackage?: number | null;
     items: Array<{
       slug: string;
+      /** Connector ≥ 1.47: the plugin's file under wp-content/plugins, and its display name. */
+      file?: string;
+      name?: string;
       version: string;
       active: boolean;
       updateAvailable: boolean | null;
@@ -49,6 +52,8 @@ export interface WordPressAuditResponse {
     }>;
   };
   themes: {
+    /** Connector ≥ 1.47. */
+    items?: Array<{ slug: string; name: string; version: string; inUse: boolean; fallback: boolean }>;
     total: number;
     inactive: number;
     childTheme: boolean;

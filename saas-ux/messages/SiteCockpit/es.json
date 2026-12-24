@@ -460,6 +460,31 @@
       "trend": "Tendencia",
       "categoryScores": "Puntuación por categoría",
       "topRedFlags": "Principales señales de alerta",
+      "cleanup": {
+        "title": "Limpia plugins y temas sin usar",
+        "intro": "El código sin usar también puede ser atacado y ralentiza tus actualizaciones. Elige qué quitar.",
+        "pluginsTitle": "Plugins sin usar",
+        "themesTitle": "Temas sin usar",
+        "sameJob": "Hace lo mismo que un plugin activo de {kind}",
+        "kinds": {
+          "seo": "SEO",
+          "cache": "caché",
+          "security": "seguridad",
+          "backup": "copias de seguridad",
+          "forms": "formularios"
+        },
+        "fallbackNote": "{theme} se queda como tema de reserva.",
+        "remove": "{count, plural, one {Quitar # elemento} other {Quitar # elementos}}",
+        "confirmTitle": "{count, plural, one {¿Quitar # elemento para siempre?} other {¿Quitar # elementos para siempre?}}",
+        "confirmBody": "Los plugins y temas eliminados no se pueden restaurar. Tus plugins activos y tu tema activo se quedan.",
+        "confirmYes": "Sí, quitar",
+        "cancel": "Cancelar",
+        "removing": "Quitando…",
+        "removed": "Quitado. Tu sitio va más ligero.",
+        "pending": "Esperando tu aprobación en WordPress, en GetSafe 360 AI. Activa allí las correcciones automáticas para saltarte este paso.",
+        "failed": "No se quitó nada → Elimínalos en WordPress, en Plugins o Apariencia, o revisa los permisos de archivos.",
+        "error": "No se pudo contactar con tu sitio → Inténtalo de nuevo."
+      },
       "findings": {
         "title": "Lista de salud y seguridad de WP",
         "modeSummary": "{automatic} automáticas · {guided} guiadas · {manual} manuales",
