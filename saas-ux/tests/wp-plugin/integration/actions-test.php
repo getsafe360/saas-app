@@ -158,10 +158,47 @@ decide('undo', 'headers-1');
 check(empty(get_option('getsafe360_security_headers', [])['X-Content-Type-Options'] ?? ''), 'undo removes the header again');
 
 // ---------- features removed in 1.14 are not offered ----------
-foreach (['set_plugin_auto_updates', 'update_plugins', 'restore_plugins', 'restore_core_files', 'quarantine_core_files', 'restore_core_backup'] as $removed) {
+foreach (['update_plugins', 'restore_plugins', 'restore_core_files', 'quarantine_core_files', 'restore_core_backup'] as $removed) {
   $res = run_action($key, $removed, ['plugins' => 'outdated'], 'removed-' . $removed);
   check($res['status'] === 'skipped' && empty($res['pendingApproval']), "$removed is skipped, not queued or applied");
 }
+
+// ---------- plugin auto-updates (1.46) ----------
+foreach (['wp-admin/includes/plugin.php', 'wp-admin/includes/class-wp-automatic-updater.php', 'wp-admin/includes/update.php'] as $file) {
+  if (file_exists(ABSPATH . $file)) require_once ABSPATH . $file;
+}
+$updater_off = !class_exists('WP_Automatic_Updater') || (new WP_Automatic_Updater())->is_disabled()
+  || !function_exists('wp_is_auto_update_enabled_for_type') || !wp_is_auto_update_enabled_for_type('plugin');
+$before = get_site_option('auto_update_plugins', []);
+$res = run_action($key, 'set_plugin_auto_updates', ['enabled' => true], 'auto-upd-1');
+check(proposed($res) && get_site_option('auto_update_plugins', []) === $before, 'plugin auto-updates are proposed, not applied, until approved');
+check(run_action($key, 'set_plugin_auto_updates', ['nonsense' => 1], 'auto-upd-bad')['status'] === 'failed', 'a request without a setting is refused');
+if ($updater_off) {
+  list($type) = decide('approve', 'auto-upd-1');
+  check($type === 'error' && get_site_option('auto_update_plugins', []) === $before, 'approving changes nothing while the site switches updates off');
+} else {
+  list($type) = decide('approve', 'auto-upd-1');
+  $installed = array_keys(get_plugins());
+  check($type === 'success' && array_diff($installed, (array) get_site_option('auto_update_plugins', [])) === [], 'approving turns on auto-updates for every installed plugin');
+  check(audit($key)['autoUpdates']['pluginsEnabled'] === count($installed), 'audit reports every plugin updating automatically');
+  list($type) = decide('undo', 'auto-upd-1');
+  check($type === 'success' && array_values((array) get_site_option('auto_update_plugins', [])) === array_values($before), 'undo restores the previous plugin list');
+}
+
+// ---------- automatic security fixes, once the administrator allows them (1.46) ----------
+check(get_option('getsafe360_auto_apply', false) === false, 'automatic fixes are off by default');
+update_option('getsafe360_auto_apply', 1);
+update_option('default_role', 'author');
+$res = run_action($key, 'set_default_role', ['role' => 'subscriber'], 'auto-role-1');
+check($res['status'] === 'applied' && get_option('default_role') === 'subscriber', 'with automatic fixes on, a security change applies at once');
+check(!in_array('auto-role-1', pending_ids($key), true), 'an automatically applied change is not left waiting');
+check(isset(get_option('getsafe360_local_changes', [])['auto-role-1']), 'an automatically applied change is logged for undo in wp-admin');
+check(run_action($key, 'set_default_role', ['role' => 'administrator'], 'auto-role-2')['status'] === 'failed' && get_option('default_role') === 'subscriber', 'automatic mode still refuses an administrator default role');
+update_option('getsafe360_auto_apply', 0);
+update_option('default_role', 'subscriber');
+$res = run_action($key, 'set_default_role', ['role' => 'subscriber'], 'auto-role-3');
+check(proposed($res), 'with automatic fixes off again, changes wait for approval');
+decide('dismiss', 'auto-role-3');
 
 // ---------- database cleanup ----------
 $post_id = wp_insert_post(['post_title' => 'Revision test', 'post_content' => 'v0', 'post_status' => 'publish']);
@@ -213,9 +250,11 @@ $caps = rest_do_request($cap)->get_data()['capabilities'];
 foreach (['securityDisableFileEditor', 'securityDefaultRole', 'securityConfigPermissions', 'databaseCleanup', 'ownerApproval'] as $name) {
   check(!empty($caps[$name]), "advertises $name");
 }
-foreach (['autoUpdatesCore', 'autoUpdatesPlugins', 'pluginUpdates', 'coreIntegrity'] as $name) {
+check(!empty($caps['autoUpdatesPlugins']), 'advertises autoUpdatesPlugins');
+check(array_key_exists('autoApply', $caps) && $caps['autoApply'] === false, 'reports automatic fixes as off by default');
+foreach (['autoUpdatesCore', 'pluginUpdates', 'coreIntegrity'] as $name) {
   check(empty($caps[$name]), "no longer advertises $name");
 }
-check(array_diff(['set_security_headers', 'set_config_permissions', 'set_default_role', 'update_connector_setting'], $caps['ownerApprovalTypes']) === [], 'advertises the types that wait for approval');
+check(array_diff(['set_security_headers', 'set_config_permissions', 'set_default_role', 'update_connector_setting', 'set_plugin_auto_updates'], $caps['ownerApprovalTypes']) === [], 'advertises the types that wait for approval');
 
 exit($GLOBALS['fails'] ? 1 : 0);
