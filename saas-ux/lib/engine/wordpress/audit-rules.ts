@@ -131,22 +131,6 @@ export const WORDPRESS_AUDIT_RULES: ReadonlyArray<Rule<WordPressFacts>> = [
       healthyWhenTrue(security.saltsConfigured, { scoreGain: 6, riskReduction: 18 }),
   },
   {
-    id: 'wp-db-prefix',
-    category: 'security',
-    severity: 'low',
-    source: 'connector',
-    evaluate: ({ security }) => {
-      if (security.dbPrefixDefault === null) return unknown(NEEDS_AUDIT);
-      return security.dbPrefixDefault
-        ? {
-            status: 'warn',
-            message: 'default',
-            impact: { scoreGain: 1, riskReduction: 3 },
-          }
-        : { status: 'pass', message: 'custom' };
-    },
-  },
-  {
     id: 'wp-https',
     category: 'security',
     severity: 'high',

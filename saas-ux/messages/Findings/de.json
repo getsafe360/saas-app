@@ -133,12 +133,6 @@
       "pass": "Alle acht Sicherheitsschlüssel und Salts sind gesetzt und eindeutig.",
       "fail": "Sicherheitsschlüssel oder Salts fehlen, sind Standardwerte oder doppelt vergeben – das schwächt die Login-Cookies."
     },
-    "wp-db-prefix": {
-      "title": "Präfix der Datenbanktabellen",
-      "recommendation": "Verwenden Sie bei neuen Installationen ein eigenes Tabellenpräfix; auf einer Live-Website erfordert die Änderung eine sorgfältige Migration.",
-      "default": "Die Tabellen verwenden das Standardpräfix \"wp_\", was automatisierte SQL-Injection-Angriffe erleichtert.",
-      "custom": "Die Tabellen verwenden ein eigenes Präfix."
-    },
     "wp-https": {
       "title": "HTTPS-Website-Adresse",
       "recommendation": "Installieren Sie ein TLS-Zertifikat und stellen Sie unter Einstellungen → Allgemein die WordPress- und die Website-Adresse auf https:// um.",

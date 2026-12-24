@@ -68,7 +68,11 @@ const ACTIONABLE_STATUSES: ReadonlySet<CheckStatus> = new Set(['fail', 'warn']);
 export function isSelectedByDefault(finding: Pick<Finding, 'status' | 'severity' | 'fix'>): boolean {
   const { fix } = finding;
   if (!fix || fix.automation === 'manual') return false;
-  if (fix.automation === 'auto' && (fix.risk !== 'low' || !fix.reversible)) return false;
+  if (fix.automation === 'auto') {
+    // Safe fixes are all ticked in advance, whatever the severity: people want the site fixed, not a menu.
+    if (fix.risk !== 'low' || !fix.reversible) return false;
+    return ACTIONABLE_STATUSES.has(finding.status);
+  }
   return ACTIONABLE_STATUSES.has(finding.status) && PRESELECT_SEVERITIES.has(finding.severity);
 }
 
