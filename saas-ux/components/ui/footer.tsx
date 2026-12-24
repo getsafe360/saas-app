@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SecurePaymentBadge } from "../stripe/stripe-secure-payments";
+import { CURRENT_PLUGIN_VERSION, PLUGIN_ZIP_PATH } from "@/lib/wordpress/plugin-version";
 
 export function Footer() {
   const t = useTranslations("footer");
@@ -17,7 +18,7 @@ export function Footer() {
           {t("copyright", { year })}
         </div>
         {/* Center: Footer navigation */}
-        <nav className="flex gap-6">
+        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <Link
             href="/support"
             className="hover:underline text-[var(--text-subtle)] text-sm"
@@ -48,6 +49,14 @@ export function Footer() {
           >
             {t("imprint")}
           </Link>
+          {/* Public, permanent download of the current plugin build (a static file, no sign-in needed). */}
+          <a
+            href={PLUGIN_ZIP_PATH}
+            download
+            className="hover:underline text-[var(--text-subtle)] text-sm"
+          >
+            {t("wordpressPlugin")} v{CURRENT_PLUGIN_VERSION}
+          </a>
         </nav>
 
         {/* Center-Right: Stripe badge */}
