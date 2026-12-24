@@ -487,7 +487,7 @@
       },
       "findings": {
         "title": "WP Health & Security Checklist",
-        "modeSummary": "{automatic} automatic · {guided} guided · {manual} manual",
+        "modeSummary": "{automatic} we can fix · {todo} need you",
         "before": "Before",
         "after": "After",
         "savings": "Estimated savings",
@@ -504,13 +504,9 @@
             "title": "Automatic fixes",
             "description": "Applied through the GetSafe 360 plugin, checked on your live site, and reversible with Undo."
           },
-          "guided": {
-            "title": "Guided fixes",
-            "description": "Follow the steps, then re-scan to confirm the fix."
-          },
-          "manual": {
-            "title": "Needs your host or developer",
-            "description": "These changes are outside what the plugin can safely do for you."
+          "todo": {
+            "title": "Needs you",
+            "description": "We can't do these from here. Each one says what to do, and the next scan checks it again."
           }
         },
         "result": {
@@ -545,7 +541,7 @@
         },
         "allAutomaticDone": {
           "title": "All automatic fixes are applied",
-          "description": "Nothing is left that the plugin can fix by itself. The items below need a guided step or your host."
+          "description": "Nothing is left that GetSafe 360 can fix by itself. The items below need a step from you."
         }
       },
       "telemetry": {

@@ -50,7 +50,12 @@ const CATEGORY_LABEL: Record<WordPressHealthFinding["category"], string> = {
 /** Unused plugins and themes have their own yes/no list (CleanupPanel) instead of a "ask your developer" row. */
 const HANDLED_ELSEWHERE: ReadonlySet<string> = new Set(["wp-inactive-plugins", "wp-unused-themes"]);
 
-const MODES: FixMode[] = ["automatic", "guided", "manual"];
+/**
+ * Two groups: what we fix for the person, and what only they can do (a hosting setting, a DNS record, a
+ * step in WordPress). Guided and manual items are one list: either way it is theirs to do.
+ */
+type Group = "automatic" | "todo";
+const GROUPS: Group[] = ["automatic", "todo"];
 
 export function findingFixMode(finding: WordPressHealthFinding): FixMode {
   return fixModeFor(finding.remediationActionId, finding.automationLevel);
@@ -81,8 +86,8 @@ export function HealthFindingsPanel({
   );
 
   const byMode = useMemo(() => {
-    const groups: Record<FixMode, WordPressHealthFinding[]> = { automatic: [], guided: [], manual: [] };
-    for (const finding of actionable) groups[findingFixMode(finding)].push(finding);
+    const groups: Record<Group, WordPressHealthFinding[]> = { automatic: [], todo: [] };
+    for (const finding of actionable) groups[findingFixMode(finding) === "automatic" ? "automatic" : "todo"].push(finding);
     return groups;
   }, [actionable]);
 
@@ -192,7 +197,7 @@ export function HealthFindingsPanel({
       }
     : null;
 
-  const renderFinding = (finding: WordPressHealthFinding, mode: FixMode) => {
+  const renderFinding = (finding: WordPressHealthFinding, mode: Group) => {
     const item = itemByFindingId.get(finding.id);
     const undone = Boolean(item?.runId && undoneRunIds.has(item.runId));
     const settled = isSettled(finding);
@@ -277,8 +282,7 @@ export function HealthFindingsPanel({
         <div className="text-xs" style={{ color: "var(--text-subtle)" }}>
           {t("modeSummary", {
             automatic: byMode.automatic.length,
-            guided: byMode.guided.length,
-            manual: byMode.manual.length,
+            todo: byMode.todo.length,
           })}
         </div>
       </div>
@@ -323,7 +327,7 @@ export function HealthFindingsPanel({
         </>
       )}
 
-      {MODES.map((mode) =>
+      {GROUPS.map((mode) =>
         byMode[mode].length === 0 ? null : (
           <div key={mode} className="mb-4">
             <h6 className="text-xs font-semibold uppercase tracking-wide text-white">
