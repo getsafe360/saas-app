@@ -24,13 +24,17 @@ function finding(partial: Partial<Finding>): Finding {
 
 const autoFix = { fixerId: 'f', automation: 'auto' as const, risk: 'low' as const, reversible: true };
 
-test('only failing/warning critical/high fixable findings are preselected', () => {
+test('every failing/warning safe automatic fix is preselected, other fixes only when critical/high', () => {
   assert.equal(isSelectedByDefault({ status: 'fail', severity: 'high', fix: autoFix }), true);
   assert.equal(isSelectedByDefault({ status: 'warn', severity: 'critical', fix: autoFix }), true);
   // Passing high-severity checks used to be prechecked; they must not be.
   assert.equal(isSelectedByDefault({ status: 'pass', severity: 'high', fix: autoFix }), false);
   assert.equal(isSelectedByDefault({ status: 'unknown', severity: 'critical', fix: autoFix }), false);
-  assert.equal(isSelectedByDefault({ status: 'fail', severity: 'medium', fix: autoFix }), false);
+  // Safe automatic fixes are ticked whatever their severity; risky or permanent ones never are.
+  assert.equal(isSelectedByDefault({ status: 'fail', severity: 'low', fix: autoFix }), true);
+  assert.equal(isSelectedByDefault({ status: 'fail', severity: 'medium', fix: { ...autoFix, risk: 'medium' } }), false);
+  assert.equal(isSelectedByDefault({ status: 'fail', severity: 'high', fix: { ...autoFix, reversible: false } }), false);
+  assert.equal(isSelectedByDefault({ status: 'fail', severity: 'medium', fix: { ...autoFix, automation: 'guided' } }), false);
   assert.equal(isSelectedByDefault({ status: 'fail', severity: 'high', fix: undefined }), false);
   assert.equal(
     isSelectedByDefault({ status: 'fail', severity: 'high', fix: { ...autoFix, automation: 'manual' } }),

@@ -133,12 +133,6 @@
       "pass": "All eight security keys and salts are set and unique.",
       "fail": "Security keys or salts are missing, default or duplicated, which weakens login cookies."
     },
-    "wp-db-prefix": {
-      "title": "Database table prefix",
-      "recommendation": "Use a custom table prefix on new installs; changing it on a live site needs a careful migration.",
-      "default": "Tables use the default \"wp_\" prefix, which makes automated SQL-injection payloads easier.",
-      "custom": "Tables use a custom prefix."
-    },
     "wp-https": {
       "title": "HTTPS site address",
       "recommendation": "Install a TLS certificate and set both WordPress and Site Address to https:// in Settings → General.",

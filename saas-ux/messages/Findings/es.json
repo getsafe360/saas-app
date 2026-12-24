@@ -133,12 +133,6 @@
       "pass": "Las ocho claves de seguridad y salts están configuradas y son únicas.",
       "fail": "Faltan claves de seguridad o salts, o son predeterminadas o están duplicadas, lo que debilita las cookies de acceso."
     },
-    "wp-db-prefix": {
-      "title": "Prefijo de las tablas de la base de datos",
-      "recommendation": "Usa un prefijo propio en las instalaciones nuevas; cambiarlo en un sitio en producción requiere una migración cuidadosa.",
-      "default": "Las tablas usan el prefijo predeterminado \"wp_\", lo que facilita los ataques automatizados de inyección SQL.",
-      "custom": "Las tablas usan un prefijo propio."
-    },
     "wp-https": {
       "title": "Dirección del sitio con HTTPS",
       "recommendation": "Instala un certificado TLS y pon https:// en la dirección de WordPress y en la dirección del sitio, en Ajustes → Generales.",

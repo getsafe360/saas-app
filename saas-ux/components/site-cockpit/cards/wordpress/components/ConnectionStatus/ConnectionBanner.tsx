@@ -1,6 +1,7 @@
 // components/site-cockpit/cards/wordpress/components/ConnectionStatus/ConnectionBanner.tsx
 "use client";
 
+import { useState } from "react";
 import { Wifi, WifiOff, RefreshCw, AlertCircle, Clock, Unplug } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ConnectionState } from "../../types";
@@ -26,6 +27,7 @@ export function ConnectionBanner({
 }: ConnectionBannerProps) {
   const t = useTranslations("SiteCockpit.wordpress.connection");
   const locale = useLocale();
+  const [confirming, setConfirming] = useState(false);
   const getStatusConfig = () => {
     switch (connectionState.status) {
       case "connected":
@@ -135,10 +137,11 @@ export function ConnectionBanner({
           </div>
         </div>
 
-        {connectionState.status === "connected" && hasSiteId && (
+        {connectionState.status === "connected" && hasSiteId && !confirming && (
           <button
-            onClick={onDisconnect}
-            className="px-4 py-2 rounded-lg border border-slate-600 text-slate-200 hover:bg-slate-800 text-sm font-semibold transition-colors flex items-center gap-2"
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="px-4 py-2 rounded-lg border border-slate-600 text-slate-200 hover:bg-slate-800 text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Unplug className="h-4 w-4" />
             {t("disconnect")}
@@ -166,6 +169,40 @@ export function ConnectionBanner({
           </div>
         )}
       </div>
+
+      {confirming && connectionState.status === "connected" && (
+        <div
+          role="alertdialog"
+          aria-labelledby="wp-disconnect-title"
+          className="mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4"
+        >
+          <div id="wp-disconnect-title" className="text-sm font-semibold text-amber-200">
+            {t("disconnectConfirmTitle")}
+          </div>
+          <p className="mt-1 text-xs text-gray-300">{t("disconnectConfirmBody")}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setConfirming(false)}
+              className="cursor-pointer rounded-lg border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-800"
+            >
+              {t("disconnectKeep")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setConfirming(false);
+                onDisconnect();
+              }}
+              className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-500/50 px-3 py-1.5 text-xs font-semibold text-red-300 transition-colors hover:bg-red-500/10"
+            >
+              <Unplug className="h-3.5 w-3.5" />
+              {t("disconnect")}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Auto-retry countdown */}
       {connectionState.nextRetry && connectionState.status === "error" && (

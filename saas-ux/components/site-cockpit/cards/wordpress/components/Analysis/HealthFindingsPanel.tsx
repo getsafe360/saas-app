@@ -31,10 +31,7 @@ export type UndoOutcome =
 
 interface HealthFindingsPanelProps {
   findings: WordPressHealthFinding[];
-  onApply?: (
-    selected: WordPressHealthFinding[],
-    options: { safeMode: boolean },
-  ) => Promise<ApplyOutcome>;
+  onApply?: (selected: WordPressHealthFinding[]) => Promise<ApplyOutcome>;
   onUndo?: (runIds: string[]) => Promise<UndoOutcome>;
   onRescan?: () => void;
   currentScore?: number;
@@ -90,7 +87,6 @@ export function HealthFindingsPanel({
   const prechecked = useMemo(() => automatic.filter((f) => f.checkedByDefault), [automatic]);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set(prechecked.map((f) => f.id)));
-  const [safeMode, setSafeMode] = useState(true);
   const [applying, setApplying] = useState(false);
   const [items, setItems] = useState<RemediationItem[] | null>(null);
   const [undoneHere, setUndoneRunIds] = useState<Set<string>>(new Set());
@@ -125,7 +121,7 @@ export function HealthFindingsPanel({
 
   const pending = automatic.filter((finding) => !isSettled(finding));
   const selected = pending.filter((finding) => selectedIds.has(finding.id));
-  const toApply = safeMode ? selected.filter((f) => f.safetyLevel !== "sensitive") : selected;
+  const toApply = selected;
 
   const projectedGain = estimateSelectedScoreGain(toApply);
   const projectedScore = Math.min(100, currentScore + projectedGain);
@@ -140,7 +136,7 @@ export function HealthFindingsPanel({
     setApplying(true);
     setError(null);
     try {
-      const outcome = await onApply(toApply, { safeMode });
+      const outcome = await onApply(toApply);
       if (outcome.ok) {
         // Newer outcomes replace older ones for the same findings; the rest (and their Undo) stay.
         const rerun = new Set(outcome.items.flatMap((item) => item.findingIds));
@@ -319,28 +315,6 @@ export function HealthFindingsPanel({
             <div className="rounded-lg border p-2" style={{ borderColor: "var(--border-default)" }}>
               <div className="text-[11px]" style={{ color: "var(--text-subtle)" }}>{t("savings")}</div>
               <div className="font-semibold text-blue-300">~{(projectedSavingsMs / 1000).toFixed(1)}s</div>
-            </div>
-          </div>
-
-          <div className="mb-3 rounded-lg border p-3" style={{ borderColor: "var(--border-default)" }}>
-            <div className="flex items-center justify-between text-xs text-white">
-              <span>{t("safeMode")}</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={safeMode}
-                aria-label={t("safeMode")}
-                disabled={applying}
-                onClick={() => setSafeMode((prev) => !prev)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${safeMode ? "bg-emerald-500" : "bg-neutral-600"}`}
-              >
-                <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${safeMode ? "translate-x-6" : "translate-x-1"}`}
-                />
-              </button>
-            </div>
-            <div className="mt-1 text-[11px]" style={{ color: "var(--text-subtle)" }}>
-              {safeMode ? t("safeModeDescriptionOn") : t("safeModeDescriptionOff")}
             </div>
           </div>
         </>

@@ -133,12 +133,6 @@
       "pass": "Les huit clés de sécurité et salts sont définies et uniques.",
       "fail": "Des clés de sécurité ou salts manquent, sont par défaut ou en double, ce qui affaiblit les cookies de connexion."
     },
-    "wp-db-prefix": {
-      "title": "Préfixe des tables de la base de données",
-      "recommendation": "Utilisez un préfixe personnalisé sur les nouvelles installations ; le changer sur un site en ligne demande une migration soigneuse.",
-      "default": "Les tables utilisent le préfixe par défaut \"wp_\", ce qui facilite les attaques automatisées par injection SQL.",
-      "custom": "Les tables utilisent un préfixe personnalisé."
-    },
     "wp-https": {
       "title": "Adresse du site en HTTPS",
       "recommendation": "Installez un certificat TLS et passez l’adresse de WordPress et l’adresse du site en https:// dans Réglages → Général.",

@@ -195,7 +195,6 @@ export function WordPressCard({
 
   const handleApply = async (
     selectedFindings: WordPressHealthFinding[],
-    options: { safeMode: boolean },
   ): Promise<ApplyOutcome> => {
     if (!siteId || connection.connectionState.status !== "connected") {
       connection.setShowReconnectFlow(true);
@@ -215,7 +214,8 @@ export function WordPressCard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           locale,
-          safeMode: options.safeMode,
+          // The person ticked these themselves, and risky ones are never ticked in advance.
+          safeMode: false,
           findings: selectedFindings.map((finding) => ({
             id: finding.id,
             actionId: finding.remediationActionId,
