@@ -487,7 +487,7 @@
       },
       "findings": {
         "title": "WP-Checkliste für Zustand & Sicherheit",
-        "modeSummary": "{automatic} automatisch · {guided} angeleitet · {manual} manuell",
+        "modeSummary": "{automatic} können wir beheben · {todo} brauchen Sie",
         "before": "Vorher",
         "after": "Nachher",
         "savings": "Geschätzte Ersparnis",
@@ -504,13 +504,9 @@
             "title": "Automatische Korrekturen",
             "description": "Werden über das GetSafe 360 Plugin angewendet, auf Ihrer Live-Website geprüft und lassen sich rückgängig machen."
           },
-          "guided": {
-            "title": "Angeleitete Korrekturen",
-            "description": "Folgen Sie den Schritten und scannen Sie danach neu, um die Korrektur zu bestätigen."
-          },
-          "manual": {
-            "title": "Erfordert Ihren Hoster oder Entwickler",
-            "description": "Diese Änderungen kann das Plugin nicht sicher für Sie vornehmen."
+          "todo": {
+            "title": "Braucht Sie",
+            "description": "Das können wir von hier aus nicht erledigen. Jeder Punkt sagt, was zu tun ist, und der nächste Scan prüft ihn erneut."
           }
         },
         "result": {
@@ -545,7 +541,7 @@
         },
         "allAutomaticDone": {
           "title": "Alle automatischen Korrekturen sind angewendet",
-          "description": "Das Plugin kann nichts mehr selbst beheben. Die folgenden Punkte erfordern einen angeleiteten Schritt oder Ihren Hoster."
+          "description": "Es bleibt nichts, was GetSafe 360 selbst beheben kann. Die Punkte unten brauchen einen Schritt von Ihnen."
         }
       },
       "telemetry": {

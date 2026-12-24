@@ -487,7 +487,7 @@
       },
       "findings": {
         "title": "Checklist de saúde e segurança WP",
-        "modeSummary": "{automatic} automáticas · {guided} guiadas · {manual} manuais",
+        "modeSummary": "{automatic} podemos corrigir · {todo} precisam de você",
         "before": "Antes",
         "after": "Depois",
         "savings": "Economia estimada",
@@ -504,13 +504,9 @@
             "title": "Correções automáticas",
             "description": "Aplicadas pelo plugin GetSafe 360, verificadas no seu site ao vivo e reversíveis."
           },
-          "guided": {
-            "title": "Correções guiadas",
-            "description": "Siga os passos e analise de novo para confirmar a correção."
-          },
-          "manual": {
-            "title": "Requer sua hospedagem ou um desenvolvedor",
-            "description": "O plugin não pode fazer essas alterações com segurança por você."
+          "todo": {
+            "title": "Precisa de você",
+            "description": "Não conseguimos fazer isso daqui. Cada item diz o que fazer, e a próxima verificação confere de novo."
           }
         },
         "result": {
@@ -545,7 +541,7 @@
         },
         "allAutomaticDone": {
           "title": "Todas as correções automáticas foram aplicadas",
-          "description": "O plugin não pode corrigir mais nada sozinho. Os itens abaixo precisam de um passo guiado ou da sua hospedagem."
+          "description": "Não resta nada que o GetSafe 360 possa corrigir sozinho. Os itens abaixo precisam de um passo seu."
         }
       },
       "telemetry": {
