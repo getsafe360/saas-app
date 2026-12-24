@@ -5101,9 +5101,7 @@ class GetSafe360_AI {
       return $this->action_result($action_id, $type, 'skipped', 'None of these plugins can be deleted: they are active, missing or part of GetSafe 360 AI. Nothing was changed.');
     }
     WP_Filesystem();
-    ob_start();
-    $result = delete_plugins($todo);
-    ob_end_clean();
+    $result = delete_plugins($todo); // direct file access was checked above, so no credentials form can be shown
     if (is_wp_error($result) || $result !== true) {
       return $this->action_result($action_id, $type, 'failed', 'WordPress could not delete the plugins. Nothing more was changed.');
     }
@@ -5158,9 +5156,7 @@ class GetSafe360_AI {
     WP_Filesystem();
     $deleted = 0;
     foreach ($todo as $slug) {
-      ob_start();
       $result = delete_theme($slug);
-      ob_end_clean();
       if ($result === true) {
         $deleted++;
       }
