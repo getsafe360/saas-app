@@ -460,6 +460,31 @@
       "trend": "Tendance",
       "categoryScores": "Scores par catégorie",
       "topRedFlags": "Principaux signaux d’alerte",
+      "cleanup": {
+        "title": "Nettoyer les extensions et thèmes inutilisés",
+        "intro": "Le code inutilisé peut quand même être attaqué et ralentit vos mises à jour. Choisissez ce qu'il faut retirer.",
+        "pluginsTitle": "Extensions inutilisées",
+        "themesTitle": "Thèmes inutilisés",
+        "sameJob": "Fait le même travail qu'une extension active de {kind}",
+        "kinds": {
+          "seo": "SEO",
+          "cache": "cache",
+          "security": "sécurité",
+          "backup": "sauvegarde",
+          "forms": "formulaires"
+        },
+        "fallbackNote": "{theme} reste en thème de secours.",
+        "remove": "{count, plural, one {Retirer # élément} other {Retirer # éléments}}",
+        "confirmTitle": "{count, plural, one {Retirer # élément définitivement ?} other {Retirer # éléments définitivement ?}}",
+        "confirmBody": "Les extensions et thèmes supprimés ne peuvent pas être restaurés. Vos extensions et votre thème actifs restent.",
+        "confirmYes": "Oui, retirer",
+        "cancel": "Annuler",
+        "removing": "Suppression…",
+        "removed": "Retiré. Votre site est plus léger.",
+        "pending": "En attente de votre approbation dans WordPress, sous GetSafe 360 AI. Activez-y les corrections automatiques pour passer cette étape.",
+        "failed": "Rien n'a été retiré → Supprimez-les dans WordPress sous Extensions ou Apparence, ou vérifiez les droits sur les fichiers.",
+        "error": "Impossible de joindre votre site → Réessayez."
+      },
       "findings": {
         "title": "Liste santé & sécurité WP",
         "modeSummary": "{automatic} automatiques · {guided} guidées · {manual} manuelles",

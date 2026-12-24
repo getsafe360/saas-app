@@ -112,6 +112,8 @@ export type WordPressActionType =
   | 'set_config_permissions'
   | 'set_default_role'
   | 'set_plugin_auto_updates'
+  | 'delete_plugins'
+  | 'delete_themes'
   | 'cleanup_database'
   | 'update_plugins'
   | 'restore_plugins'
@@ -484,6 +486,8 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_config_permissions'; payload: WordPressConfigPermissionsPayload }
   | { id: string; type: 'set_default_role'; payload: WordPressDefaultRolePayload }
   | { id: string; type: 'set_plugin_auto_updates'; payload: WordPressPluginAutoUpdatesPayload }
+  | { id: string; type: 'delete_plugins'; payload: { plugins: string[] } }
+  | { id: string; type: 'delete_themes'; payload: { themes: string[] } }
   | { id: string; type: 'cleanup_database'; payload: WordPressCleanupPayload }
   | { id: string; type: 'set_llms_txt'; payload: WordPressLlmsTxtPayload }
   | { id: string; type: 'set_ai_crawler_rules'; payload: WordPressAiCrawlerRulesPayload }

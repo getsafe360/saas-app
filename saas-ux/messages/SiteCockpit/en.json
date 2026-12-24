@@ -460,6 +460,31 @@
       "trend": "Trend",
       "categoryScores": "Category Scores",
       "topRedFlags": "Top Red Flags",
+      "cleanup": {
+        "title": "Clean up unused plugins and themes",
+        "intro": "Unused code can still be attacked and slows your updates. Pick what to remove.",
+        "pluginsTitle": "Unused plugins",
+        "themesTitle": "Unused themes",
+        "sameJob": "Does the same job as an active {kind} plugin",
+        "kinds": {
+          "seo": "SEO",
+          "cache": "caching",
+          "security": "security",
+          "backup": "backup",
+          "forms": "forms"
+        },
+        "fallbackNote": "{theme} stays as your fallback theme.",
+        "remove": "{count, plural, one {Remove # item} other {Remove # items}}",
+        "confirmTitle": "{count, plural, one {Remove # item for good?} other {Remove # items for good?}}",
+        "confirmBody": "Deleted plugins and themes cannot be restored. Your active plugins and theme stay.",
+        "confirmYes": "Yes, remove",
+        "cancel": "Cancel",
+        "removing": "Removing…",
+        "removed": "Removed. Your site is lighter.",
+        "pending": "Waiting for your approval in WordPress, under GetSafe 360 AI. Turn on automatic fixes there to skip this step.",
+        "failed": "Nothing was removed → Delete them in WordPress under Plugins or Appearance, or check file permissions.",
+        "error": "Could not reach your site → Try again."
+      },
       "findings": {
         "title": "WP Health & Security Checklist",
         "modeSummary": "{automatic} automatic · {guided} guided · {manual} manual",

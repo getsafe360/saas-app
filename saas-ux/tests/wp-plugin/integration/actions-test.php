@@ -200,6 +200,39 @@ $res = run_action($key, 'set_default_role', ['role' => 'subscriber'], 'auto-role
 check(proposed($res), 'with automatic fixes off again, changes wait for approval');
 decide('dismiss', 'auto-role-3');
 
+// ---------- unused plugins and themes (1.47) ----------
+$plugin_dir = WP_PLUGIN_DIR . '/gs-unused-test';
+wp_mkdir_p($plugin_dir);
+file_put_contents($plugin_dir . '/gs-unused-test.php', "<?php\n/*\nPlugin Name: GS Unused Test\nVersion: 1.0\n*/\n");
+wp_cache_delete('plugins', 'plugins');
+$audit = audit($key);
+$names = array_column($audit['plugins']['items'], 'file');
+check(in_array('gs-unused-test/gs-unused-test.php', $names, true), 'audit lists the plugin file name');
+check(isset($audit['themes']['items']) && count($audit['themes']['items']) > 0, 'audit lists the installed themes');
+
+$res = run_action($key, 'delete_plugins', ['plugins' => ['gs-unused-test/gs-unused-test.php']], 'del-plug-1');
+check(proposed($res) && file_exists($plugin_dir . '/gs-unused-test.php'), 'deleting a plugin is proposed, not done, until approved');
+check(run_action($key, 'delete_plugins', ['plugins' => ['../wp-config.php']], 'del-plug-bad')['status'] === 'failed', 'a path outside the plugins folder is refused');
+check(run_action($key, 'delete_plugins', ['plugins' => []], 'del-plug-empty')['status'] === 'failed', 'an empty list is refused');
+list($type) = decide('approve', 'del-plug-1');
+if (get_filesystem_method() === 'direct') {
+  check($type === 'success' && !file_exists($plugin_dir . '/gs-unused-test.php'), 'approving deletes the unused plugin');
+} else {
+  check($type === 'error' && file_exists($plugin_dir . '/gs-unused-test.php'), 'without direct file access nothing is deleted');
+}
+
+// An active plugin and the connector itself are never deleted, even when named.
+$self = plugin_basename(GETSAFE360_PLUGIN_FILE);
+update_option('getsafe360_auto_apply', 1);
+$res = run_action($key, 'delete_plugins', ['plugins' => [$self]], 'del-self');
+check($res['status'] === 'skipped' && file_exists(GETSAFE360_PLUGIN_FILE), 'the connector never deletes itself');
+$active_theme = wp_get_theme()->get_stylesheet();
+$res = run_action($key, 'delete_themes', ['themes' => [$active_theme]], 'del-active-theme');
+check($res['status'] === 'skipped' && wp_get_theme($active_theme)->exists(), 'the active theme is never deleted');
+update_option('getsafe360_auto_apply', 0);
+@unlink($plugin_dir . '/gs-unused-test.php');
+@rmdir($plugin_dir);
+
 // ---------- database cleanup ----------
 $post_id = wp_insert_post(['post_title' => 'Revision test', 'post_content' => 'v0', 'post_status' => 'publish']);
 for ($i = 1; $i <= 8; $i++) {
@@ -252,9 +285,10 @@ foreach (['securityDisableFileEditor', 'securityDefaultRole', 'securityConfigPer
 }
 check(!empty($caps['autoUpdatesPlugins']), 'advertises autoUpdatesPlugins');
 check(array_key_exists('autoApply', $caps) && $caps['autoApply'] === false, 'reports automatic fixes as off by default');
+check(array_key_exists('deleteUnused', $caps), 'reports whether unused plugins and themes can be deleted');
 foreach (['autoUpdatesCore', 'pluginUpdates', 'coreIntegrity'] as $name) {
   check(empty($caps[$name]), "no longer advertises $name");
 }
-check(array_diff(['set_security_headers', 'set_config_permissions', 'set_default_role', 'update_connector_setting', 'set_plugin_auto_updates'], $caps['ownerApprovalTypes']) === [], 'advertises the types that wait for approval');
+check(array_diff(['set_security_headers', 'set_config_permissions', 'set_default_role', 'update_connector_setting', 'set_plugin_auto_updates', 'delete_plugins', 'delete_themes'], $caps['ownerApprovalTypes']) === [], 'advertises the types that wait for approval');
 
 exit($GLOBALS['fails'] ? 1 : 0);

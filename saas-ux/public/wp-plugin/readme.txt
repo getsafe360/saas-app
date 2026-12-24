@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.46.0
+Stable tag: 1.47.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.47.0 =
+* Clean-up of unused plugins and themes: your dashboard lists the plugins that are installed but not active and the themes that are not in use, and you tick the ones to remove. Active plugins, the active theme and its parent are never deleted, one default theme is always kept as a fallback, and GetSafe 360 AI never deletes itself. Each removal waits for your approval here unless you turned on automatic fixes. Deleted plugins and themes cannot be restored.
 
 = 1.46.0 =
 * Automatic security fixes, if you want them: tick "Apply security fixes from GetSafe 360 AI automatically" when you connect (or later on the plugin page) and security changes from your dashboard are applied straight away instead of waiting for your approval. It is off by default, you can switch it off at any time, and every change can still be undone under Applied changes.
@@ -252,6 +255,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 * First release on WordPress.org
 
 == Upgrade Notice ==
+
+= 1.47.0 =
+Remove unused plugins and themes from your dashboard.
 
 = 1.46.0 =
 Optional automatic security fixes and one-step plugin auto-updates.

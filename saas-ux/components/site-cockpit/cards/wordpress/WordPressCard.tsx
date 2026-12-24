@@ -15,6 +15,7 @@ import { NoWordPress } from "./components/EmptyStates/NoWordPress";
 import { VersionStatus } from "./components/Analysis/VersionStatus";
 import { SecurityOverview } from "./components/Analysis/SecurityOverview";
 import { PluginsPanel } from "./components/Analysis/PluginsPanel";
+import { CleanupPanel } from "./components/Analysis/CleanupPanel";
 import {
   HealthFindingsPanel,
   type ApplyOutcome,
@@ -435,6 +436,8 @@ export function WordPressCard({
           externallyUndone={undoneElsewhere}
           currentScore={wordpress.score ?? undefined}
         />
+
+        {siteId && <CleanupPanel siteId={siteId} onRemoved={handleRescan} />}
 
         {siteId && (
           <AppliedChangesPanel
