@@ -224,6 +224,9 @@ export interface WordPressDefaultRolePayload {
   role: string;
 }
 
+/** Connector 1.46: turn plugin auto-updates on for every installed plugin, or restore the list that was set before. */
+export type WordPressPluginAutoUpdatesPayload = { enabled: true } | { restore: string[] };
+
 export interface WordPressCleanupPayload {
   task: 'expired_transients' | 'revisions';
 }
@@ -480,6 +483,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_security_headers'; payload: WordPressSecurityHeadersPayload }
   | { id: string; type: 'set_config_permissions'; payload: WordPressConfigPermissionsPayload }
   | { id: string; type: 'set_default_role'; payload: WordPressDefaultRolePayload }
+  | { id: string; type: 'set_plugin_auto_updates'; payload: WordPressPluginAutoUpdatesPayload }
   | { id: string; type: 'cleanup_database'; payload: WordPressCleanupPayload }
   | { id: string; type: 'set_llms_txt'; payload: WordPressLlmsTxtPayload }
   | { id: string; type: 'set_ai_crawler_rules'; payload: WordPressAiCrawlerRulesPayload }

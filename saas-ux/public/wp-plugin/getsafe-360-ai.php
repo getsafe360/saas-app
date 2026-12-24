@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.45.0
+ * Version: 1.46.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,9 +18,11 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.45.0';
+  const VERSION = '1.46.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
+  /** Set by the site administrator in wp-admin: security changes from GetSafe 360 AI then apply without waiting for approval. */
+  const AUTO_APPLY_OPTION = 'getsafe360_auto_apply';
   const ACTION_STATE_OPTION = 'getsafe360_action_state';
   /** The GetSafe 360 service. Staging setups can point elsewhere with the GETSAFE360_API_BASE constant. */
   const API_BASE = 'https://www.getsafe360.ai';
@@ -282,6 +284,7 @@ class GetSafe360_AI {
       delete_option(self::OPTION);
       delete_transient(self::STATUS_TRANSIENT);
       delete_option(self::PENDING_OPTION);
+      delete_option(self::AUTO_APPLY_OPTION);
       $this->remove_csp_reporting();
       $this->render_notice('success', __('Disconnected', 'getsafe-360-ai'), __('Your site is no longer linked to GetSafe 360. You can reconnect anytime.', 'getsafe-360-ai'));
     }
@@ -294,6 +297,14 @@ class GetSafe360_AI {
         list($notice_type, $notice_message) = $this->handle_owner_decision($decision, $decision_id);
         $this->render_notice($notice_type, $notice_message);
       }
+    }
+
+    // Turn "apply security changes without waiting for approval" on or off.
+    if (isset($_POST['gs360_auto_apply_save']) && current_user_can('manage_options') && check_admin_referer('getsafe360_auto_apply')) {
+      $this->set_auto_apply(!empty($_POST['gs360_auto_apply']));
+      $this->render_notice('success', $this->auto_apply_enabled()
+        ? __('Automatic security fixes are on.', 'getsafe-360-ai')
+        : __('Automatic security fixes are off. Changes will wait for your approval here.', 'getsafe-360-ai'));
     }
 
     // Handle connect
@@ -358,6 +369,7 @@ class GetSafe360_AI {
             'plugin_version' => self::VERSION,
           ], false);
 
+          $this->set_auto_apply(!empty($_POST['gs360_auto_apply']));
           $this->render_notice('success', __('Successfully Connected!', 'getsafe-360-ai'), __('Your WordPress site is now linked to GetSafe 360 AI. You can now run security scans and performance checks from your dashboard.', 'getsafe-360-ai'), $debug);
         } else {
           // User-friendly error messages based on server response
@@ -457,6 +469,12 @@ class GetSafe360_AI {
                   value="<?php echo esc_attr($prefill_code); ?>"
                   <?php if ($prefill_code): ?> autofocus<?php endif; ?>
                 />
+              </p>
+              <p>
+                <label>
+                  <input type="checkbox" name="gs360_auto_apply" value="1" />
+                  <?php esc_html_e('Let GetSafe 360 AI apply security fixes without waiting for my approval. I can switch this off here at any time, and every change can be undone.', 'getsafe-360-ai'); ?>
+                </label>
               </p>
               <p>
                 <button type="submit" class="getsafe360-btn-primary">
@@ -566,6 +584,22 @@ class GetSafe360_AI {
                 </button>
               </div>
             </div>
+          </div>
+
+          <div class="getsafe360-card" style="margin-top: 20px;">
+            <h2 style="margin-top: 0;"><?php esc_html_e('Security fixes', 'getsafe-360-ai'); ?></h2>
+            <form method="post">
+              <?php wp_nonce_field('getsafe360_auto_apply'); ?>
+              <input type="hidden" name="gs360_auto_apply_save" value="1" />
+              <p>
+                <label>
+                  <input type="checkbox" name="gs360_auto_apply" value="1" <?php checked($this->auto_apply_enabled()); ?> />
+                  <?php esc_html_e('Apply security fixes from GetSafe 360 AI automatically', 'getsafe-360-ai'); ?>
+                </label>
+              </p>
+              <p class="description"><?php esc_html_e('When this is off, each security change waits here for your approval. When it is on, they are applied straight away and you can undo any of them under Applied changes.', 'getsafe-360-ai'); ?></p>
+              <p><button type="submit" class="button"><?php esc_html_e('Save', 'getsafe-360-ai'); ?></button></p>
+            </form>
           </div>
 
           <div class="getsafe360-help" style="margin-top: 20px;">
@@ -4714,6 +4748,7 @@ class GetSafe360_AI {
     'set_config_permissions'   => 'apply_config_permissions_action',
     'set_default_role'         => 'apply_default_role_action',
     'update_connector_setting' => 'apply_connector_setting_action',
+    'set_plugin_auto_updates'  => 'apply_plugin_auto_updates_action',
   ];
 
   const PENDING_OPTION = 'getsafe360_pending_actions';
@@ -4746,7 +4781,9 @@ class GetSafe360_AI {
         continue;
       }
       if (isset(self::APPROVAL_HANDLERS[$action_type])) {
-        $results[] = $this->queue_for_approval($action_id, $action_type, $action_payload);
+        $results[] = $this->auto_apply_enabled()
+          ? $this->apply_without_approval($action_id, $action_type, $action_payload)
+          : $this->queue_for_approval($action_id, $action_type, $action_payload);
         continue;
       }
       $results[] = $this->action_result($action_id, $action_type, 'skipped', 'This action is not available in the connector. Make the change in WordPress itself.');
@@ -4815,6 +4852,8 @@ class GetSafe360_AI {
       case 'update_connector_setting':
         $key = isset($payload['key']) ? sanitize_text_field($payload['key']) : '';
         return isset(self::SETTING_LABELS[$key]) ? null : 'Unsupported connector setting.';
+      case 'set_plugin_auto_updates':
+        return (isset($payload['enabled']) || isset($payload['restore'])) ? null : 'No auto-update setting was given.';
     }
     return 'Unsupported action type.';
   }
@@ -4887,6 +4926,13 @@ class GetSafe360_AI {
           'disableFileEditor'    => [__('Lock the theme and plugin file editor', 'getsafe-360-ai'), __('Unlock the theme and plugin file editor', 'getsafe-360-ai')],
         ];
         return ['title' => $labels[$key][$on ? 0 : 1], 'details' => []];
+      case 'set_plugin_auto_updates':
+        return [
+          'title'   => isset($payload['restore'])
+            ? __('Restore the previous plugin auto-update settings', 'getsafe-360-ai')
+            : __('Turn on automatic updates for your plugins', 'getsafe-360-ai'),
+          'details' => [],
+        ];
     }
     return ['title' => $type, 'details' => []];
   }
@@ -4929,8 +4975,14 @@ class GetSafe360_AI {
     if ($result['status'] !== 'applied') {
       return ['error', $result['message']];
     }
+    $this->record_local_change($id, $item['type'], $item['payload'], $result);
+    return ['success', __('The change was applied.', 'getsafe-360-ai')];
+  }
+
+  /** Remembers an applied security change so the administrator can undo it from this page. */
+  private function record_local_change($id, $type, $payload, $result) {
     $changes = $this->get_local_changes();
-    $description = $this->describe_proposal($item['type'], $item['payload']);
+    $description = $this->describe_proposal($type, $payload);
     $changes[$id] = [
       'title'     => $description['title'],
       'appliedAt' => time(),
@@ -4938,7 +4990,57 @@ class GetSafe360_AI {
     ];
     $changes = array_slice($changes, -self::CHANGES_MAX, null, true);
     update_option(self::CHANGES_OPTION, $changes, false);
-    return ['success', __('The change was applied.', 'getsafe-360-ai')];
+  }
+
+  private function auto_apply_enabled() {
+    return (bool) get_option(self::AUTO_APPLY_OPTION, false);
+  }
+
+  private function set_auto_apply($on) {
+    update_option(self::AUTO_APPLY_OPTION, $on ? 1 : 0, false);
+  }
+
+  /**
+   * The administrator allowed automatic security fixes: validate and apply the
+   * change now. It is logged like an approved one, so it can still be undone here.
+   */
+  private function apply_without_approval($action_id, $type, $payload) {
+    $error = $this->validate_proposal($type, $payload);
+    if ($error !== null) {
+      return $this->action_result($action_id, $type, 'failed', $error . ' Nothing was changed.');
+    }
+    $method = self::APPROVAL_HANDLERS[$type];
+    $result = $this->$method($action_id, $payload);
+    if ($result['status'] === 'applied') {
+      $this->record_local_change($action_id, $type, $payload, $result);
+    }
+    return $result;
+  }
+
+  /**
+   * set_plugin_auto_updates: turns on automatic updates for every installed
+   * plugin, or restores the list that was set before (undo).
+   */
+  private function apply_plugin_auto_updates_action($action_id, $payload) {
+    $type = 'set_plugin_auto_updates';
+    if ($this->auto_updater_disabled() === true || $this->plugin_auto_updates_allowed() === false) {
+      return $this->action_result($action_id, $type, 'failed', 'Automatic updates are switched off for this site by its configuration or host. Nothing was changed.');
+    }
+    $previous = $this->plugin_file_list(get_site_option('auto_update_plugins', []));
+    if (isset($payload['restore'])) {
+      $files = $this->plugin_file_list((array) $payload['restore']);
+      update_site_option('auto_update_plugins', $files);
+      return $this->action_result($action_id, $type, 'applied', 'Plugin auto-update settings restored.', ['pluginsEnabled' => count($files)]);
+    }
+    $installed = array_keys(get_plugins());
+    $files = array_values(array_unique(array_merge($previous, $installed)));
+    update_site_option('auto_update_plugins', $files);
+    return $this->action_result(
+      $action_id, $type, 'applied',
+      sprintf('Automatic updates are on for %d plugin(s).', count($installed)),
+      ['pluginsEnabled' => count($installed)],
+      ['id' => $action_id . '-rollback', 'type' => $type, 'payload' => ['restore' => $previous]]
+    );
   }
 
   /** Reminder on other admin screens while proposals are waiting. */
@@ -5056,13 +5158,15 @@ class GetSafe360_AI {
         'securityConfigPermissions' => true,
         // 1.14: updates and core file repairs are made in WordPress itself, never by the connector.
         'autoUpdatesCore'      => false,
-        'autoUpdatesPlugins'   => false,
+        'autoUpdatesPlugins'   => true,
         'databaseCleanup'      => true,
         'pluginUpdates'        => false,
         'coreIntegrity'        => false,
         'coreIntegrityScan'    => true,
         // 1.14: security settings are proposed and wait for the administrator's approval in wp-admin.
         'ownerApproval'        => true,
+        // 1.46: the administrator can let security changes apply without waiting for approval.
+        'autoApply'            => $this->auto_apply_enabled(),
         'ownerApprovalTypes'   => array_keys(self::APPROVAL_HANDLERS),
         'securityCsp'          => true,
         'llmsTxt'              => true,

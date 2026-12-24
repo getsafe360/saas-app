@@ -26,6 +26,7 @@ const CAPABILITY_LABELS: Record<string, string> = {
   securityDefaultRole: 'change the default role (connector 1.7 or newer)',
   securityConfigPermissions: 'change wp-config.php permissions (connector 1.7 or newer)',
   databaseCleanup: 'clean up the database (connector 1.7 or newer)',
+  autoUpdatesPlugins: 'turn on plugin auto-updates (connector 1.46 or newer)',
   llmsTxt: 'serve llms.txt (connector 1.12 or newer)',
   aiCrawlerRules: 'set AI crawler rules in robots.txt (connector 1.12 or newer)',
   schemaGaps: 'add home-page schema (connector 1.12 or newer)',
