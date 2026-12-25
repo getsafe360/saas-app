@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Plug } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SecurePaymentBadge } from "../stripe/stripe-secure-payments";
 import { CURRENT_PLUGIN_VERSION, PLUGIN_ZIP_PATH } from "@/lib/wordpress/plugin-version";
@@ -49,14 +49,6 @@ export function Footer() {
           >
             {t("imprint")}
           </Link>
-          {/* Public, permanent download of the current plugin build (a static file, no sign-in needed). */}
-          <a
-            href={PLUGIN_ZIP_PATH}
-            download
-            className="hover:underline text-[var(--text-subtle)] text-sm"
-          >
-            {t("wordpressPlugin")} v{CURRENT_PLUGIN_VERSION}
-          </a>
         </nav>
 
         {/* Center-Right: Stripe badge */}
@@ -65,7 +57,17 @@ export function Footer() {
         </div>
 
         {/* Right: Social icons */}
-        <div className="flex gap-4">
+        <div className="flex items-center gap-4">
+          {/* Public, permanent download of the current plugin build (a static file, no sign-in needed).
+              The version lives in the hover text so the icon stays compact. */}
+          <a
+            href={PLUGIN_ZIP_PATH}
+            download
+            title={`${t("wordpressPlugin")} v${CURRENT_PLUGIN_VERSION}`}
+            aria-label={`${t("wordpressPlugin")} v${CURRENT_PLUGIN_VERSION}`}
+          >
+            <Plug className="w-5 h-5 text-[var(--text-subtle)] hover:text-sky-600 transition" />
+          </a>
           <Link
             href="https://github.com/getsafe360"
             target="_blank"

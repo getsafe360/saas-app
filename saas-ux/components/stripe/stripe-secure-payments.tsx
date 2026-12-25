@@ -34,7 +34,7 @@ export function SecurePaymentBadge() {
   return (
     <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">
       <span>{t("footer.securePayment")}</span>
-      <StripeLogo className="h-3 w-auto" />
+      <StripeLogo className="h-3 w-auto relative top-[1.5px]" />
     </div>
   );
 }
