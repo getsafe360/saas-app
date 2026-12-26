@@ -650,6 +650,18 @@
           ]
         },
         {
+          "heading": "Aktualisieren und trennen",
+          "paragraphs": [
+            "Wenn Sie das Plugin aktualisieren, deaktivieren oder wieder aktivieren, bleibt Ihre Website verbunden. Die Kopplung wird in WordPress gespeichert, zusammen mit Ihren Einstellungen und dem Verlauf zum Rückgängigmachen.",
+            "Die Verbindung wird nur in zwei Fällen entfernt:"
+          ],
+          "list": [
+            "**Trennen.** Klicken Sie in WordPress unter **GetSafe 360 AI** auf **Disconnect Site**. Die Verbindung wird entfernt und Änderungen, die noch auf Freigabe warten, werden gelöscht; bereits angewendete Korrekturen bleiben auf Ihrer Website. Die Schaltfläche **Trennen** im Dashboard beendet die Verbindung auf der Seite von GetSafe 360 AI; nutzen Sie beide für ein vollständiges Zurücksetzen.",
+            "**Löschen.** Wenn Sie das Plugin unter **Plugins** löschen, werden die Verbindung und alles, was das Plugin gespeichert hat, entfernt. Installieren Sie es erneut und koppeln Sie es mit einem neuen Code."
+          ],
+          "note": "Zum Aktualisieren verwenden Sie **Plugins** in WordPress oder wählen beim Hochladen der neuen ZIP-Datei **Aktuelle durch hochgeladene ersetzen**. Löschen Sie das Plugin nicht vorher."
+        },
+        {
           "heading": "Was das Plugin ändern kann",
           "table": {
             "head": [

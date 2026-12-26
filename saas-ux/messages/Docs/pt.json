@@ -650,6 +650,18 @@
           ]
         },
         {
+          "heading": "Atualizar e desconectar",
+          "paragraphs": [
+            "Se você atualizar, desativar ou reativar o plugin, o site continua conectado. O pareamento fica salvo no WordPress, junto com suas configurações e o histórico para desfazer.",
+            "A conexão só é removida em dois casos:"
+          ],
+          "list": [
+            "**Desconectar.** Clique em **Disconnect Site** em **GetSafe 360 AI** dentro do WordPress. O vínculo é removido e as alterações que ainda aguardam aprovação são apagadas; as correções já aplicadas continuam no site. O botão **Desconectar** do painel encerra o vínculo do lado do GetSafe 360 AI; use os dois para uma redefinição completa.",
+            "**Excluir.** Remover o plugin pela tela **Plugins** apaga a conexão e tudo o que o plugin havia salvo. Instale-o de novo e faça o pareamento com um novo código."
+          ],
+          "note": "Para atualizar, use a tela **Plugins** do WordPress ou escolha **Substituir atual pelo enviado** ao enviar o novo ZIP. Não exclua o plugin antes."
+        },
+        {
           "heading": "O que o plugin pode alterar",
           "table": {
             "head": [

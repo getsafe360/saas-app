@@ -650,6 +650,18 @@
           ]
         },
         {
+          "heading": "Mettre à jour et déconnecter",
+          "paragraphs": [
+            "Mettre à jour, désactiver ou réactiver l'extension laisse votre site connecté. Le jumelage est enregistré dans WordPress, avec vos réglages et l'historique d'annulation.",
+            "La connexion n'est supprimée que dans deux cas :"
+          ],
+          "list": [
+            "**Déconnecter.** Cliquez sur **Disconnect Site** sous **GetSafe 360 AI** dans WordPress. Le lien est supprimé et les modifications encore en attente d'approbation sont effacées ; les corrections déjà appliquées restent sur votre site. Le bouton **Déconnecter** du tableau de bord met fin au lien côté GetSafe 360 AI ; utilisez les deux pour une réinitialisation complète.",
+            "**Supprimer.** Retirer l'extension depuis **Extensions** supprime la connexion et tout ce que l'extension avait enregistré. Réinstallez-la et jumelez-la avec un nouveau code."
+          ],
+          "note": "Pour mettre à jour, utilisez **Extensions** dans WordPress ou choisissez **Remplacer l'actuelle par celle téléversée** en téléversant le nouveau ZIP. Ne supprimez pas l'extension auparavant."
+        },
+        {
           "heading": "Ce que le plugin peut modifier",
           "table": {
             "head": [
