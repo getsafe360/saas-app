@@ -427,7 +427,7 @@
         "updateAvailable": "Atualização Disponível",
         "fixNow": "Corrigir Agora",
         "viewAll": "Ver Todos",
-        "needsUpdate": "{count} plugins precisam de atualizações",
+        "needsUpdate": "{count, plural, one {# plugin precisa de atualização} other {# plugins precisam de atualização}}",
         "healthy": "Saudáveis",
         "activeOf": "{active}/{total} ativos"
       },
@@ -545,6 +545,9 @@
           "title": "Todas as correções automáticas foram aplicadas",
           "description": "Não resta nada que o GetSafe 360 possa corrigir sozinho. Os itens abaixo precisam de um passo seu."
         }
+      },
+      "details": {
+        "title": "Detalhes do site"
       },
       "telemetry": {
         "savedLabel": "Instantâneo salvo",

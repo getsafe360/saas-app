@@ -12,9 +12,8 @@ import { useFindingText } from "./hooks/useFindingText";
 import { ConnectPreview } from "./components/EmptyStates/ConnectPreview";
 import { problemIdsFrom } from "@/lib/wordpress/connect-preview";
 import { NoWordPress } from "./components/EmptyStates/NoWordPress";
-import { VersionStatus } from "./components/Analysis/VersionStatus";
+import { SiteDetailsPanel } from "./components/Analysis/SiteDetailsPanel";
 import { SecurityOverview } from "./components/Analysis/SecurityOverview";
-import { PluginsPanel } from "./components/Analysis/PluginsPanel";
 import { CleanupPanel } from "./components/Analysis/CleanupPanel";
 import {
   HealthFindingsPanel,
@@ -184,15 +183,7 @@ export function WordPressCard({
     );
   }
 
-  const telemetryStatus = wordpress.connection?.status === "degraded"
-    ? {
-        label: t("wordpress.telemetry.savedLabel"),
-        detail: t("wordpress.telemetry.savedDetail"),
-      }
-    : {
-        label: t("wordpress.telemetry.liveLabel"),
-        detail: t("wordpress.telemetry.liveDetail"),
-      };
+  const savedSnapshot = wordpress.connection?.status === "degraded";
 
   const handleApply = async (
     selectedFindings: WordPressHealthFinding[],
@@ -322,12 +313,9 @@ export function WordPressCard({
       {/* WordPress Analysis Panels */}
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h4
-            className="text-sm font-semibold"
-            style={{ color: "var(--text-subtle)" }}
-          >
-            {agentMode ? t("wordpress.agentTitle") : t("wordpress.title")}
-          </h4>
+          <p className="text-sm" style={{ color: "var(--text-subtle)" }}>
+            {agentMode ? t("wordpress.agentDescription") : t("wordpress.title")}
+          </p>
           {!agentMode && agentWorkspacePath && (
             <button
               type="button"
@@ -338,36 +326,6 @@ export function WordPressCard({
               {t("wordpress.openWorkspace")}
             </button>
           )}
-        </div>
-
-        <div
-          className="rounded-lg border p-3"
-          style={{ borderColor: "var(--border-default)", background: "var(--header-bg)" }}
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--category-wordpress)" }}>
-                {telemetryStatus.label}
-              </div>
-              <div className="mt-1 text-sm" style={{ color: "var(--text-subtle)" }}>
-                {telemetryStatus.detail}
-              </div>
-            </div>
-            <div className="grid min-w-[220px] grid-cols-2 gap-2 text-xs sm:min-w-[280px] sm:grid-cols-3">
-              <div className="rounded-md px-2 py-2" style={{ background: "var(--background-default)" }}>
-                <div style={{ color: "var(--text-subtle)" }}>{t("wordpress.telemetry.core")}</div>
-                <div className="mt-1 text-sm font-semibold text-white">{wordpress.version.current}</div>
-              </div>
-              <div className="rounded-md px-2 py-2" style={{ background: "var(--background-default)" }}>
-                <div style={{ color: "var(--text-subtle)" }}>{t("wordpress.telemetry.latest")}</div>
-                <div className="mt-1 text-sm font-semibold text-white">{wordpress.version.latest}</div>
-              </div>
-              <div className="rounded-md px-2 py-2" style={{ background: "var(--background-default)" }}>
-                <div style={{ color: "var(--text-subtle)" }}>{t("wordpress.telemetry.plugins")}</div>
-                <div className="mt-1 text-sm font-semibold text-white">{wordpress.plugins.active}</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {wordpress.categoryScores && (
@@ -466,12 +424,13 @@ export function WordPressCard({
           ) && <CoreFilesReview siteId={siteId} />}
 
         {/* Details for reference, after the things to act on. */}
-        <VersionStatus
+        <SiteDetailsPanel
           version={wordpress.version}
           recommendations={wordpress.recommendations}
+          plugins={wordpress.plugins}
+          savedSnapshot={savedSnapshot}
         />
         <SecurityOverview security={wordpress.security} />
-        <PluginsPanel plugins={wordpress.plugins} />
       </div>
     </CockpitCard>
   );

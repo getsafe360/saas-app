@@ -427,7 +427,7 @@
         "updateAvailable": "Update Available",
         "fixNow": "Fix Now",
         "viewAll": "View All",
-        "needsUpdate": "{count} plugins need updates",
+        "needsUpdate": "{count, plural, one {# plugin needs an update} other {# plugins need updates}}",
         "healthy": "Healthy",
         "activeOf": "{active}/{total} active"
       },
@@ -545,6 +545,9 @@
           "title": "All automatic fixes are applied",
           "description": "Nothing is left that GetSafe 360 can fix by itself. The items below need a step from you."
         }
+      },
+      "details": {
+        "title": "Site details"
       },
       "telemetry": {
         "savedLabel": "Saved snapshot",

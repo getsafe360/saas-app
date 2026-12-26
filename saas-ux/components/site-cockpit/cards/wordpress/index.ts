@@ -23,9 +23,8 @@ export { ReconnectionModal } from "./components/ConnectionStatus/ReconnectionMod
 export { PairingModal } from "./components/ConnectionStatus/PairingModal";
 
 // Components - Analysis
-export { VersionStatus } from "./components/Analysis/VersionStatus";
+export { SiteDetailsPanel } from "./components/Analysis/SiteDetailsPanel";
 export { SecurityOverview } from "./components/Analysis/SecurityOverview";
-export { PluginsPanel } from "./components/Analysis/PluginsPanel";
 export { ThemePanel } from "./components/Analysis/ThemePanel";
 export { PerformancePanel } from "./components/Analysis/PerformancePanel";
 export { HealthFindingsPanel } from "./components/Analysis/HealthFindingsPanel";
