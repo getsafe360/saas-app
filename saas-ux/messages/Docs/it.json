@@ -650,6 +650,18 @@
           ]
         },
         {
+          "heading": "Aggiornare e disconnettere",
+          "paragraphs": [
+            "Se aggiorni, disattivi o riattivi il plugin, il tuo sito resta connesso. L'abbinamento è salvato in WordPress, insieme alle tue impostazioni e alla cronologia per annullare.",
+            "La connessione viene rimossa solo in due casi:"
+          ],
+          "list": [
+            "**Disconnetti.** Fai clic su **Disconnect Site** in **GetSafe 360 AI** dentro WordPress. Il collegamento viene rimosso e le modifiche ancora in attesa di approvazione vengono cancellate; le correzioni già applicate restano sul sito. Il pulsante **Disconnetti** nella dashboard chiude il collegamento dal lato di GetSafe 360 AI; usa entrambi per un ripristino completo.",
+            "**Elimina.** Rimuovere il plugin dalla schermata **Plugin** cancella la connessione e tutto ciò che il plugin aveva salvato. Reinstallalo e abbinalo con un nuovo codice."
+          ],
+          "note": "Per aggiornare, usa **Plugin** in WordPress oppure scegli **Sostituisci quello attuale con quello caricato** quando carichi il nuovo ZIP. Non eliminare prima il plugin."
+        },
+        {
           "heading": "Cosa può modificare il plugin",
           "table": {
             "head": [

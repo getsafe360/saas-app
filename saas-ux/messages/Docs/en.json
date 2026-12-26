@@ -650,6 +650,18 @@
           ]
         },
         {
+          "heading": "Updating and disconnecting",
+          "paragraphs": [
+            "Updating, deactivating or reactivating the plugin keeps your site connected. The pairing is saved in WordPress, together with your settings and undo history.",
+            "The connection is removed in only two cases:"
+          ],
+          "list": [
+            "**Disconnect.** Click **Disconnect Site** under **GetSafe 360 AI** in WordPress. The link is removed and changes still waiting for approval are cleared; fixes already applied stay on your site. The **Disconnect** button in the dashboard ends the link on the GetSafe 360 AI side; use both for a complete reset.",
+            "**Delete.** Removing the plugin from the **Plugins** screen deletes the connection and everything the plugin saved. Install it again and pair with a new code."
+          ],
+          "note": "To upgrade, update from the **Plugins** screen, or choose **Replace current with uploaded** when you upload the new ZIP. Do not delete the plugin first."
+        },
+        {
           "heading": "What the plugin can change",
           "table": {
             "head": [
