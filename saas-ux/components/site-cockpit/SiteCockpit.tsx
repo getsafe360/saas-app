@@ -440,8 +440,8 @@ export function SiteCockpit({
           </div>
         )}
 
-        {/* The WordPress page: what it is for, above the connection steps */}
-        {wordpressOnly && (
+        {/* The WordPress page: what it is for, above the connection steps. Once connected, the same line sits in the WordPress card. */}
+        {wordpressOnly && !isConnected && (
           <div
             className="mb-6 rounded-2xl border p-5 backdrop-blur-sm"
             style={{
