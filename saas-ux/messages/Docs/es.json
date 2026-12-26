@@ -638,9 +638,10 @@
         {
           "heading": "Aprobaciones y deshacer",
           "paragraphs": [
-            "La mayoría de las correcciones se aplican de inmediato. Los cambios de seguridad que afectan a quién puede hacer qué en tu sitio, como las cabeceras de seguridad, los permisos de archivos y el rol de usuario predeterminado, esperan a un administrador de WordPress.",
-            "Aparecen en WordPress en **GetSafe 360 AI → Waiting for your approval**. Pulsa **Apply** para hacer el cambio o **Dismiss** para rechazarlo. Tras la siguiente sincronización, el panel muestra el cambio como aplicado o como no aplicado.",
-            "Los cambios de seguridad aplicados aparecen en **Recent security changes**. Pulsa **Undo** para restaurar el estado anterior. Algunas acciones de limpieza, como borrar transients antiguos, no se pueden deshacer y lo indican antes de aplicarlas."
+            "La mayoría de las correcciones se aplican al instante. Los cambios de seguridad que afectan a quién puede hacer qué en tu sitio, como las cabeceras de seguridad, los permisos de archivos y el rol de usuario predeterminado, y las limpiezas que borran archivos, como los plugins y temas sin usar, necesitan a un administrador de WordPress.",
+            "Por defecto esperan en WordPress en **GetSafe 360 AI → Waiting for your approval**. Pulsa **Apply** para hacer el cambio o **Dismiss** para rechazarlo. Tras la siguiente sincronización, el panel muestra el cambio como aplicado o como no aplicado.",
+            "Para no esperar, marca **Let GetSafe 360 AI apply security fixes…** al emparejar, o después en **GetSafe 360 AI → Security fixes**. Los cambios que elijas en el panel, incluido activar las actualizaciones automáticas de tus plugins, se aplican entonces al momento. Desmárcalo cuando quieras para volver a las aprobaciones.",
+            "Los cambios de seguridad aplicados aparecen en **Recent security changes**. Pulsa **Undo** para restaurar el estado anterior. Los plugins y temas borrados, y algunas otras acciones de limpieza, como borrar transients antiguos, no se pueden deshacer y lo indican antes de aplicarlas."
           ]
         },
         {
@@ -675,11 +676,11 @@
               ],
               [
                 "Seguridad",
-                "Cabeceras de seguridad, bloqueo de enumeración de usuarios, editor de archivos desactivado, permisos del archivo de configuración, rol de usuario predeterminado, XML-RPC. Los cambios que afectan al acceso esperan tu aprobación"
+                "Cabeceras de seguridad, bloqueo de enumeración de usuarios, editor de archivos desactivado, permisos del archivo de configuración, rol de usuario predeterminado, XML-RPC, actualizaciones automáticas de plugins. Los cambios que afectan al acceso esperan tu aprobación, salvo que actives las correcciones automáticas"
               ],
               [
                 "Mantenimiento",
-                "Transients caducados, límite de revisiones"
+                "Transients caducados, límite de revisiones, plugins y temas sin usar (eliges cada uno)"
               ]
             ]
           }

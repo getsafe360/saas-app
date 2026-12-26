@@ -638,9 +638,10 @@
         {
           "heading": "Approvazioni e annullamento",
           "paragraphs": [
-            "La maggior parte delle correzioni si applica subito. Le modifiche di sicurezza che incidono su chi può fare cosa sul tuo sito, come header di sicurezza, permessi dei file e ruolo utente predefinito, attendono un amministratore WordPress.",
-            "Compaiono in WordPress sotto **GetSafe 360 AI → Waiting for your approval**. Fai clic su **Apply** per eseguire la modifica o su **Dismiss** per rifiutarla. Dopo la sincronizzazione successiva la dashboard mostra la modifica come applicata o non applicata.",
-            "Le modifiche di sicurezza applicate sono elencate sotto **Recent security changes**. Fai clic su **Undo** per ripristinare lo stato precedente. Alcune azioni di pulizia, come l’eliminazione dei vecchi transient, non si possono annullare e lo indicano prima dell’applicazione."
+            "La maggior parte delle correzioni si applica subito. Le modifiche di sicurezza che incidono su chi può fare cosa sul tuo sito, come gli header di sicurezza, i permessi dei file e il ruolo utente predefinito, e le pulizie che eliminano file, come plugin e temi inutilizzati, richiedono un amministratore WordPress.",
+            "Per impostazione predefinita restano in attesa in WordPress sotto **GetSafe 360 AI → Waiting for your approval**. Fai clic su **Apply** per eseguire la modifica o su **Dismiss** per rifiutarla. Dopo la prossima sincronizzazione la dashboard mostra la modifica come applicata o come non applicata.",
+            "Per non aspettare, spunta **Let GetSafe 360 AI apply security fixes…** durante l’abbinamento, o più tardi sotto **GetSafe 360 AI → Security fixes**. Le modifiche che scegli nella dashboard, inclusa l’attivazione degli aggiornamenti automatici dei plugin, vengono allora applicate subito. Togli la spunta in qualsiasi momento per tornare alle approvazioni.",
+            "Le modifiche di sicurezza applicate sono elencate sotto **Recent security changes**. Fai clic su **Undo** per ripristinare lo stato precedente. I plugin e i temi eliminati, e alcune altre azioni di pulizia, come l’eliminazione dei vecchi transient, non si possono annullare e lo indicano prima dell’applicazione."
           ]
         },
         {
@@ -675,11 +676,11 @@
               ],
               [
                 "Sicurezza",
-                "Header di sicurezza, blocco dell’enumerazione utenti, editor di file disattivato, permessi del file di configurazione, ruolo utente predefinito, XML-RPC. Le modifiche che incidono sull’accesso attendono la tua approvazione"
+                "Header di sicurezza, blocco dell’enumerazione utenti, editor di file disattivato, permessi del file di configurazione, ruolo utente predefinito, XML-RPC, aggiornamenti automatici dei plugin. Le modifiche che incidono sull’accesso attendono la tua approvazione, a meno che tu non attivi le correzioni automatiche"
               ],
               [
                 "Manutenzione",
-                "Transient scaduti, limite delle revisioni"
+                "Transient scaduti, limite delle revisioni, plugin e temi inutilizzati (scegli tu ciascuno)"
               ]
             ]
           }

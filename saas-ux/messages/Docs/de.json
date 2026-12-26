@@ -638,9 +638,10 @@
         {
           "heading": "Freigaben und Rückgängig",
           "paragraphs": [
-            "Die meisten Korrekturen werden sofort angewendet. Sicherheitsänderungen, die beeinflussen, wer auf Ihrer Website was darf, etwa Sicherheits-Header, Dateiberechtigungen und die Standard-Benutzerrolle, warten auf einen WordPress-Administrator.",
-            "Sie erscheinen in WordPress unter **GetSafe 360 AI → Waiting for your approval**. Klicken Sie auf **Apply**, um die Änderung zu übernehmen, oder auf **Dismiss**, um sie abzulehnen. Nach der nächsten Synchronisierung zeigt das Dashboard die Änderung als angewendet oder als nicht angewendet.",
-            "Angewendete Sicherheitsänderungen stehen unter **Recent security changes**. Klicken Sie auf **Undo**, um den vorherigen Zustand wiederherzustellen. Einige Aufräumaktionen, etwa das Löschen alter Transients, lassen sich nicht rückgängig machen und weisen vor dem Anwenden darauf hin."
+            "Die meisten Korrekturen werden sofort angewendet. Sicherheitsänderungen, die beeinflussen, wer auf Ihrer Website was darf, etwa Sicherheits-Header, Dateiberechtigungen und die Standard-Benutzerrolle, sowie Aufräumaktionen, die Dateien löschen, etwa ungenutzte Plugins und Themes, brauchen einen WordPress-Administrator.",
+            "Standardmäßig warten sie in WordPress unter **GetSafe 360 AI → Waiting for your approval**. Klicken Sie auf **Apply**, um die Änderung zu übernehmen, oder auf **Dismiss**, um sie abzulehnen. Nach der nächsten Synchronisierung zeigt das Dashboard die Änderung als angewendet oder als nicht angewendet.",
+            "Um nicht zu warten, setzen Sie beim Koppeln den Haken bei **Let GetSafe 360 AI apply security fixes…** oder später unter **GetSafe 360 AI → Security fixes**. Änderungen, die Sie im Dashboard auswählen, auch das Aktivieren automatischer Updates für Ihre Plugins, werden dann sofort angewendet. Nehmen Sie den Haken jederzeit wieder heraus, um zu den Freigaben zurückzukehren.",
+            "Angewendete Sicherheitsänderungen stehen unter **Recent security changes**. Klicken Sie auf **Undo**, um den vorherigen Zustand wiederherzustellen. Gelöschte Plugins und Themes sowie einige andere Aufräumaktionen, etwa das Löschen alter Transients, lassen sich nicht rückgängig machen und weisen vor dem Anwenden darauf hin."
           ]
         },
         {
@@ -675,11 +676,11 @@
               ],
               [
                 "Sicherheit",
-                "Sicherheits-Header, Sperre der Benutzer-Auflistung, Dateieditor aus, Berechtigungen der Konfigurationsdatei, Standard-Benutzerrolle, XML-RPC. Änderungen, die den Zugriff betreffen, warten auf Ihre Freigabe"
+                "Sicherheits-Header, Sperre der Benutzer-Auflistung, Dateieditor aus, Berechtigungen der Konfigurationsdatei, Standard-Benutzerrolle, XML-RPC, automatische Updates für Plugins. Änderungen, die den Zugriff betreffen, warten auf Ihre Freigabe, sofern Sie die automatischen Korrekturen nicht einschalten"
               ],
               [
                 "Aufräumen",
-                "Abgelaufene Transients, Revisionslimit"
+                "Abgelaufene Transients, Revisionslimit, ungenutzte Plugins und Themes (Sie wählen jedes einzeln aus)"
               ]
             ]
           }

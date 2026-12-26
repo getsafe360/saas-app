@@ -638,9 +638,10 @@
         {
           "heading": "Aprovações e desfazer",
           "paragraphs": [
-            "A maioria das correções é aplicada na hora. Alterações de segurança que afetam quem pode fazer o quê no seu site, como cabeçalhos de segurança, permissões de arquivos e o papel de usuário padrão, aguardam um administrador do WordPress.",
-            "Elas aparecem no WordPress em **GetSafe 360 AI → Waiting for your approval**. Clique em **Apply** para fazer a alteração ou em **Dismiss** para recusá-la. Após a próxima sincronização, o painel mostra a alteração como aplicada ou não aplicada.",
-            "As alterações de segurança aplicadas ficam em **Recent security changes**. Clique em **Undo** para restaurar o estado anterior. Algumas ações de limpeza, como apagar transients antigos, não podem ser desfeitas e avisam isso antes de serem aplicadas."
+            "A maioria das correções é aplicada na hora. As alterações de segurança que afetam quem pode fazer o quê no seu site, como cabeçalhos de segurança, permissões de arquivos e o papel de usuário padrão, e as limpezas que apagam arquivos, como plugins e temas sem uso, precisam de um administrador do WordPress.",
+            "Por padrão, elas aguardam no WordPress em **GetSafe 360 AI → Waiting for your approval**. Clique em **Apply** para fazer a alteração ou em **Dismiss** para recusá-la. Após a próxima sincronização, o painel mostra a alteração como aplicada ou como não aplicada.",
+            "Para não esperar, marque **Let GetSafe 360 AI apply security fixes…** ao parear, ou depois em **GetSafe 360 AI → Security fixes**. As alterações que você escolher no painel, inclusive ativar as atualizações automáticas dos seus plugins, são então aplicadas na hora. Desmarque a opção quando quiser para voltar às aprovações.",
+            "As alterações de segurança aplicadas ficam em **Recent security changes**. Clique em **Undo** para restaurar o estado anterior. Plugins e temas apagados, e algumas outras ações de limpeza, como apagar transients antigos, não podem ser desfeitos e avisam isso antes de serem aplicados."
           ]
         },
         {
@@ -675,11 +676,11 @@
               ],
               [
                 "Segurança",
-                "Cabeçalhos de segurança, bloqueio de enumeração de usuários, editor de arquivos desativado, permissões do arquivo de configuração, papel de usuário padrão, XML-RPC. Alterações que afetam o acesso aguardam sua aprovação"
+                "Cabeçalhos de segurança, bloqueio de enumeração de usuários, editor de arquivos desativado, permissões do arquivo de configuração, papel de usuário padrão, XML-RPC, atualizações automáticas de plugins. Alterações que afetam o acesso aguardam sua aprovação, a menos que você ative as correções automáticas"
               ],
               [
                 "Manutenção",
-                "Transients expirados, limite de revisões"
+                "Transients expirados, limite de revisões, plugins e temas sem uso (você escolhe cada um)"
               ]
             ]
           }
