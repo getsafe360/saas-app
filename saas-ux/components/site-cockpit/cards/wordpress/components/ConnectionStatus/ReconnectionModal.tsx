@@ -4,7 +4,7 @@
 import React, { useEffect, useMemo } from "react";
 import { X, RefreshCw, Copy, Check, Download } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { WordPressAIIcon } from "@/components/icons/WordPressAI";
+import { WordPressIcon } from "@/components/icons/WordPress";
 import type { ConnectionState, UseWordPressPairingReturn } from "../../types";
 import { PLUGIN_ZIP_PATH } from "@/lib/wordpress/plugin-version";
 
@@ -77,7 +77,7 @@ export function ReconnectionModal({
         <div className="flex items-start justify-between border-b border-slate-800 px-6 py-5">
           <div>
             <h2 className="flex items-center gap-2 text-2xl font-semibold text-slate-100">
-              <WordPressAIIcon size={22} className="h-5 w-5" />
+              <WordPressIcon size={22} className="h-5 w-5" />
               {t("title")}
             </h2>
             <p className="mt-1 text-sm text-slate-400">{siteUrl}</p>

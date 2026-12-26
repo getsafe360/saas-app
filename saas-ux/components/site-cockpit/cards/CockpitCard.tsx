@@ -16,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ScoreRing } from "@/components/ui/ScoreRing";
 import type { CategoryTopFinding, CategoryType } from "@/types/site-cockpit";
 import type { ComponentType, ReactNode } from "react";
 import { useTranslations } from "next-intl";
@@ -25,6 +26,8 @@ interface CockpitCardProps {
   title: string | ReactNode;
   category: CategoryType;
   score?: number;
+  /** "bar" (default) shows a progress bar under the title; "ring" shows the round counter used on the category scores card. */
+  scoreVisual?: "bar" | "ring";
   grade?: string;
   minimized?: boolean;
   onToggleMinimize?: () => void;
@@ -122,6 +125,7 @@ export function CockpitCard({
   title,
   category,
   score,
+  scoreVisual = "bar",
   grade,
   minimized = false,
   editable = true,
@@ -213,7 +217,17 @@ export function CockpitCard({
           </div>
 
           <div className="ml-4 flex items-center gap-3">
-            {score !== undefined && grade && (
+            {score !== undefined && scoreVisual === "ring" && (
+              <div className="flex items-center gap-2" title={`${score}/100`}>
+                <ScoreRing score={score} color={styles.color} size={48} labelClassName="text-xs" />
+                {grade && (
+                  <span className="text-2xl font-bold" style={{ color: styles.color }}>
+                    {grade}
+                  </span>
+                )}
+              </div>
+            )}
+            {score !== undefined && scoreVisual === "bar" && grade && (
               <div
                 className="flex items-center gap-2 px-3 py-1 rounded-full border backdrop-blur-sm"
                 style={{
@@ -245,7 +259,7 @@ export function CockpitCard({
         </div>
 
         {/* ── Score bar ── */}
-        {score !== undefined && !minimized && (
+        {score !== undefined && scoreVisual === "bar" && !minimized && (
           <div className="px-6 pb-4">
             <div className="relative h-2 bg-gray-800/50 rounded-full overflow-hidden">
               <div

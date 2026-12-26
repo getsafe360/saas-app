@@ -475,7 +475,7 @@ export function ConnectionCard({
               void fetchProvision();
               router.refresh();
             }}
-            className="p-1.5 rounded-lg transition-colors hover:opacity-70"
+            className="cursor-pointer p-1.5 rounded-lg transition-colors hover:opacity-70 disabled:cursor-wait"
             style={{ color: "var(--text-subtle)" }}
             title={t("refresh")}
             aria-label={t("refresh")}
@@ -514,19 +514,22 @@ export function ConnectionCard({
 
         <UptimeSparkline data={uptime7d} />
 
-        {/* Re-pair link */}
-        <div className="mt-3 pt-3" style={{ borderTop: "1px solid var(--border-default)" }}>
-          <button
-            onClick={() => {
-              setForceWizard(true);
-              setStep("method");
-            }}
-            className="text-xs underline opacity-50 hover:opacity-90 transition-opacity"
-            style={{ color: "var(--text-subtle)" }}
-          >
-            {t("reconnect")}
-          </button>
-        </div>
+        {/* A healthy WordPress connection has nothing to change; a broken one drops back to the wizard by itself.
+            Other connection methods can still switch to another one. */}
+        {platform.id !== "wordpress" && (
+          <div className="mt-3 pt-3" style={{ borderTop: "1px solid var(--border-default)" }}>
+            <button
+              onClick={() => {
+                setForceWizard(true);
+                setStep("method");
+              }}
+              className="cursor-pointer text-xs underline opacity-50 hover:opacity-90 transition-opacity"
+              style={{ color: "var(--text-subtle)" }}
+            >
+              {t("reconnect")}
+            </button>
+          </div>
+        )}
       </div>
     );
   }

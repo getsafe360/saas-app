@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { CockpitCard } from "../CockpitCard";
-import { WordPressAIIcon } from "@/components/icons/WordPressAI";
+import { WordPressIcon } from "@/components/icons/WordPress";
 import { useLocale, useTranslations } from "next-intl";
 import { useWordPressConnection } from "./hooks/useWordPressConnection";
 import { useWordPressPairing } from "./hooks/useWordPressPairing";
@@ -142,7 +142,7 @@ export function WordPressCard({
         id={id}
         title={
           <div className="flex items-center gap-3">
-            <WordPressAIIcon size={24} className="h-6 w-6" />
+            <WordPressIcon size={24} className="h-6 w-6 text-[var(--category-wordpress)]" />
             <span className="text-gray-400">{t("wordpress.notDetected")}</span>
           </div>
         }
@@ -164,7 +164,7 @@ export function WordPressCard({
         id={id}
         title={
           <div className="flex items-center gap-3">
-            <WordPressAIIcon size={24} className="h-6 w-6" />
+            <WordPressIcon size={24} className="h-6 w-6 text-[var(--category-wordpress)]" />
             <span className="text-[var(--category-wordpress)]">
               {t("wordpress.detected")}
             </span>
@@ -280,7 +280,7 @@ export function WordPressCard({
       id={id}
       title={
         <div className="flex items-center gap-3">
-          <WordPressAIIcon size={24} className="h-6 w-6" />
+          <WordPressIcon size={24} className="h-6 w-6 text-[var(--category-wordpress)]" />
           <span className="text-[var(--category-wordpress)]">
             {agentMode ? t("wordpress.agentTitle") : t("wordpress.title")}
           </span>
@@ -289,6 +289,7 @@ export function WordPressCard({
       category="wordpress"
       score={wordpress.score ?? undefined}
       grade={wordpress.score === null ? undefined : wordpress.grade}
+      scoreVisual="ring"
       minimized={minimized}
       onToggleMinimize={onToggleMinimize}
       editable={editable}
@@ -437,17 +438,6 @@ export function WordPressCard({
           currentScore={wordpress.score ?? undefined}
         />
 
-        {siteId && <CleanupPanel siteId={siteId} onRemoved={handleRescan} />}
-
-        {siteId && (
-          <AppliedChangesPanel
-            siteId={siteId}
-            refreshKey={changesVersion}
-            onUndo={handleUndo}
-            onUndone={markUndone}
-          />
-        )}
-
         {/* Shown while there is something to build, test or watch; a policy of the
             site's own (CSP check passing, no test of ours) hides it. */}
         {siteId && cspFinding && (
@@ -456,6 +446,17 @@ export function WordPressCard({
             refreshKey={changesVersion + undoneElsewhere.size}
             onStarted={() => setChangesVersion((version) => version + 1)}
             hasOwnPolicy={cspFinding.status === "pass"}
+          />
+        )}
+
+        {siteId && <CleanupPanel siteId={siteId} onRemoved={handleRescan} />}
+
+        {siteId && (
+          <AppliedChangesPanel
+            siteId={siteId}
+            refreshKey={changesVersion}
+            onUndo={handleUndo}
+            onUndone={markUndone}
           />
         )}
 
