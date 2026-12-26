@@ -638,9 +638,10 @@
         {
           "heading": "Approvals and undo",
           "paragraphs": [
-            "Most fixes apply right away. Security changes that affect who can do what on your site, such as security headers, file permissions and the default user role, wait for a WordPress administrator.",
-            "They appear in WordPress under **GetSafe 360 AI → Waiting for your approval**. Click **Apply** to make the change, or **Dismiss** to reject it. After the next sync the dashboard shows the change as applied or as not applied.",
-            "Applied security changes are listed under **Recent security changes**. Click **Undo** to restore the previous state. A few clean-up actions, such as deleting old transients, cannot be undone and say so before you apply them."
+            "Most fixes apply right away. Security changes that affect who can do what on your site, such as security headers, file permissions and the default user role, and clean-ups that delete files, such as unused plugins and themes, need a WordPress administrator.",
+            "By default they wait in WordPress under **GetSafe 360 AI → Waiting for your approval**. Click **Apply** to make the change, or **Dismiss** to reject it. After the next sync the dashboard shows the change as applied or as not applied.",
+            "To skip the waiting, tick **Let GetSafe 360 AI apply security fixes…** when you pair, or later under **GetSafe 360 AI → Security fixes**. Changes you choose in the dashboard, including turning on automatic updates for your plugins, then apply straight away. Untick it at any time to go back to approvals.",
+            "Applied security changes are listed under **Recent security changes**. Click **Undo** to restore the previous state. Deleted plugins and themes, and a few other clean-up actions such as deleting old transients, cannot be undone and say so before you apply them."
           ]
         },
         {
@@ -675,11 +676,11 @@
               ],
               [
                 "Security",
-                "Security headers, user-enumeration block, file editor off, config file permissions, default user role, XML-RPC. Changes that affect access wait for your approval"
+                "Security headers, user-enumeration block, file editor off, config file permissions, default user role, XML-RPC, automatic updates for plugins. Changes that affect access wait for your approval unless you turn on automatic fixes"
               ],
               [
                 "Housekeeping",
-                "Expired transients, revision limit"
+                "Expired transients, revision limit, unused plugins and themes (you choose each one)"
               ]
             ]
           }

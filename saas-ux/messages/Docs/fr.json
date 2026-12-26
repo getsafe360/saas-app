@@ -638,9 +638,10 @@
         {
           "heading": "Approbations et annulation",
           "paragraphs": [
-            "La plupart des correctifs s’appliquent immédiatement. Les modifications de sécurité qui touchent aux droits sur votre site, comme les en-têtes de sécurité, les permissions de fichiers et le rôle utilisateur par défaut, attendent un administrateur WordPress.",
-            "Elles apparaissent dans WordPress sous **GetSafe 360 AI → Waiting for your approval**. Cliquez sur **Apply** pour appliquer la modification ou sur **Dismiss** pour la refuser. Après la synchronisation suivante, le tableau de bord affiche la modification comme appliquée ou non appliquée.",
-            "Les modifications de sécurité appliquées figurent sous **Recent security changes**. Cliquez sur **Undo** pour rétablir l’état précédent. Quelques actions de nettoyage, comme la suppression d’anciens transients, ne peuvent pas être annulées et le précisent avant application."
+            "La plupart des corrections s’appliquent immédiatement. Les modifications de sécurité qui touchent à qui peut faire quoi sur votre site, comme les en-têtes de sécurité, les permissions de fichiers et le rôle utilisateur par défaut, ainsi que les nettoyages qui suppriment des fichiers, comme les extensions et thèmes inutilisés, demandent un administrateur WordPress.",
+            "Par défaut, elles attendent dans WordPress sous **GetSafe 360 AI → Waiting for your approval**. Cliquez sur **Apply** pour appliquer la modification ou sur **Dismiss** pour la refuser. Après la prochaine synchronisation, le tableau de bord affiche la modification comme appliquée ou non appliquée.",
+            "Pour ne plus attendre, cochez **Let GetSafe 360 AI apply security fixes…** lors du jumelage, ou plus tard sous **GetSafe 360 AI → Security fixes**. Les modifications que vous choisissez dans le tableau de bord, y compris l’activation des mises à jour automatiques de vos extensions, s’appliquent alors aussitôt. Décochez la case à tout moment pour revenir aux approbations.",
+            "Les modifications de sécurité appliquées figurent sous **Recent security changes**. Cliquez sur **Undo** pour rétablir l’état précédent. Les extensions et thèmes supprimés, ainsi que quelques autres actions de nettoyage, comme la suppression d’anciens transients, ne peuvent pas être annulés et le précisent avant application."
           ]
         },
         {
@@ -675,11 +676,11 @@
               ],
               [
                 "Sécurité",
-                "En-têtes de sécurité, blocage de l’énumération des utilisateurs, éditeur de fichiers désactivé, permissions du fichier de configuration, rôle utilisateur par défaut, XML-RPC. Les modifications touchant l’accès attendent votre approbation"
+                "En-têtes de sécurité, blocage de l’énumération des utilisateurs, éditeur de fichiers désactivé, permissions du fichier de configuration, rôle utilisateur par défaut, XML-RPC, mises à jour automatiques des extensions. Les modifications touchant l’accès attendent votre approbation, sauf si vous activez les corrections automatiques"
               ],
               [
                 "Entretien",
-                "Transients expirés, limite de révisions"
+                "Transients expirés, limite de révisions, extensions et thèmes inutilisés (vous choisissez chacun)"
               ]
             ]
           }
