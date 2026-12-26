@@ -17,7 +17,7 @@ import {
   FileText,
   FileBarChart,
 } from "lucide-react";
-import { WordPressAIIcon } from "@/components/icons/WordPressAI";
+import { WordPressIcon } from "@/components/icons/WordPress";
 import { wordpressPagePath } from "@/lib/wordpress/connection-status";
 
 interface SiteData {
@@ -265,7 +265,7 @@ export function SiteSelectorDropdown({
                 className="inline-flex items-center justify-center rounded-md p-1.5"
                 style={{ background: "oklch(from var(--category-wordpress) l c h / 0.15)" }}
               >
-                <WordPressAIIcon size={16} className="h-4 w-4" />
+                <WordPressIcon size={16} className="h-4 w-4 text-[var(--category-wordpress)]" />
               </span>
               <span className="text-sm">{tNav("wordpress")}</span>
               {!isConnected && (

@@ -15,7 +15,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { getCMSInfo } from "@/components/analyzer/cms/cms-signatures";
-import { WordPressAIIcon } from "@/components/icons/WordPressAI";
+import { WordPressIcon } from "@/components/icons/WordPress";
+import { ScoreRing } from "@/components/ui/ScoreRing";
 import type { Summary } from "@/types/site-cockpit";
 import type { FocusCategory } from "@/lib/cockpit/focus";
 
@@ -42,9 +43,6 @@ interface OverallScoreHeroProps {
 
 // ─── Mini arc for one category score ────────────────────────────────────────
 
-const ARC_R = 22;
-const ARC_CIRC = 2 * Math.PI * ARC_R; // ≈ 138.2
-
 interface CategoryArcProps {
   label: string;
   score: number;
@@ -62,7 +60,6 @@ function CategoryArc({ label, score, color, icon: Icon, targetId, onSelect }: Ca
     (targetId
       ? () => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" })
       : undefined);
-  const dash = (score / 100) * ARC_CIRC;
   return (
     <div className="flex flex-col items-center gap-1.5">
       <div
@@ -84,32 +81,7 @@ function CategoryArc({ label, score, color, icon: Icon, targetId, onSelect }: Ca
         }
         style={{ cursor: jump ? "pointer" : "default" }}
       >
-        <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56">
-          <circle
-            cx="28"
-            cy="28"
-            r={ARC_R}
-            stroke="var(--border-default)"
-            strokeWidth="5"
-            fill="none"
-          />
-          <circle
-            cx="28"
-            cy="28"
-            r={ARC_R}
-            stroke={color}
-            strokeWidth="5"
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={`${dash} ${ARC_CIRC}`}
-            style={{ transition: "stroke-dasharray 0.5s ease" }}
-          />
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[11px] font-bold leading-none" style={{ color }}>
-            {score}
-          </span>
-        </div>
+        <ScoreRing score={score} color={color} />
       </div>
       <span
         className="inline-flex items-center gap-1 text-[10px] font-medium tracking-wide text-center leading-tight"
@@ -213,7 +185,7 @@ export function OverallScoreHero({
             label: t("focus.labels.wordpress"),
             score: wordpressScore,
             color: "var(--category-wordpress)",
-            icon: WordPressAIIcon as ComponentType<{ className?: string; size?: number }>,
+            icon: WordPressIcon as ComponentType<{ className?: string; size?: number }>,
             targetId: "card-wordpress",
             onSelect: onSelectCategory ? () => onSelectCategory("wordpress") : undefined,
           },

@@ -17,7 +17,6 @@ import { fixModeFor, type FixMode } from "@/lib/engine/fixers/catalog";
 import type { RemediationItem } from "@/lib/wordpress/remediation-result";
 import { useFindingText } from "../../hooks/useFindingText";
 import {
-  estimateSelectedSavingsMs,
   estimateSelectedScoreGain,
 } from "../../utils/healthEngine";
 
@@ -48,7 +47,8 @@ const CATEGORY_LABEL: Record<WordPressHealthFinding["category"], string> = {
 };
 
 /** Unused plugins and themes have their own yes/no list (CleanupPanel) instead of a "ask your developer" row. */
-const HANDLED_ELSEWHERE: ReadonlySet<string> = new Set(["wp-inactive-plugins", "wp-unused-themes"]);
+/** Findings with a card of their own: unused plugins and themes (clean-up) and the Content-Security-Policy builder. */
+const HANDLED_ELSEWHERE: ReadonlySet<string> = new Set(["wp-inactive-plugins", "wp-unused-themes", "sec-csp"]);
 
 /**
  * Two groups: what we fix for the person, and what only they can do (a hosting setting, a DNS record, a
@@ -133,7 +133,8 @@ export function HealthFindingsPanel({
 
   const projectedGain = estimateSelectedScoreGain(toApply);
   const projectedScore = Math.min(100, currentScore + projectedGain);
-  const projectedSavingsMs = estimateSelectedSavingsMs(toApply);
+  // Relative gain of the health score, so 53 → 72 reads as +36%.
+  const improvementPercent = currentScore > 0 ? Math.round(((projectedScore - currentScore) / currentScore) * 100) : 0;
 
   const undoableRunIds = (items ?? [])
     .filter((item) => item.undoable && item.runId && !undoneRunIds.has(item.runId))
@@ -242,6 +243,9 @@ export function HealthFindingsPanel({
           <div className="mt-1 text-xs" style={{ color: "var(--text-subtle)" }}>
             {text.action(finding)}
           </div>
+          {mode === "automatic" && finding.id === "sec-hsts" && !checked && !item && (
+            <div className="mt-1 text-xs text-amber-300/90">{t("hstsNote")}</div>
+          )}
           {item && (
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               <span className={undone ? "text-neutral-400" : item.reason === "verified" ? "text-emerald-300" : "text-amber-300"}>
@@ -320,8 +324,13 @@ export function HealthFindingsPanel({
               <div className="font-semibold text-emerald-300">{projectedScore}</div>
             </div>
             <div className="rounded-lg border p-2" style={{ borderColor: "var(--border-default)" }}>
-              <div className="text-[11px]" style={{ color: "var(--text-subtle)" }}>{t("savings")}</div>
-              <div className="font-semibold text-blue-300">~{(projectedSavingsMs / 1000).toFixed(1)}s</div>
+              <div className="text-[11px]" style={{ color: "var(--text-subtle)" }}>{t("improvement")}</div>
+              <div
+                className="font-semibold text-blue-300"
+                title={t("improvementPoints", { points: Math.max(projectedScore - currentScore, 0) })}
+              >
+                {improvementPercent > 0 ? `+${improvementPercent}%` : "0%"}
+              </div>
             </div>
           </div>
         </>
