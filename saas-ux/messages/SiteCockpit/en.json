@@ -1624,6 +1624,21 @@
         "NO_SITEMAP": "No XML sitemap found → Publish a sitemap first.",
         "GENERIC": "Something went wrong → Try again."
       }
+    },
+    "needsYou": {
+      "title": "Needs you",
+      "step": "Step {current} of {total}",
+      "back": "Previous step",
+      "next": "Next step",
+      "howToFix": "How to fix",
+      "checkAgain": "I've done this — check again",
+      "copy": "Copy instructions",
+      "copied": "Copied",
+      "severity": {
+        "high": "High severity",
+        "medium": "Medium severity",
+        "low": "Low severity"
+      }
     }
   }
 }

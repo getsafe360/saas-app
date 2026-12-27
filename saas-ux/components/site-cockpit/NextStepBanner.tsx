@@ -35,6 +35,8 @@ interface NextStepBannerProps {
   fixState?: { running: boolean; done: number; total: number };
   /** The scan's own summary sentence, shown in place of the generic line while there is something to review. */
   summary?: string;
+  /** True while a list under the button (fixes or what needs the owner) names the issues, so the preview is hidden. */
+  listBelow?: boolean;
   /** The fix list, shown inside this card under the one button. */
   children?: ReactNode;
 }
@@ -79,6 +81,7 @@ export function NextStepBanner({
   onFix,
   fixState,
   summary,
+  listBelow,
   children,
 }: NextStepBannerProps) {
   const t = useTranslations("SiteCockpit.nextStep");
@@ -191,7 +194,7 @@ export function NextStepBanner({
   }
 
   const Icon = step.icon;
-  const hasFixList = !!fixState && fixState.total > 0;
+  const hasFixList = (!!fixState && fixState.total > 0) || !!listBelow;
   // The fix list below names what is being fixed, so the top-three preview only shows without it.
   const top = scan && scanState.phase === "idle" && scan.issueCount > 0 && !hasFixList ? (scan.top ?? []) : [];
   const accent =

@@ -27,6 +27,7 @@ const COMPONENTS: Array<[file: string, namespace: string]> = [
   ['components/site-cockpit/OverallScoreHero.tsx', ''],
   ['components/site-cockpit/NextStepBanner.tsx', 'nextStep.'],
   ['components/site-cockpit/FixPanel.tsx', 'fixPanel.'],
+  ['components/site-cockpit/NeedsYouList.tsx', 'needsYou.'],
   ['components/site-cockpit/SiteCockpit.tsx', ''],
   ['components/site-cockpit/cards/CockpitCard.tsx', ''],
   ['components/site-cockpit/cards/SecurityCard.tsx', 'securityCard.'],
@@ -65,6 +66,7 @@ test('keys built from known lists exist, and every message parses', () => {
   const dynamic = [
     ...FOCUS_CATEGORIES.map((c) => `focus.labels.${c}`),
     ...['high', 'medium', 'low'].map((s) => `nextStep.severity.${s}`),
+    ...['high', 'medium', 'low'].map((s) => `needsYou.severity.${s}`),
     ...['titleAdd', 'titleShort', 'titleLong', 'descAdd', 'descShort', 'descLong', 'h1Add', 'h1Many', 'lang'].map((k) => `cardText.advice.${k}`),
     ...['excellent', 'good', 'fair', 'poor'].map((k) => `cardText.${k}`),
     ...['csp', 'hsts', 'frame', 'mime'].flatMap((k) => [`securityCard.${k}.name`, `securityCard.${k}.detail`]),

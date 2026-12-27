@@ -1624,6 +1624,21 @@
         "NO_SITEMAP": "Keine XML-Sitemap gefunden → Veröffentlichen Sie zuerst eine Sitemap.",
         "GENERIC": "Etwas ist schiefgelaufen → Versuchen Sie es erneut."
       }
+    },
+    "needsYou": {
+      "title": "Das braucht Sie",
+      "step": "Schritt {current} von {total}",
+      "back": "Vorheriger Schritt",
+      "next": "Nächster Schritt",
+      "howToFix": "So beheben Sie es",
+      "checkAgain": "Erledigt – erneut prüfen",
+      "copy": "Anleitung kopieren",
+      "copied": "Kopiert",
+      "severity": {
+        "high": "Hohe Priorität",
+        "medium": "Mittlere Priorität",
+        "low": "Niedrige Priorität"
+      }
     }
   }
 }
