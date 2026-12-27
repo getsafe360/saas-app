@@ -20,6 +20,12 @@ export function Footer() {
         {/* Center: Footer navigation */}
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <Link
+            href="/docs"
+            className="hover:underline text-[var(--text-subtle)] text-sm"
+          >
+            {t("docs")}
+          </Link>
+          <Link
             href="/support"
             className="hover:underline text-[var(--text-subtle)] text-sm"
           >

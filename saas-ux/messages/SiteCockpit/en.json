@@ -641,24 +641,24 @@
       },
       "csp": {
         "title": "Content-Security-Policy",
-        "description": "A CSP tells browsers which servers may run scripts and load content on your site, so an injected script from elsewhere is blocked. GetSafe 360 builds a policy from what your pages load and tests it first without blocking anything.",
+        "description": "A CSP tells browsers which servers may run scripts and load content on your site, so an injected script from elsewhere is blocked. GetSafe 360 builds a policy from what your pages load, tests it first without blocking anything, and switches it on by itself once the test is clean.",
         "build": "Build a policy",
         "building": "Scanning your pages…",
         "scanned": "{count, plural, one {Built from # page.} other {Built from # pages.}} Proposed policy:",
         "inlineNote": "Your theme or plugins use inline scripts, so the policy allows them. It still limits which servers may run code, blocks plugins and base-tag tricks, and stops other sites from framing yours.",
-        "reportOnlyNote": "Testing runs in report-only mode: visitors' browsers report what the policy would block, but nothing is blocked. You can stop it any time under Applied changes.",
+        "reportOnlyNote": "Testing runs in report-only mode: visitors' browsers report what the policy would block, but nothing is blocked. If no browser reports a problem for 7 days, we switch the policy on automatically. You can stop it any time under Applied changes.",
         "start": "Start testing (report-only)",
         "testingSince": "Testing since {date} ({days, plural, =0 {today} one {# day} other {# days}}).",
         "reports": "{count, plural, =0 {No reports yet} one {# report} other {# reports}}",
         "refresh": "Refresh",
-        "noReports": "No browser has reported a problem yet. Let the test run for a few days of normal traffic.",
+        "noReports": "No browser has reported a problem yet. That is good: after 7 days, a clean test switches on by itself.",
         "columns": {
           "directive": "Rule",
           "source": "Blocked source",
           "count": "Reports",
           "page": "Example page"
         },
-        "testingHint": "Each line is something the policy would have blocked. After a few days, Claude will help you decide what to allow before you switch the policy on. To stop the test, undo it under Applied changes.",
+        "testingHint": "Each line is something the policy would have blocked. With reports, review them below before switching on; with none, the policy switches on by itself after 7 days. To stop the test, undo it under Applied changes.",
         "errors": {
           "GENERIC": "Something went wrong → Try again in a moment.",
           "RATE_LIMITED": "Too many scans in the last hour → Try again later.",
@@ -666,7 +666,7 @@
           "CONNECTOR_UPDATE": "Testing a CSP needs the GetSafe 360 plugin 1.10 or newer → Update the plugin.",
           "CONNECTOR_UNREACHABLE": "The GetSafe 360 plugin did not respond → Check the connection and try again.",
           "CONNECTOR_FAILED": "The plugin did not apply the policy → Try again, or update the plugin.",
-          "AWAITING_APPROVAL": "Waiting for approval in WordPress → An administrator approves it under GetSafe 360 AI, then check again.",
+          "AWAITING_APPROVAL": "Waiting for approval in WordPress → Approve it once under GetSafe 360 AI, or tick “Apply security fixes automatically” there and this and every later step runs by itself.",
           "TEST_RUNNING": "A test is already running → Undo it under Applied changes before starting a new one.",
           "WORDPRESS_NOT_CONNECTED": "The site is not connected → Reconnect the GetSafe 360 plugin.",
           "NO_TEST": "There is no running test to switch on → Start a test first.",
@@ -696,7 +696,11 @@
         "notLive": "The plugin switched the policy on, but the homepage does not show it yet. A page cache may still serve the old version; clear it in your caching plugin.",
         "blockedCount": "{count, plural, =0 {Nothing blocked so far} one {# block reported} other {# blocks reported}}",
         "noBlocks": "Browsers have not reported anything the policy blocked.",
-        "enforcedHint": "Each line is something the policy blocked for a visitor. If something on your site stopped working, undo the policy under Applied changes: the test continues."
+        "enforcedHint": "Each line is something the policy blocked for a visitor. If something on your site stopped working, undo the policy under Applied changes: the test continues.",
+        "started": "Testing CSP has started",
+        "autoWaiting": "{daysLeft, plural, one {# day left} other {# days left}}. If no browser reports a problem, the policy switches on by itself.",
+        "autoReview": "{reports, plural, one {# blocked source was reported} other {# blocked sources were reported}}. We don't switch it on by ourselves → Review them below.",
+        "autoReady": "The test is clean. The policy switches on automatically at the next daily check."
       },
       "preview": {
         "title": "What connecting fixes on {domain}",
@@ -1639,7 +1643,7 @@
         "medium": "Medium severity",
         "low": "Low severity"
       },
-      "cspIntro": "We build a policy from what your site loads and test it without blocking anything. After a few days you can switch it on for good (and undo it)."
+      "cspIntro": "We build a policy from what your site loads and test it without blocking anything. After 7 clean days it switches on by itself, and you can undo it."
     }
   }
 }

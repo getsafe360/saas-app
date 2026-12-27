@@ -22,8 +22,12 @@ interface Violation {
   page: string | null;
 }
 
+type AutoSwitchOn = { verdict: "wait"; daysLeft: number } | { verdict: "review"; reports: number } | { verdict: "switch-on" };
+
 interface Status {
   state: { mode: "report-only" | "enforced"; policy: string; startedAt: string } | null;
+  /** Where the automatic switch-on stands while a test runs. */
+  auto?: AutoSwitchOn | null;
   violations: Violation[];
   totalReports: number;
 }
@@ -221,9 +225,22 @@ export function CspPanel({ siteId, refreshKey = 0, onStarted, hasOwnPolicy = fal
 
       {testing && (
         <div className="mt-1 space-y-3">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            {t("started")}
+          </p>
           <p className="text-xs" style={{ color: "var(--text-primary)" }}>
             {t("testingSince", { date: date(testing.startedAt), days })}
           </p>
+          {status?.auto && (
+            <p className="text-xs" style={{ color: "var(--text-subtle)" }}>
+              {status.auto.verdict === "wait"
+                ? t("autoWaiting", { daysLeft: status.auto.daysLeft })
+                : status.auto.verdict === "review"
+                  ? t("autoReview", { reports: status.auto.reports })
+                  : t("autoReady")}
+            </p>
+          )}
           <div className="flex items-center gap-2">
             <span className="text-xs" style={{ color: "var(--text-subtle)" }}>
               {t("reports", { count: status?.totalReports ?? 0 })}

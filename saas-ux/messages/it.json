@@ -158,7 +158,8 @@
     "contact": "Contatto",
     "imprint": "Informazioni legali",
     "wordpressPlugin": "Plugin WordPress",
-    "securePayment": "Pagamento sicuro con"
+    "securePayment": "Pagamento sicuro con",
+    "docs": "Documentazione"
   },
   "actions": {
     "learn_more": "Scopri di più",
@@ -479,20 +480,20 @@
     }
   },
   "Terminal": {
-    "initializingEngine": "Avvio del motore di analisi\u2026",
-    "analyzingSite": "Analisi di {site} in corso\u2026",
-    "fetchingHtml": "Recupero HTML in corso\u2026",
+    "initializingEngine": "Avvio del motore di analisi…",
+    "analyzingSite": "Analisi di {site} in corso…",
+    "fetchingHtml": "Recupero HTML in corso…",
     "htmlFetched": "HTML recuperato in {ms} ms",
     "fetchTimeout": "{site} risponde troppo lentamente → Riprova tra un momento.",
     "fetchTooLarge": "{site} è troppo grande per l’analisi rapida → Prova con una pagina più leggera del sito.",
-    "extractingSignals": "Estrazione dei segnali chiave\u2026",
-    "runningAnalysis": "Analisi multi-livello in corso\u2026",
+    "extractingSignals": "Estrazione dei segnali chiave…",
+    "runningAnalysis": "Analisi multi-livello in corso…",
     "analysisComplete": "Analisi completata",
-    "generatingSnapshot": "Generazione dello snapshot\u2026",
+    "generatingSnapshot": "Generazione dello snapshot…",
     "snapshotReady": "Snapshot pronto per {site}.",
     "aiAnalysisProgress": [
       "Conducendo un'analisi strategica approfondita",
-      "Individuando opportunit\u00e0 ad alto impatto",
+      "Individuando opportunità ad alto impatto",
       "Raffinando il modello diagnostico",
       "Portando alla luce insight attuabili",
       "Valutando debolezze strutturali",
@@ -504,7 +505,7 @@
       "Sintetizzando un percorso chiaro di raccomandazioni",
       "Confrontando con gli standard di best practice",
       "Evidenziando aree critiche di miglioramento",
-      "Validando l'integrit\u00e0 degli elementi fondamentali",
+      "Validando l'integrità degli elementi fondamentali",
       "Ricostruendo il quadro operativo completo",
       "Prioritizzando interventi ad alto valore",
       "Trasformando le analisi in passi concreti",

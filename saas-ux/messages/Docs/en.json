@@ -645,6 +645,20 @@
           ]
         },
         {
+          "heading": "Content-Security-Policy (CSP)",
+          "paragraphs": [
+            "A Content-Security-Policy (CSP) tells browsers which servers may run scripts and load content on your site, so a script injected from somewhere else is blocked. A policy written by hand easily breaks a site, so GetSafe 360 AI builds one from what your pages really load and tests it first without blocking anything.",
+            "You do not have to watch it: once the test has run clean for 7 days, the policy switches on by itself."
+          ],
+          "steps": [
+            "Open the **Needs you** step **No Content-Security-Policy** in the cockpit, or the **Content-Security-Policy** card on the WordPress page, and click **Build a policy**. GetSafe 360 AI reads your home page and a few inner pages and proposes a policy.",
+            "Click **Start testing (report-only)**. The policy is sent along with your pages, but nothing is blocked: visitors' browsers only report what it would have blocked.",
+            "Leave it running. If no browser reports a problem for 7 days and your pages still load nothing the policy does not allow, GetSafe 360 AI switches the policy on automatically and checks that it is live.",
+            "If browsers did report blocked sources, nothing is switched on by itself: **Review reports with Claude** suggests what to allow, and you decide source by source."
+          ],
+          "note": "Stop the test or undo the policy any time under **Applied changes**: the previous state comes back. On a site that waits for approvals, the first step and the switch-on wait once under **GetSafe 360 AI → Waiting for your approval**, unless you ticked automatic security fixes."
+        },
+        {
           "heading": "Updates",
           "paragraphs": [
             "Install updates from the WordPress **Plugins** screen like any other plugin; turn on **Enable auto-updates** there if you want them applied automatically. The dashboard tells you when a newer version is available."
@@ -676,7 +690,7 @@
               ],
               [
                 "Security",
-                "Security headers, user-enumeration block, file editor off, config file permissions, default user role, XML-RPC, automatic updates for plugins. Changes that affect access wait for your approval unless you turn on automatic fixes"
+                "Security headers, user-enumeration block, file editor off, config file permissions, default user role, XML-RPC, automatic updates for plugins. Changes that affect access wait for your approval unless you turn on automatic fixes, Content-Security-Policy (tested first, then switched on automatically)"
               ],
               [
                 "Housekeeping",

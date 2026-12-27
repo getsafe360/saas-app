@@ -202,17 +202,40 @@ export interface CspTestState {
   runId: string | null;
 }
 
+/** Sites with a report-only test running, so the daily job knows whom to look at. */
+const ACTIVE_TESTS_KEY = 'csp:active-tests';
+const memoryActive = new Set<string>();
+
+export async function indexTest(siteId: string, running: boolean): Promise<void> {
+  const redis = getRedis();
+  if (!redis) {
+    if (running) memoryActive.add(siteId);
+    else memoryActive.delete(siteId);
+    return;
+  }
+  if (running) await redis.sadd(ACTIVE_TESTS_KEY, siteId);
+  else await redis.srem(ACTIVE_TESTS_KEY, siteId);
+}
+
+export async function activeTestSiteIds(): Promise<string[]> {
+  const redis = getRedis();
+  if (!redis) return [...memoryActive];
+  return ((await redis.smembers(ACTIVE_TESTS_KEY)) ?? []).filter((id): id is string => typeof id === 'string');
+}
+
 export async function saveTestState(siteId: string, state: CspTestState): Promise<void> {
   const k = keys(siteId);
   const redis = getRedis();
   const value = JSON.stringify(state);
   if (!redis) {
     memHash(k.state).set('value', value);
+    await indexTest(siteId, state.mode === 'report-only');
     return;
   }
   // A new test starts with an empty report list.
   await redis.del(k.counts, k.pages);
   await redis.set(k.state, value, { ex: 90 * 24 * 3600 });
+  await indexTest(siteId, state.mode === 'report-only');
 }
 
 export async function readTestState(siteId: string): Promise<CspTestState | null> {
@@ -231,6 +254,7 @@ export async function readTestState(siteId: string): Promise<CspTestState | null
 export async function clearTestState(siteId: string): Promise<void> {
   const k = keys(siteId);
   const redis = getRedis();
+  await indexTest(siteId, false);
   if (!redis) {
     memory.delete(k.state);
     memory.delete(k.counts);

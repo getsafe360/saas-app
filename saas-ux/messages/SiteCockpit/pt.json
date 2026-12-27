@@ -641,24 +641,24 @@
       },
       "csp": {
         "title": "Content-Security-Policy",
-        "description": "Uma CSP diz aos navegadores quais servidores podem executar scripts e carregar conteúdo no seu site, assim um script injetado de outro lugar é bloqueado. O GetSafe 360 cria uma política a partir do que suas páginas carregam e primeiro a testa sem bloquear nada.",
+        "description": "Uma CSP diz aos navegadores quais servidores podem executar scripts e carregar conteúdo no seu site, de modo que um script injetado de outro lugar seja bloqueado. O GetSafe 360 cria uma política a partir do que suas páginas carregam, testa primeiro sem bloquear nada e a ativa sozinho quando o teste estiver limpo.",
         "build": "Criar uma política",
         "building": "Analisando suas páginas…",
         "scanned": "{count, plural, one {Criada a partir de # página.} other {Criada a partir de # páginas.}} Política proposta:",
         "inlineNote": "Seu tema ou plugins usam scripts inline, então a política os permite. Ela ainda limita quais servidores podem executar código, bloqueia plugins e truques com a tag base e impede que outros sites incorporem o seu.",
-        "reportOnlyNote": "O teste roda no modo somente relatório: os navegadores dos visitantes informam o que a política bloquearia, mas nada é bloqueado. Você pode pará-lo a qualquer momento em Alterações aplicadas.",
+        "reportOnlyNote": "O teste roda em modo somente relatório: os navegadores dos visitantes informam o que a política bloquearia, mas nada é bloqueado. Se nenhum navegador relatar problema por 7 dias, ativamos a política automaticamente. Você pode interromper a qualquer momento em Alterações aplicadas.",
         "start": "Iniciar teste (somente relatório)",
         "testingSince": "Em teste desde {date} ({days, plural, =0 {hoje} one {# dia} other {# dias}}).",
         "reports": "{count, plural, =0 {Nenhum relatório ainda} one {# relatório} other {# relatórios}}",
         "refresh": "Atualizar",
-        "noReports": "Nenhum navegador relatou problemas ainda. Deixe o teste rodar alguns dias com tráfego normal.",
+        "noReports": "Nenhum navegador relatou problemas ainda. É um bom sinal: após 7 dias, um teste limpo se ativa sozinho.",
         "columns": {
           "directive": "Regra",
           "source": "Origem bloqueada",
           "count": "Relatórios",
           "page": "Página de exemplo"
         },
-        "testingHint": "Cada linha é algo que a política teria bloqueado. Depois de alguns dias, o Claude ajudará você a decidir o que permitir antes de ativar a política. Para parar o teste, desfaça-o em Alterações aplicadas.",
+        "testingHint": "Cada linha é algo que a política teria bloqueado. Se houver relatos, revise-os abaixo antes de ativar; sem relatos, a política se ativa sozinha após 7 dias. Para interromper o teste, desfaça-o em Alterações aplicadas.",
         "errors": {
           "GENERIC": "Algo deu errado → Tente novamente em instantes.",
           "RATE_LIMITED": "Análises demais na última hora → Tente mais tarde.",
@@ -666,7 +666,7 @@
           "CONNECTOR_UPDATE": "Testar uma CSP requer o plugin GetSafe 360 1.10 ou mais recente → Atualize o plugin.",
           "CONNECTOR_UNREACHABLE": "O plugin GetSafe 360 não respondeu → Verifique a conexão e tente novamente.",
           "CONNECTOR_FAILED": "O plugin não aplicou a política → Tente novamente ou atualize o plugin.",
-          "AWAITING_APPROVAL": "Aguardando aprovação no WordPress → Um administrador aprova em GetSafe 360 AI; depois, verifique novamente.",
+          "AWAITING_APPROVAL": "Aguardando aprovação no WordPress → Aprove uma vez em GetSafe 360 AI, ou marque lá “Aplicar correções de segurança automaticamente” e este passo e todos os seguintes acontecem sozinhos.",
           "TEST_RUNNING": "Já há um teste em andamento → Desfaça-o em Alterações aplicadas antes de iniciar outro.",
           "WORDPRESS_NOT_CONNECTED": "O site não está conectado → Reconecte o plugin GetSafe 360.",
           "NO_TEST": "Não há teste em andamento para ativar → Inicie um teste primeiro.",
@@ -696,7 +696,11 @@
         "notLive": "O plugin ativou a política, mas a página inicial ainda não a mostra. Um cache de páginas pode ainda estar servindo a versão antiga; limpe-o no seu plugin de cache.",
         "blockedCount": "{count, plural, =0 {Nada bloqueado até agora} one {# bloqueio informado} other {# bloqueios informados}}",
         "noBlocks": "Os navegadores não informaram nada bloqueado pela política.",
-        "enforcedHint": "Cada linha é algo que a política bloqueou para um visitante. Se algo no seu site parou de funcionar, desfaça a política em Alterações aplicadas: o teste continua."
+        "enforcedHint": "Cada linha é algo que a política bloqueou para um visitante. Se algo no seu site parou de funcionar, desfaça a política em Alterações aplicadas: o teste continua.",
+        "started": "O teste de CSP começou",
+        "autoWaiting": "{daysLeft, plural, one {Falta # dia} other {Faltam # dias}}. Se nenhum navegador relatar problema, a política se ativa sozinha.",
+        "autoReview": "{reports, plural, one {# fonte bloqueada foi relatada} other {# fontes bloqueadas foram relatadas}}. Não ativamos por conta própria → Revise-as abaixo.",
+        "autoReady": "O teste está limpo. A política é ativada automaticamente na próxima verificação diária."
       },
       "preview": {
         "title": "O que a conexão corrige em {domain}",
@@ -1639,7 +1643,7 @@
         "medium": "Gravidade média",
         "low": "Gravidade baixa"
       },
-      "cspIntro": "Criamos uma política a partir do que seu site carrega e a testamos sem bloquear nada. Depois de alguns dias, você pode ativá-la de vez (e desfazer)."
+      "cspIntro": "Criamos uma política a partir do que seu site carrega e a testamos sem bloquear nada. Após 7 dias limpos ela se ativa sozinha, e você pode desfazer."
     }
   }
 }

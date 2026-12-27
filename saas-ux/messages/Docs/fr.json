@@ -645,6 +645,20 @@
           ]
         },
         {
+          "heading": "Content-Security-Policy (CSP)",
+          "paragraphs": [
+            "Une Content-Security-Policy (CSP) indique aux navigateurs quels serveurs peuvent exécuter des scripts et charger du contenu sur votre site, afin qu’un script injecté depuis ailleurs soit bloqué. Une politique écrite à la main casse facilement un site : GetSafe 360 AI en construit donc une à partir de ce que vos pages chargent réellement et la teste d’abord sans rien bloquer.",
+            "Inutile de la surveiller : lorsque le test est resté propre pendant 7 jours, la politique s’active d’elle-même."
+          ],
+          "steps": [
+            "Ouvrez dans le cockpit l’étape **À vous de jouer** **Pas de Content-Security-Policy**, ou la carte **Content-Security-Policy** de la page WordPress, puis cliquez sur **Construire une politique**. GetSafe 360 AI lit votre page d’accueil et quelques pages internes et propose une politique.",
+            "Cliquez sur **Lancer le test (rapport uniquement)**. La politique est envoyée avec vos pages, mais rien n’est bloqué : les navigateurs de vos visiteurs signalent seulement ce qu’elle aurait bloqué.",
+            "Laissez le test tourner. Si aucun navigateur ne signale de problème pendant 7 jours et que vos pages ne chargent toujours rien que la politique n’autorise pas, GetSafe 360 AI active la politique automatiquement et vérifie qu’elle est en place.",
+            "Si des navigateurs ont signalé des sources bloquées, rien n’est activé d’office : **Analyser les rapports avec Claude** suggère quoi autoriser, et vous décidez source par source."
+          ],
+          "note": "Arrêtez le test ou annulez la politique à tout moment sous **Modifications appliquées** : l’état précédent revient. Sur un site qui attend des approbations, la première étape et l’activation attendent une fois sous **GetSafe 360 AI → En attente de votre approbation**, sauf si vous avez coché les correctifs de sécurité automatiques."
+        },
+        {
           "heading": "Mises à jour",
           "paragraphs": [
             "Installez les mises à jour depuis **Extensions** dans WordPress, comme pour toute extension ; activez-y **Activer les mises à jour automatiques** si vous souhaitez qu’elles s’appliquent seules. Le tableau de bord vous signale qu’une version plus récente est disponible."
@@ -676,7 +690,7 @@
               ],
               [
                 "Sécurité",
-                "En-têtes de sécurité, blocage de l’énumération des utilisateurs, éditeur de fichiers désactivé, permissions du fichier de configuration, rôle utilisateur par défaut, XML-RPC, mises à jour automatiques des extensions. Les modifications touchant l’accès attendent votre approbation, sauf si vous activez les corrections automatiques"
+                "En-têtes de sécurité, blocage de l’énumération des utilisateurs, éditeur de fichiers désactivé, permissions du fichier de configuration, rôle utilisateur par défaut, XML-RPC, mises à jour automatiques des extensions. Les modifications touchant l’accès attendent votre approbation, sauf si vous activez les corrections automatiques, Content-Security-Policy (testée d’abord, puis activée automatiquement)"
               ],
               [
                 "Entretien",
