@@ -30,7 +30,6 @@ import { SecurityCard } from "./cards/SecurityCard";
 import { SEOCard } from "./cards/SEOCard";
 import { AccessibilityCard } from "./cards/AccessibilityCard";
 import { ContentCard } from "./cards/ContentCard";
-import { SiteSummaryCard } from "./cards/SiteSummaryCard";
 import { ConnectionCard } from "./cards/ConnectionCard";
 import { ReportCard } from "./cards/ReportCard";
 import { OverallScoreHero } from "./OverallScoreHero";
@@ -250,6 +249,7 @@ export function SiteCockpit({
   const fixHandler = (category: string) =>
     showFixPanel && (scan?.categoryCounts?.[category]?.fixable ?? 0) > 0 ? () => startFixing(category) : undefined;
   const [fixedNow, setFixedNow] = useState(false);
+  const [fixState, setFixState] = useState<{ running: boolean; done: number; total: number }>({ running: false, done: 0, total: 0 });
   const startFixing = useCallback((category?: string) => {
     setFixRun((prev) => ({ id: prev.id + 1, category }));
     document.getElementById("fix-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -425,20 +425,22 @@ export function SiteCockpit({
               scanState={scanState}
               onScan={onScan}
               onFix={showFixPanel ? () => startFixing() : undefined}
-            />
-          </div>
-        )}
-
-        {showFixPanel && siteId && scan && (
-          <div className="mb-6">
-            <FixPanel siteId={siteId} locale={locale} scan={scan} runRequest={fixRun} onRescan={onScan} onFixed={() => setFixedNow(true)} />
-          </div>
-        )}
-
-        {/* AI Site Summary — shown between hero and card grid when available */}
-        {siteSummary && !wordpressOnly && (
-          <div className="mb-6">
-            <SiteSummaryCard summary={siteSummary} />
+              fixState={showFixPanel ? fixState : undefined}
+              summary={siteSummary}
+            >
+              {showFixPanel && siteId && scan && (
+                <FixPanel
+                  embedded
+                  siteId={siteId}
+                  locale={locale}
+                  scan={scan}
+                  runRequest={fixRun}
+                  onRescan={onScan}
+                  onFixed={() => setFixedNow(true)}
+                  onState={setFixState}
+                />
+              )}
+            </NextStepBanner>
           </div>
         )}
 

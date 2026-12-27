@@ -849,10 +849,22 @@
       "https": "HTTPS attivo",
       "headers": "Intestazioni di sicurezza",
       "vulnerabilities": "Vulnerabilità",
-        "csp": { "name": "Content-Security-Policy", "detail": "Impedisce l'esecuzione di script iniettati nelle tue pagine." },
-        "hsts": { "name": "HSTS", "detail": "Fa usare sempre ai browser la versione sicura del tuo sito." },
-        "frame": { "name": "Protezione dal clickjacking", "detail": "Impedisce ad altri siti di incorporare il tuo per ingannare i visitatori." },
-        "mime": { "name": "Protezione del tipo MIME", "detail": "Impedisce ai browser di interpretare i file come qualcosa di dannoso." }
+      "csp": {
+        "name": "Content-Security-Policy",
+        "detail": "Impedisce l'esecuzione di script iniettati nelle tue pagine."
+      },
+      "hsts": {
+        "name": "HSTS",
+        "detail": "Fa usare sempre ai browser la versione sicura del tuo sito."
+      },
+      "frame": {
+        "name": "Protezione dal clickjacking",
+        "detail": "Impedisce ad altri siti di incorporare il tuo per ingannare i visitatori."
+      },
+      "mime": {
+        "name": "Protezione del tipo MIME",
+        "detail": "Impedisce ai browser di interpretare i file come qualcosa di dannoso."
+      }
     },
     "cardText": {
       "perfTitle": "Prestazioni",
@@ -965,6 +977,14 @@
         "high": "Gravità alta",
         "medium": "Gravità media",
         "low": "Gravità bassa"
+      },
+      "fixing": {
+        "title": "Stiamo sistemando il tuo sito…",
+        "detail": "Ogni correzione viene verificata sul tuo sito online. Ci vuole un momento."
+      },
+      "fixed": {
+        "title": "{count, plural, one {# correzione applicata} other {# correzioni applicate}}",
+        "detail": "{rest, plural, =0 {Esegui di nuovo la scansione per vedere il tuo nuovo punteggio.} one {# problema richiede te. Esegui di nuovo la scansione per vedere il tuo nuovo punteggio.} other {# problemi richiedono te. Esegui di nuovo la scansione per vedere il tuo nuovo punteggio.}}"
       }
     },
     "connection": {

@@ -849,10 +849,22 @@
       "https": "HTTPS aktiv",
       "headers": "Sicherheits-Header",
       "vulnerabilities": "Schwachstellen",
-        "csp": { "name": "Content-Security-Policy", "detail": "Verhindert, dass eingeschleuste Skripte auf Ihren Seiten laufen." },
-        "hsts": { "name": "HSTS", "detail": "Sorgt dafür, dass Browser immer die sichere Version Ihrer Website nutzen." },
-        "frame": { "name": "Clickjacking-Schutz", "detail": "Verhindert, dass andere Seiten Ihre Website einbetten, um Besucher zu täuschen." },
-        "mime": { "name": "MIME-Typ-Schutz", "detail": "Verhindert, dass Browser Dateien als etwas Schädliches missdeuten." }
+      "csp": {
+        "name": "Content-Security-Policy",
+        "detail": "Verhindert, dass eingeschleuste Skripte auf Ihren Seiten laufen."
+      },
+      "hsts": {
+        "name": "HSTS",
+        "detail": "Sorgt dafür, dass Browser immer die sichere Version Ihrer Website nutzen."
+      },
+      "frame": {
+        "name": "Clickjacking-Schutz",
+        "detail": "Verhindert, dass andere Seiten Ihre Website einbetten, um Besucher zu täuschen."
+      },
+      "mime": {
+        "name": "MIME-Typ-Schutz",
+        "detail": "Verhindert, dass Browser Dateien als etwas Schädliches missdeuten."
+      }
     },
     "cardText": {
       "perfTitle": "Performance",
@@ -965,6 +977,14 @@
         "high": "Hoher Schweregrad",
         "medium": "Mittlerer Schweregrad",
         "low": "Niedriger Schweregrad"
+      },
+      "fixing": {
+        "title": "Wir reparieren Ihre Website…",
+        "detail": "Jede Reparatur wird auf Ihrer Live-Website geprüft. Das dauert einen Moment."
+      },
+      "fixed": {
+        "title": "{count, plural, one {# Reparatur angewendet} other {# Reparaturen angewendet}}",
+        "detail": "{rest, plural, =0 {Scannen Sie erneut, um Ihren neuen Score zu sehen.} one {# Problem braucht Sie. Scannen Sie erneut, um Ihren neuen Score zu sehen.} other {# Probleme brauchen Sie. Scannen Sie erneut, um Ihren neuen Score zu sehen.}}"
       }
     },
     "connection": {

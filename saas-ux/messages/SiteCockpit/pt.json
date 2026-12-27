@@ -849,10 +849,22 @@
       "https": "HTTPS ativado",
       "headers": "Cabeçalhos de segurança",
       "vulnerabilities": "Vulnerabilidades",
-        "csp": { "name": "Content-Security-Policy", "detail": "Impede que scripts injetados sejam executados em suas páginas." },
-        "hsts": { "name": "HSTS", "detail": "Faz os navegadores usarem sempre a versão segura do seu site." },
-        "frame": { "name": "Proteção contra clickjacking", "detail": "Impede que outros sites incorporem o seu para enganar visitantes." },
-        "mime": { "name": "Proteção de tipo MIME", "detail": "Impede que navegadores interpretem arquivos como algo prejudicial." }
+      "csp": {
+        "name": "Content-Security-Policy",
+        "detail": "Impede que scripts injetados sejam executados em suas páginas."
+      },
+      "hsts": {
+        "name": "HSTS",
+        "detail": "Faz os navegadores usarem sempre a versão segura do seu site."
+      },
+      "frame": {
+        "name": "Proteção contra clickjacking",
+        "detail": "Impede que outros sites incorporem o seu para enganar visitantes."
+      },
+      "mime": {
+        "name": "Proteção de tipo MIME",
+        "detail": "Impede que navegadores interpretem arquivos como algo prejudicial."
+      }
     },
     "cardText": {
       "perfTitle": "Desempenho",
@@ -965,6 +977,14 @@
         "high": "Gravidade alta",
         "medium": "Gravidade média",
         "low": "Gravidade baixa"
+      },
+      "fixing": {
+        "title": "Corrigindo seu site…",
+        "detail": "Cada correção é verificada no seu site no ar. Leva um instante."
+      },
+      "fixed": {
+        "title": "{count, plural, one {# correção aplicada} other {# correções aplicadas}}",
+        "detail": "{rest, plural, =0 {Analise de novo para ver sua nova pontuação.} one {# problema precisa de você. Analise de novo para ver sua nova pontuação.} other {# problemas precisam de você. Analise de novo para ver sua nova pontuação.}}"
       }
     },
     "connection": {

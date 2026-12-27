@@ -849,10 +849,22 @@
       "https": "HTTPS enabled",
       "headers": "Security headers",
       "vulnerabilities": "Vulnerabilities",
-        "csp": { "name": "Content-Security-Policy", "detail": "Stops injected scripts from running on your pages." },
-        "hsts": { "name": "HSTS", "detail": "Makes browsers always use the secure version of your site." },
-        "frame": { "name": "Clickjacking protection", "detail": "Stops other sites from embedding yours to trick visitors." },
-        "mime": { "name": "MIME-type protection", "detail": "Stops browsers from misreading files as something harmful." }
+      "csp": {
+        "name": "Content-Security-Policy",
+        "detail": "Stops injected scripts from running on your pages."
+      },
+      "hsts": {
+        "name": "HSTS",
+        "detail": "Makes browsers always use the secure version of your site."
+      },
+      "frame": {
+        "name": "Clickjacking protection",
+        "detail": "Stops other sites from embedding yours to trick visitors."
+      },
+      "mime": {
+        "name": "MIME-type protection",
+        "detail": "Stops browsers from misreading files as something harmful."
+      }
     },
     "cardText": {
       "perfTitle": "Performance",
@@ -965,6 +977,14 @@
         "high": "High severity",
         "medium": "Medium severity",
         "low": "Low severity"
+      },
+      "fixing": {
+        "title": "Fixing your site…",
+        "detail": "Each fix is checked on your live site. This takes a moment."
+      },
+      "fixed": {
+        "title": "{count, plural, one {# fix applied} other {# fixes applied}}",
+        "detail": "{rest, plural, =0 {Scan again to see your new score.} one {# issue needs you. Scan again to see your new score.} other {# issues need you. Scan again to see your new score.}}"
       }
     },
     "connection": {
