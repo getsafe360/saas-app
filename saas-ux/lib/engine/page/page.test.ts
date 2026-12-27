@@ -140,3 +140,11 @@ test('missing title and description lower the Content score below badly sized on
   assert.ok(emptyScore < sizedScore, `${emptyScore} should be below ${sizedScore}`);
   assert.equal(evaluatePageCards(empty).insights.content.criticalIssues + evaluatePageCards(empty).insights.content.warnings, 2);
 });
+
+test('the scan counts passed checks next to its issues, from the same findings', () => {
+  const scan = evaluatePageScan(site);
+  assert.equal(scan.passed, scan.findings.filter((f) => f.status === 'pass').length);
+  assert.ok(scan.passed > 0);
+  // Passed and failed never overlap.
+  assert.equal(scan.issues.length, scan.findings.filter((f) => f.status === 'fail' || f.status === 'warn').length);
+});

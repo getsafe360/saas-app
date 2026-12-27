@@ -321,7 +321,9 @@ export function SiteCockpit({
           ? { scanIssues: counted.issues, scanFixable: counted.fixable }
           : scanned
             ? { scanIssues: 0, scanFixable: 0 }
-            : {}),
+            : scan && !scan.categoryCounts && scan.categoryScores?.[card.id as "seo"] !== undefined
+              ? { countsUnknown: true }
+              : {}),
         score: data.summary.categoryScores[card.id] ?? null,
         critical: insights?.criticalIssues ?? 0,
         warnings: insights?.warnings ?? 0,
@@ -403,7 +405,7 @@ export function SiteCockpit({
         cms={data.cms}
         onSelectCategory={wordpressOnly ? undefined : selectFromHero}
         hideCategoryScores={wordpressOnly ? !isConnected : focusTabs.length > 1}
-        scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount } : undefined}
+        scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount, passed: scan.passedCount } : undefined}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -43,6 +43,8 @@ export function toScanIssue(finding: Finding): ScanIssue {
 export interface PageScanResult {
   findings: Finding[];
   issues: ScanIssue[];
+  /** How many checks passed. */
+  passed: number;
   /** Rule score per category; null when nothing in it could be observed. */
   ruleScores: Record<ScanCategory, number | null>;
 }
@@ -59,7 +61,7 @@ export function evaluatePageScan(pre: unknown, requested: ReadonlySet<ScanCatego
       findings.filter((f) => f.category === category),
     ).score;
   }
-  return { findings, issues, ruleScores };
+  return { findings, issues, passed: findings.filter((f) => f.status === 'pass').length, ruleScores };
 }
 
 /**

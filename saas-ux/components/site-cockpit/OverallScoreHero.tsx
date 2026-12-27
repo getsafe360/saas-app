@@ -33,7 +33,7 @@ interface OverallScoreHeroProps {
   /** False while only saved scores are known (no passed/warning/critical counts yet). */
   showCounts?: boolean;
   /** From the latest scan: when given, the counts are the scan's, in one unit (issues). */
-  scanCounts?: { issues: number; fixable: number };
+  scanCounts?: { issues: number; fixable: number; passed?: number };
   cms?: {
     type: string;
     name?: string;
@@ -334,10 +334,13 @@ export function OverallScoreHero({
               </div>
               {showCounts && (
               <div className="grid grid-cols-1 gap-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  {t("summary.passed")}: {summary.passed}
-                </div>
+                {/* With a scan, every count comes from that one scan; its own passed count, or none. */}
+                {(scanCounts ? scanCounts.passed !== undefined : true) && (
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    {t("summary.passed")}: {scanCounts?.passed ?? summary.passed}
+                  </div>
+                )}
                 {scanCounts ? (
                   <>
                     <div className="flex items-center gap-2">
