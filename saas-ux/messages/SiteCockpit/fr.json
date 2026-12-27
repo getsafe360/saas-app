@@ -14,7 +14,9 @@
       "warnings": "Avertissements",
       "passed": "Vérifications Réussies",
       "issuesFound": "Problèmes détectés",
-      "autoFixable": "Corrigeables automatiquement"
+      "autoFixable": "Corrigeables automatiquement",
+      "connected": "Connecté",
+      "connectionDetails": "Détails de la connexion"
     },
     "quickWins": {
       "title": "Victoires Rapides",
@@ -849,10 +851,22 @@
       "https": "HTTPS activé",
       "headers": "En-têtes de sécurité",
       "vulnerabilities": "Vulnérabilités",
-        "csp": { "name": "Content-Security-Policy", "detail": "Empêche l'exécution de scripts injectés sur vos pages." },
-        "hsts": { "name": "HSTS", "detail": "Oblige les navigateurs à toujours utiliser la version sécurisée de votre site." },
-        "frame": { "name": "Protection contre le clickjacking", "detail": "Empêche d'autres sites d'intégrer le vôtre pour piéger les visiteurs." },
-        "mime": { "name": "Protection du type MIME", "detail": "Empêche les navigateurs d'interpréter des fichiers comme quelque chose de dangereux." }
+      "csp": {
+        "name": "Content-Security-Policy",
+        "detail": "Empêche l'exécution de scripts injectés sur vos pages."
+      },
+      "hsts": {
+        "name": "HSTS",
+        "detail": "Oblige les navigateurs à toujours utiliser la version sécurisée de votre site."
+      },
+      "frame": {
+        "name": "Protection contre le clickjacking",
+        "detail": "Empêche d'autres sites d'intégrer le vôtre pour piéger les visiteurs."
+      },
+      "mime": {
+        "name": "Protection du type MIME",
+        "detail": "Empêche les navigateurs d'interpréter des fichiers comme quelque chose de dangereux."
+      }
     },
     "cardText": {
       "perfTitle": "Performance",
@@ -965,6 +979,14 @@
         "high": "Gravité élevée",
         "medium": "Gravité moyenne",
         "low": "Gravité faible"
+      },
+      "fixing": {
+        "title": "Correction de votre site…",
+        "detail": "Chaque correction est vérifiée sur votre site en ligne. Cela prend un instant."
+      },
+      "fixed": {
+        "title": "{count, plural, one {# correction appliquée} other {# corrections appliquées}}",
+        "detail": "{rest, plural, =0 {Relancez l’analyse pour voir votre nouveau score.} one {# problème a besoin de vous. Relancez l’analyse pour voir votre nouveau score.} other {# problèmes ont besoin de vous. Relancez l’analyse pour voir votre nouveau score.}}"
       }
     },
     "connection": {

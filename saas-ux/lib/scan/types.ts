@@ -34,6 +34,8 @@ export type ScanReport = {
     score: number;
     /** Issue count per category — unchanged from the previous shape. */
     counts: Record<string, number>;
+    /** Checks that passed in this scan, so "passed" and "issues" come from the same run. */
+    passed?: number;
     /** Per-category 0–100 score. New: the emails and cockpit both need this. */
     categoryScores: CategoryScores;
     estTotalTokens: number;

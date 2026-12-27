@@ -13,6 +13,8 @@ export interface FocusTab {
   /** The full scan's count for this category; when set it replaces the quick-check counts. */
   scanIssues?: number;
   scanFixable?: number;
+  /** A scan exists but did not record per-category counts: show none rather than mix in the quick check. */
+  countsUnknown?: boolean;
 }
 
 interface CategoryFocusTabsProps {
@@ -87,7 +89,7 @@ export function CategoryFocusTabs({ tabs, selected, onSelect }: CategoryFocusTab
                 </span>
               </div>
               <div className="mt-1 flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-subtle)" }}>
-                {issues === 0 ? (
+                {tab.countsUnknown ? null : issues === 0 ? (
                   <span>{t("focus.allClear")}</span>
                 ) : tab.scanIssues !== undefined ? (
                   <>

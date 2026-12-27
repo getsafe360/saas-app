@@ -14,7 +14,9 @@
       "warnings": "Advertencias",
       "passed": "Comprobaciones Aprobadas",
       "issuesFound": "Problemas encontrados",
-      "autoFixable": "Corregibles automáticamente"
+      "autoFixable": "Corregibles automáticamente",
+      "connected": "Conectado",
+      "connectionDetails": "Detalles de la conexión"
     },
     "quickWins": {
       "title": "Victorias Rápidas",
@@ -849,10 +851,22 @@
       "https": "HTTPS activado",
       "headers": "Cabeceras de seguridad",
       "vulnerabilities": "Vulnerabilidades",
-        "csp": { "name": "Content-Security-Policy", "detail": "Impide que se ejecuten scripts inyectados en tus páginas." },
-        "hsts": { "name": "HSTS", "detail": "Hace que los navegadores usen siempre la versión segura de tu sitio." },
-        "frame": { "name": "Protección contra clickjacking", "detail": "Impide que otros sitios incrusten el tuyo para engañar a los visitantes." },
-        "mime": { "name": "Protección de tipo MIME", "detail": "Impide que los navegadores interpreten archivos como algo dañino." }
+      "csp": {
+        "name": "Content-Security-Policy",
+        "detail": "Impide que se ejecuten scripts inyectados en tus páginas."
+      },
+      "hsts": {
+        "name": "HSTS",
+        "detail": "Hace que los navegadores usen siempre la versión segura de tu sitio."
+      },
+      "frame": {
+        "name": "Protección contra clickjacking",
+        "detail": "Impide que otros sitios incrusten el tuyo para engañar a los visitantes."
+      },
+      "mime": {
+        "name": "Protección de tipo MIME",
+        "detail": "Impide que los navegadores interpreten archivos como algo dañino."
+      }
     },
     "cardText": {
       "perfTitle": "Rendimiento",
@@ -965,6 +979,14 @@
         "high": "Gravedad alta",
         "medium": "Gravedad media",
         "low": "Gravedad baja"
+      },
+      "fixing": {
+        "title": "Arreglando tu sitio…",
+        "detail": "Cada arreglo se comprueba en tu sitio en vivo. Tardará un momento."
+      },
+      "fixed": {
+        "title": "{count, plural, one {# arreglo aplicado} other {# arreglos aplicados}}",
+        "detail": "{rest, plural, =0 {Escanea de nuevo para ver tu nueva puntuación.} one {# problema te necesita. Escanea de nuevo para ver tu nueva puntuación.} other {# problemas te necesitan. Escanea de nuevo para ver tu nueva puntuación.}}"
       }
     },
     "connection": {

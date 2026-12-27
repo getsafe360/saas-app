@@ -144,6 +144,7 @@ async function executeScan(params: {
         ),
         top: topIssues(report.issues),
         issueCount: report.issues.length,
+        ...(typeof report.summary.passed === 'number' ? { passedCount: report.summary.passed } : {}),
         fixableCount: report.issues.filter((issue) => issue.fixAvailable).length,
         categoryCounts: categoryCounts(report.issues),
       },

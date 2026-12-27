@@ -36,6 +36,8 @@ export interface StoredScan {
   /** The first few issues to look at; absent on scans saved before this was recorded. */
   top?: StoredTopIssue[];
   issueCount: number;
+  /** Checks that passed in the same scan; absent on scans saved before this was recorded. */
+  passedCount?: number;
   fixableCount: number;
   /** Issues and automatic fixes per category; absent on scans saved before this was recorded. */
   categoryCounts?: Partial<Record<string, { issues: number; fixable: number }>>;
@@ -90,6 +92,7 @@ export function parseStoredSite(lastScores: unknown): StoredSiteState {
             accessibility: num(s.categoryScores?.accessibility),
           },
           issueCount: s.issueCount,
+          passedCount: num(s.passedCount),
           fixableCount: num(s.fixableCount) ?? 0,
           categoryCounts:
             s.categoryCounts && typeof s.categoryCounts === "object"

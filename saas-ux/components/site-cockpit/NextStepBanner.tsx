@@ -1,6 +1,7 @@
 // components/site-cockpit/NextStepBanner.tsx
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Link as LocaleLink } from "@/navigation";
 import { wordpressPagePath } from "@/lib/wordpress/connection-status";
@@ -30,6 +31,12 @@ interface NextStepBannerProps {
   onScan: () => void;
   /** Applies every automatic fix (connected WordPress sites). */
   onFix?: () => void;
+  /** Where the automatic fixes are: running, how many are done of how many. */
+  fixState?: { running: boolean; done: number; total: number };
+  /** The scan's own summary sentence, shown in place of the generic line while there is something to review. */
+  summary?: string;
+  /** The fix list, shown inside this card under the one button. */
+  children?: ReactNode;
 }
 
 /** `localized` hrefs are app paths without a locale prefix; the others are complete. */
@@ -70,6 +77,9 @@ export function NextStepBanner({
   scanState,
   onScan,
   onFix,
+  fixState,
+  summary,
+  children,
 }: NextStepBannerProps) {
   const t = useTranslations("SiteCockpit.nextStep");
   const tWp = useTranslations("SiteCockpit.wordpress.teaser");
@@ -104,6 +114,21 @@ export function NextStepBanner({
       detail: scanState.message,
       cta: { label: t("cta.tryAgain"), onClick: onScan },
     };
+  } else if (fixState?.running) {
+    step = {
+      tone: "busy",
+      icon: Loader2,
+      title: t("fixing.title"),
+      detail: t("fixing.detail"),
+    };
+  } else if (fixState && fixState.total > 0 && fixState.done === fixState.total && scan) {
+    step = {
+      tone: "ok",
+      icon: CheckCircle,
+      title: t("fixed.title", { count: fixState.done }),
+      detail: t("fixed.detail", { rest: Math.max(0, scan.issueCount - fixState.done) }),
+      cta: { label: t("scanAgain"), onClick: onScan },
+    };
   } else if (wpBroken) {
     step = {
       tone: "warn",
@@ -137,7 +162,7 @@ export function NextStepBanner({
       tone: "action",
       icon: Wrench,
       title: t("review.title", { count: scan.issueCount }),
-      detail: t("review.detail"),
+      detail: summary || t("review.detail"),
       cta: { label: t("cta.fix", { count: scan.fixableCount }), onClick: onFix },
     };
   } else if (scan.issueCount > 0) {
@@ -145,7 +170,7 @@ export function NextStepBanner({
       tone: "action",
       icon: ListChecks,
       title: t("review.title", { count: scan.issueCount }),
-      detail: t("review.detail"),
+      detail: summary || t("review.detail"),
       cta: { label: t("cta.review"), href: reportHref },
     };
   } else if (!connected) {
@@ -166,7 +191,9 @@ export function NextStepBanner({
   }
 
   const Icon = step.icon;
-  const top = scan && scanState.phase === "idle" && scan.issueCount > 0 ? (scan.top ?? []) : [];
+  const hasFixList = !!fixState && fixState.total > 0;
+  // The fix list below names what is being fixed, so the top-three preview only shows without it.
+  const top = scan && scanState.phase === "idle" && scan.issueCount > 0 && !hasFixList ? (scan.top ?? []) : [];
   const accent =
     step.tone === "ok"
       ? "var(--category-performance)"
@@ -181,13 +208,14 @@ export function NextStepBanner({
 
   return (
     <div
-      className="flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center"
+      className="flex flex-col gap-4 rounded-2xl border p-5"
       style={{
         borderColor: `oklch(from ${accent} l c h / 0.45)`,
         background: `oklch(from ${accent} l c h / 0.08)`,
       }}
       aria-live="polite"
     >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <span
         className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
         style={{ background: `oklch(from ${accent} l c h / 0.15)`, color: accent }}
@@ -278,6 +306,17 @@ export function NextStepBanner({
           </button>
         )}
       </div>
+      </div>
+      {children}
+      {hasFixList && scan && scan.issueCount > 0 && scanState.phase === "idle" && (
+        <Link
+          href={reportHref}
+          className="self-start text-xs underline underline-offset-2 hover:opacity-80"
+          style={{ color: "var(--text-subtle)" }}
+        >
+          {t("seeAll", { count: scan.issueCount })}
+        </Link>
+      )}
     </div>
   );
 }

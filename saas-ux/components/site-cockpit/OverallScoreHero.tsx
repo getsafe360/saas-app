@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, type ComponentType } from "react";
 import { useTranslations } from "next-intl";
+import { Link as LocaleLink } from "@/navigation";
 import {
   AlertCircle,
   CheckCircle,
@@ -33,7 +34,9 @@ interface OverallScoreHeroProps {
   /** False while only saved scores are known (no passed/warning/critical counts yet). */
   showCounts?: boolean;
   /** From the latest scan: when given, the counts are the scan's, in one unit (issues). */
-  scanCounts?: { issues: number; fixable: number };
+  scanCounts?: { issues: number; fixable: number; passed?: number };
+  /** A paired site shows a small "Connected" chip that opens the connection details. */
+  connectedHref?: string;
   cms?: {
     type: string;
     name?: string;
@@ -105,6 +108,7 @@ export function OverallScoreHero({
   cms,
   showCounts = true,
   scanCounts,
+  connectedHref,
   onSelectCategory,
   hideCategoryScores,
 }: OverallScoreHeroProps) {
@@ -287,6 +291,17 @@ export function OverallScoreHero({
                     {cms.version && <span>v{cms.version}</span>}
                   </div>
                 )}
+                {connectedHref && (
+                  <LocaleLink
+                    href={connectedHref}
+                    title={t("summary.connectionDetails")}
+                    className="ml-2 mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs hover:opacity-80"
+                    style={{ borderColor: "var(--border-default)", color: "var(--text-subtle)" }}
+                  >
+                    <span className="h-2 w-2 rounded-full" style={{ background: "var(--color-success)" }} aria-hidden="true" />
+                    {t("summary.connected")}
+                  </LocaleLink>
+                )}
               </div>
             </div>
           </div>
@@ -334,10 +349,13 @@ export function OverallScoreHero({
               </div>
               {showCounts && (
               <div className="grid grid-cols-1 gap-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  {t("summary.passed")}: {summary.passed}
-                </div>
+                {/* With a scan, every count comes from that one scan; its own passed count, or none. */}
+                {(scanCounts ? scanCounts.passed !== undefined : true) && (
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    {t("summary.passed")}: {scanCounts?.passed ?? summary.passed}
+                  </div>
+                )}
                 {scanCounts ? (
                   <>
                     <div className="flex items-center gap-2">

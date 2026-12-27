@@ -30,7 +30,6 @@ import { SecurityCard } from "./cards/SecurityCard";
 import { SEOCard } from "./cards/SEOCard";
 import { AccessibilityCard } from "./cards/AccessibilityCard";
 import { ContentCard } from "./cards/ContentCard";
-import { SiteSummaryCard } from "./cards/SiteSummaryCard";
 import { ConnectionCard } from "./cards/ConnectionCard";
 import { ReportCard } from "./cards/ReportCard";
 import { OverallScoreHero } from "./OverallScoreHero";
@@ -47,6 +46,8 @@ import {
 } from "@/lib/cockpit/focus";
 import type { StoredScan } from "@/lib/cockpit/stored";
 import type { SiteScanState } from "@/lib/cockpit/useSiteScan";
+import { announceFocus } from "@/lib/cockpit/focusEvent";
+import { wordpressPagePath } from "@/lib/wordpress/connection-status";
 import type { SiteCockpitResponse } from "@/types/site-cockpit";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { PlanName } from "@/lib/plans/config";
@@ -250,6 +251,7 @@ export function SiteCockpit({
   const fixHandler = (category: string) =>
     showFixPanel && (scan?.categoryCounts?.[category]?.fixable ?? 0) > 0 ? () => startFixing(category) : undefined;
   const [fixedNow, setFixedNow] = useState(false);
+  const [fixState, setFixState] = useState<{ running: boolean; done: number; total: number }>({ running: false, done: 0, total: 0 });
   const startFixing = useCallback((category?: string) => {
     setFixRun((prev) => ({ id: prev.id + 1, category }));
     document.getElementById("fix-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -321,7 +323,9 @@ export function SiteCockpit({
           ? { scanIssues: counted.issues, scanFixable: counted.fixable }
           : scanned
             ? { scanIssues: 0, scanFixable: 0 }
-            : {}),
+            : scan && !scan.categoryCounts && scan.categoryScores?.[card.id as "seo"] !== undefined
+              ? { countsUnknown: true }
+              : {}),
         score: data.summary.categoryScores[card.id] ?? null,
         critical: insights?.criticalIssues ?? 0,
         warnings: insights?.warnings ?? 0,
@@ -356,6 +360,13 @@ export function SiteCockpit({
   const focus: FocusSelection = wordpressOnly
     ? "all"
     : resolveFocus(focusChoice, focusIds, defaultFocus);
+
+  // The sidebar highlights what the page shows, including the weakest category it opens on.
+  useEffect(() => {
+    if (wordpressOnly || !siteId) return;
+    announceFocus({ siteId, focus });
+    return () => announceFocus(null);
+  }, [siteId, focus, wordpressOnly]);
 
   const selectFocus = useCallback(
     (selection: FocusSelection) => {
@@ -403,7 +414,8 @@ export function SiteCockpit({
         cms={data.cms}
         onSelectCategory={wordpressOnly ? undefined : selectFromHero}
         hideCategoryScores={wordpressOnly ? !isConnected : focusTabs.length > 1}
-        scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount } : undefined}
+        scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount, passed: scan.passedCount } : undefined}
+        connectedHref={!wordpressOnly && siteId && isWordPress && isConnected ? wordpressPagePath(siteId) : undefined}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -423,20 +435,22 @@ export function SiteCockpit({
               scanState={scanState}
               onScan={onScan}
               onFix={showFixPanel ? () => startFixing() : undefined}
-            />
-          </div>
-        )}
-
-        {showFixPanel && siteId && scan && (
-          <div className="mb-6">
-            <FixPanel siteId={siteId} locale={locale} scan={scan} runRequest={fixRun} onRescan={onScan} onFixed={() => setFixedNow(true)} />
-          </div>
-        )}
-
-        {/* AI Site Summary — shown between hero and card grid when available */}
-        {siteSummary && !wordpressOnly && (
-          <div className="mb-6">
-            <SiteSummaryCard summary={siteSummary} />
+              fixState={showFixPanel ? fixState : undefined}
+              summary={siteSummary}
+            >
+              {showFixPanel && siteId && scan && (
+                <FixPanel
+                  embedded
+                  siteId={siteId}
+                  locale={locale}
+                  scan={scan}
+                  runRequest={fixRun}
+                  onRescan={onScan}
+                  onFixed={() => setFixedNow(true)}
+                  onState={setFixState}
+                />
+              )}
+            </NextStepBanner>
           </div>
         )}
 
@@ -468,7 +482,8 @@ export function SiteCockpit({
         )}
 
         {/* Connection Card — handles all connection methods */}
-        {siteId && (wordpressOnly || !isWordPress || isConnected) && (
+        {/* A connected WordPress site shows a small chip in the header instead; the full card lives on the WordPress page. */}
+        {siteId && (wordpressOnly || !isWordPress) && (
           <div id="connection-card" className="mb-6 scroll-mt-4">
             <ConnectionCard
               siteId={siteId}

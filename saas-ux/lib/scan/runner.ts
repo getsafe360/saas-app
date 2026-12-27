@@ -192,7 +192,7 @@ export async function runScan({
   const requested = categories?.length ? new Set(categories) : new Set(CATEGORIES);
   // Same checks as the cockpit cards (lib/engine/page), so scores, issue lists
   // and the "Next step" box always agree.
-  const { issues, ruleScores } = evaluatePageScan(pre, requested);
+  const { issues, passed, ruleScores } = evaluatePageScan(pre, requested);
 
   const grouped = groupByCategory(issues);
   const categoryScores = blendCategoryScores(ruleScores, pageSpeed?.categories);
@@ -219,6 +219,7 @@ export async function runScan({
     summary: {
       score: overall,
       counts,
+      passed,
       categoryScores,
       estTotalTokens: issues.reduce((sum, i) => sum + (i.fixAvailable ? i.estTokens : 0), 0),
       prose,

@@ -16,6 +16,10 @@ interface FixPanelProps {
   onRescan: () => void;
   /** Called once after any fix has been applied. */
   onFixed?: () => void;
+  /** Lives inside the next-step card: no frame or header of its own, the card's button starts it. */
+  embedded?: boolean;
+  /** Reports where the fixes are, so the card above can show it. */
+  onState?: (state: { running: boolean; done: number; total: number }) => void;
 }
 
 type RunInfo = { runId: string | null; verified: boolean };
@@ -24,7 +28,7 @@ type RunInfo = { runId: string | null; verified: boolean };
  * The scan's automatic fixes for a connected WordPress site, applied one after another.
  * Every item shows where it is (waiting, working, fixed, failed) and can be undone.
  */
-export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }: FixPanelProps) {
+export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed, embedded, onState }: FixPanelProps) {
   const t = useTranslations("SiteCockpit.fixPanel");
   const tLabels = useTranslations("SiteCockpit.focus.labels");
   const tFindings = useTranslations("Findings");
@@ -189,6 +193,12 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }
     [siteId, runs, t],
   );
 
+  const progress = issues ? fixProgress(issues, states) : { done: 0, total: 0 };
+  useEffect(() => {
+    onState?.({ running, done: progress.done, total: progress.total });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, progress.done, progress.total]);
+
   if (loadFailed) {
     return (
       <div className="rounded-2xl border p-5 text-sm" style={{ borderColor: "var(--border-default)", background: "var(--header-bg)", color: "var(--text-subtle)" }}>
@@ -199,7 +209,7 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }
   if (!issues || issues.length === 0) return null;
 
   const groups = groupFixes(issues);
-  const { done, total } = fixProgress(issues, states);
+  const { done, total } = progress;
   const allDone = done === total;
   const ctaClass =
     "gs-btn gs-btn-primary inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-60";
@@ -207,10 +217,11 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }
   return (
     <div
       id="fix-panel"
-      className="scroll-mt-4 rounded-2xl border p-5"
-      style={{ borderColor: "var(--border-default)", background: "var(--header-bg)" }}
+      className={embedded ? "scroll-mt-4 border-t pt-4" : "scroll-mt-4 rounded-2xl border p-5"}
+      style={embedded ? { borderColor: "var(--border-default)" } : { borderColor: "var(--border-default)", background: "var(--header-bg)" }}
       aria-live="polite"
     >
+      {!embedded && (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h2 className="text-base font-semibold" style={{ color: "var(--text-default)" }}>
@@ -231,9 +242,10 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }
           </button>
         )}
       </div>
+      )}
 
       {(running || done > 0) && (
-        <div className="mt-4">
+        <div className={embedded ? "" : "mt-4"}>
           <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ background: "var(--border-default)" }}>
             <div
               className="h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none"
@@ -246,7 +258,7 @@ export function FixPanel({ siteId, locale, scan, runRequest, onRescan, onFixed }
         </div>
       )}
 
-      <div className="mt-5 space-y-5">
+      <div className={embedded ? "mt-4 space-y-5" : "mt-5 space-y-5"}>
         {Array.from(new Set(issues.map((i) => i.category))).map((category) => {
           const inCategory = groups.filter((g) => g.issues[0].category === category);
           const open = inCategory.filter((g) => g.issues.some((i) => (states[i.id] ?? "idle") !== "fixed"));
