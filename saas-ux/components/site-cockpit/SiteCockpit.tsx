@@ -46,6 +46,7 @@ import {
 } from "@/lib/cockpit/focus";
 import type { StoredScan } from "@/lib/cockpit/stored";
 import type { SiteScanState } from "@/lib/cockpit/useSiteScan";
+import { announceFocus } from "@/lib/cockpit/focusEvent";
 import type { SiteCockpitResponse } from "@/types/site-cockpit";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { PlanName } from "@/lib/plans/config";
@@ -358,6 +359,13 @@ export function SiteCockpit({
   const focus: FocusSelection = wordpressOnly
     ? "all"
     : resolveFocus(focusChoice, focusIds, defaultFocus);
+
+  // The sidebar highlights what the page shows, including the weakest category it opens on.
+  useEffect(() => {
+    if (wordpressOnly || !siteId) return;
+    announceFocus({ siteId, focus });
+    return () => announceFocus(null);
+  }, [siteId, focus, wordpressOnly]);
 
   const selectFocus = useCallback(
     (selection: FocusSelection) => {

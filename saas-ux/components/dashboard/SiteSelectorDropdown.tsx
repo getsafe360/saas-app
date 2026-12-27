@@ -18,6 +18,12 @@ import {
   FileBarChart,
 } from "lucide-react";
 import { WordPressIcon } from "@/components/icons/WordPress";
+import {
+  COCKPIT_FOCUS_EVENT,
+  isCategoryActive,
+  lastAnnouncedFocus,
+  type AnnouncedFocus,
+} from "@/lib/cockpit/focusEvent";
 import { wordpressPagePath } from "@/lib/wordpress/connection-status";
 
 interface SiteData {
@@ -104,6 +110,7 @@ export function SiteSelectorDropdown({
   onSiteChange,
 }: SiteSelectorDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [announced, setAnnounced] = useState<AnnouncedFocus | null>(() => lastAnnouncedFocus());
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const tNav = useTranslations("DashboardNav");
@@ -132,6 +139,13 @@ export function SiteSelectorDropdown({
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
+
+  // The cockpit says which category it shows (it may open on the weakest one without a ?category=).
+  useEffect(() => {
+    const onFocus = (event: Event) => setAnnounced((event as CustomEvent<AnnouncedFocus | null>).detail);
+    window.addEventListener(COCKPIT_FOCUS_EVENT, onFocus);
+    return () => window.removeEventListener(COCKPIT_FOCUS_EVENT, onFocus);
+  }, []);
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -280,7 +294,7 @@ export function SiteSelectorDropdown({
           {CATEGORY_LINKS.map((category) => {
             const Icon = category.icon;
             const href = category.href(currentSite.id);
-            const isActive = pathname.includes(category.id);
+            const isActive = isCategoryActive(category.id, pathname, currentSite.id, announced);
 
             return (
               <Link
