@@ -14,7 +14,9 @@
       "warnings": "Warnings",
       "passed": "Checks Passed",
       "issuesFound": "Issues found",
-      "autoFixable": "Fixable automatically"
+      "autoFixable": "Fixable automatically",
+      "connected": "Connected",
+      "connectionDetails": "Connection details"
     },
     "quickWins": {
       "title": "Quick Wins",

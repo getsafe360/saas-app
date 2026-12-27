@@ -14,7 +14,9 @@
       "warnings": "Warnungen",
       "passed": "Bestandene Prüfungen",
       "issuesFound": "Gefundene Probleme",
-      "autoFixable": "Automatisch behebbar"
+      "autoFixable": "Automatisch behebbar",
+      "connected": "Verbunden",
+      "connectionDetails": "Verbindungsdetails"
     },
     "quickWins": {
       "title": "Schnelle Verbesserungen",

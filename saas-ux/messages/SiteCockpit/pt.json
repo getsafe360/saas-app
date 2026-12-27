@@ -14,7 +14,9 @@
       "warnings": "Avisos",
       "passed": "Verificações Aprovadas",
       "issuesFound": "Problemas encontrados",
-      "autoFixable": "Corrigíveis automaticamente"
+      "autoFixable": "Corrigíveis automaticamente",
+      "connected": "Conectado",
+      "connectionDetails": "Detalhes da conexão"
     },
     "quickWins": {
       "title": "Vitórias Rápidas",

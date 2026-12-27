@@ -47,6 +47,7 @@ import {
 import type { StoredScan } from "@/lib/cockpit/stored";
 import type { SiteScanState } from "@/lib/cockpit/useSiteScan";
 import { announceFocus } from "@/lib/cockpit/focusEvent";
+import { wordpressPagePath } from "@/lib/wordpress/connection-status";
 import type { SiteCockpitResponse } from "@/types/site-cockpit";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { PlanName } from "@/lib/plans/config";
@@ -414,6 +415,7 @@ export function SiteCockpit({
         onSelectCategory={wordpressOnly ? undefined : selectFromHero}
         hideCategoryScores={wordpressOnly ? !isConnected : focusTabs.length > 1}
         scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount, passed: scan.passedCount } : undefined}
+        connectedHref={!wordpressOnly && siteId && isWordPress && isConnected ? wordpressPagePath(siteId) : undefined}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -480,7 +482,8 @@ export function SiteCockpit({
         )}
 
         {/* Connection Card — handles all connection methods */}
-        {siteId && (wordpressOnly || !isWordPress || isConnected) && (
+        {/* A connected WordPress site shows a small chip in the header instead; the full card lives on the WordPress page. */}
+        {siteId && (wordpressOnly || !isWordPress) && (
           <div id="connection-card" className="mb-6 scroll-mt-4">
             <ConnectionCard
               siteId={siteId}

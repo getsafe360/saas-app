@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, type ComponentType } from "react";
 import { useTranslations } from "next-intl";
+import { Link as LocaleLink } from "@/navigation";
 import {
   AlertCircle,
   CheckCircle,
@@ -34,6 +35,8 @@ interface OverallScoreHeroProps {
   showCounts?: boolean;
   /** From the latest scan: when given, the counts are the scan's, in one unit (issues). */
   scanCounts?: { issues: number; fixable: number; passed?: number };
+  /** A paired site shows a small "Connected" chip that opens the connection details. */
+  connectedHref?: string;
   cms?: {
     type: string;
     name?: string;
@@ -105,6 +108,7 @@ export function OverallScoreHero({
   cms,
   showCounts = true,
   scanCounts,
+  connectedHref,
   onSelectCategory,
   hideCategoryScores,
 }: OverallScoreHeroProps) {
@@ -286,6 +290,17 @@ export function OverallScoreHero({
                     <span>{cms.name || cms.type}</span>
                     {cms.version && <span>v{cms.version}</span>}
                   </div>
+                )}
+                {connectedHref && (
+                  <LocaleLink
+                    href={connectedHref}
+                    title={t("summary.connectionDetails")}
+                    className="ml-2 mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs hover:opacity-80"
+                    style={{ borderColor: "var(--border-default)", color: "var(--text-subtle)" }}
+                  >
+                    <span className="h-2 w-2 rounded-full" style={{ background: "var(--color-success)" }} aria-hidden="true" />
+                    {t("summary.connected")}
+                  </LocaleLink>
                 )}
               </div>
             </div>
