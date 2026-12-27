@@ -1624,6 +1624,21 @@
         "NO_SITEMAP": "Nessun sitemap XML trovato → Pubblica prima un sitemap.",
         "GENERIC": "Qualcosa è andato storto → Riprova."
       }
+    },
+    "needsYou": {
+      "title": "Serve il tuo intervento",
+      "step": "Passo {current} di {total}",
+      "back": "Passo precedente",
+      "next": "Passo successivo",
+      "howToFix": "Come risolvere",
+      "checkAgain": "Fatto — controlla di nuovo",
+      "copy": "Copia le istruzioni",
+      "copied": "Copiato",
+      "severity": {
+        "high": "Gravità alta",
+        "medium": "Gravità media",
+        "low": "Gravità bassa"
+      }
     }
   }
 }

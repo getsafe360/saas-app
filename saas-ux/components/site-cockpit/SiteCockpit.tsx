@@ -35,6 +35,7 @@ import { ReportCard } from "./cards/ReportCard";
 import { OverallScoreHero } from "./OverallScoreHero";
 import { NextStepBanner } from "./NextStepBanner";
 import { FixPanel } from "./FixPanel";
+import { NeedsYouList } from "./NeedsYouList";
 import { CategoryFocusTabs, type FocusTab } from "./CategoryFocusTabs";
 import {
   FOCUS_CATEGORIES,
@@ -251,6 +252,7 @@ export function SiteCockpit({
   const fixHandler = (category: string) =>
     showFixPanel && (scan?.categoryCounts?.[category]?.fixable ?? 0) > 0 ? () => startFixing(category) : undefined;
   const [fixedNow, setFixedNow] = useState(false);
+  const [needsCount, setNeedsCount] = useState(0);
   const [fixState, setFixState] = useState<{ running: boolean; done: number; total: number }>({ running: false, done: 0, total: 0 });
   const startFixing = useCallback((category?: string) => {
     setFixRun((prev) => ({ id: prev.id + 1, category }));
@@ -437,6 +439,7 @@ export function SiteCockpit({
               onFix={showFixPanel ? () => startFixing() : undefined}
               fixState={showFixPanel ? fixState : undefined}
               summary={siteSummary}
+              listBelow={needsCount > 0}
             >
               {showFixPanel && siteId && scan && (
                 <FixPanel
@@ -449,6 +452,10 @@ export function SiteCockpit({
                   onFixed={() => setFixedNow(true)}
                   onState={setFixState}
                 />
+              )}
+              {scan && scanState.phase === "idle" && scan.issueCount > 0 && (
+                // A site we cannot fix for you gets every issue as advice; otherwise only the rest.
+                <NeedsYouList scan={scan} listAll={!isWordPress} onRescan={onScan} onCount={setNeedsCount} />
               )}
             </NextStepBanner>
           </div>

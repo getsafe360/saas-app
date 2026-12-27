@@ -1624,6 +1624,21 @@
         "NO_SITEMAP": "Aucun sitemap XML trouvé → Publiez d’abord un sitemap.",
         "GENERIC": "Une erreur s’est produite → Réessayez."
       }
+    },
+    "needsYou": {
+      "title": "À vous de jouer",
+      "step": "Étape {current} sur {total}",
+      "back": "Étape précédente",
+      "next": "Étape suivante",
+      "howToFix": "Comment corriger",
+      "checkAgain": "C’est fait — vérifier à nouveau",
+      "copy": "Copier les instructions",
+      "copied": "Copié",
+      "severity": {
+        "high": "Gravité élevée",
+        "medium": "Gravité moyenne",
+        "low": "Gravité faible"
+      }
     }
   }
 }
