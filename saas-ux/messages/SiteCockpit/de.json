@@ -1638,7 +1638,8 @@
         "high": "Hohe Priorität",
         "medium": "Mittlere Priorität",
         "low": "Niedrige Priorität"
-      }
+      },
+      "cspIntro": "Wir erstellen eine Richtlinie aus dem, was Ihre Website lädt, und testen sie, ohne etwas zu blockieren. Nach einigen Tagen können Sie sie dauerhaft einschalten (und rückgängig machen)."
     }
   }
 }

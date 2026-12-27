@@ -455,7 +455,13 @@ export function SiteCockpit({
               )}
               {scan && scanState.phase === "idle" && scan.issueCount > 0 && (
                 // A site we cannot fix for you gets every issue as advice; otherwise only the rest.
-                <NeedsYouList scan={scan} listAll={!isWordPress} onRescan={onScan} onCount={setNeedsCount} />
+                <NeedsYouList
+                  scan={scan}
+                  listAll={!isWordPress}
+                  onRescan={onScan}
+                  cspSiteId={siteId && isWordPress && isConnected ? siteId : undefined}
+                  onCount={setNeedsCount}
+                />
               )}
             </NextStepBanner>
           </div>
