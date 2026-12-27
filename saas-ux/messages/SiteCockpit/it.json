@@ -1638,7 +1638,8 @@
         "high": "Gravità alta",
         "medium": "Gravità media",
         "low": "Gravità bassa"
-      }
+      },
+      "cspIntro": "Creiamo una policy da ciò che carica il tuo sito e la testiamo senza bloccare nulla. Dopo qualche giorno puoi attivarla in modo permanente (e annullarla)."
     }
   }
 }

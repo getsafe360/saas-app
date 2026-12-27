@@ -1638,7 +1638,8 @@
         "high": "High severity",
         "medium": "Medium severity",
         "low": "Low severity"
-      }
+      },
+      "cspIntro": "We build a policy from what your site loads and test it without blocking anything. After a few days you can switch it on for good (and undo it)."
     }
   }
 }

@@ -6,12 +6,15 @@ import { Check, ChevronLeft, ChevronRight, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { StoredScan } from "@/lib/cockpit/stored";
 import { needsYouIssues, stepAfter, type NeedsYouIssue } from "@/lib/cockpit/needsYou";
+import { CspPanel } from "./cards/wordpress/components/Analysis/CspPanel";
 
 interface NeedsYouListProps {
   scan: StoredScan;
   /** Every issue is listed (a site we cannot fix for you); else only those without an automatic fix. */
   listAll?: boolean;
   onRescan: () => void;
+  /** A connected WordPress site: the Content-Security-Policy step is the policy builder (test, watch, switch on). */
+  cspSiteId?: string;
   /** Reports how many issues need the owner, so the card above can drop its own preview list. */
   onCount?: (count: number) => void;
 }
@@ -21,7 +24,7 @@ const SEVERITY_DOT: Record<string, string> = { high: "#ef4444", medium: "#f59e0b
 /**
  * The issues only the owner can fix, one step at a time: what it is, how to fix it, then check again.
  */
-export function NeedsYouList({ scan, listAll = false, onRescan, onCount }: NeedsYouListProps) {
+export function NeedsYouList({ scan, listAll = false, onRescan, cspSiteId, onCount }: NeedsYouListProps) {
   const t = useTranslations("SiteCockpit.needsYou");
   const tFindings = useTranslations("Findings");
   const [issues, setIssues] = useState<NeedsYouIssue[] | null>(null);
@@ -61,6 +64,9 @@ export function NeedsYouList({ scan, listAll = false, onRescan, onCount }: Needs
   const how = tFindings.has(`${current.id}.recommendation`)
     ? tFindings(`${current.id}.recommendation`)
     : current.suggestion || current.description || "";
+
+  // For a connected site the CSP step is not advice: the builder tests a policy, watches it, then switches it on.
+  const isCsp = current.id === "sec-csp" && !!cspSiteId;
 
   const copy = async () => {
     try {
@@ -104,6 +110,26 @@ export function NeedsYouList({ scan, listAll = false, onRescan, onCount }: Needs
         </div>
       </div>
 
+      {isCsp && cspSiteId ? (
+        <div className="mt-3 space-y-3">
+          <div className="flex items-start gap-2">
+            <span
+              className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full"
+              style={{ background: SEVERITY_DOT[current.severity] }}
+              title={t(`severity.${current.severity}`)}
+            />
+            <div className="min-w-0 flex-1">
+              <div className="text-sm font-semibold" style={{ color: "var(--text-default)" }}>
+                {title}
+              </div>
+              <p className="mt-1 text-sm" style={{ color: "var(--text-subtle)" }}>
+                {t("cspIntro")}
+              </p>
+            </div>
+          </div>
+          <CspPanel siteId={cspSiteId} />
+        </div>
+      ) : (
       <div className="mt-3 rounded-xl border p-4" style={{ borderColor: "var(--border-default)", background: "var(--header-bg)" }}>
         <div className="flex items-start gap-2">
           <span
@@ -146,6 +172,7 @@ export function NeedsYouList({ scan, listAll = false, onRescan, onCount }: Needs
           </button>
         </div>
       </div>
+      )}
     </div>
   );
 }
