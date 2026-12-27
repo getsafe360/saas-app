@@ -645,6 +645,20 @@
           ]
         },
         {
+          "heading": "Content-Security-Policy (CSP)",
+          "paragraphs": [
+            "Uma Content-Security-Policy (CSP) diz aos navegadores quais servidores podem executar scripts e carregar conteúdo no seu site, de modo que um script injetado de outro lugar seja bloqueado. Uma política escrita à mão quebra um site com facilidade, por isso o GetSafe 360 AI cria uma a partir do que suas páginas realmente carregam e a testa primeiro sem bloquear nada.",
+            "Você não precisa vigiar: quando o teste passa 7 dias limpo, a política se ativa sozinha."
+          ],
+          "steps": [
+            "Abra no painel o passo **Precisa de você** **Sem Content-Security-Policy**, ou o cartão **Content-Security-Policy** da página do WordPress, e clique em **Criar uma política**. O GetSafe 360 AI lê sua página inicial e algumas páginas internas e propõe uma política.",
+            "Clique em **Iniciar teste (somente relatório)**. A política é enviada junto com suas páginas, mas nada é bloqueado: os navegadores dos visitantes apenas relatam o que ela teria bloqueado.",
+            "Deixe o teste rodando. Se nenhum navegador relatar problema por 7 dias e suas páginas continuarem sem carregar nada que a política não permita, o GetSafe 360 AI ativa a política automaticamente e confere se está em vigor.",
+            "Se os navegadores relataram fontes bloqueadas, nada é ativado por conta própria: **Revisar relatórios com o Claude** sugere o que permitir e você decide fonte por fonte."
+          ],
+          "note": "Interrompa o teste ou desfaça a política quando quiser em **Alterações aplicadas**: o estado anterior volta. Em um site que aguarda aprovações, o primeiro passo e a ativação aguardam uma vez em **GetSafe 360 AI → Aguardando sua aprovação**, a menos que você tenha marcado as correções de segurança automáticas."
+        },
+        {
           "heading": "Atualizações",
           "paragraphs": [
             "Instale as atualizações pela tela **Plugins** do WordPress, como em qualquer plugin; ative lá **Ativar atualizações automáticas** se quiser que sejam aplicadas sozinhas. O painel avisa quando há uma versão mais nova."
@@ -676,7 +690,7 @@
               ],
               [
                 "Segurança",
-                "Cabeçalhos de segurança, bloqueio de enumeração de usuários, editor de arquivos desativado, permissões do arquivo de configuração, papel de usuário padrão, XML-RPC, atualizações automáticas de plugins. Alterações que afetam o acesso aguardam sua aprovação, a menos que você ative as correções automáticas"
+                "Cabeçalhos de segurança, bloqueio de enumeração de usuários, editor de arquivos desativado, permissões do arquivo de configuração, papel de usuário padrão, XML-RPC, atualizações automáticas de plugins. Alterações que afetam o acesso aguardam sua aprovação, a menos que você ative as correções automáticas, Content-Security-Policy (testada primeiro, depois ativada automaticamente)"
               ],
               [
                 "Manutenção",

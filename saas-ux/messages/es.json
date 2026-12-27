@@ -158,7 +158,8 @@
     "contact": "Contacto",
     "imprint": "Aviso legal",
     "wordpressPlugin": "Plugin de WordPress",
-    "securePayment": "Pago seguro con"
+    "securePayment": "Pago seguro con",
+    "docs": "Documentación"
   },
   "actions": {
     "learn_more": "Saber más",
@@ -479,38 +480,38 @@
     }
   },
   "Terminal": {
-    "initializingEngine": "Inicializando el motor de an\u00e1lisis\u2026",
-    "analyzingSite": "Analizando {site}\u2026",
-    "fetchingHtml": "Obteniendo HTML\u2026",
+    "initializingEngine": "Inicializando el motor de análisis…",
+    "analyzingSite": "Analizando {site}…",
+    "fetchingHtml": "Obteniendo HTML…",
     "htmlFetched": "HTML obtenido en {ms} ms",
     "fetchTimeout": "{site} responde demasiado despacio → Inténtalo de nuevo en un momento.",
     "fetchTooLarge": "{site} es demasiado grande para el análisis rápido → Prueba con una página más pequeña del sitio.",
-    "extractingSignals": "Extrayendo se\u00f1ales clave\u2026",
-    "runningAnalysis": "Ejecutando an\u00e1lisis multicapa\u2026",
-    "analysisComplete": "An\u00e1lisis completo",
-    "generatingSnapshot": "Generando instant\u00e1nea\u2026",
-    "snapshotReady": "Instant\u00e1nea lista para {site}.",
+    "extractingSignals": "Extrayendo señales clave…",
+    "runningAnalysis": "Ejecutando análisis multicapa…",
+    "analysisComplete": "Análisis completo",
+    "generatingSnapshot": "Generando instantánea…",
+    "snapshotReady": "Instantánea lista para {site}.",
     "aiAnalysisProgress": [
-      "Realizando un an\u00e1lisis estrat\u00e9gico en profundidad",
+      "Realizando un análisis estratégico en profundidad",
       "Identificando oportunidades de alto impacto",
-      "Refinando el modelo de diagn\u00f3stico",
+      "Refinando el modelo de diagnóstico",
       "Revelando ideas accionables",
       "Evaluando debilidades estructurales",
       "Mapeando la arquitectura subyacente",
-      "Detectando puntos clave de optimizaci\u00f3n",
-      "Interpretando patrones de se\u00f1al complejos",
+      "Detectando puntos clave de optimización",
+      "Interpretando patrones de señal complejos",
       "Analizando cuellos de botella de rendimiento",
-      "Aclarando la narrativa de causa ra\u00edz",
+      "Aclarando la narrativa de causa raíz",
       "Sintetizando una ruta clara de recomendaciones",
-      "Comparando con est\u00e1ndares de mejores pr\u00e1cticas",
-      "Destacando \u00e1reas cr\u00edticas de mejora",
+      "Comparando con estándares de mejores prácticas",
+      "Destacando áreas críticas de mejora",
       "Validando la integridad de los elementos clave",
-      "Reconstruyendo la visi\u00f3n operativa completa",
+      "Reconstruyendo la visión operativa completa",
       "Priorizando mejoras de alto valor",
-      "Traduciendo hallazgos en pr\u00f3ximos pasos",
-      "Alineando los resultados con est\u00e1ndares l\u00edderes",
+      "Traduciendo hallazgos en próximos pasos",
+      "Alineando los resultados con estándares líderes",
       "Preparando un resumen ejecutivo pulido",
-      "Finalizando su plan de optimizaci\u00f3n"
+      "Finalizando su plan de optimización"
     ]
   }
 }

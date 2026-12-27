@@ -645,6 +645,20 @@
           ]
         },
         {
+          "heading": "Content-Security-Policy (CSP)",
+          "paragraphs": [
+            "Eine Content-Security-Policy (CSP) legt fest, welche Server auf Ihrer Website Skripte ausführen und Inhalte laden dürfen, sodass ein von anderswo eingeschleustes Skript blockiert wird. Eine von Hand geschriebene Richtlinie legt schnell eine Website lahm, deshalb erstellt GetSafe 360 AI eine aus dem, was Ihre Seiten wirklich laden, und testet sie zuerst, ohne etwas zu blockieren.",
+            "Sie müssen nichts beobachten: Hat der Test 7 Tage lang sauber gelaufen, schaltet sich die Richtlinie von selbst ein."
+          ],
+          "steps": [
+            "Öffnen Sie im Cockpit den Schritt **Das braucht Sie** **Keine Content-Security-Policy** oder die Karte **Content-Security-Policy** auf der WordPress-Seite und klicken Sie auf **Richtlinie erstellen**. GetSafe 360 AI liest Ihre Startseite und einige Unterseiten und schlägt eine Richtlinie vor.",
+            "Klicken Sie auf **Test starten (nur Bericht)**. Die Richtlinie wird mit Ihren Seiten ausgeliefert, blockiert aber nichts: Die Browser Ihrer Besucher melden nur, was sie blockiert hätte.",
+            "Lassen Sie den Test laufen. Meldet 7 Tage lang kein Browser ein Problem und laden Ihre Seiten weiterhin nichts, was die Richtlinie nicht erlaubt, schaltet GetSafe 360 AI die Richtlinie automatisch ein und prüft, ob sie aktiv ist.",
+            "Haben Browser blockierte Quellen gemeldet, wird nichts von selbst eingeschaltet: **Meldungen mit Claude prüfen** schlägt vor, was erlaubt werden soll, und Sie entscheiden Quelle für Quelle."
+          ],
+          "note": "Stoppen Sie den Test oder machen Sie die Richtlinie jederzeit unter **Vorgenommene Änderungen** rückgängig: Der vorherige Zustand kehrt zurück. Wartet Ihre Website auf Freigaben, wartet der erste Schritt und das Einschalten einmal unter **GetSafe 360 AI → Wartet auf Ihre Freigabe**, es sei denn, Sie haben die automatischen Sicherheitskorrekturen eingeschaltet."
+        },
+        {
           "heading": "Updates",
           "paragraphs": [
             "Installieren Sie Updates wie bei jedem Plugin über **Plugins** in WordPress; aktivieren Sie dort **Automatische Updates aktivieren**, wenn sie automatisch eingespielt werden sollen. Das Dashboard zeigt, wenn eine neuere Version verfügbar ist."
@@ -676,7 +690,7 @@
               ],
               [
                 "Sicherheit",
-                "Sicherheits-Header, Sperre der Benutzer-Auflistung, Dateieditor aus, Berechtigungen der Konfigurationsdatei, Standard-Benutzerrolle, XML-RPC, automatische Updates für Plugins. Änderungen, die den Zugriff betreffen, warten auf Ihre Freigabe, sofern Sie die automatischen Korrekturen nicht einschalten"
+                "Sicherheits-Header, Sperre der Benutzer-Auflistung, Dateieditor aus, Berechtigungen der Konfigurationsdatei, Standard-Benutzerrolle, XML-RPC, automatische Updates für Plugins. Änderungen, die den Zugriff betreffen, warten auf Ihre Freigabe, sofern Sie die automatischen Korrekturen nicht einschalten, Content-Security-Policy (erst getestet, dann automatisch eingeschaltet)"
               ],
               [
                 "Aufräumen",

@@ -645,6 +645,20 @@
           ]
         },
         {
+          "heading": "Content-Security-Policy (CSP)",
+          "paragraphs": [
+            "Una Content-Security-Policy (CSP) indica ai browser quali server possono eseguire script e caricare contenuti sul tuo sito, così uno script iniettato da altrove viene bloccato. Una policy scritta a mano rompe facilmente un sito, perciò GetSafe 360 AI ne crea una da ciò che le tue pagine caricano davvero e la testa prima senza bloccare nulla.",
+            "Non devi tenerla d’occhio: quando il test è rimasto pulito per 7 giorni, la policy si attiva da sola."
+          ],
+          "steps": [
+            "Apri nel cockpit il passaggio **Serve il tuo intervento** **Nessuna Content-Security-Policy**, oppure la scheda **Content-Security-Policy** nella pagina WordPress, e fai clic su **Crea una policy**. GetSafe 360 AI legge la tua home page e alcune pagine interne e propone una policy.",
+            "Fai clic su **Avvia la prova (solo report)**. La policy viene inviata insieme alle tue pagine, ma non viene bloccato nulla: i browser dei visitatori segnalano soltanto ciò che avrebbe bloccato.",
+            "Lascia la prova in corso. Se nessun browser segnala problemi per 7 giorni e le tue pagine continuano a non caricare nulla che la policy non consenta, GetSafe 360 AI attiva la policy automaticamente e controlla che sia attiva.",
+            "Se i browser hanno segnalato fonti bloccate, non viene attivato nulla da solo: **Analizza i report con Claude** suggerisce cosa consentire e decidi tu, fonte per fonte."
+          ],
+          "note": "Ferma la prova o annulla la policy in qualsiasi momento in **Modifiche applicate**: torna lo stato precedente. Su un sito che attende approvazioni, il primo passaggio e l’attivazione attendono una volta in **GetSafe 360 AI → In attesa della tua approvazione**, a meno che tu non abbia attivato le correzioni di sicurezza automatiche."
+        },
+        {
           "heading": "Aggiornamenti",
           "paragraphs": [
             "Installa gli aggiornamenti dalla schermata **Plugin** di WordPress come per qualsiasi plugin; attiva lì **Attiva aggiornamenti automatici** se vuoi che vengano applicati da soli. La dashboard ti avvisa quando è disponibile una versione più recente."
@@ -676,7 +690,7 @@
               ],
               [
                 "Sicurezza",
-                "Header di sicurezza, blocco dell’enumerazione utenti, editor di file disattivato, permessi del file di configurazione, ruolo utente predefinito, XML-RPC, aggiornamenti automatici dei plugin. Le modifiche che incidono sull’accesso attendono la tua approvazione, a meno che tu non attivi le correzioni automatiche"
+                "Header di sicurezza, blocco dell’enumerazione utenti, editor di file disattivato, permessi del file di configurazione, ruolo utente predefinito, XML-RPC, aggiornamenti automatici dei plugin. Le modifiche che incidono sull’accesso attendono la tua approvazione, a meno che tu non attivi le correzioni automatiche, Content-Security-Policy (prima in prova, poi attivata automaticamente)"
               ],
               [
                 "Manutenzione",

@@ -645,6 +645,20 @@
           ]
         },
         {
+          "heading": "Content-Security-Policy (CSP)",
+          "paragraphs": [
+            "Una Content-Security-Policy (CSP) indica a los navegadores qué servidores pueden ejecutar scripts y cargar contenido en tu sitio, de modo que se bloquea un script inyectado desde otro lugar. Una política escrita a mano rompe fácilmente un sitio, así que GetSafe 360 AI crea una a partir de lo que tus páginas realmente cargan y la prueba primero sin bloquear nada.",
+            "No tienes que vigilarla: cuando la prueba lleva 7 días limpia, la política se activa sola."
+          ],
+          "steps": [
+            "Abre en el panel el paso **Te necesita** **Sin Content-Security-Policy**, o la tarjeta **Content-Security-Policy** de la página de WordPress, y haz clic en **Crear una política**. GetSafe 360 AI lee tu página de inicio y algunas páginas interiores y propone una política.",
+            "Haz clic en **Iniciar prueba (solo informe)**. La política se envía junto con tus páginas, pero no se bloquea nada: los navegadores de tus visitantes solo informan de lo que habría bloqueado.",
+            "Déjala en marcha. Si ningún navegador informa de un problema durante 7 días y tus páginas siguen sin cargar nada que la política no permita, GetSafe 360 AI activa la política automáticamente y comprueba que esté en vigor.",
+            "Si los navegadores informaron de fuentes bloqueadas, no se activa nada por sí solo: **Revisar informes con Claude** sugiere qué permitir y tú decides fuente por fuente."
+          ],
+          "note": "Detén la prueba o deshaz la política cuando quieras en **Cambios aplicados**: vuelve el estado anterior. En un sitio que espera aprobaciones, el primer paso y la activación esperan una vez en **GetSafe 360 AI → Esperando tu aprobación**, salvo que hayas marcado las correcciones de seguridad automáticas."
+        },
+        {
           "heading": "Actualizaciones",
           "paragraphs": [
             "Instala las actualizaciones desde **Plugins** en WordPress, como con cualquier plugin; activa allí **Activar actualizaciones automáticas** si quieres que se apliquen solas. El panel te avisa cuando hay una versión nueva."
@@ -676,7 +690,7 @@
               ],
               [
                 "Seguridad",
-                "Cabeceras de seguridad, bloqueo de enumeración de usuarios, editor de archivos desactivado, permisos del archivo de configuración, rol de usuario predeterminado, XML-RPC, actualizaciones automáticas de plugins. Los cambios que afectan al acceso esperan tu aprobación, salvo que actives las correcciones automáticas"
+                "Cabeceras de seguridad, bloqueo de enumeración de usuarios, editor de archivos desactivado, permisos del archivo de configuración, rol de usuario predeterminado, XML-RPC, actualizaciones automáticas de plugins. Los cambios que afectan al acceso esperan tu aprobación, salvo que actives las correcciones automáticas, Content-Security-Policy (primero en prueba, luego activada automáticamente)"
               ],
               [
                 "Mantenimiento",

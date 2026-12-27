@@ -8,6 +8,10 @@
     {
       "path": "/api/jobs/ai-visibility",
       "schedule": "23 5 * * *"
+    },
+    {
+      "path": "/api/jobs/csp-auto-enforce",
+      "schedule": "47 6 * * *"
     }
   ]
 }

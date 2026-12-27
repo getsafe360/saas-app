@@ -67,6 +67,7 @@ export function NeedsYouList({ scan, listAll = false, onRescan, cspSiteId, onCou
 
   // For a connected site the CSP step is not advice: the builder tests a policy, watches it, then switches it on.
   const isCsp = current.id === "sec-csp" && !!cspSiteId;
+  const cspIssue = cspSiteId ? issues.find((issue) => issue.id === "sec-csp") : undefined;
 
   const copy = async () => {
     try {
@@ -110,17 +111,18 @@ export function NeedsYouList({ scan, listAll = false, onRescan, cspSiteId, onCou
         </div>
       </div>
 
-      {isCsp && cspSiteId ? (
-        <div className="mt-3 space-y-3">
+      {/* The builder stays mounted while other steps are open, so a built policy or a running test is not lost. */}
+      {cspIssue && cspSiteId && (
+        <div className={isCsp ? "mt-3 space-y-3" : "hidden"}>
           <div className="flex items-start gap-2">
             <span
               className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full"
-              style={{ background: SEVERITY_DOT[current.severity] }}
-              title={t(`severity.${current.severity}`)}
+              style={{ background: SEVERITY_DOT[cspIssue.severity] }}
+              title={t(`severity.${cspIssue.severity}`)}
             />
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold" style={{ color: "var(--text-default)" }}>
-                {title}
+                {tFindings.has("sec-csp.title") ? tFindings("sec-csp.title") : cspIssue.title}
               </div>
               <p className="mt-1 text-sm" style={{ color: "var(--text-subtle)" }}>
                 {t("cspIntro")}
@@ -129,7 +131,8 @@ export function NeedsYouList({ scan, listAll = false, onRescan, cspSiteId, onCou
           </div>
           <CspPanel siteId={cspSiteId} />
         </div>
-      ) : (
+      )}
+      {!isCsp && (
       <div className="mt-3 rounded-xl border p-4" style={{ borderColor: "var(--border-default)", background: "var(--header-bg)" }}>
         <div className="flex items-start gap-2">
           <span
