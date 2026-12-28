@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Mail, Plug } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SecurePaymentBadge } from "../stripe/stripe-secure-payments";
-import { CURRENT_PLUGIN_VERSION, PLUGIN_ZIP_PATH } from "@/lib/wordpress/plugin-version";
+import { PLUGIN_ZIP_PATH } from "@/lib/wordpress/plugin-version";
 
 export function Footer() {
   const t = useTranslations("footer");
@@ -65,12 +65,12 @@ export function Footer() {
         {/* Right: Social icons */}
         <div className="flex items-center gap-4">
           {/* Public, permanent download of the current plugin build (a static file, no sign-in needed).
-              The version lives in the hover text so the icon stays compact. */}
+              The hover text carries no version number: the file is always the newest build. */}
           <a
             href={PLUGIN_ZIP_PATH}
             download
-            title={`${t("wordpressPlugin")} v${CURRENT_PLUGIN_VERSION}`}
-            aria-label={`${t("wordpressPlugin")} v${CURRENT_PLUGIN_VERSION}`}
+            title={t("wordpressPlugin")}
+            aria-label={t("wordpressPlugin")}
           >
             <Plug className="w-5 h-5 text-[var(--text-subtle)] hover:text-sky-600 transition" />
           </a>
