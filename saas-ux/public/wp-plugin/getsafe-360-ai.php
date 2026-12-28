@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.47.0
+ * Version: 1.48.0
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.47.0';
+  const VERSION = '1.48.0';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   /** Set by the site administrator in wp-admin: security changes from GetSafe 360 AI then apply without waiting for approval. */
@@ -267,6 +267,7 @@ class GetSafe360_AI {
       .getsafe360-status.disconnected { background: #f8d7da; color: #721c24; }
       .getsafe360-status.unverified { background: #fff3cd; color: #856404; }
       .getsafe360-code-input { width: 250px; font-size: 24px; letter-spacing: 8px; text-align: center; padding: 12px; font-family: monospace; }
+      .getsafe360-next { background: #f6f7f7; border-left: 4px solid #c3c4c7; padding: 12px; margin: 20px 0 12px; }
       .getsafe360-help { background: #e7f3ff; border-left: 4px solid #0073aa; padding: 12px; margin: 12px 0; }
       .getsafe360-btn-primary { background: #0073aa; color: #fff; border: none; padding: 12px 24px; font-size: 14px; border-radius: 3px; cursor: pointer; }
       .getsafe360-btn-primary:hover { background: #005a87; }
@@ -602,34 +603,11 @@ class GetSafe360_AI {
             </form>
           </div>
 
-          <div class="getsafe360-help" style="margin-top: 20px;">
-            <strong>✨ <?php esc_html_e("What's Next?", 'getsafe-360-ai'); ?></strong>
-            <ul style="margin: 8px 0 0 20px;">
-              <li><?php echo wp_kses(sprintf(
-                /* translators: %1$s and %2$s: opening and closing <strong> tags. */
-                __('Visit your %1$sGetSafe 360 AI dashboard%2$s to run security scans', 'getsafe-360-ai'),
-                '<strong>', '</strong>'
-              ), self::INLINE_HTML); ?></li>
-              <li><?php echo wp_kses(sprintf(
-                /* translators: %1$s and %2$s: opening and closing <strong> tags. */
-                __('Enable %1$sAI-powered automatic repairs%2$s for common issues', 'getsafe-360-ai'),
-                '<strong>', '</strong>'
-              ), self::INLINE_HTML); ?></li>
-              <li><?php echo wp_kses(sprintf(
-                /* translators: %1$s and %2$s: opening and closing <strong> tags. */
-                __('Set up %1$sscheduled scans%2$s to monitor your site 24/7', 'getsafe-360-ai'),
-                '<strong>', '</strong>'
-              ), self::INLINE_HTML); ?></li>
-              <li><?php echo wp_kses(sprintf(
-                /* translators: %1$s and %2$s: opening and closing <strong> tags. */
-                __('View detailed %1$sperformance reports%2$s and recommendations', 'getsafe-360-ai'),
-                '<strong>', '</strong>'
-              ), self::INLINE_HTML); ?></li>
-            </ul>
-          </div>
         <?php endif; ?>
 
         <?php $this->render_owner_changes(); ?>
+
+        <?php if ($this->is_connected()) { $this->render_whats_next(); } ?>
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
           <p>
@@ -657,6 +635,37 @@ class GetSafe360_AI {
       <input type="hidden" name="gs360_id" value="<?php echo esc_attr($id); ?>" />
       <button type="submit" class="<?php echo esc_attr($class); ?>"><?php echo esc_html($label); ?></button>
     </form>
+    <?php
+  }
+
+  /** Where to go next; shown last, below the security changes. */
+  private function render_whats_next() {
+    ?>
+      <div class="getsafe360-next">
+        <strong>✨ <?php esc_html_e("What's Next?", 'getsafe-360-ai'); ?></strong>
+        <ul style="margin: 8px 0 0 20px;">
+          <li><?php echo wp_kses(sprintf(
+            /* translators: %1$s and %2$s: opening and closing <strong> tags. */
+            __('Visit your %1$sGetSafe 360 AI dashboard%2$s to run security scans', 'getsafe-360-ai'),
+            '<strong>', '</strong>'
+          ), self::INLINE_HTML); ?></li>
+          <li><?php echo wp_kses(sprintf(
+            /* translators: %1$s and %2$s: opening and closing <strong> tags. */
+            __('Enable %1$sAI-powered automatic repairs%2$s for common issues', 'getsafe-360-ai'),
+            '<strong>', '</strong>'
+          ), self::INLINE_HTML); ?></li>
+          <li><?php echo wp_kses(sprintf(
+            /* translators: %1$s and %2$s: opening and closing <strong> tags. */
+            __('Set up %1$sscheduled scans%2$s to monitor your site 24/7', 'getsafe-360-ai'),
+            '<strong>', '</strong>'
+          ), self::INLINE_HTML); ?></li>
+          <li><?php echo wp_kses(sprintf(
+            /* translators: %1$s and %2$s: opening and closing <strong> tags. */
+            __('View detailed %1$sperformance reports%2$s and recommendations', 'getsafe-360-ai'),
+            '<strong>', '</strong>'
+          ), self::INLINE_HTML); ?></li>
+        </ul>
+      </div>
     <?php
   }
 
