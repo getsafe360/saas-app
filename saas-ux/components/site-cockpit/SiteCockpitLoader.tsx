@@ -244,6 +244,7 @@ export function SiteCockpitLoader({
   const { state: scanState, start: startScan } = useSiteScan(siteId, locale, () => router.refresh());
   const [data, setData] = useState<SiteCockpitResponse | null>(null);
   const [failed, setFailed] = useState(false);
+  const [telemetryRefresh, setTelemetryRefresh] = useState(0);
 
   // A site that has never been scanned is scanned as soon as its cockpit opens, so the first
   // numbers the visitor sees are the scan's. Once per browser session and site: if it fails,
@@ -312,7 +313,7 @@ export function SiteCockpitLoader({
 
     load();
     return () => { cancelled = true; };
-  }, [siteId, siteUrl, intelligence?.site.connection]);
+  }, [siteId, siteUrl, intelligence?.site.connection, telemetryRefresh]);
 
   // The first scan has the page to itself, so there is only ever one set of numbers.
   if (scanState.phase === "running" && !stored?.scan) {
@@ -321,7 +322,7 @@ export function SiteCockpitLoader({
     return <ScanProgress domain={domain} stage={scanState.stage} startedAt={scanState.startedAt} />;
   }
 
-  if (failed) {
+  if (failed && !data) {
     return (
       <div className="p-6">
         <div className="rounded-lg border p-6 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300">
@@ -372,6 +373,7 @@ export function SiteCockpitLoader({
       scan={stored?.scan ?? null}
       scanState={scanState}
       onScan={startScan}
+      onRefreshTelemetry={() => setTelemetryRefresh((count) => count + 1)}
     />
   );
 }

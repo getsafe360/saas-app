@@ -76,6 +76,7 @@ interface SiteCockpitProps {
   scan?: StoredScan | null;
   scanState?: SiteScanState;
   onScan?: () => void;
+  onRefreshTelemetry?: () => void;
 }
 
 interface CardConfig {
@@ -153,6 +154,7 @@ export function SiteCockpit({
   scan = null,
   scanState = { phase: "idle" },
   onScan = () => {},
+  onRefreshTelemetry,
 }: SiteCockpitProps) {
   const t = useTranslations("SiteCockpit");
   const params = useParams();
@@ -431,6 +433,7 @@ export function SiteCockpit({
       lastConnected={wordpressLastConnected}
       wpVersion={wpVersion}
       pluginVersion={pluginVersion}
+      onHealthChecked={guidance ? onRefreshTelemetry : undefined}
     />
   );
 
