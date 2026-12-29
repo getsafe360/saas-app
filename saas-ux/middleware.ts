@@ -28,12 +28,8 @@ export default clerkMiddleware((auth, req) => {
     return NextResponse.next();
   }
 
-  // 2) (Optional) Keep Clerk UI pages unlocalized
-  if (
-    pathname.startsWith('/sign-in') ||
-    pathname.startsWith('/sign-up') ||
-    pathname.startsWith('/sso-callback')
-  ) {
+  // Auth pages live under [locale], so next-intl must also route their default-locale URLs.
+  if (pathname.startsWith('/sso-callback')) {
     return NextResponse.next();
   }
 
