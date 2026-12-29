@@ -1,6 +1,3 @@
-import { getDb } from "@/lib/db/drizzle";
-import { sites } from "@/lib/db/schema/sites";
-import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { getOwnedSite } from "@/lib/auth/site-access";
 import { parseStoredSite } from "@/lib/cockpit/stored";
@@ -9,6 +6,7 @@ import { SiteCockpitLoader } from "@/components/site-cockpit/SiteCockpitLoader";
 import { siteConnectionStatus } from "@/lib/wordpress/connection-status";
 import { getOwnerPlan } from "@/lib/plans/owner-plan";
 import type { ConnectionStatus } from "@/components/site-cockpit/cards/wordpress/types";
+import { loadWebsiteIntelligence } from "@/lib/cockpit/website-intelligence";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,7 +46,15 @@ export default async function WordPressAgentPage({
   if (!site) {
     return notFound();
   }
-  const planName = await getOwnerPlan(site.userId ?? null);
+  const [planName, intelligence] = await Promise.all([
+    getOwnerPlan(site.userId ?? null),
+    process.env.SPARKY_GUIDED_EXPERIENCE === "true"
+      ? loadWebsiteIntelligence(site).catch((error) => {
+          console.warn("[wordpress-agent] Sparky context unavailable", error);
+          return undefined;
+        })
+      : undefined,
+  ]);
 
   return (
     <SiteCockpitLoader
@@ -61,6 +67,7 @@ export default async function WordPressAgentPage({
       wordpressConnectionStatus={toConnectionStatus(site)}
       wordpressLastConnected={site.lastConnectedAt?.toISOString()}
       wordpressOnly
+      intelligence={intelligence}
       wpVersion={site.wpVersion ?? undefined}
       pluginVersion={site.pluginVersion ?? undefined}
     />

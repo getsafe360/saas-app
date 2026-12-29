@@ -654,7 +654,7 @@
             "Ouvrez dans le cockpit l’étape **À vous de jouer** **Pas de Content-Security-Policy**, ou la carte **Content-Security-Policy** de la page WordPress, puis cliquez sur **Construire une politique**. GetSafe 360 AI lit votre page d’accueil et quelques pages internes et propose une politique.",
             "Cliquez sur **Lancer le test (rapport uniquement)**. La politique est envoyée avec vos pages, mais rien n’est bloqué : les navigateurs de vos visiteurs signalent seulement ce qu’elle aurait bloqué.",
             "Laissez le test tourner. Si aucun navigateur ne signale de problème pendant 7 jours et que vos pages ne chargent toujours rien que la politique n’autorise pas, GetSafe 360 AI active la politique automatiquement et vérifie qu’elle est en place.",
-            "Si des navigateurs ont signalé des sources bloquées, rien n’est activé d’office : **Analyser les rapports avec Claude** suggère quoi autoriser, et vous décidez source par source."
+            "Si des navigateurs ont signalé des sources bloquées, rien n’est activé d’office : **Analyser les rapports avec Sparky** suggère quoi autoriser, et vous décidez source par source."
           ],
           "note": "Arrêtez le test ou annulez la politique à tout moment sous **Modifications appliquées** : l’état précédent revient. Sur un site qui attend des approbations, la première étape et l’activation attendent une fois sous **GetSafe 360 AI → En attente de votre approbation**, sauf si vous avez coché les correctifs de sécurité automatiques."
         },

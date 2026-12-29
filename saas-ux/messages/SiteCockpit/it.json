@@ -677,7 +677,7 @@
           "title": "Attiva la policy",
           "early": "Il test è attivo da {days, plural, =0 {meno di un giorno} one {# giorno} other {# giorni}}. Consigliamo almeno {recommended} giorni di traffico normale, così vengono coperte anche le pagine visitate di rado. Puoi comunque analizzare già adesso.",
           "ready": "Il test ha raccolto abbastanza traffico. Claude esamina ciò che i browser hanno segnalato e suggerisce cosa consentire.",
-          "review": "Analizza i report con Claude",
+          "review": "Analizza i report con Sparky",
           "reviewing": "Claude sta analizzando…",
           "reviewAgain": "Analizza di nuovo",
           "aiUnavailable": "L’analisi di Claude non è disponibile al momento. La proposta consente le fonti comuni e continua a bloccare quelle che indeboliscono la protezione.",
@@ -936,6 +936,89 @@
         "network": "Connessione non riuscita → Controlla internet e riprova.",
         "undo": "Annullamento non riuscito → Riprova tra un momento.",
         "load": "Impossibile caricare le correzioni → Aggiorna la pagina e riprova."
+      }
+    },
+    "sparky": {
+      "guide": "{agent}, la tua guida per il sito",
+      "siteHealth": "Panoramica sullo stato del sito",
+      "connectionSettings": "Impostazioni di connessione",
+      "tools": "Policy di sicurezza, pulizia e cronologia delle modifiche",
+      "technicalDetails": "Dettagli tecnici",
+      "sources": "Su cosa si basa questo consiglio",
+      "scope": "L’analisi pubblica misura ciò che vedono visitatori e browser. I controlli WordPress usano i dati della tua installazione. Ogni valutazione ha risultati, punteggi e correzioni propri.",
+      "siteSecurity": "Punteggio di sicurezza pubblico {score}/100",
+      "wordpressSecurity": "Punteggio di sicurezza WordPress {score}/100",
+      "telemetryAt": "Dati WordPress verificati il {date}",
+      "scanAt": "Analisi pubblica del {date} · {fixes, plural, one {# correzione automatica rilevata} other {# correzioni automatiche rilevate}}",
+      "actions": {
+        "scanning": {
+          "title": "È in corso un’analisi del sito",
+          "detail": "Il consiglio si aggiornerà al termine dell’analisi."
+        },
+        "fixing": {
+          "title": "È in corso una correzione",
+          "detail": "Attendi che la correzione termini prima di proseguire."
+        },
+        "connect": {
+          "title": "Collega WordPress",
+          "detail": "Associa il connettore per vedere i controlli sulla tua installazione e le correzioni disponibili.",
+          "cta": "Mostra i passaggi di connessione"
+        },
+        "reconnect": {
+          "title": "Controlla la connessione a WordPress",
+          "detail": "Ripristina la connessione per usare i dati aggiornati del connettore.",
+          "cta": "Apri le impostazioni di connessione"
+        },
+        "approval": {
+          "title": "Esamina le modifiche in attesa di approvazione",
+          "detail": "{approvals, plural, one {# modifica risulta in attesa di approvazione} other {# modifiche risultano in attesa di approvazione}}. Un amministratore può esaminarle in GetSafe 360 AI da WordPress.",
+          "cta": "Apri l’amministrazione di WordPress"
+        },
+        "verify": {
+          "title": "Controlla i risultati della verifica",
+          "detail": "Una modifica recente non ha una verifica riuscita registrata. Controlla lo stato e le opzioni di annullamento nella cronologia.",
+          "cta": "Apri la cronologia delle modifiche"
+        },
+        "csp": {
+          "title": "Esamina i report della policy di sicurezza",
+          "detail": "{reports, plural, one {# report segnala una risorsa che la policy di prova bloccherebbe} other {# report segnalano risorse che la policy di prova bloccherebbe}}. Controlla le origini prima di attivare la protezione.",
+          "cta": "Apri i report della policy"
+        },
+        "findings": {
+          "title": "Esamina i risultati dei controlli WordPress",
+          "detail": "{findings, plural, one {# controllo WordPress richiede attenzione} other {# controlli WordPress richiedono attenzione}}. Consulta i passaggi consigliati e rivedi le modifiche prima di applicarle.",
+          "cta": "Apri la lista di controllo"
+        },
+        "cleanup": {
+          "title": "Esamina i componenti WordPress inutilizzati",
+          "detail": "Controlla i plugin e i temi inutilizzati prima di decidere cosa rimuovere.",
+          "cta": "Apri gli strumenti di pulizia"
+        },
+        "telemetry": {
+          "title": "Controlla i dati aggiornati di WordPress",
+          "detail": "Verifica la connessione prima di seguire la lista di controllo. I dati aggiornati del connettore non sono disponibili.",
+          "cta": "Apri le impostazioni di connessione"
+        },
+        "firstScan": {
+          "title": "Avvia un’analisi pubblica del sito",
+          "detail": "Scopri come funzionano le pagine per i visitatori e individua i problemi oltre i controlli WordPress.",
+          "cta": "Avvia l’analisi"
+        },
+        "retryScan": {
+          "title": "Riprova l’analisi pubblica",
+          "detail": "L’analisi non è terminata. Eseguila di nuovo per aggiornare i risultati pubblici.",
+          "cta": "Riprova l’analisi"
+        },
+        "publicFindings": {
+          "title": "Esamina i risultati dell’analisi pubblica",
+          "detail": "{issues, plural, one {L’analisi pubblica ha rilevato # problema} other {L’analisi pubblica ha rilevato # problemi}}. Nel report trovi i controlli interessati e le correzioni disponibili.",
+          "cta": "Apri il report"
+        },
+        "maintain": {
+          "title": "Mantieni aggiornati i controlli",
+          "detail": "Esegui un’analisi pubblica dopo un aggiornamento del sito o per verificare se sono tornati dei problemi.",
+          "cta": "Esegui una nuova analisi"
+        }
       }
     },
     "nextStep": {

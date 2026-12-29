@@ -677,7 +677,7 @@
           "title": "Switch the policy on",
           "early": "The test has run for {days, plural, =0 {less than a day} one {# day} other {# days}}. We recommend at least {recommended} days of normal traffic, so rarely used pages are covered too. You can review now anyway.",
           "ready": "The test has collected enough traffic. Claude reviews what browsers reported and suggests what to allow.",
-          "review": "Review reports with Claude",
+          "review": "Review reports with Sparky",
           "reviewing": "Claude is reviewing…",
           "reviewAgain": "Review again",
           "aiUnavailable": "Claude's review is not available right now. The suggestion allows ordinary sources and keeps policy-weakening ones blocked.",
@@ -936,6 +936,89 @@
         "network": "Connection failed → Check your internet and try again.",
         "undo": "Undo failed → Try again in a moment.",
         "load": "Fixes could not be loaded → Refresh the page and try again."
+      }
+    },
+    "sparky": {
+      "guide": "{agent}, your website guide",
+      "siteHealth": "Site health overview",
+      "connectionSettings": "Connection settings",
+      "tools": "Security policy, cleanup and change history",
+      "technicalDetails": "Technical details",
+      "sources": "What this guidance is based on",
+      "scope": "The public scan measures what visitors and browsers see. WordPress checks use data from inside your installation. Each has its own findings, scores and available fixes.",
+      "siteSecurity": "Public security score {score}/100",
+      "wordpressSecurity": "WordPress security score {score}/100",
+      "telemetryAt": "WordPress data checked {date}",
+      "scanAt": "Public scan from {date} · {fixes, plural, one {# automatic fix identified} other {# automatic fixes identified}}",
+      "actions": {
+        "scanning": {
+          "title": "A site scan is running",
+          "detail": "The next recommendation will update when the scan finishes."
+        },
+        "fixing": {
+          "title": "A fix is in progress",
+          "detail": "Wait for the current fix to finish before starting another step."
+        },
+        "connect": {
+          "title": "Connect WordPress",
+          "detail": "Pair the connector to see checks from inside your installation and review available fixes.",
+          "cta": "View connection steps"
+        },
+        "reconnect": {
+          "title": "Check your WordPress connection",
+          "detail": "Restore the connection so the workspace can use current connector data.",
+          "cta": "Open connection settings"
+        },
+        "approval": {
+          "title": "Review changes awaiting approval",
+          "detail": "{approvals, plural, one {# change is recorded as awaiting approval} other {# changes are recorded as awaiting approval}}. A WordPress administrator can review them in GetSafe 360 AI in WordPress.",
+          "cta": "Open WordPress admin"
+        },
+        "verify": {
+          "title": "Review verification results",
+          "detail": "A recent change lacks a successful verification record. Check its status and any available undo options in the change history.",
+          "cta": "Open change history"
+        },
+        "csp": {
+          "title": "Review security policy reports",
+          "detail": "{reports, plural, one {# report shows a resource the test policy would block} other {# reports show resources the test policy would block}}. Review the sources before switching on protection.",
+          "cta": "Open policy reports"
+        },
+        "findings": {
+          "title": "Review your WordPress findings",
+          "detail": "{findings, plural, one {# WordPress check needs attention} other {# WordPress checks need attention}}. Open the checklist for the recommended steps and review any changes before applying them.",
+          "cta": "Open checklist"
+        },
+        "cleanup": {
+          "title": "Review unused WordPress components",
+          "detail": "Check the unused plugins and themes before deciding what to remove.",
+          "cta": "Open cleanup tools"
+        },
+        "telemetry": {
+          "title": "Check for current WordPress data",
+          "detail": "Check the connection before relying on the WordPress checklist. The latest connector data is unavailable.",
+          "cta": "Open connection settings"
+        },
+        "firstScan": {
+          "title": "Run a public site scan",
+          "detail": "See how your pages perform for visitors and identify issues outside the WordPress checks.",
+          "cta": "Start scan"
+        },
+        "retryScan": {
+          "title": "Try the public scan again",
+          "detail": "The scan did not finish. Run it again to refresh your public website findings.",
+          "cta": "Retry scan"
+        },
+        "publicFindings": {
+          "title": "Review your public scan findings",
+          "detail": "{issues, plural, one {The public scan found # issue} other {The public scan found # issues}}. Open the report to see the affected checks and available fixes.",
+          "cta": "Open scan report"
+        },
+        "maintain": {
+          "title": "Keep your checks current",
+          "detail": "Run a fresh public scan after a site update or whenever you want to check for regressions.",
+          "cta": "Run another scan"
+        }
       }
     },
     "nextStep": {

@@ -14,6 +14,8 @@ interface AppliedChangesPanelProps {
   onUndo: (runIds: string[]) => Promise<UndoOutcome>;
   /** Tells the card which runs were undone here, so the checklist can follow. */
   onUndone?: (runIds: string[]) => void;
+  /** Refresh the guided recommendation after this endpoint reconciles approvals. */
+  onApprovalsRechecked?: () => void;
 }
 
 const STATE_STYLE: Record<AppliedChange["state"], string> = {
@@ -26,7 +28,7 @@ const STATE_STYLE: Record<AppliedChange["state"], string> = {
  * Every change GetSafe 360 made through the connector, kept across reloads,
  * with Undo where the rollback can safely run.
  */
-export function AppliedChangesPanel({ siteId, refreshKey, onUndo, onUndone }: AppliedChangesPanelProps) {
+export function AppliedChangesPanel({ siteId, refreshKey, onUndo, onUndone, onApprovalsRechecked }: AppliedChangesPanelProps) {
   const t = useTranslations("SiteCockpit.wordpress.changes");
   const tFindings = useTranslations("Findings");
   const locale = useLocale();
@@ -42,14 +44,22 @@ export function AppliedChangesPanel({ siteId, refreshKey, onUndo, onUndone }: Ap
       if (!response.ok || !body?.success) throw new Error(body?.error ?? String(response.status));
       setChanges(Array.isArray(body.changes) ? body.changes : []);
       setLoadFailed(false);
+      onApprovalsRechecked?.();
     } catch {
       setLoadFailed(true);
     }
-  }, [siteId]);
+  }, [siteId, onApprovalsRechecked]);
 
   useEffect(() => {
     void load();
   }, [load, refreshKey]);
+
+  useEffect(() => {
+    if (!onApprovalsRechecked) return;
+    const reconcile = () => { void load(); };
+    window.addEventListener("focus", reconcile);
+    return () => window.removeEventListener("focus", reconcile);
+  }, [load, onApprovalsRechecked]);
 
   const titleOf = (change: AppliedChange) => {
     const titles = change.findingIds

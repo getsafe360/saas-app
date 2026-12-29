@@ -39,6 +39,8 @@ export interface WordPressCardProps {
   connectionStatus?: ConnectionStatus;
   lastConnected?: string; // ISO date string
   agentMode?: boolean;
+  guided?: boolean;
+  awaitingApproval?: boolean;
   pluginVersion?: string;
 }
 

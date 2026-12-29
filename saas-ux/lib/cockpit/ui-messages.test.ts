@@ -5,6 +5,7 @@ import test from 'node:test';
 
 import { IntlMessageFormat } from 'intl-messageformat';
 import { FOCUS_CATEGORIES } from './focus';
+import { WORDPRESS_ACTIONS } from './next-action';
 import { PAIRING_MESSAGE_KEYS } from '../wordpress/pairing-messages';
 import { RECOMMENDATIONS, SIGNALS, VERDICTS } from '../wordpress/core-review';
 
@@ -26,6 +27,7 @@ const COMPONENTS: Array<[file: string, namespace: string]> = [
   ['components/site-cockpit/CategoryFocusTabs.tsx', ''],
   ['components/site-cockpit/OverallScoreHero.tsx', ''],
   ['components/site-cockpit/NextStepBanner.tsx', 'nextStep.'],
+  ['components/site-cockpit/SparkyGuidance.tsx', 'sparky.'],
   ['components/site-cockpit/FixPanel.tsx', 'fixPanel.'],
   ['components/site-cockpit/NeedsYouList.tsx', 'needsYou.'],
   ['components/site-cockpit/SiteCockpit.tsx', ''],
@@ -64,6 +66,10 @@ test('every literal translation key used by the cockpit exists in all six langua
 
 test('keys built from known lists exist, and every message parses', () => {
   const dynamic = [
+    ...Object.entries(WORDPRESS_ACTIONS).flatMap(([id, action]) => [
+      `sparky.actions.${id}.title`, `sparky.actions.${id}.detail`,
+      ...(action.target ? [`sparky.actions.${id}.cta`] : []),
+    ]),
     ...FOCUS_CATEGORIES.map((c) => `focus.labels.${c}`),
     ...['high', 'medium', 'low'].map((s) => `nextStep.severity.${s}`),
     ...['high', 'medium', 'low'].map((s) => `needsYou.severity.${s}`),
@@ -95,7 +101,7 @@ test('keys built from known lists exist, and every message parses', () => {
   ];
   for (const locale of LOCALES) {
     for (const key of dynamic) assert.equal(typeof lookup(catalogs[locale], key), 'string', `${locale}: ${key}`);
-    for (const section of ['focus', 'nextStep', 'wordpress', 'connection']) {
+    for (const section of ['focus', 'nextStep', 'sparky', 'wordpress', 'connection']) {
       const walk = (node: any, prefix: string) => {
         for (const [k, v] of Object.entries(node)) {
           // Parsing with tags enabled (as next-intl does) catches broken ICU syntax.

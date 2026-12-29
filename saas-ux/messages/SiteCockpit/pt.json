@@ -677,7 +677,7 @@
           "title": "Ativar a política",
           "early": "O teste está em andamento há {days, plural, =0 {menos de um dia} one {# dia} other {# dias}}. Recomendamos pelo menos {recommended} dias de tráfego normal, para cobrir também as páginas pouco visitadas. Mesmo assim, você já pode revisar.",
           "ready": "O teste já reuniu tráfego suficiente. O Claude analisa o que os navegadores informaram e sugere o que permitir.",
-          "review": "Revisar relatórios com o Claude",
+          "review": "Revisar relatórios com o Sparky",
           "reviewing": "O Claude está revisando…",
           "reviewAgain": "Revisar de novo",
           "aiUnavailable": "A revisão do Claude não está disponível agora. A sugestão permite as fontes comuns e continua bloqueando as que enfraquecem a proteção.",
@@ -936,6 +936,89 @@
         "network": "Falha na conexão → Verifique sua internet e tente novamente.",
         "undo": "Falha ao desfazer → Tente novamente em instantes.",
         "load": "Não foi possível carregar as correções → Atualize a página e tente novamente."
+      }
+    },
+    "sparky": {
+      "guide": "{agent}, o seu guia para o site",
+      "siteHealth": "Resumo do estado do site",
+      "connectionSettings": "Definições de ligação",
+      "tools": "Política de segurança, limpeza e histórico de alterações",
+      "technicalDetails": "Detalhes técnicos",
+      "sources": "Em que se baseia esta recomendação",
+      "scope": "A análise pública mede o que os visitantes e os navegadores veem. As verificações do WordPress usam dados da sua instalação. Cada avaliação tem resultados, pontuações e correções próprios.",
+      "siteSecurity": "Pontuação de segurança pública {score}/100",
+      "wordpressSecurity": "Pontuação de segurança do WordPress {score}/100",
+      "telemetryAt": "Dados do WordPress verificados em {date}",
+      "scanAt": "Análise pública de {date} · {fixes, plural, one {# correção automática identificada} other {# correções automáticas identificadas}}",
+      "actions": {
+        "scanning": {
+          "title": "Está a decorrer uma análise do site",
+          "detail": "A recomendação será atualizada quando a análise terminar."
+        },
+        "fixing": {
+          "title": "Está a decorrer uma correção",
+          "detail": "Aguarde pela conclusão da correção antes de continuar."
+        },
+        "connect": {
+          "title": "Ligue o WordPress",
+          "detail": "Associe o conector para ver as verificações da sua instalação e as correções disponíveis.",
+          "cta": "Ver passos de ligação"
+        },
+        "reconnect": {
+          "title": "Verifique a ligação ao WordPress",
+          "detail": "Restabeleça a ligação para usar os dados mais recentes do conector.",
+          "cta": "Abrir definições de ligação"
+        },
+        "approval": {
+          "title": "Reveja as alterações a aguardar aprovação",
+          "detail": "{approvals, plural, one {Está registada # alteração a aguardar aprovação} other {Estão registadas # alterações a aguardar aprovação}}. Um administrador pode revê-las no GetSafe 360 AI no WordPress.",
+          "cta": "Abrir administração do WordPress"
+        },
+        "verify": {
+          "title": "Reveja os resultados da verificação",
+          "detail": "Uma alteração recente não tem uma verificação bem-sucedida registada. Consulte o estado e as opções para desfazer a alteração no histórico.",
+          "cta": "Abrir histórico de alterações"
+        },
+        "csp": {
+          "title": "Reveja os relatórios da política de segurança",
+          "detail": "{reports, plural, one {# relatório indica um recurso que a política de teste bloquearia} other {# relatórios indicam recursos que a política de teste bloquearia}}. Reveja as origens antes de ativar a proteção.",
+          "cta": "Abrir relatórios da política"
+        },
+        "findings": {
+          "title": "Reveja os resultados do WordPress",
+          "detail": "{findings, plural, one {# verificação do WordPress requer atenção} other {# verificações do WordPress requerem atenção}}. Consulte os passos recomendados e reveja as alterações antes de as aplicar.",
+          "cta": "Abrir lista de verificações"
+        },
+        "cleanup": {
+          "title": "Reveja os componentes do WordPress que não usa",
+          "detail": "Verifique os plugins e temas inativos antes de decidir o que remover.",
+          "cta": "Abrir ferramentas de limpeza"
+        },
+        "telemetry": {
+          "title": "Verifique se existem dados recentes do WordPress",
+          "detail": "Verifique a ligação antes de usar a lista. Os dados recentes do conector estão indisponíveis.",
+          "cta": "Abrir definições de ligação"
+        },
+        "firstScan": {
+          "title": "Inicie uma análise pública do site",
+          "detail": "Veja como as páginas funcionam para os visitantes e identifique problemas fora das verificações do WordPress.",
+          "cta": "Iniciar análise"
+        },
+        "retryScan": {
+          "title": "Repita a análise pública",
+          "detail": "A análise não terminou. Volte a executá-la para atualizar os resultados públicos.",
+          "cta": "Repetir análise"
+        },
+        "publicFindings": {
+          "title": "Reveja os resultados da análise pública",
+          "detail": "{issues, plural, one {A análise pública encontrou # problema} other {A análise pública encontrou # problemas}}. O relatório mostra as verificações afetadas e as correções disponíveis.",
+          "cta": "Abrir relatório"
+        },
+        "maintain": {
+          "title": "Mantenha as verificações atualizadas",
+          "detail": "Faça uma nova análise pública após atualizar o site ou para verificar se algum problema voltou.",
+          "cta": "Executar nova análise"
+        }
       }
     },
     "nextStep": {

@@ -16,6 +16,7 @@ import { transformToSiteCockpitResponse } from "@/lib/cockpit/transform-api-data
 import type { SiteCockpitResponse } from "@/types/site-cockpit";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { PlanName } from "@/lib/plans/config";
+import type { WebsiteIntelligence } from "@/lib/cockpit/next-action";
 
 interface SiteCockpitLoaderProps {
   siteId: string;
@@ -24,6 +25,7 @@ interface SiteCockpitLoaderProps {
   wordpressConnectionStatus?: ConnectionStatus;
   wordpressLastConnected?: string;
   wordpressOnly?: boolean;
+  intelligence?: WebsiteIntelligence;
   wpVersion?: string;
   pluginVersion?: string;
   /** A fix was applied on this site before; the reports card is offered once that is true. */
@@ -228,6 +230,7 @@ export function SiteCockpitLoader({
   wordpressConnectionStatus = "disconnected",
   wordpressLastConnected,
   wordpressOnly = false,
+  intelligence,
   wpVersion,
   pluginVersion,
   hasAppliedFixes,
@@ -272,6 +275,7 @@ export function SiteCockpitLoader({
         const raw = await res.json();
         if (cancelled) return;
         const cockpitData = transformToSiteCockpitResponse(raw);
+        setFailed(false);
         setData(cockpitData);
 
         // Persist screenshot, favicon, page title, and scores back to the site record
@@ -308,7 +312,7 @@ export function SiteCockpitLoader({
 
     load();
     return () => { cancelled = true; };
-  }, [siteId, siteUrl]);
+  }, [siteId, siteUrl, intelligence?.site.connection]);
 
   // The first scan has the page to itself, so there is only ever one set of numbers.
   if (scanState.phase === "running" && !stored?.scan) {
@@ -360,6 +364,7 @@ export function SiteCockpitLoader({
       wordpressConnectionStatus={wordpressConnectionStatus}
       wordpressLastConnected={wordpressLastConnected}
       wordpressOnly={wordpressOnly}
+      intelligence={intelligence}
       wpVersion={wpVersion}
       pluginVersion={pluginVersion}
       hasAppliedFixes={hasAppliedFixes}

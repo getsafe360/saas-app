@@ -654,7 +654,7 @@
             "Apri nel cockpit il passaggio **Serve il tuo intervento** **Nessuna Content-Security-Policy**, oppure la scheda **Content-Security-Policy** nella pagina WordPress, e fai clic su **Crea una policy**. GetSafe 360 AI legge la tua home page e alcune pagine interne e propone una policy.",
             "Fai clic su **Avvia la prova (solo report)**. La policy viene inviata insieme alle tue pagine, ma non viene bloccato nulla: i browser dei visitatori segnalano soltanto ciò che avrebbe bloccato.",
             "Lascia la prova in corso. Se nessun browser segnala problemi per 7 giorni e le tue pagine continuano a non caricare nulla che la policy non consenta, GetSafe 360 AI attiva la policy automaticamente e controlla che sia attiva.",
-            "Se i browser hanno segnalato fonti bloccate, non viene attivato nulla da solo: **Analizza i report con Claude** suggerisce cosa consentire e decidi tu, fonte per fonte."
+            "Se i browser hanno segnalato fonti bloccate, non viene attivato nulla da solo: **Analizza i report con Sparky** suggerisce cosa consentire e decidi tu, fonte per fonte."
           ],
           "note": "Ferma la prova o annulla la policy in qualsiasi momento in **Modifiche applicate**: torna lo stato precedente. Su un sito che attende approvazioni, il primo passaggio e l’attivazione attendono una volta in **GetSafe 360 AI → In attesa della tua approvazione**, a meno che tu non abbia attivato le correzioni di sicurezza automatiche."
         },
