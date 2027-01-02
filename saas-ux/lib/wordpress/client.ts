@@ -349,7 +349,11 @@ export class WordPressClient {
    * Requires plugin v1.3.1+.
    */
   async pull(): Promise<WordPressPullResponse> {
-    return this.request<WordPressPullResponse>('pull');
+    const response = await this.request<Omit<WordPressPullResponse, 'plugins'> & { plugins?: unknown }>('pull');
+    // PHP serializes the active_plugins option as an object when its numeric keys have gaps.
+    const plugins = response.plugins;
+    const entries = plugins && typeof plugins === 'object' ? Object.values(plugins) : [];
+    return { ...response, plugins: entries.filter((entry): entry is string => typeof entry === 'string') };
   }
 
   /**
