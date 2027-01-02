@@ -677,7 +677,7 @@
           "title": "Activer la politique",
           "early": "Le test tourne depuis {days, plural, =0 {moins d’un jour} one {# jour} other {# jours}}. Nous recommandons au moins {recommended} jours de trafic normal pour couvrir aussi les pages peu visitées. Vous pouvez toutefois lancer l’analyse dès maintenant.",
           "ready": "Le test a recueilli assez de trafic. Claude examine ce que les navigateurs ont signalé et propose ce qu’il faut autoriser.",
-          "review": "Analyser les rapports avec Claude",
+          "review": "Analyser les rapports avec Sparky",
           "reviewing": "Claude analyse…",
           "reviewAgain": "Analyser à nouveau",
           "aiUnavailable": "L’analyse de Claude n’est pas disponible pour le moment. La proposition autorise les sources courantes et continue de bloquer celles qui affaiblissent la protection.",
@@ -936,6 +936,89 @@
         "network": "Connexion échouée → Vérifiez votre connexion internet et réessayez.",
         "undo": "Annulation échouée → Réessayez dans un instant.",
         "load": "Impossible de charger les corrections → Actualisez la page et réessayez."
+      }
+    },
+    "sparky": {
+      "guide": "{agent}, votre guide web",
+      "siteHealth": "Vue d’ensemble de la santé du site",
+      "connectionSettings": "Paramètres de connexion",
+      "tools": "Politique de sécurité, nettoyage et historique des modifications",
+      "technicalDetails": "Détails techniques",
+      "sources": "Sur quoi repose cette recommandation",
+      "scope": "L’analyse publique mesure ce que voient les visiteurs et les navigateurs. Les vérifications WordPress utilisent les données de votre installation. Chaque évaluation a ses constats, ses scores et ses corrections.",
+      "siteSecurity": "Score de sécurité publique {score}/100",
+      "wordpressSecurity": "Score de sécurité WordPress {score}/100",
+      "telemetryAt": "Données WordPress vérifiées le {date}",
+      "scanAt": "Analyse publique du {date} · {fixes, plural, one {# correction automatique détectée} other {# corrections automatiques détectées}}",
+      "actions": {
+        "scanning": {
+          "title": "Une analyse du site est en cours",
+          "detail": "La recommandation sera mise à jour à la fin de l’analyse."
+        },
+        "fixing": {
+          "title": "Une correction est en cours",
+          "detail": "Attendez la fin de la correction avant de passer à une autre étape."
+        },
+        "connect": {
+          "title": "Connectez WordPress",
+          "detail": "Associez le connecteur pour consulter les vérifications internes et les corrections disponibles.",
+          "cta": "Voir les étapes de connexion"
+        },
+        "reconnect": {
+          "title": "Vérifiez la connexion WordPress",
+          "detail": "Rétablissez la connexion pour utiliser les données récentes du connecteur.",
+          "cta": "Ouvrir les paramètres de connexion"
+        },
+        "approval": {
+          "title": "Examinez les modifications en attente d’approbation",
+          "detail": "{approvals, plural, one {# modification est enregistrée comme étant en attente} other {# modifications sont enregistrées comme étant en attente}}. Un administrateur peut les examiner dans GetSafe 360 AI depuis WordPress.",
+          "cta": "Ouvrir l’administration WordPress"
+        },
+        "verify": {
+          "title": "Consultez les résultats de vérification",
+          "detail": "Une modification récente n’a pas de vérification réussie enregistrée. Consultez son état et les options d’annulation dans l’historique.",
+          "cta": "Ouvrir l’historique des modifications"
+        },
+        "csp": {
+          "title": "Examinez les rapports de politique de sécurité",
+          "detail": "{reports, plural, one {# rapport signale une ressource que la politique de test bloquerait} other {# rapports signalent des ressources que la politique de test bloquerait}}. Vérifiez les sources avant d’activer la protection.",
+          "cta": "Ouvrir les rapports de politique"
+        },
+        "findings": {
+          "title": "Examinez les constats WordPress",
+          "detail": "{findings, plural, one {# vérification WordPress nécessite votre attention} other {# vérifications WordPress nécessitent votre attention}}. Consultez les étapes recommandées et examinez les modifications avant de les appliquer.",
+          "cta": "Ouvrir la liste de vérifications"
+        },
+        "cleanup": {
+          "title": "Examinez les composants WordPress inutilisés",
+          "detail": "Vérifiez les extensions et les thèmes inutilisés avant de décider lesquels supprimer.",
+          "cta": "Ouvrir les outils de nettoyage"
+        },
+        "telemetry": {
+          "title": "Vérifiez les données WordPress récentes",
+          "detail": "Vérifiez la connexion avant de suivre la liste. Les données récentes du connecteur sont indisponibles.",
+          "cta": "Ouvrir les paramètres de connexion"
+        },
+        "firstScan": {
+          "title": "Lancez une analyse publique du site",
+          "detail": "Découvrez l’expérience des visiteurs et les problèmes hors du périmètre WordPress.",
+          "cta": "Lancer l’analyse"
+        },
+        "retryScan": {
+          "title": "Relancez l’analyse publique",
+          "detail": "L’analyse n’a pas abouti. Relancez-la pour actualiser les constats publics.",
+          "cta": "Relancer l’analyse"
+        },
+        "publicFindings": {
+          "title": "Examinez les résultats de l’analyse publique",
+          "detail": "{issues, plural, one {L’analyse publique a détecté # problème} other {L’analyse publique a détecté # problèmes}}. Le rapport indique les vérifications concernées et les corrections disponibles.",
+          "cta": "Ouvrir le rapport"
+        },
+        "maintain": {
+          "title": "Gardez vos vérifications à jour",
+          "detail": "Relancez une analyse publique après une mise à jour du site ou pour vérifier si des problèmes sont revenus.",
+          "cta": "Lancer une nouvelle analyse"
+        }
       }
     },
     "nextStep": {

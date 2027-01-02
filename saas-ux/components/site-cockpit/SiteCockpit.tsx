@@ -34,6 +34,8 @@ import { ConnectionCard } from "./cards/ConnectionCard";
 import { ReportCard } from "./cards/ReportCard";
 import { OverallScoreHero } from "./OverallScoreHero";
 import { NextStepBanner } from "./NextStepBanner";
+import { SparkyGuidance } from "./SparkyGuidance";
+import type { WebsiteIntelligence } from "@/lib/cockpit/next-action";
 import { FixPanel } from "./FixPanel";
 import { NeedsYouList } from "./NeedsYouList";
 import { CategoryFocusTabs, type FocusTab } from "./CategoryFocusTabs";
@@ -66,6 +68,7 @@ interface SiteCockpitProps {
   wordpressConnectionStatus?: ConnectionStatus;
   wordpressLastConnected?: string;
   wordpressOnly?: boolean;
+  intelligence?: WebsiteIntelligence;
   wpVersion?: string;
   pluginVersion?: string;
   hasAppliedFixes?: boolean;
@@ -73,6 +76,7 @@ interface SiteCockpitProps {
   scan?: StoredScan | null;
   scanState?: SiteScanState;
   onScan?: () => void;
+  onRefreshTelemetry?: () => void;
 }
 
 interface CardConfig {
@@ -142,6 +146,7 @@ export function SiteCockpit({
   wordpressConnectionStatus = "disconnected",
   wordpressLastConnected,
   wordpressOnly = false,
+  intelligence,
   wpVersion,
   pluginVersion,
   hasAppliedFixes,
@@ -149,6 +154,7 @@ export function SiteCockpit({
   scan = null,
   scanState = { phase: "idle" },
   onScan = () => {},
+  onRefreshTelemetry,
 }: SiteCockpitProps) {
   const t = useTranslations("SiteCockpit");
   const params = useParams();
@@ -263,7 +269,9 @@ export function SiteCockpit({
   useEffect(() => {
     if (window.location.hash !== "#connection-card") return;
     const timer = window.setTimeout(() => {
-      document.getElementById("connection-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const connection = document.getElementById("connection-card");
+      if (connection instanceof HTMLDetailsElement) connection.open = true;
+      connection?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 100);
     return () => window.clearTimeout(timer);
   }, []);
@@ -401,24 +409,48 @@ export function SiteCockpit({
   // Hidden cards stay mounted, so switching tabs never discards a card's state
   // (fix results and Undo in the WordPress checklist, an optimization in flight).
   const isShown = (cardId: string) => focus === "all" || cardId === focus || cardId === "optimization";
+  const guidance = wordpressOnly && isWordPress ? intelligence : undefined;
+  const scoreHero = (
+    <OverallScoreHero
+      summary={data.summary}
+      domain={data.domain}
+      finalUrl={data.finalUrl}
+      metaTitle={data.meta?.title}
+      wordpressScore={isConnected ? (data.wordpress?.score ?? undefined) : undefined}
+      cms={data.cms}
+      onSelectCategory={wordpressOnly ? undefined : selectFromHero}
+      hideCategoryScores={wordpressOnly ? !isConnected : focusTabs.length > 1}
+      scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount, passed: scan.passedCount } : undefined}
+      connectedHref={!wordpressOnly && siteId && isWordPress && isConnected ? wordpressPagePath(siteId) : undefined}
+    />
+  );
+  const connectionCard = siteId && (wordpressOnly || !isWordPress) && (
+    <ConnectionCard
+      siteId={siteId}
+      siteUrl={data.finalUrl}
+      cmsType={data.cms.type}
+      connectionStatus={wordpressConnectionStatus}
+      lastConnected={wordpressLastConnected}
+      wpVersion={wpVersion}
+      pluginVersion={pluginVersion}
+      onHealthChecked={guidance ? onRefreshTelemetry : undefined}
+    />
+  );
 
   return (
     <div
       className="min-h-screen"
       style={{ background: "var(--background-default)" }}
     >
-      <OverallScoreHero
-        summary={data.summary}
-        domain={data.domain}
-        finalUrl={data.finalUrl}
-        metaTitle={data.meta?.title}
-        wordpressScore={isConnected ? (data.wordpress?.score ?? undefined) : undefined}
-        cms={data.cms}
-        onSelectCategory={wordpressOnly ? undefined : selectFromHero}
-        hideCategoryScores={wordpressOnly ? !isConnected : focusTabs.length > 1}
-        scanCounts={scan ? { issues: scan.issueCount, fixable: scan.fixableCount, passed: scan.passedCount } : undefined}
-        connectedHref={!wordpressOnly && siteId && isWordPress && isConnected ? wordpressPagePath(siteId) : undefined}
-      />
+      {guidance ? (
+        <div className="mx-auto max-w-7xl space-y-4 px-4 py-6 sm:px-6 lg:px-8">
+          <SparkyGuidance context={guidance} wordpress={data.wordpress} scanState={scanState} onScan={onScan} />
+          <details className="rounded-lg border border-[var(--border-default)]">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium">{t("sparky.siteHealth")}</summary>
+            {scoreHero}
+          </details>
+        </div>
+      ) : scoreHero}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* The one thing to do next (the WordPress page has its own flow) */}
@@ -468,7 +500,7 @@ export function SiteCockpit({
         )}
 
         {/* The WordPress page: what it is for, above the connection steps. Once connected, the same line sits in the WordPress card. */}
-        {wordpressOnly && !isConnected && (
+        {wordpressOnly && !isConnected && !guidance && (
           <div
             className="mb-6 rounded-2xl border p-5 backdrop-blur-sm"
             style={{
@@ -496,19 +528,16 @@ export function SiteCockpit({
 
         {/* Connection Card — handles all connection methods */}
         {/* A connected WordPress site shows a small chip in the header instead; the full card lives on the WordPress page. */}
-        {siteId && (wordpressOnly || !isWordPress) && (
-          <div id="connection-card" className="mb-6 scroll-mt-4">
-            <ConnectionCard
-              siteId={siteId}
-              siteUrl={data.finalUrl}
-              cmsType={data.cms.type}
-              connectionStatus={wordpressConnectionStatus}
-              lastConnected={wordpressLastConnected}
-              wpVersion={wpVersion}
-              pluginVersion={pluginVersion}
-            />
+        {connectionCard && (guidance && isConnected ? (
+          <details id="connection-card" tabIndex={-1} className="mb-6 scroll-mt-4 rounded-lg border border-[var(--border-default)]">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium">{t("sparky.connectionSettings")}</summary>
+            {connectionCard}
+          </details>
+        ) : (
+          <div id="connection-card" tabIndex={-1} className="mb-6 scroll-mt-4">
+            {connectionCard}
           </div>
-        )}
+        ))}
 
         {editable && (
           <div className="mb-6">
@@ -625,6 +654,7 @@ export function SiteCockpit({
                       connectionStatus={wordpressConnectionStatus}
                       lastConnected={wordpressLastConnected}
                       agentMode={wordpressOnly}
+                      guided={!!guidance}
                       pluginVersion={pluginVersion}
                     />
                   );

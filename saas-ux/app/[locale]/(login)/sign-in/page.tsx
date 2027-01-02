@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
+import { SignIn } from "@clerk/nextjs";
 import { CheckCircle2 } from "lucide-react";
 import { Login } from "../login";
 import type { Metadata } from 'next';
@@ -9,7 +10,15 @@ export const metadata: Metadata = {
   title: 'Sign in',
   description: 'Sign in to your GetSafe 360 account'
 };
-export default function SignInPage() {
+export default async function SignInPage({ searchParams }: {
+  searchParams: Promise<{ redirect?: string | string[] }>;
+}) {
+  const { redirect } = await searchParams;
+  const legacyCheckout = redirect === "checkout";
+  const returnTo = typeof redirect === "string" && /^\/(?![\\/])/.test(redirect) && !/[\\\u0000-\u0020]/.test(redirect)
+    ? redirect
+    : undefined;
+
   return (
     <div className="min-h-screen grid md:grid-cols-2 bg-gradient-to-b from-white to-slate-50 dark:from-slate-950 dark:to-slate-900">
       {/* Brand / Marketing side */}
@@ -53,18 +62,21 @@ export default function SignInPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-900/70 shadow-xl backdrop-blur p-6">
-            <Suspense>
-              <Login mode="signin" />
-            </Suspense>
-          </div>
-
-          <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
-            Don&apos;t have an account?{" "}
-            <Link href="/sign-up" className="font-medium text-indigo-600 hover:text-indigo-500">
-              Create one
-            </Link>
-          </p>
+          {legacyCheckout ? (
+            <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-900/70 shadow-xl backdrop-blur p-6">
+              <Suspense>
+                <Login mode="signin" />
+              </Suspense>
+              <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+                Don&apos;t have an account?{" "}
+                <Link href="/sign-up" className="font-medium text-indigo-600 hover:text-indigo-500">
+                  Create one
+                </Link>
+              </p>
+            </div>
+          ) : (
+            <SignIn routing="hash" forceRedirectUrl={returnTo} />
+          )}
         </div>
       </main>
     </div>

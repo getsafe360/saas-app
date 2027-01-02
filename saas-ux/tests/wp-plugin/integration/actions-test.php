@@ -14,11 +14,11 @@ function check($ok, $label) {
 update_option('getsafe360_connector', ['site_token' => 'integration-token']);
 $key = hash('sha256', 'integration-token');
 
-function run_action($key, $type, $payload, $id = 'test-action') {
+function run_action($key, $type, $payload, $id = 'test-action', $run_id = null) {
   $req = new WP_REST_Request('POST', '/getsafe360/v1/actions');
   if ($key) $req->set_header('X-API-Key', $key);
   $req->set_header('Content-Type', 'application/json');
-  $req->set_body(wp_json_encode(['actions' => [['id' => $id, 'type' => $type, 'payload' => $payload]]]));
+  $req->set_body(wp_json_encode(['actions' => [['id' => $id, 'type' => $type, 'payload' => $payload, 'runId' => $run_id]]]));
   $res = rest_do_request($req);
   $data = $res->get_data();
   return $res->get_status() === 200 ? $data['results'][0] : ['status' => 'http-' . $res->get_status()];
@@ -66,10 +66,14 @@ function decide($decision, $id) {
   return $m->invoke(connector(), $decision, $id);
 }
 
-function pending_ids($key) {
+function pull_connector($key) {
   $req = new WP_REST_Request('GET', '/getsafe360/v1/pull');
   $req->set_header('X-API-Key', $key);
-  return array_column(rest_do_request($req)->get_data()['pendingApproval'], 'id');
+  return rest_do_request($req)->get_data();
+}
+
+function pending_ids($key) {
+  return array_column(pull_connector($key)['pendingApproval'], 'id');
 }
 
 function proposed($res) {
@@ -78,10 +82,13 @@ function proposed($res) {
 
 // ---------- file editor lock ----------
 check(current_user_can('edit_plugins'), 'admin can edit plugin files before the lock');
-$res = run_action($key, 'update_connector_setting', ['key' => 'disableFileEditor', 'enabled' => true], 'file-editor');
+$file_editor_run = wp_generate_uuid4();
+delete_option('getsafe360_undone_changes');
+$res = run_action($key, 'update_connector_setting', ['key' => 'disableFileEditor', 'enabled' => true], 'file-editor', $file_editor_run);
 check(proposed($res), 'file editor lock is proposed, not applied');
 check(current_user_can('edit_plugins'), 'nothing changes before approval');
 check(in_array('file-editor', pending_ids($key), true), 'the proposal is listed as pending in /pull');
+check(in_array($file_editor_run, array_column(pull_connector($key)['pendingApproval'], 'runId'), true), 'the pending proposal identifies its dashboard run');
 check(audit($key)['security']['fileEditDisabled'] === false, 'audit still reports the file editor as enabled');
 list($type) = decide('approve', 'file-editor');
 check($type === 'success', 'the administrator approves the file editor lock');
@@ -91,6 +98,12 @@ check(!in_array('file-editor', pending_ids($key), true), 'an approved proposal i
 check(isset(get_option('getsafe360_local_changes', [])['file-editor']), 'the applied change is listed in the plugin page with its undo');
 list($type) = decide('undo', 'file-editor');
 check($type === 'success' && current_user_can('edit_plugins'), 'undo in WordPress unlocks the file editor');
+$undo_receipts = pull_connector($key)['undoneChanges'];
+check(count($undo_receipts) === 1 && $undo_receipts[0]['runId'] === $file_editor_run && strtotime($undo_receipts[0]['undoneAt']) !== false, 'the connector reports a timestamped undo for the original dashboard run');
+$next_file_editor_run = wp_generate_uuid4();
+run_action($key, 'update_connector_setting', ['key' => 'disableFileEditor', 'enabled' => true], 'file-editor', $next_file_editor_run);
+decide('dismiss', 'file-editor');
+check(pull_connector($key)['undoneChanges'] === $undo_receipts, 'dismissing a later run of the same fixer preserves only the original undo receipt');
 
 // A dismissed proposal changes nothing.
 run_action($key, 'update_connector_setting', ['key' => 'disableXmlRpc', 'enabled' => true], 'xmlrpc');

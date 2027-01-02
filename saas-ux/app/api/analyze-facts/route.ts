@@ -8,6 +8,8 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { getRedisCredentials } from "@/lib/api/redis";
 import { getDb } from "@/lib/db/drizzle";
+import { getDrizzle } from "@/lib/db/postgres";
+import { syncWordPressUndos } from "@/lib/wordpress/approval-sync";
 import { sites, users, wordpressSiteSnapshots } from "@/lib/db/schema";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { getUser } from "@/lib/db/queries";
@@ -367,6 +369,13 @@ async function getConnectedWordPressTelemetry(siteId: string) {
 
       snapshot = buildSnapshot(status, capabilities, pull);
       live = true;
+      if (pull.undoneChanges?.length) {
+        try {
+          await syncWordPressUndos(getDrizzle(), site.id, pull);
+        } catch (error) {
+          console.warn('[analyze-facts] WordPress undo sync skipped:', error);
+        }
+      }
 
       // Connector ≥ 1.6: read-only audit. Optional; a failure only leaves checks unknown.
       if (capabilities.capabilities?.siteAudit) {

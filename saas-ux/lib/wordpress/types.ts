@@ -480,7 +480,7 @@ export interface WordPressSeoEnvironment {
   headingFix?: boolean;
 }
 
-export type WordPressConnectorActionRequest =
+export type WordPressConnectorActionRequest = { runId?: string } & (
   | { id: string; type: 'update_connector_setting'; payload: WordPressConnectorSettingPayload }
   | { id: string; type: 'set_security_headers'; payload: WordPressSecurityHeadersPayload }
   | { id: string; type: 'set_config_permissions'; payload: WordPressConfigPermissionsPayload }
@@ -517,7 +517,7 @@ export type WordPressConnectorActionRequest =
   | { id: string; type: 'set_search_visibility'; payload: WordPressSearchVisibilityPayload }
   | { id: string; type: 'set_attachment_pages'; payload: WordPressAttachmentPagesPayload }
   | { id: string; type: 'set_heading_fix'; payload: WordPressHeadingFixPayload }
-  | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload };
+  | { id: string; type: 'set_seo_meta'; payload: WordPressSeoMetaPayload });
 
 export interface WordPressConnectorActionResult {
   id: string;

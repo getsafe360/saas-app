@@ -10,6 +10,14 @@ export { buildWordPressFacts } from "@/lib/engine/wordpress/facts";
 
 export type AnalysisDepthRecommendation = "quick" | "balanced" | "deep";
 
+const SEPARATE_PANELS = new Set(["wp-inactive-plugins", "wp-unused-themes", "sec-csp"]);
+
+export function checklistFindings(findings: readonly WordPressHealthFinding[]): WordPressHealthFinding[] {
+  return findings.filter((finding) =>
+    (finding.status === "fail" || finding.status === "warning") && !SEPARATE_PANELS.has(finding.id),
+  );
+}
+
 export function recommendWordPressAnalysisDepth(findings: WordPressHealthFinding[]): AnalysisDepthRecommendation {
   const actionable = findings.filter((finding) => finding.status === "fail" || finding.status === "warning");
   const unresolvedRisk = actionable.reduce((sum, finding) => sum + (finding.estimatedRiskReduction ?? 0), 0);

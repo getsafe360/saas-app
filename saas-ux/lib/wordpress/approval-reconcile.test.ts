@@ -57,6 +57,16 @@ test('a throwing live check leaves the run pending instead of dismissing it', as
   assert.deepEqual(out.map((d) => d.outcome), ['pending']);
 });
 
+test('the WordPress run ID identifies the queued run when saves arrive out of order', async () => {
+  const out = await reconcileApprovals({
+    runs: [queued('other', 'security-headers', '2026-01-03'), queued('waiting', 'security-headers', '2026-01-01')],
+    pendingIds: new Set(['security-headers']),
+    pendingRunByAction: new Map([['security-headers', 'waiting']]),
+    verify: async () => { throw new Error('the queued action should not be verified'); },
+  });
+  assert.deepEqual(out.map((d) => [d.runId, d.outcome]), [['other', 'superseded'], ['waiting', 'pending']]);
+});
+
 test('approvedInWordPress reads the marker reconciliation stores', () => {
   assert.equal(approvedInWordPress({ resultPayload: { approvedInWordPress: true } }), true);
   assert.equal(approvedInWordPress({ resultPayload: {} }), false);

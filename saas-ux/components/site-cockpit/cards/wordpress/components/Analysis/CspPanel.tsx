@@ -11,6 +11,7 @@ interface CspPanelProps {
   /** Bumped after Undo elsewhere, so a stopped test disappears. */
   refreshKey?: number;
   onStarted?: () => void;
+  onReportsRefreshed?: () => void;
   /** The site already sends a CSP: without a test or enforced policy of ours there is nothing to offer. */
   hasOwnPolicy?: boolean;
 }
@@ -49,7 +50,7 @@ function errorKey(code: unknown): string {
  * Content-Security-Policy builder: proposes a policy from what the site loads,
  * tests it in report-only mode and shows what browsers would have blocked.
  */
-export function CspPanel({ siteId, refreshKey = 0, onStarted, hasOwnPolicy = false }: CspPanelProps) {
+export function CspPanel({ siteId, refreshKey = 0, onStarted, onReportsRefreshed, hasOwnPolicy = false }: CspPanelProps) {
   const t = useTranslations("SiteCockpit.wordpress.csp");
   const locale = useLocale();
   const [status, setStatus] = useState<Status | null>(null);
@@ -108,6 +109,7 @@ export function CspPanel({ siteId, refreshKey = 0, onStarted, hasOwnPolicy = fal
   const refresh = async () => {
     setBusy("refresh");
     await load();
+    onReportsRefreshed?.();
     setBusy(null);
   };
 

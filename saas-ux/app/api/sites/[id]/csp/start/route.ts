@@ -3,6 +3,7 @@
 // POST: starts testing a CSP in report-only mode through the connector (≥ 1.10).
 // Recorded as an action run, so it appears in Applied changes with Undo.
 
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDrizzle } from '@/lib/db/postgres';
 import { wordpressActionRuns } from '@/lib/db/schema/wordpress/agent';
@@ -64,10 +65,11 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
     policy = policyFromScan(siteId, site.siteUrl, scan.pages.map((page) => page.resources));
   }
 
+  const runId = randomUUID();
   let connectorResult: Awaited<ReturnType<typeof client.applyActions>>['results'][number] | null = null;
   try {
     const response = await client.applyActions([
-      { id: CSP_TEST_ACTION_ID, type: 'set_security_headers', payload: { headers: { [CSP_TEST_HEADER]: policy } } },
+      { id: CSP_TEST_ACTION_ID, runId, type: 'set_security_headers', payload: { headers: { [CSP_TEST_HEADER]: policy } } },
     ]);
     connectorResult = response.results.find((item) => item.id === CSP_TEST_ACTION_ID) ?? null;
   } catch {
@@ -81,6 +83,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
   const [run] = await db
     .insert(wordpressActionRuns)
     .values({
+      id: runId,
       siteId,
       actionId: CSP_TEST_ACTION_ID,
       actionType: 'set_security_headers',

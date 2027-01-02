@@ -1,7 +1,7 @@
 // components/site-cockpit/cards/wordpress/WordPressCard.tsx
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { CockpitCard } from "../CockpitCard";
 import { WordPressIcon } from "@/components/icons/WordPress";
@@ -40,6 +40,21 @@ const CATEGORY_SCORE_LABEL: Record<string, string> = {
 };
 import { ConnectionBanner } from "./components/ConnectionStatus/ConnectionBanner";
 import { ReconnectionModal } from "./components/ConnectionStatus/ReconnectionModal";
+
+function WordPressDetails({ enabled, label, children }: {
+  enabled: boolean;
+  label: string;
+  children: ReactNode;
+}) {
+  if (!enabled) return <>{children}</>;
+  return (
+    <details className="rounded-lg border border-[var(--border-default)]">
+      <summary className="cursor-pointer px-4 py-3 text-sm font-medium">{label}</summary>
+      <div className="space-y-3 px-4 pb-4">{children}</div>
+    </details>
+  );
+}
+
 export function WordPressCard({
   id,
   data,
@@ -50,6 +65,7 @@ export function WordPressCard({
   connectionStatus: initialStatus = "disconnected",
   lastConnected,
   agentMode = false,
+  guided = false,
   pluginVersion,
 }: WordPressCardProps) {
   const router = useRouter();
@@ -59,6 +75,11 @@ export function WordPressCard({
   const findingText = useFindingText();
   // Bumped after the checklist applies or undoes, so Applied changes reloads.
   const [changesVersion, setChangesVersion] = useState(0);
+  const refreshGuidance = useCallback(() => router.refresh(), [router]);
+  const refreshChanges = () => {
+    setChangesVersion((version) => version + 1);
+    if (guided) router.refresh();
+  };
   const [undoneElsewhere, setUndoneElsewhere] = useState<ReadonlySet<string>>(new Set());
   const markUndone = useCallback((runIds: string[]) => {
     setUndoneElsewhere((prev) => new Set([...prev, ...runIds]));
@@ -228,7 +249,7 @@ export function WordPressCard({
         console.warn("[WordPressCard] remediation failed", response.status, body?.error);
         return { ok: false, error: "apply" };
       }
-      setChangesVersion((v) => v + 1);
+      refreshChanges();
       return { ok: true, items: Array.isArray(body.items) ? (body.items as RemediationItem[]) : [] };
     } catch (error) {
       console.error("[WordPressCard] remediation failed", error);
@@ -248,7 +269,7 @@ export function WordPressCard({
       if (body?.error === "UNDO_NEWER_CHANGES_FIRST") return { ok: false, error: "undoNewerFirst" };
       const outcomes: Array<{ runId: string; status: string }> = Array.isArray(body?.outcomes) ? body.outcomes : [];
       if (outcomes.length === 0) return { ok: false, error: "undo" };
-      setChangesVersion((v) => v + 1);
+      refreshChanges();
       return {
         ok: true,
         undoneRunIds: outcomes.filter((o) => o.status === "rolled_back").map((o) => o.runId),
@@ -312,7 +333,7 @@ export function WordPressCard({
 
       {/* WordPress Analysis Panels */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
+        {!guided && <div className="flex items-center justify-between gap-2">
           <p className="text-sm" style={{ color: "var(--text-subtle)" }}>
             {agentMode ? t("wordpress.agentDescription") : t("wordpress.title")}
           </p>
@@ -326,19 +347,20 @@ export function WordPressCard({
               {t("wordpress.openWorkspace")}
             </button>
           )}
-        </div>
+        </div>}
 
         {wordpress.categoryScores && (
+          <WordPressDetails enabled={guided} label={t("wordpress.categoryScores")}>
           <div
             className="rounded-lg border p-3"
             style={{ borderColor: "var(--border-default)" }}
           >
-            <div
+            {!guided && <div
               className="text-xs mb-2"
               style={{ color: "var(--text-subtle)" }}
             >
               {t("wordpress.categoryScores")}
-            </div>
+            </div>}
             <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
               {Object.entries(wordpress.categoryScores).map(
                 ([category, value]) => (
@@ -369,6 +391,7 @@ export function WordPressCard({
               )}
             </div>
           </div>
+          </WordPressDetails>
         )}
 
         {topRedFlags.length > 0 && (
@@ -387,35 +410,43 @@ export function WordPressCard({
           </div>
         )}
 
-        <HealthFindingsPanel
-          findings={wordpress.healthFindings ?? []}
-          onApply={handleApply}
-          onUndo={handleUndo}
-          onRescan={handleRescan}
-          externallyUndone={undoneElsewhere}
-          currentScore={wordpress.score ?? undefined}
-        />
-
-        {/* Shown while there is something to build, test or watch; a policy of the
-            site's own (CSP check passing, no test of ours) hides it. */}
-        {siteId && cspFinding && (
-          <CspPanel
-            siteId={siteId}
-            refreshKey={changesVersion + undoneElsewhere.size}
-            onStarted={() => setChangesVersion((version) => version + 1)}
-            hasOwnPolicy={cspFinding.status === "pass"}
+        <div id={guided ? "wordpress-findings" : undefined} tabIndex={guided ? -1 : undefined} className={guided ? "scroll-mt-4" : "contents"}>
+          <HealthFindingsPanel
+            findings={wordpress.healthFindings ?? []}
+            onApply={handleApply}
+            onUndo={handleUndo}
+            onRescan={handleRescan}
+            externallyUndone={undoneElsewhere}
+            currentScore={wordpress.score ?? undefined}
           />
-        )}
-
-        {siteId && <CleanupPanel siteId={siteId} onRemoved={handleRescan} />}
+        </div>
 
         {siteId && (
-          <AppliedChangesPanel
-            siteId={siteId}
-            refreshKey={changesVersion}
-            onUndo={handleUndo}
-            onUndone={markUndone}
-          />
+          <WordPressDetails enabled={guided} label={t("sparky.tools")}>
+            {cspFinding && (
+              <div id={guided ? "wordpress-csp" : undefined} tabIndex={guided ? -1 : undefined} className={guided ? "scroll-mt-4" : "contents"}>
+                <CspPanel
+                  siteId={siteId}
+                  refreshKey={changesVersion + undoneElsewhere.size}
+                  onStarted={refreshChanges}
+                  onReportsRefreshed={guided ? refreshGuidance : undefined}
+                  hasOwnPolicy={cspFinding.status === "pass"}
+                />
+              </div>
+            )}
+            <div id={guided ? "wordpress-cleanup" : undefined} tabIndex={guided ? -1 : undefined} className={guided ? "scroll-mt-4" : "contents"}>
+              <CleanupPanel siteId={siteId} onRemoved={handleRescan} />
+            </div>
+            <div id={guided ? "wordpress-changes" : undefined} tabIndex={guided ? -1 : undefined} className={guided ? "scroll-mt-4" : "contents"}>
+              <AppliedChangesPanel
+                siteId={siteId}
+                refreshKey={changesVersion}
+                onUndo={handleUndo}
+                onUndone={markUndone}
+                onChangesRechecked={guided ? refreshGuidance : undefined}
+              />
+            </div>
+          </WordPressDetails>
         )}
 
         {siteId &&
@@ -424,13 +455,15 @@ export function WordPressCard({
           ) && <CoreFilesReview siteId={siteId} />}
 
         {/* Details for reference, after the things to act on. */}
-        <SiteDetailsPanel
-          version={wordpress.version}
-          recommendations={wordpress.recommendations}
-          plugins={wordpress.plugins}
-          savedSnapshot={savedSnapshot}
-        />
-        <SecurityOverview security={wordpress.security} />
+        <WordPressDetails enabled={guided} label={t("sparky.technicalDetails")}>
+          <SiteDetailsPanel
+            version={wordpress.version}
+            recommendations={wordpress.recommendations}
+            plugins={wordpress.plugins}
+            savedSnapshot={savedSnapshot}
+          />
+          <SecurityOverview security={wordpress.security} />
+        </WordPressDetails>
       </div>
     </CockpitCard>
   );

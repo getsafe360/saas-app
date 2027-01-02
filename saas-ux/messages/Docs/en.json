@@ -654,7 +654,7 @@
             "Open the **Needs you** step **No Content-Security-Policy** in the cockpit, or the **Content-Security-Policy** card on the WordPress page, and click **Build a policy**. GetSafe 360 AI reads your home page and a few inner pages and proposes a policy.",
             "Click **Start testing (report-only)**. The policy is sent along with your pages, but nothing is blocked: visitors' browsers only report what it would have blocked.",
             "Leave it running. If no browser reports a problem for 7 days and your pages still load nothing the policy does not allow, GetSafe 360 AI switches the policy on automatically and checks that it is live.",
-            "If browsers did report blocked sources, nothing is switched on by itself: **Review reports with Claude** suggests what to allow, and you decide source by source."
+            "If browsers did report blocked sources, nothing is switched on by itself: **Review reports with Sparky** suggests what to allow, and you decide source by source."
           ],
           "note": "Stop the test or undo the policy any time under **Applied changes**: the previous state comes back. On a site that waits for approvals, the first step and the switch-on wait once under **GetSafe 360 AI → Waiting for your approval**, unless you ticked automatic security fixes."
         },

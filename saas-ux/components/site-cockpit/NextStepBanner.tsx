@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { StoredScan } from "@/lib/cockpit/stored";
+import { nextCockpitAction } from "@/lib/cockpit/next-action";
 import type { SiteScanState } from "@/lib/cockpit/useSiteScan";
 
 interface NextStepBannerProps {
@@ -101,15 +102,23 @@ export function NextStepBanner({
     ? { label: wpBroken ? tWp("brokenCta") : tWp("cta"), href: wordpressPagePath(siteId, true), localized: true }
     : { label: t("cta.connect"), onClick: scrollToConnection };
 
+  const action = nextCockpitAction({
+    scan,
+    scanPhase: scanState.phase,
+    connection: connectionStatus,
+    cms: cmsType,
+    canFix: !!onFix,
+    fixState,
+  });
   let step: Step;
-  if (scanState.phase === "running") {
+  if (action === "scanning") {
     step = {
       tone: "busy",
       icon: Loader2,
       title: t("scanning.title"),
       detail: t("scanning.detail"),
     };
-  } else if (scanState.phase === "error") {
+  } else if (action === "failed" && scanState.phase === "error") {
     step = {
       tone: "warn",
       icon: AlertTriangle,
@@ -117,14 +126,14 @@ export function NextStepBanner({
       detail: scanState.message,
       cta: { label: t("cta.tryAgain"), onClick: onScan },
     };
-  } else if (fixState?.running) {
+  } else if (action === "fixing") {
     step = {
       tone: "busy",
       icon: Loader2,
       title: t("fixing.title"),
       detail: t("fixing.detail"),
     };
-  } else if (fixState && fixState.total > 0 && fixState.done === fixState.total && scan) {
+  } else if (action === "fixed" && fixState && scan) {
     step = {
       tone: "ok",
       icon: CheckCircle,
@@ -132,7 +141,7 @@ export function NextStepBanner({
       detail: t("fixed.detail", { rest: Math.max(0, scan.issueCount - fixState.done) }),
       cta: { label: t("scanAgain"), onClick: onScan },
     };
-  } else if (wpBroken) {
+  } else if (action === "reconnect") {
     step = {
       tone: "warn",
       icon: AlertTriangle,
@@ -140,7 +149,7 @@ export function NextStepBanner({
       detail: tWp("brokenDetail"),
       cta: connectCta,
     };
-  } else if (!scan) {
+  } else if (action === "firstScan") {
     step = {
       tone: "action",
       icon: ScanSearch,
@@ -148,7 +157,7 @@ export function NextStepBanner({
       detail: t("firstScan.detail"),
       cta: { label: t("cta.runScan"), onClick: onScan },
     };
-  } else if (scan.issueCount > 0 && !connected) {
+  } else if (action === "found" && scan) {
     const wp = cmsType === "wordpress";
     step = {
       tone: "action",
@@ -160,7 +169,7 @@ export function NextStepBanner({
           : t("found.advice"),
       cta: connectCta,
     };
-  } else if (scan.issueCount > 0 && onFix && scan.fixableCount > 0) {
+  } else if (action === "fix" && scan && onFix) {
     step = {
       tone: "action",
       icon: Wrench,
@@ -168,7 +177,7 @@ export function NextStepBanner({
       detail: summary || t("review.detail"),
       cta: { label: t("cta.fix", { count: scan.fixableCount }), onClick: onFix },
     };
-  } else if (scan.issueCount > 0) {
+  } else if (action === "review" && scan) {
     step = {
       tone: "action",
       icon: ListChecks,
@@ -176,7 +185,7 @@ export function NextStepBanner({
       detail: summary || t("review.detail"),
       cta: { label: t("cta.review"), href: reportHref },
     };
-  } else if (!connected) {
+  } else if (action === "noIssues") {
     step = {
       tone: "ok",
       icon: CheckCircle,

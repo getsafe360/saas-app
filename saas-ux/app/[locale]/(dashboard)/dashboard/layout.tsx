@@ -101,6 +101,7 @@ export default function DashboardLayout({
         </span>
         <Button
           variant="ghost"
+          size="icon"
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
         >
           <Menu className="h-6 w-6" />

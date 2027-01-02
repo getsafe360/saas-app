@@ -677,7 +677,7 @@
           "title": "Richtlinie einschalten",
           "early": "Der Test läuft seit {days, plural, =0 {weniger als einem Tag} one {# Tag} other {# Tagen}}. Wir empfehlen mindestens {recommended} Tage mit normalem Besucherverkehr, damit auch selten besuchte Seiten erfasst sind. Sie können trotzdem schon jetzt prüfen.",
           "ready": "Der Test hat genug Besuche gesammelt. Claude prüft, was Browser gemeldet haben, und schlägt vor, was erlaubt werden sollte.",
-          "review": "Meldungen mit Claude prüfen",
+          "review": "Meldungen mit Sparky prüfen",
           "reviewing": "Claude prüft …",
           "reviewAgain": "Erneut prüfen",
           "aiUnavailable": "Claudes Prüfung ist gerade nicht verfügbar. Der Vorschlag erlaubt gewöhnliche Quellen und blockiert weiterhin solche, die den Schutz schwächen.",
@@ -936,6 +936,89 @@
         "network": "Verbindung fehlgeschlagen → Prüfen Sie Ihr Internet und versuchen Sie es erneut.",
         "undo": "Rückgängig fehlgeschlagen → Versuchen Sie es gleich noch einmal.",
         "load": "Korrekturen konnten nicht geladen werden → Laden Sie die Seite neu und versuchen Sie es erneut."
+      }
+    },
+    "sparky": {
+      "guide": "{agent}, Ihr Website-Assistent",
+      "siteHealth": "Übersicht zur Website-Gesundheit",
+      "connectionSettings": "Verbindungseinstellungen",
+      "tools": "Sicherheitsrichtlinie, Bereinigung und Änderungsverlauf",
+      "technicalDetails": "Technische Details",
+      "sources": "Grundlage dieser Empfehlung",
+      "scope": "Der öffentliche Scan misst, was Besucher und Browser sehen. WordPress-Prüfungen nutzen Daten aus Ihrer Installation. Beide liefern eigene Befunde, Bewertungen und Korrekturen.",
+      "siteSecurity": "Öffentliche Sicherheitsbewertung {score}/100",
+      "wordpressSecurity": "WordPress-Sicherheitsbewertung {score}/100",
+      "telemetryAt": "WordPress-Daten geprüft am {date}",
+      "scanAt": "Öffentlicher Scan vom {date} · {fixes, plural, one {# automatische Korrektur erkannt} other {# automatische Korrekturen erkannt}}",
+      "actions": {
+        "scanning": {
+          "title": "Ein Website-Scan läuft",
+          "detail": "Die Empfehlung wird nach Abschluss des Scans aktualisiert."
+        },
+        "fixing": {
+          "title": "Eine Korrektur läuft",
+          "detail": "Warten Sie, bis die laufende Korrektur abgeschlossen ist."
+        },
+        "connect": {
+          "title": "WordPress verbinden",
+          "detail": "Koppeln Sie den Connector, um Prüfungen Ihrer Installation und verfügbare Korrekturen zu sehen.",
+          "cta": "Verbindungsschritte anzeigen"
+        },
+        "reconnect": {
+          "title": "WordPress-Verbindung prüfen",
+          "detail": "Stellen Sie die Verbindung wieder her, um aktuelle Connector-Daten zu nutzen.",
+          "cta": "Verbindungseinstellungen öffnen"
+        },
+        "approval": {
+          "title": "Ausstehende Änderungen prüfen",
+          "detail": "{approvals, plural, one {# Änderung wartet laut Verlauf auf Freigabe} other {# Änderungen warten laut Verlauf auf Freigabe}}. Ein WordPress-Administrator kann sie unter GetSafe 360 AI in WordPress prüfen.",
+          "cta": "WordPress-Administration öffnen"
+        },
+        "verify": {
+          "title": "Verifizierungsergebnisse prüfen",
+          "detail": "Für eine kürzlich vorgenommene Änderung fehlt eine erfolgreiche Verifizierung. Prüfen Sie den Status und mögliche Rückgängig-Optionen im Verlauf.",
+          "cta": "Änderungsverlauf öffnen"
+        },
+        "csp": {
+          "title": "Meldungen zur Sicherheitsrichtlinie prüfen",
+          "detail": "{reports, plural, one {# Meldung zeigt eine Ressource} other {# Meldungen zeigen Ressourcen}}, die die Testrichtlinie blockieren würde. Prüfen Sie die Quellen vor der Aktivierung.",
+          "cta": "Richtlinienmeldungen öffnen"
+        },
+        "findings": {
+          "title": "WordPress-Befunde prüfen",
+          "detail": "{findings, plural, one {# WordPress-Prüfung erfordert Aufmerksamkeit} other {# WordPress-Prüfungen erfordern Aufmerksamkeit}}. Öffnen Sie die Checkliste und prüfen Sie die empfohlenen Schritte und Änderungen.",
+          "cta": "Checkliste öffnen"
+        },
+        "cleanup": {
+          "title": "Ungenutzte WordPress-Komponenten prüfen",
+          "detail": "Sehen Sie sich ungenutzte Plugins und Themes an, bevor Sie entscheiden, was Sie entfernen.",
+          "cta": "Bereinigung öffnen"
+        },
+        "telemetry": {
+          "title": "Auf aktuelle WordPress-Daten prüfen",
+          "detail": "Prüfen Sie die Verbindung, bevor Sie die Checkliste nutzen. Aktuelle Connector-Daten fehlen.",
+          "cta": "Verbindungseinstellungen öffnen"
+        },
+        "firstScan": {
+          "title": "Öffentlichen Website-Scan starten",
+          "detail": "Sehen Sie, wie Ihre Seiten für Besucher funktionieren und welche Befunde außerhalb der WordPress-Prüfungen liegen.",
+          "cta": "Scan starten"
+        },
+        "retryScan": {
+          "title": "Öffentlichen Scan wiederholen",
+          "detail": "Der Scan wurde nicht abgeschlossen. Starten Sie ihn erneut, um die öffentlichen Befunde zu aktualisieren.",
+          "cta": "Scan wiederholen"
+        },
+        "publicFindings": {
+          "title": "Öffentliche Scan-Befunde prüfen",
+          "detail": "{issues, plural, one {Der öffentliche Scan hat # Problem gefunden} other {Der öffentliche Scan hat # Probleme gefunden}}. Der Bericht enthält die betroffenen Prüfungen und verfügbaren Korrekturen.",
+          "cta": "Scanbericht öffnen"
+        },
+        "maintain": {
+          "title": "Prüfungen aktuell halten",
+          "detail": "Führen Sie nach einem Website-Update oder bei Bedarf einen neuen öffentlichen Scan aus.",
+          "cta": "Erneut scannen"
+        }
       }
     },
     "nextStep": {

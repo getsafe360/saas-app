@@ -125,7 +125,9 @@ export interface WordPressPullResponse {
   /** Security headers configured by the connector (≥1.5). */
   securityHeaders?: Record<string, string>;
   /** Changes queued for a WordPress administrator to approve (≥1.14). */
-  pendingApproval?: Array<{ id: string; type: string; receivedAt?: string }>;
+  pendingApproval?: Array<{ id: string; type: string; receivedAt?: string; runId?: string | null }>;
+  /** Successful WordPress-side undos, keyed by the original dashboard run (≥1.48.1). */
+  undoneChanges?: Array<{ runId: string; undoneAt: string }>;
   /** SEO plugin, root install, robots/llms files and the connector's GEO settings (≥1.12). */
   seo?: WordPressSeoEnvironment;
 }
@@ -347,7 +349,11 @@ export class WordPressClient {
    * Requires plugin v1.3.1+.
    */
   async pull(): Promise<WordPressPullResponse> {
-    return this.request<WordPressPullResponse>('pull');
+    const response = await this.request<Omit<WordPressPullResponse, 'plugins'> & { plugins?: unknown }>('pull');
+    // PHP serializes the active_plugins option as an object when its numeric keys have gaps.
+    const plugins = response.plugins;
+    const entries = plugins && typeof plugins === 'object' ? Object.values(plugins) : [];
+    return { ...response, plugins: entries.filter((entry): entry is string => typeof entry === 'string') };
   }
 
   /**

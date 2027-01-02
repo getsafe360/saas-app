@@ -16,6 +16,7 @@ import { transformToSiteCockpitResponse } from "@/lib/cockpit/transform-api-data
 import type { SiteCockpitResponse } from "@/types/site-cockpit";
 import type { ConnectionStatus } from "./cards/wordpress/types";
 import type { PlanName } from "@/lib/plans/config";
+import type { WebsiteIntelligence } from "@/lib/cockpit/next-action";
 
 interface SiteCockpitLoaderProps {
   siteId: string;
@@ -24,6 +25,7 @@ interface SiteCockpitLoaderProps {
   wordpressConnectionStatus?: ConnectionStatus;
   wordpressLastConnected?: string;
   wordpressOnly?: boolean;
+  intelligence?: WebsiteIntelligence;
   wpVersion?: string;
   pluginVersion?: string;
   /** A fix was applied on this site before; the reports card is offered once that is true. */
@@ -228,6 +230,7 @@ export function SiteCockpitLoader({
   wordpressConnectionStatus = "disconnected",
   wordpressLastConnected,
   wordpressOnly = false,
+  intelligence,
   wpVersion,
   pluginVersion,
   hasAppliedFixes,
@@ -241,6 +244,7 @@ export function SiteCockpitLoader({
   const { state: scanState, start: startScan } = useSiteScan(siteId, locale, () => router.refresh());
   const [data, setData] = useState<SiteCockpitResponse | null>(null);
   const [failed, setFailed] = useState(false);
+  const [telemetryRefresh, setTelemetryRefresh] = useState(0);
 
   // A site that has never been scanned is scanned as soon as its cockpit opens, so the first
   // numbers the visitor sees are the scan's. Once per browser session and site: if it fails,
@@ -272,6 +276,7 @@ export function SiteCockpitLoader({
         const raw = await res.json();
         if (cancelled) return;
         const cockpitData = transformToSiteCockpitResponse(raw);
+        setFailed(false);
         setData(cockpitData);
 
         // Persist screenshot, favicon, page title, and scores back to the site record
@@ -308,7 +313,7 @@ export function SiteCockpitLoader({
 
     load();
     return () => { cancelled = true; };
-  }, [siteId, siteUrl]);
+  }, [siteId, siteUrl, intelligence?.site.connection, telemetryRefresh]);
 
   // The first scan has the page to itself, so there is only ever one set of numbers.
   if (scanState.phase === "running" && !stored?.scan) {
@@ -317,7 +322,7 @@ export function SiteCockpitLoader({
     return <ScanProgress domain={domain} stage={scanState.stage} startedAt={scanState.startedAt} />;
   }
 
-  if (failed) {
+  if (failed && !data) {
     return (
       <div className="p-6">
         <div className="rounded-lg border p-6 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300">
@@ -360,6 +365,7 @@ export function SiteCockpitLoader({
       wordpressConnectionStatus={wordpressConnectionStatus}
       wordpressLastConnected={wordpressLastConnected}
       wordpressOnly={wordpressOnly}
+      intelligence={intelligence}
       wpVersion={wpVersion}
       pluginVersion={pluginVersion}
       hasAppliedFixes={hasAppliedFixes}
@@ -367,6 +373,7 @@ export function SiteCockpitLoader({
       scan={stored?.scan ?? null}
       scanState={scanState}
       onScan={startScan}
+      onRefreshTelemetry={() => setTelemetryRefresh((count) => count + 1)}
     />
   );
 }

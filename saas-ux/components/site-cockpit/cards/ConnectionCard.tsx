@@ -302,6 +302,7 @@ interface ConnectionCardProps {
   lastConnected?: string;
   wpVersion?: string;
   pluginVersion?: string;
+  onHealthChecked?: () => void;
 }
 
 type WizardStep = "detect" | "method" | "setup";
@@ -322,6 +323,7 @@ export function ConnectionCard({
   lastConnected,
   wpVersion,
   pluginVersion,
+  onHealthChecked,
 }: ConnectionCardProps) {
   const t = useTranslations("SiteCockpit.connection");
   const locale = useLocale();
@@ -473,6 +475,7 @@ export function ConnectionCard({
                 setIsCheckingHealth(false);
               }
               void fetchProvision();
+              onHealthChecked?.();
               router.refresh();
             }}
             className="cursor-pointer p-1.5 rounded-lg transition-colors hover:opacity-70 disabled:cursor-wait"

@@ -654,7 +654,7 @@
             "Öffnen Sie im Cockpit den Schritt **Das braucht Sie** **Keine Content-Security-Policy** oder die Karte **Content-Security-Policy** auf der WordPress-Seite und klicken Sie auf **Richtlinie erstellen**. GetSafe 360 AI liest Ihre Startseite und einige Unterseiten und schlägt eine Richtlinie vor.",
             "Klicken Sie auf **Test starten (nur Bericht)**. Die Richtlinie wird mit Ihren Seiten ausgeliefert, blockiert aber nichts: Die Browser Ihrer Besucher melden nur, was sie blockiert hätte.",
             "Lassen Sie den Test laufen. Meldet 7 Tage lang kein Browser ein Problem und laden Ihre Seiten weiterhin nichts, was die Richtlinie nicht erlaubt, schaltet GetSafe 360 AI die Richtlinie automatisch ein und prüft, ob sie aktiv ist.",
-            "Haben Browser blockierte Quellen gemeldet, wird nichts von selbst eingeschaltet: **Meldungen mit Claude prüfen** schlägt vor, was erlaubt werden soll, und Sie entscheiden Quelle für Quelle."
+            "Haben Browser blockierte Quellen gemeldet, wird nichts von selbst eingeschaltet: **Meldungen mit Sparky prüfen** schlägt vor, was erlaubt werden soll, und Sie entscheiden Quelle für Quelle."
           ],
           "note": "Stoppen Sie den Test oder machen Sie die Richtlinie jederzeit unter **Vorgenommene Änderungen** rückgängig: Der vorherige Zustand kehrt zurück. Wartet Ihre Website auf Freigaben, wartet der erste Schritt und das Einschalten einmal unter **GetSafe 360 AI → Wartet auf Ihre Freigabe**, es sei denn, Sie haben die automatischen Sicherheitskorrekturen eingeschaltet."
         },

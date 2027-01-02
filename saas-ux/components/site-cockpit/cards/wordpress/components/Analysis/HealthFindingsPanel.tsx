@@ -17,6 +17,7 @@ import { fixModeFor, type FixMode } from "@/lib/engine/fixers/catalog";
 import type { RemediationItem } from "@/lib/wordpress/remediation-result";
 import { useFindingText } from "../../hooks/useFindingText";
 import {
+  checklistFindings,
   estimateSelectedScoreGain,
 } from "../../utils/healthEngine";
 
@@ -45,10 +46,6 @@ const CATEGORY_LABEL: Record<WordPressHealthFinding["category"], string> = {
   "seo-ux": "seoUx",
   "red-flags": "redFlags",
 };
-
-/** Unused plugins and themes have their own yes/no list (CleanupPanel) instead of a "ask your developer" row. */
-/** Findings with a card of their own: unused plugins and themes (clean-up) and the Content-Security-Policy builder. */
-const HANDLED_ELSEWHERE: ReadonlySet<string> = new Set(["wp-inactive-plugins", "wp-unused-themes", "sec-csp"]);
 
 /**
  * Two groups: what we fix for the person, and what only they can do (a hosting setting, a DNS record, a
@@ -81,7 +78,7 @@ export function HealthFindingsPanel({
   const text = useFindingText();
 
   const actionable = useMemo(
-    () => findings.filter((f) => (f.status === "fail" || f.status === "warning") && !HANDLED_ELSEWHERE.has(f.id)),
+    () => checklistFindings(findings),
     [findings],
   );
 
