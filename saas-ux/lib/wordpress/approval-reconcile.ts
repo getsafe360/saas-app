@@ -45,6 +45,7 @@ export function approvedInWordPress(run: Pick<QueuedRun, 'resultPayload'>): bool
 export async function reconcileApprovals(params: {
   runs: ReadonlyArray<QueuedRun>;
   pendingIds: ReadonlySet<string>;
+  pendingRunByAction?: ReadonlyMap<string, string>;
   verify: (run: QueuedRun) => Promise<boolean>;
 }): Promise<ReconcileDecision[]> {
   const time = (run: QueuedRun) => new Date(run.startedAt).getTime();
@@ -57,7 +58,10 @@ export async function reconcileApprovals(params: {
   const decisions: ReconcileDecision[] = [];
   for (const run of params.runs.filter(isAwaitingApproval)) {
     const base = { runId: run.id, actionId: run.actionId };
-    if (newestByAction.get(run.actionId)?.id !== run.id) {
+    const pendingRunId = params.pendingRunByAction?.get(run.actionId);
+    if (pendingRunId) {
+      decisions.push({ ...base, outcome: pendingRunId === run.id ? 'pending' : 'superseded' });
+    } else if (newestByAction.get(run.actionId)?.id !== run.id) {
       decisions.push({ ...base, outcome: 'superseded' });
     } else if (params.pendingIds.has(run.actionId)) {
       decisions.push({ ...base, outcome: 'pending' });

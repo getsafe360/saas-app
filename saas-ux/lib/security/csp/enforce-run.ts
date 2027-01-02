@@ -8,6 +8,7 @@
 
 import 'server-only';
 
+import { randomUUID } from 'node:crypto';
 import { getDrizzle } from '@/lib/db/postgres';
 import { wordpressActionRuns } from '@/lib/db/schema/wordpress/agent';
 import { isPublicUrlResolved } from '@/lib/net/isPublicUrlResolved';
@@ -78,11 +79,13 @@ export async function enforceTestedPolicy(params: {
     return { ok: false, error: 'CONNECTOR_UNREACHABLE', status: 502 };
   }
 
+  const runId = randomUUID();
   let connectorResult: Awaited<ReturnType<typeof client.applyActions>>['results'][number] | null = null;
   try {
     const response = await client.applyActions([
       {
         id: CSP_ENFORCE_ACTION_ID,
+        runId,
         type: 'set_security_headers',
         // One step: switch the policy on and end the report-only test.
         payload: { headers: { [CSP_ENFORCE_HEADER]: policy, [CSP_TEST_HEADER]: null } },
@@ -101,6 +104,7 @@ export async function enforceTestedPolicy(params: {
   const [run] = await db
     .insert(wordpressActionRuns)
     .values({
+      id: runId,
       siteId,
       actionId: CSP_ENFORCE_ACTION_ID,
       actionType: 'set_security_headers',

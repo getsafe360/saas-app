@@ -16,13 +16,10 @@ import { publishEvent } from '@/lib/cockpit/event-bus';
 import { createWordPressClient } from '@/lib/wordpress/client';
 import { planRollback } from '@/lib/wordpress/rollback';
 import { connectorTimeoutFor } from '@/lib/wordpress/timeouts';
-import { clearTestState, saveTestState } from '@/lib/security/csp/reports';
-import { CSP_TEST_ACTION_ID } from '@/lib/security/csp/start';
-import { CSP_ENFORCE_ACTION_ID } from '@/lib/security/csp/proposal';
+import { CSP_ACTIONS, reconcileCspRollback } from '@/lib/security/csp/rollback';
 
 // The CSP test and switching the policy on change the same headers: undo them
 // newest first, like runs of one fixer.
-const CSP_ACTIONS = [CSP_TEST_ACTION_ID, CSP_ENFORCE_ACTION_ID];
 const undoGroup = (actionId: string) => (CSP_ACTIONS.includes(actionId) ? 'csp' : actionId);
 
 // 'awaiting_approval': plugin 1.14 queues security changes, undo included, until a
@@ -176,7 +173,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
   if (runs.some((run) => rolledBackIds.has(run.id) && CSP_ACTIONS.includes(run.actionId))) {
     // The connector restores the policy that was there before. If that was an
     // earlier test that is still applied, the test continues with that policy.
-    await reconcileCspTest(siteId, rolledBackIds).catch(() => undefined);
+    await reconcileCspRollback(db, siteId, rolledBackIds).catch(() => undefined);
   }
   let auditChangeSetId: string | undefined;
   let auditError: string | undefined;
@@ -243,46 +240,5 @@ export async function POST(request: NextRequest, props: { params: Promise<{ id: 
     outcomes,
     auditChangeSetId,
     ...(auditError ? { auditError } : {}),
-  });
-}
-
-/**
- * After undoing a CSP step, the connector has restored the previous headers.
- * The newest CSP step still in place decides what the panel shows: an enforced
- * policy, a report-only test, or nothing.
- */
-async function reconcileCspTest(siteId: string, rolledBackIds: ReadonlySet<string>): Promise<void> {
-  const db = getDrizzle();
-  const steps = await db
-    .select({
-      id: wordpressActionRuns.id,
-      actionId: wordpressActionRuns.actionId,
-      status: wordpressActionRuns.status,
-      rollbackPayload: wordpressActionRuns.rollbackPayload,
-      inputPayload: wordpressActionRuns.inputPayload,
-      startedAt: wordpressActionRuns.startedAt,
-    })
-    .from(wordpressActionRuns)
-    .where(
-      and(
-        eq(wordpressActionRuns.siteId, siteId),
-        inArray(wordpressActionRuns.actionId, CSP_ACTIONS),
-        // A step the live check could not confirm (e.g. a page cache) was still applied by the connector.
-        inArray(wordpressActionRuns.status, ['applied', 'failed']),
-      ),
-    );
-  const active = steps
-    .filter((run) => !rolledBackIds.has(run.id) && run.rollbackPayload)
-    .sort((a, b) => (b.startedAt?.getTime() ?? 0) - (a.startedAt?.getTime() ?? 0))[0];
-  const policy = (active?.inputPayload as { policy?: unknown } | null)?.policy;
-  if (!active || typeof policy !== 'string') {
-    await clearTestState(siteId);
-    return;
-  }
-  await saveTestState(siteId, {
-    mode: active.actionId === CSP_ENFORCE_ACTION_ID ? 'enforced' : 'report-only',
-    policy,
-    startedAt: (active.startedAt ?? new Date()).toISOString(),
-    runId: active.id,
   });
 }

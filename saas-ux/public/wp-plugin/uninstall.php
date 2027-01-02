@@ -44,6 +44,7 @@ function getsafe360_uninstall_site() {
     'getsafe360_pending_actions',  // security changes waiting for approval
     'getsafe360_auto_apply',       // the administrator's choice to skip approval
     'getsafe360_local_changes',    // approved changes that can be undone
+    'getsafe360_undone_changes',   // WordPress-side undo confirmations
   ] as $option) {
     delete_option($option);
   }

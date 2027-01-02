@@ -34,6 +34,7 @@ export async function executeWordPressActionPlan(params: {
   siteUrl: string;
   tokenHash: string;
   plan: WordPressActionPlan;
+  runIds?: ReadonlyMap<string, string>;
 }): Promise<WordPressActionExecutionResult[]> {
   const clientFor = (type: string) =>
     createWordPressClient({
@@ -62,7 +63,9 @@ export async function executeWordPressActionPlan(params: {
     try {
       const prepare = getFixer(action.id)?.prepareRequest;
       if (prepare) request = await prepare(request, action);
-      const connectorResponse = await clientFor(request.type).applyActions([request]);
+      const connectorResponse = await clientFor(request.type).applyActions([
+        { ...request, runId: params.runIds?.get(action.id) },
+      ]);
       const connectorResult = connectorResponse.results.find((item) => item.id === action.id) ?? null;
 
       if (connectorResponse.success && connectorResult?.pendingApproval === true) {

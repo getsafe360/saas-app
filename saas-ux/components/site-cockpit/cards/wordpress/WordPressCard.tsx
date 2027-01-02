@@ -66,7 +66,6 @@ export function WordPressCard({
   lastConnected,
   agentMode = false,
   guided = false,
-  awaitingApproval = false,
   pluginVersion,
 }: WordPressCardProps) {
   const router = useRouter();
@@ -444,7 +443,7 @@ export function WordPressCard({
                 refreshKey={changesVersion}
                 onUndo={handleUndo}
                 onUndone={markUndone}
-                onApprovalsRechecked={awaitingApproval ? refreshGuidance : undefined}
+                onChangesRechecked={guided ? refreshGuidance : undefined}
               />
             </div>
           </WordPressDetails>

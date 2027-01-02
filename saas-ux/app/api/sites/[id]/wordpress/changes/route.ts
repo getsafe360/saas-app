@@ -45,11 +45,11 @@ export async function GET(_request: Request, props: { params: Promise<{ id: stri
     return NextResponse.json({ success: false, error: 'FORBIDDEN' }, { status: 403 });
   }
 
-  // Items an administrator approved in WordPress count as applied from here on.
+  // Reconcile decisions made by the administrator in WordPress.
   // Best effort: an unreachable site must not hide the history we already have.
   if (site.siteUrl && site.tokenHash) {
     await syncApprovals({ db, siteId, siteUrl: site.siteUrl, tokenHash: site.tokenHash }).catch((error) => {
-      console.warn('[wordpress/changes] approval sync skipped:', error?.message ?? error);
+      console.warn('[wordpress/changes] connector sync skipped:', error?.message ?? error);
     });
   }
 

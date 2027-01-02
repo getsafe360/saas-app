@@ -3,7 +3,7 @@
  * Plugin Name: GetSafe 360 AI
  * Plugin URI: https://www.getsafe360.ai/docs/wordpress-connector
  * Description: Website Intelligence Platform for WordPress: health, security, SEO, speed and accessibility checks, with safe one-click fixes you can undo.
- * Version: 1.48.0
+ * Version: 1.48.1
  * Author: GetSafe 360 AI
  * Author URI: https://www.getsafe360.ai
  * License: GPLv2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) exit;
 define('GETSAFE360_PLUGIN_FILE', __FILE__);
 
 class GetSafe360_AI {
-  const VERSION = '1.48.0';
+  const VERSION = '1.48.1';
   const SECURITY_HEADERS_OPTION = 'getsafe360_security_headers';
   const OPTION = 'getsafe360_connector';
   /** Set by the site administrator in wp-admin: security changes from GetSafe 360 AI then apply without waiting for approval. */
@@ -4721,8 +4721,9 @@ class GetSafe360_AI {
       'seo' => $this->seo_environment(),
       // Security changes proposed but not yet approved in wp-admin.
       'pendingApproval' => array_map(function ($id, $item) {
-        return ['id' => $id, 'type' => $item['type'], 'receivedAt' => gmdate('c', (int) $item['receivedAt'])];
+        return ['id' => $id, 'type' => $item['type'], 'receivedAt' => gmdate('c', (int) $item['receivedAt']), 'runId' => $item['runId'] ?? null];
       }, array_keys($this->get_pending_actions()), array_values($this->get_pending_actions())),
+      'undoneChanges' => array_values($this->get_undone_changes()),
     ];
   }
 
@@ -4778,8 +4779,10 @@ class GetSafe360_AI {
 
   const PENDING_OPTION = 'getsafe360_pending_actions';
   const CHANGES_OPTION = 'getsafe360_local_changes';
+  const UNDONE_CHANGES_OPTION = 'getsafe360_undone_changes';
   const PENDING_MAX = 30;
   const CHANGES_MAX = 20;
+  const UNDONE_CHANGES_MAX = 100;
 
   /**
    * POST /wp-json/getsafe360/v1/actions
@@ -4806,9 +4809,13 @@ class GetSafe360_AI {
         continue;
       }
       if (isset(self::APPROVAL_HANDLERS[$action_type])) {
+        $run_id = $action['runId'] ?? null;
+        if (!is_string($run_id) || !wp_is_uuid($run_id, 4)) {
+          $run_id = null;
+        }
         $results[] = $this->auto_apply_enabled()
-          ? $this->apply_without_approval($action_id, $action_type, $action_payload)
-          : $this->queue_for_approval($action_id, $action_type, $action_payload);
+          ? $this->apply_without_approval($action_id, $action_type, $action_payload, $run_id)
+          : $this->queue_for_approval($action_id, $action_type, $action_payload, $run_id);
         continue;
       }
       $results[] = $this->action_result($action_id, $action_type, 'skipped', 'This action is not available in the connector. Make the change in WordPress itself.');
@@ -4851,6 +4858,11 @@ class GetSafe360_AI {
     return is_array($changes) ? $changes : [];
   }
 
+  private function get_undone_changes() {
+    $changes = get_option(self::UNDONE_CHANGES_OPTION, []);
+    return is_array($changes) ? $changes : [];
+  }
+
   /**
    * Checks a proposed security setting without applying it. Returns an error
    * message, or null when it can be shown to the administrator for approval.
@@ -4888,14 +4900,14 @@ class GetSafe360_AI {
   }
 
   /** Stores a proposed security setting until an administrator approves or dismisses it. */
-  private function queue_for_approval($action_id, $type, $payload) {
+  private function queue_for_approval($action_id, $type, $payload, $run_id = null) {
     $error = $this->validate_proposal($type, $payload);
     if ($error !== null) {
       return $this->action_result($action_id, $type, 'failed', $error . ' Nothing was changed.');
     }
     $pending = $this->get_pending_actions();
     unset($pending[$action_id]);
-    $pending[$action_id] = ['type' => $type, 'payload' => $payload, 'receivedAt' => time()];
+    $pending[$action_id] = ['type' => $type, 'payload' => $payload, 'receivedAt' => time(), 'runId' => $run_id];
     // Keep the newest proposals only.
     $pending = array_slice($pending, -self::PENDING_MAX, null, true);
     update_option(self::PENDING_OPTION, $pending, false);
@@ -4992,6 +5004,12 @@ class GetSafe360_AI {
       if ($result['status'] !== 'applied') {
         return ['error', $result['message']];
       }
+      $run_id = $changes[$id]['runId'] ?? null;
+      if ($run_id !== null) {
+        $undone = $this->get_undone_changes();
+        $undone[$run_id] = ['runId' => $run_id, 'undoneAt' => gmdate('c')];
+        update_option(self::UNDONE_CHANGES_OPTION, array_slice($undone, -self::UNDONE_CHANGES_MAX, null, true), false);
+      }
       unset($changes[$id]);
       update_option(self::CHANGES_OPTION, $changes, false);
       return ['success', __('The change was undone.', 'getsafe-360-ai')];
@@ -5013,17 +5031,18 @@ class GetSafe360_AI {
     if ($result['status'] !== 'applied') {
       return ['error', $result['message']];
     }
-    $this->record_local_change($id, $item['type'], $item['payload'], $result);
+    $this->record_local_change($id, $item['type'], $item['payload'], $result, $item['runId'] ?? null);
     return ['success', __('The change was applied.', 'getsafe-360-ai')];
   }
 
   /** Remembers an applied security change so the administrator can undo it from this page. */
-  private function record_local_change($id, $type, $payload, $result) {
+  private function record_local_change($id, $type, $payload, $result, $run_id) {
     $changes = $this->get_local_changes();
     $description = $this->describe_proposal($type, $payload);
     $changes[$id] = [
       'title'     => $description['title'],
       'appliedAt' => time(),
+      'runId'     => $run_id,
       'rollback'  => isset($result['rollback']) && is_array($result['rollback']) ? json_decode(wp_json_encode($result['rollback']), true) : null,
     ];
     $changes = array_slice($changes, -self::CHANGES_MAX, null, true);
@@ -5067,7 +5086,7 @@ class GetSafe360_AI {
    * The administrator allowed automatic security fixes: validate and apply the
    * change now. It is logged like an approved one, so it can still be undone here.
    */
-  private function apply_without_approval($action_id, $type, $payload) {
+  private function apply_without_approval($action_id, $type, $payload, $run_id = null) {
     $error = $this->validate_proposal($type, $payload);
     if ($error !== null) {
       return $this->action_result($action_id, $type, 'failed', $error . ' Nothing was changed.');
@@ -5075,7 +5094,7 @@ class GetSafe360_AI {
     $method = self::APPROVAL_HANDLERS[$type];
     $result = $this->$method($action_id, $payload);
     if ($result['status'] === 'applied') {
-      $this->record_local_change($action_id, $type, $payload, $result);
+      $this->record_local_change($action_id, $type, $payload, $result, $run_id);
     }
     return $result;
   }

@@ -4,7 +4,7 @@ Tags: security, site health, seo, performance, accessibility
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.48.0
+Stable tag: 1.48.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ GetSafe 360 AI [Terms of Service](https://www.getsafe360.ai/terms) and [Privacy 
 6. Connection status inside WordPress.
 
 == Changelog ==
+
+= 1.48.1 =
+* Changes undone in WordPress now appear as Undone in the GetSafe 360 AI dashboard.
 
 = 1.48.0 =
 * The "What's Next?" card now sits below the security changes, so the changes you can approve or undo come first.

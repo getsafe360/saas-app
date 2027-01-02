@@ -655,7 +655,6 @@ export function SiteCockpit({
                       lastConnected={wordpressLastConnected}
                       agentMode={wordpressOnly}
                       guided={!!guidance}
-                      awaitingApproval={!!guidance?.pendingWordPressApprovals.length}
                       pluginVersion={pluginVersion}
                     />
                   );

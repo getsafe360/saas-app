@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { eq } from 'drizzle-orm';
@@ -186,10 +187,12 @@ export async function POST(
     context: { crawl, seo: pull.seo ?? null, headingCss, siteUrl: site.siteUrl },
   });
 
+  const runIds = new Map(plan.actions.map((action) => [action.id, randomUUID()]));
   const actionResults = await executeWordPressActionPlan({
     siteUrl: site.siteUrl,
     tokenHash,
     plan,
+    runIds,
   });
 
   const skippedBySafeModeResults: PersistedExecutionResult[] = safeModeSkipped.map((finding) => ({
@@ -340,6 +343,7 @@ export async function POST(
       return {
         siteId,
         changeSetId: changeSetId ?? null,
+        id: result.skippedBySafeMode ? undefined : runIds.get(result.actionId),
         actionId: result.actionId,
         actionType: planned?.type ?? 'verify_render',
         title: result.title,
